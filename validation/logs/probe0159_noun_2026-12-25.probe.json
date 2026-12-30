@@ -1,0 +1,727 @@
+{
+ "rows": {
+  "birthplace_000": {
+   "text": "What is the birthplace of Madiha Kotb?",
+   "outcome": "refused retrieval_exhausted",
+   "reason": "retrieval_exhausted",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "madiha kotb"
+  },
+  "birthday_what_000": {
+   "text": "What is Madiha Kotb's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1953"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Madiha Kotb",
+   "held answer": "1953",
+   "against the store": "no one-item truth"
+  },
+  "birthday_when_000": {
+   "text": "When is Madiha Kotb's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1953"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Madiha Kotb",
+   "held answer": "1953",
+   "against the store": "no one-item truth"
+  },
+  "dob_possessive_000": {
+   "text": "What is Madiha Kotb's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_001": {
+   "text": "What is the birthplace of John Salka?",
+   "outcome": "refused retrieval_exhausted",
+   "reason": "retrieval_exhausted",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "john salka"
+  },
+  "birthday_what_001": {
+   "text": "What is John Salka's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1954"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "John Salka",
+   "held answer": "1954-11-14",
+   "against the store": "right"
+  },
+  "birthday_when_001": {
+   "text": "When is John Salka's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1954"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "John Salka",
+   "held answer": "1954-11-14",
+   "against the store": "right"
+  },
+  "dob_possessive_001": {
+   "text": "What is John Salka's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_002": {
+   "text": "What is the birthplace of Liezel Huber?",
+   "outcome": "refused retrieval_exhausted",
+   "reason": "retrieval_exhausted",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "liezel huber"
+  },
+  "birthday_what_002": {
+   "text": "What is Liezel Huber's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1976"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Liezel Huber",
+   "held answer": "1976-08-21",
+   "against the store": "right"
+  },
+  "birthday_when_002": {
+   "text": "When is Liezel Huber's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1976"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Liezel Huber",
+   "held answer": "1976-08-21",
+   "against the store": "right"
+  },
+  "dob_possessive_002": {
+   "text": "What is Liezel Huber's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_003": {
+   "text": "What is the birthplace of Andy Currier?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "foster"
+   ],
+   "seed": "andy"
+  },
+  "birthday_what_003": {
+   "text": "What is Andy Currier's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1966"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Andy Currier",
+   "held answer": "1966-04-08",
+   "against the store": "right"
+  },
+  "birthday_when_003": {
+   "text": "When is Andy Currier's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1966"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Andy Currier",
+   "held answer": "1966-04-08",
+   "against the store": "right"
+  },
+  "dob_possessive_003": {
+   "text": "What is Andy Currier's date of birth?",
+   "outcome": "refused unknown_relation",
+   "reason": "unknown_relation",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "currier"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_004": {
+   "text": "What is the birthplace of Rosmarie Pamer?",
+   "outcome": "refused retrieval_exhausted",
+   "reason": "retrieval_exhausted",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "rosmarie pamer"
+  },
+  "birthday_what_004": {
+   "text": "What is Rosmarie Pamer's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1971"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Rosmarie Pamer",
+   "held answer": "1971-03-19",
+   "against the store": "right"
+  },
+  "birthday_when_004": {
+   "text": "When is Rosmarie Pamer's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1971"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Rosmarie Pamer",
+   "held answer": "1971-03-19",
+   "against the store": "right"
+  },
+  "dob_possessive_004": {
+   "text": "What is Rosmarie Pamer's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_005": {
+   "text": "What is the birthplace of Hans Spaan?",
+   "outcome": "refused retrieval_exhausted",
+   "reason": "retrieval_exhausted",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "hans spaan"
+  },
+  "birthday_what_005": {
+   "text": "What is Hans Spaan's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1958"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Hans Spaan",
+   "held answer": "1958-12-24",
+   "against the store": "right"
+  },
+  "birthday_when_005": {
+   "text": "When is Hans Spaan's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1958"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Hans Spaan",
+   "held answer": "1958-12-24",
+   "against the store": "right"
+  },
+  "dob_possessive_005": {
+   "text": "What is Hans Spaan's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_006": {
+   "text": "What is the birthplace of Stefano Quintarelli?",
+   "outcome": "refused retrieval_exhausted",
+   "reason": "retrieval_exhausted",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "stefano quintarelli"
+  },
+  "birthday_what_006": {
+   "text": "What is Stefano Quintarelli's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1965"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Stefano Quintarelli",
+   "held answer": "1965-06-14",
+   "against the store": "right"
+  },
+  "birthday_when_006": {
+   "text": "When is Stefano Quintarelli's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1965"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Stefano Quintarelli",
+   "held answer": "1965-06-14",
+   "against the store": "right"
+  },
+  "dob_possessive_006": {
+   "text": "What is Stefano Quintarelli's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_007": {
+   "text": "What is the birthplace of Werner Thierfelder?",
+   "outcome": "refused retrieval_exhausted",
+   "reason": "retrieval_exhausted",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "werner thierfelder"
+  },
+  "birthday_what_007": {
+   "text": "What is Werner Thierfelder's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1915"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Werner Thierfelder",
+   "held answer": "1915-12-24",
+   "against the store": "right"
+  },
+  "birthday_when_007": {
+   "text": "When is Werner Thierfelder's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1915"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Werner Thierfelder",
+   "held answer": "1915-12-24",
+   "against the store": "right"
+  },
+  "dob_possessive_007": {
+   "text": "What is Werner Thierfelder's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_008": {
+   "text": "What is the birthplace of Rudolf Sremec?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, the event carries no date"
+    }
+   ],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "rudolf sremec",
+   "held answer": "Vinkovci",
+   "against the store": "right"
+  },
+  "birthday_what_008": {
+   "text": "What is Rudolf Sremec's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1909"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Rudolf Sremec",
+   "held answer": "1909-08-18",
+   "against the store": "right"
+  },
+  "birthday_when_008": {
+   "text": "When is Rudolf Sremec's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1909"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Rudolf Sremec",
+   "held answer": "1909-08-18",
+   "against the store": "right"
+  },
+  "dob_possessive_008": {
+   "text": "What is Rudolf Sremec's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  },
+  "birthplace_009": {
+   "text": "What is the birthplace of Natalia Boyarskaya?",
+   "outcome": "refused retrieval_exhausted",
+   "reason": "retrieval_exhausted",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "birthplace"
+   ],
+   "seed": "natalia boyarskaya"
+  },
+  "birthday_what_009": {
+   "text": "What is Natalia Boyarskaya's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1983"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Natalia Boyarskaya",
+   "held answer": "1983-02-27",
+   "against the store": "right"
+  },
+  "birthday_when_009": {
+   "text": "When is Natalia Boyarskaya's birthday?",
+   "outcome": "refused time_mismatch",
+   "reason": "time_mismatch",
+   "answer": null,
+   "verified": false,
+   "reached the check": true,
+   "time_read": [
+    {
+     "kind": "event",
+     "tense": "present",
+     "why": "asked in the present, it happened in 1983"
+    }
+   ],
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "Natalia Boyarskaya",
+   "held answer": "1983-02-27",
+   "against the store": "right"
+  },
+  "dob_possessive_009": {
+   "text": "What is Natalia Boyarskaya's date of birth?",
+   "outcome": "refused plan_does_not_cover_question",
+   "reason": "plan_does_not_cover_question",
+   "answer": null,
+   "verified": false,
+   "reached the check": false,
+   "time_read": [],
+   "plan": [
+    "current birth"
+   ],
+   "seed": "date of birth"
+  }
+ },
+ "by class": {
+  "birthplace": {
+   "refused retrieval_exhausted | not reached": 8,
+   "refused plan_does_not_cover_question | not reached": 1,
+   "refused time_mismatch | reached (present: asked in the present, the event carries no date)": 1
+  },
+  "birthday_what": {
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1953)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1954)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1976)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1966)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1971)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1958)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1965)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1915)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1909)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1983)": 1
+  },
+  "birthday_when": {
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1953)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1954)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1976)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1966)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1971)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1958)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1965)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1915)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1909)": 1,
+   "refused time_mismatch | reached (present: asked in the present, it happened in 1983)": 1
+  },
+  "dob_possessive": {
+   "refused plan_does_not_cover_question | not reached": 9,
+   "refused unknown_relation | not reached": 1
+  }
+ }
+}

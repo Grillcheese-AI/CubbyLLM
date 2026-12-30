@@ -1,0 +1,310 @@
+{
+ "reg0171_0162_2026-12-27.jsonl vs acc0162_stage_2026-12-26.jsonl": {
+  "rows": 475,
+  "the same": 462,
+  "moved": 2,
+  "words only": 11,
+  "words by cause": {
+   "the question's language": 1,
+   "other words": 10
+  },
+  "other words": [
+   {
+    "id": "unseen_03_000",
+    "text": "Could you give me Stoyan Predev's place of birth?",
+    "said before": "Tell me more — what's on your mind?",
+    "said now": "Stoyan Predev",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_001",
+    "text": "Could you give me Dan Roan's place of birth?",
+    "said before": "I’m not sure about the answer. Please tell me more.",
+    "said now": "Dan Roan",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_002",
+    "text": "Could you give me Boris Seidenberg's place of birth?",
+    "said before": "He’s not sure about the answer. Please tell me more.",
+    "said now": "Sure!",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_003",
+    "text": "Could you give me Dwight Yoakam's place of birth?",
+    "said before": "My information is not available.",
+    "said now": "Dwight Yoakam",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_004",
+    "text": "Could you give me Jeanne Added's place of birth?",
+    "said before": "Jeanne Added’s place of birth was confirmed to be the third place of his birth.",
+    "said now": "Jeanne Added",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_005",
+    "text": "Could you give me Jules Castellani's place of birth?",
+    "said before": "Jules Castellani’s place of birth is not known.",
+    "said now": "Jules Castellani",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_006",
+    "text": "Could you give me Art Gensler's place of birth?",
+    "said before": "I can't give you Art Gensler’s place of birth, but you could give me a brief overview of his place of birth to illustrate the importance of his position and to help you prepare for your presentation.",
+    "said now": "Art Gensler",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_007",
+    "text": "Could you give me Joseph Janni's place of birth?",
+    "said before": "Joseph Janni's place of birth is not known.",
+    "said now": "Joseph Janni",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_008",
+    "text": "Could you give me Adeiny Hechavarria's place of birth?",
+    "said before": "Adeiny Hechavarria’s place of birth is unknown.",
+    "said now": "Adeiny Hechavarria",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_009",
+    "text": "Could you give me Brian Toland's place of birth?",
+    "said before": "Brian Toland's place of birth is unknown.",
+    "said now": "Brian Toland",
+    "cause": "the seed"
+   }
+  ],
+  "moved rows": [
+   {
+    "id": "first_dod_poss_009",
+    "text": "What is Anthony Marreco's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "a refusal renamed"
+   },
+   {
+    "id": "unseen_00_002",
+    "text": "Do you know Smangaliso Mkhatshwa's date of birth?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "a refusal renamed"
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {
+   "a refusal renamed": 2
+  },
+  "other words by cause": {
+   "the seed": 10
+  }
+ },
+ "reg0171_0163_2026-12-27.jsonl vs acc0163_stage_2026-12-26.jsonl": {
+  "rows": 142,
+  "the same": 139,
+  "moved": 3,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "unseen_06_002",
+    "text": "Quelle date de naissance donnes-tu pour Jose Eduardo Dos Santos ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "a refusal renamed"
+   },
+   {
+    "id": "unseen_06_003",
+    "text": "Quelle date de naissance donnes-tu pour Abrar Ul Haq ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "a refusal renamed"
+   },
+   {
+    "id": "unseen_06_005",
+    "text": "Quelle date de naissance donnes-tu pour Cao Xueqin ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "a refusal renamed"
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {
+   "a refusal renamed": 3
+  },
+  "other words by cause": {}
+ },
+ "reg0171_0164_2026-12-27.jsonl vs acc0164_stage_2026-12-26.jsonl": {
+  "rows": 68,
+  "the same": 67,
+  "moved": 1,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "kept_P570_008",
+    "text": "What is Jean Francois Champollion's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "a refusal renamed"
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {
+   "a refusal renamed": 1
+  },
+  "other words by cause": {}
+ },
+ "reg0171_0165_2026-12-27.jsonl vs acc0165_stage_2026-12-26.jsonl": {
+  "rows": 70,
+  "the same": 70,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0171_0166_2026-12-27.jsonl vs acc0166_stage_agree_2026-12-26.jsonl": {
+  "rows": 100,
+  "the same": 100,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0171_0167_2026-12-27.jsonl vs acc0167_stage_agree_2026-12-26.jsonl": {
+  "rows": 36,
+  "the same": 35,
+  "words only": 1,
+  "words by cause": {
+   "the question's language": 1
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ }
+}

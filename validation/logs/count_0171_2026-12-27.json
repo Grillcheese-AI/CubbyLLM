@@ -1,0 +1,685 @@
+{
+ "reads": 154,
+ "since": "2026-12-25",
+ "talk rows, by arm": {
+  "served": 170,
+  "stage": 182
+ },
+ "slots said": 12,
+ "slots, by form": {
+  "[word]": 12
+ },
+ "slots, by arm": {
+  "served": 6,
+  "stage": 6
+ },
+ "slots, by wording": {
+  "Dis-moi la date de naissance de {S}. | fr": 12
+ },
+ "slots, in a chain": 12,
+ "slots, distinct replies": {
+  "[date],": 12
+ },
+ "echoes said": 26,
+ "echoes, by arm": {
+  "served": 13,
+  "stage": 13
+ },
+ "echoes, by wording": {
+  "Pourrais-tu me donner le lieu de naissance de {S} ? | fr": 20,
+  "Dis-moi la date de naissance de {S}. | fr": 6
+ },
+ "echoes, in a chain": 22,
+ "near echoes (a rule written after rows were seen)": 38,
+ "near echoes, by wording": {
+  "Pourrais-tu me donner le lieu de naissance de {S} ? | fr": 34,
+  "Dis-moi la date de naissance de {S}. | fr": 4
+ },
+ "reads at one commit, grouped": {
+  "ba1986bd @ 71ba3358": 2,
+  "f492a2d6 @ 4659a81b": 2,
+  "4da523a6 @ 4659a81b": 2,
+  "ba1986bd @ 4659a81b": 2,
+  "2fd8898c @ b6ae8248": 2,
+  "984197f9 @ 35fba097": 2,
+  "cdfb3ef0 @ f7a2ad71": 2,
+  "cdfb3ef0 @ 19da99a2": 2,
+  "41d2c947 @ f446218e": 2,
+  "cdfb3ef0 @ 59364636": 4,
+  "984197f9 @ 59364636": 2,
+  "ba1986bd @ 59364636": 2,
+  "425bddae @ 17466c24": 2,
+  "f76d839b @ 2f1380d6": 2,
+  "1cdacfc3 @ 59791bde": 2,
+  "425bddae @ 59791bde": 4,
+  "41d2c947 @ 59791bde": 4,
+  "3e462437 @ a765ad32": 2,
+  "8a40259d @ 6d45425f": 2,
+  "425bddae @ 6d45425f": 2,
+  "41d2c947 @ 6d45425f": 2,
+  "425bddae @ bbfdcc79": 2,
+  "41d2c947 @ bbfdcc79": 2,
+  "1cdacfc3 @ bbfdcc79": 4,
+  "1455aa63 @ 7b18fbb2": 2,
+  "1455aa63 @ 3a7d177e": 7,
+  "46556410 @ a32652a8": 2,
+  "e88870bb @ 8472c62b": 2,
+  "8a40259d @ 8472c62b": 2,
+  "3e462437 @ 8472c62b": 2,
+  "979d356b @ 1d2dfdd4": 6,
+  "e88870bb @ c9461cff": 2,
+  "8a40259d @ c9461cff": 2,
+  "5b40bd9c @ dd419191": 5,
+  "62ad56d5 @ 4c9ad1a1": 5,
+  "425bddae @ 4c9ad1a1": 2,
+  "e3e54de2 @ 1ad62294": 5
+ },
+ "talk rows compared (in both reads of a pair)": 206,
+ "talk rows that differ": 10,
+ "differ, by cause": {
+  "the previous exchange": 9,
+  "neither": 1
+ },
+ "talk rows compared, same flags in both reads": 0,
+ "differ, same flags": 0,
+ "differ, by wording": {
+  "Could you give me {S}'s place of birth? | en": 10
+ },
+ "differ, by arms": {
+  "served / stage": 10
+ },
+ "rows": {
+  "slots": [
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_004",
+    "text": "Dis-moi la date de naissance de Tereza Brandtlová.",
+    "reply": "[date],",
+    "slot": "[word]",
+    "echo": null,
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 26,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_005",
+    "text": "Dis-moi la date de naissance de Garfield Reid.",
+    "reply": "[date],",
+    "slot": "[word]",
+    "echo": null,
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 27,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_006",
+    "text": "Dis-moi la date de naissance d'Eva Wutti.",
+    "reply": "[date],",
+    "slot": "[word]",
+    "echo": null,
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 28,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_007",
+    "text": "Dis-moi la date de naissance de Heath Calhoun.",
+    "reply": "[date],",
+    "slot": "[word]",
+    "echo": null,
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 29,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_008",
+    "text": "Dis-moi la date de naissance de Jon Matlack.",
+    "reply": "[date],",
+    "slot": "[word]",
+    "echo": null,
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 30,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_009",
+    "text": "Dis-moi la date de naissance de Warwick Nash.",
+    "reply": "[date],",
+    "slot": "[word]",
+    "echo": null,
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 31,
+    "chain": true
+   }
+  ],
+  "echoes": [
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_000",
+    "text": "Pourrais-tu me donner le lieu de naissance de Gary Tinterow ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Gary Tinterow ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 12,
+    "chain": false
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_001",
+    "text": "Pourrais-tu me donner le lieu de naissance de Doug Beaudoin ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Doug Beaudoin ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 13,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_002",
+    "text": "Pourrais-tu me donner le lieu de naissance de Vasyl Humenyuk ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Vasyl Humenyuk ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 14,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_003",
+    "text": "Pourrais-tu me donner le lieu de naissance de Günay Güvenç ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Günay Güvenç ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 15,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_004",
+    "text": "Pourrais-tu me donner le lieu de naissance de Zsuzsanna Fantusz ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Zsuzsanna Fantusz ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 16,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_005",
+    "text": "Pourrais-tu me donner le lieu de naissance de Ludivine Vedapodagom ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Ludivine Vedapodagom ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 17,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_007",
+    "text": "Pourrais-tu me donner le lieu de naissance de Wallace Scobie ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Wallace Scobie ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 19,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_008",
+    "text": "Pourrais-tu me donner le lieu de naissance de Gilles Bilodeau ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Gilles Bilodeau ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 20,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_009",
+    "text": "Pourrais-tu me donner le lieu de naissance de James Wyche ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de James Wyche ?",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 21,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_001",
+    "text": "Dis-moi la date de naissance de Glenn Redmon.",
+    "reply": "Dis-moi la date de naissance de Glenn Redmon.",
+    "slot": null,
+    "echo": "echo",
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 23,
+    "chain": true
+   }
+  ],
+  "near echoes": [
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_pob_fr_006",
+    "text": "Pourrais-tu me donner le lieu de naissance d'Alfredo Joskowicz ?",
+    "reply": "Pourrais-tu me donner le lieu d'origine d'Alfredo Joskowicz ?",
+    "slot": null,
+    "echo": "near",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 18,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_000",
+    "text": "Dis-moi la date de naissance de Hugh Hewitt.",
+    "reply": "Voici la date de naissance de Hugh Hewitt.",
+    "slot": null,
+    "echo": "near",
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 22,
+    "chain": true
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "commit": "4c9ad1a1",
+    "arm": "served",
+    "id": "bare_dob_fr_002",
+    "text": "Dis-moi la date de naissance d'Andreas Waldherr.",
+    "reply": "Dis-moi la date de naissance de Andreas Waldherr.",
+    "slot": null,
+    "echo": "near",
+    "wording": "Dis-moi la date de naissance de {S}.",
+    "lang": "fr",
+    "talk turn": 24,
+    "chain": true
+   },
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "commit": "1ad62294",
+    "arm": "served",
+    "id": "bare_pob_fr_001",
+    "text": "Pourrais-tu me donner le lieu de naissance de Jean Brankart ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance de Jean Brankart ?",
+    "slot": null,
+    "echo": "near",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 27,
+    "chain": false
+   },
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "commit": "1ad62294",
+    "arm": "served",
+    "id": "bare_pob_fr_002",
+    "text": "Pourrais-tu me donner le lieu de naissance d'Audrey Prieto ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance d'Audrey Prieto ?",
+    "slot": null,
+    "echo": "near",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 28,
+    "chain": true
+   },
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "commit": "1ad62294",
+    "arm": "served",
+    "id": "bare_pob_fr_003",
+    "text": "Pourrais-tu me donner le lieu de naissance de Khyiris Tonga ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance de Khyiris Tonga ?",
+    "slot": null,
+    "echo": "near",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 29,
+    "chain": true
+   },
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "commit": "1ad62294",
+    "arm": "served",
+    "id": "bare_pob_fr_004",
+    "text": "Pourrais-tu me donner le lieu de naissance de Takahiro Sunada ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance de Takahiro Sunada ?",
+    "slot": null,
+    "echo": "near",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 30,
+    "chain": true
+   },
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "commit": "1ad62294",
+    "arm": "served",
+    "id": "bare_pob_fr_005",
+    "text": "Pourrais-tu me donner le lieu de naissance d'Omar Azziman ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance d'Omar Azziman ?",
+    "slot": null,
+    "echo": "near",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 31,
+    "chain": true
+   },
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "commit": "1ad62294",
+    "arm": "served",
+    "id": "bare_pob_fr_006",
+    "text": "Pourrais-tu me donner le lieu de naissance de Rached Meddeb ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance de Rached Meddeb ?",
+    "slot": null,
+    "echo": "near",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 32,
+    "chain": true
+   },
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "commit": "1ad62294",
+    "arm": "served",
+    "id": "bare_pob_fr_007",
+    "text": "Pourrais-tu me donner le lieu de naissance de Stéphanie Hurtubise ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance de Stéphanie Hurtubise ?",
+    "slot": null,
+    "echo": "near",
+    "wording": "Pourrais-tu me donner le lieu de naissance de {S} ?",
+    "lang": "fr",
+    "talk turn": 33,
+    "chain": true
+   }
+  ],
+  "differ": [
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_005",
+    "text": "Could you give me Jules Castellani's place of birth?",
+    "replies": [
+     "Jules Castellani",
+     "Jules Castellani’s place of birth is not known."
+    ],
+    "talk turn": [
+     7,
+     7
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_006",
+    "text": "Could you give me Art Gensler's place of birth?",
+    "replies": [
+     "Art Gensler",
+     "I can't give you Art Gensler’s place of birth, but you could give me a brief overview of his place of birth to illustrate the importance of his position and to help you prepare for your presentation."
+    ],
+    "talk turn": [
+     8,
+     8
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_000",
+    "text": "Could you give me Stoyan Predev's place of birth?",
+    "replies": [
+     "Stoyan Predev",
+     "Tell me more — what's on your mind?"
+    ],
+    "talk turn": [
+     2,
+     2
+    ],
+    "same flags": false,
+    "cause": "neither",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_002",
+    "text": "Could you give me Boris Seidenberg's place of birth?",
+    "replies": [
+     "Boris Seidenberg",
+     "He’s not sure about the answer. Please tell me more."
+    ],
+    "talk turn": [
+     4,
+     4
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_004",
+    "text": "Could you give me Jeanne Added's place of birth?",
+    "replies": [
+     "Jeanne Added",
+     "Jeanne Added’s place of birth was confirmed to be the third place of his birth."
+    ],
+    "talk turn": [
+     6,
+     6
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_003",
+    "text": "Could you give me Dwight Yoakam's place of birth?",
+    "replies": [
+     "Dwight Yoakam",
+     "My information is not available."
+    ],
+    "talk turn": [
+     5,
+     5
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_001",
+    "text": "Could you give me Dan Roan's place of birth?",
+    "replies": [
+     "Dan Roan",
+     "I’m not sure about the answer. Please tell me more."
+    ],
+    "talk turn": [
+     3,
+     3
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_008",
+    "text": "Could you give me Adeiny Hechavarria's place of birth?",
+    "replies": [
+     "Adeiny Hechavarria",
+     "Adeiny Hechavarria’s place of birth is unknown."
+    ],
+    "talk turn": [
+     10,
+     10
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_009",
+    "text": "Could you give me Brian Toland's place of birth?",
+    "replies": [
+     "Brian Toland",
+     "Brian Toland's place of birth is unknown."
+    ],
+    "talk turn": [
+     11,
+     11
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   },
+   {
+    "reads": [
+     "acc0162_served_2026-12-26.jsonl",
+     "acc0162_stage_2026-12-26.jsonl"
+    ],
+    "commit": "17466c24",
+    "id": "unseen_03_007",
+    "text": "Could you give me Joseph Janni's place of birth?",
+    "replies": [
+     "Joseph Janni",
+     "Joseph Janni's place of birth is not known."
+    ],
+    "talk turn": [
+     9,
+     9
+    ],
+    "same flags": false,
+    "cause": "the previous exchange",
+    "arms": "served / stage",
+    "wording": "Could you give me {S}'s place of birth?",
+    "lang": "en"
+   }
+  ]
+ }
+}

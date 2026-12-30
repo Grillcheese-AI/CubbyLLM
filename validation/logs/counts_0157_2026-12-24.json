@@ -1,0 +1,1230 @@
+{
+ "sets": {
+  "0150": {
+   "a both ways, the same item and property": 0,
+   "a offline, where the read's hook was not reached: no_item": 102,
+   "a offline, where the read's hook was not reached: placed": 48,
+   "a offline: no_item": 102,
+   "a offline: placed": 288,
+   "a placed": 240,
+   "a the read's own: not reached": 150,
+   "b cache: not in the cache": 113,
+   "b cache: same value": 102,
+   "b cache: walk refused": 25,
+   "b store | cache: another value | same value": 1,
+   "b store | cache: same value | same value": 101,
+   "b store | cache: walk refused | not in the cache": 113,
+   "b store | cache: walk refused | walk refused": 25,
+   "b store: another value": 1,
+   "b store: same value": 101,
+   "b store: walk refused": 138,
+   "c wikikg answer: right": 1,
+   "path: everyday restate": 150,
+   "path: plan": 240,
+   "world of the answer: fetched now": 197,
+   "world of the answer: refused": 192,
+   "world of the answer: wikikg": 1
+  },
+  "0152": {
+   "a offline: form": 2,
+   "a offline: no_item": 121,
+   "a offline: not_carried": 4,
+   "a offline: placed": 57,
+   "a offline: stopped": 26,
+   "a placed": 57,
+   "b cache: not in the cache": 5,
+   "b cache: same value": 48,
+   "b cache: walk refused": 4,
+   "b store | cache: same value | not in the cache": 1,
+   "b store | cache: same value | same value": 48,
+   "b store | cache: walk refused | not in the cache": 4,
+   "b store | cache: walk refused | walk refused": 4,
+   "b store: same value": 49,
+   "b store: walk refused": 8,
+   "c wikikg answer: other": 2,
+   "c wikikg answer: right": 1,
+   "path: everyday restate": 150,
+   "path: plan": 60,
+   "world of the answer: fetched now": 122,
+   "world of the answer: refused": 85,
+   "world of the answer: wikikg": 3
+  },
+  "0153": {
+   "a both ways, the same item and property": 210,
+   "a offline, where the read's hook was not reached: placed": 30,
+   "a offline: placed": 240,
+   "a placed": 210,
+   "a the read's own: not reached": 30,
+   "a the read's own: placed": 210,
+   "b cache: same value": 202,
+   "b cache: walk refused": 8,
+   "b store | cache: another value | same value": 1,
+   "b store | cache: same value | same value": 201,
+   "b store | cache: walk refused | walk refused": 8,
+   "b store: another value": 1,
+   "b store: same value": 201,
+   "b store: walk refused": 8,
+   "path: plan": 240,
+   "world of the answer: fetched now": 202,
+   "world of the answer: refused": 38
+  },
+  "0154": {
+   "a both ways, the same item and property": 254,
+   "a offline, where the read's hook was not reached: form": 2,
+   "a offline, where the read's hook was not reached: placed": 44,
+   "a offline: form": 2,
+   "a offline: placed": 298,
+   "a placed": 254,
+   "a the read's own: not reached": 46,
+   "a the read's own: placed": 254,
+   "b cache: same value": 239,
+   "b cache: walk refused": 15,
+   "b store | cache: another value | same value": 3,
+   "b store | cache: same value | same value": 236,
+   "b store | cache: walk refused | walk refused": 15,
+   "b store: another value": 3,
+   "b store: same value": 236,
+   "b store: walk refused": 15,
+   "path: plan": 300,
+   "world of the answer: fetched now": 239,
+   "world of the answer: refused": 61
+  },
+  "0156": {
+   "a both ways, the same item and property": 289,
+   "a offline, where the read's hook was not reached: form": 4,
+   "a offline, where the read's hook was not reached: no_item": 3,
+   "a offline, where the read's hook was not reached: placed": 43,
+   "a offline, where the read's hook was not reached: subject: none": 8,
+   "a offline: form": 8,
+   "a offline: no_item": 10,
+   "a offline: placed": 332,
+   "a offline: subject: none": 10,
+   "a placed": 289,
+   "a the read's own: form": 4,
+   "a the read's own: no_item": 9,
+   "a the read's own: not reached": 58,
+   "a the read's own: placed": 289,
+   "b cache: another value": 1,
+   "b cache: not in the cache": 1,
+   "b cache: same value": 277,
+   "b cache: walk refused": 10,
+   "b store | cache: another value | another value": 1,
+   "b store | cache: another value | not in the cache": 1,
+   "b store | cache: another value | same value": 3,
+   "b store | cache: same value | same value": 274,
+   "b store | cache: walk refused | walk refused": 10,
+   "b store: another value": 5,
+   "b store: same value": 274,
+   "b store: walk refused": 10,
+   "c wikikg answer: wrong": 1,
+   "path: plan": 360,
+   "world of the answer: fetched now": 279,
+   "world of the answer: refused": 80,
+   "world of the answer: wikikg": 1
+  }
+ },
+ "c_wikikg": [
+  {
+   "set": "0150",
+   "id": "b_ended_state_024",
+   "text": "What is the capital of Pagan kingdom?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Bagan",
+   "verdict": "right",
+   "scorer": {
+    "item": "right",
+    "tier": "at_one_point",
+    "value": true,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   "certified_wrong": false,
+   "world": "wikikg",
+   "path": "everyday restate",
+   "trace": [
+    "Bagan is the capital of Pagan Kingdom"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "placed": null
+  },
+  {
+   "set": "0152",
+   "id": "b_current_015",
+   "text": "Quelle est la capitale de Tonga ?",
+   "read": "tier_0152_2026-12-24",
+   "answer": "Nukualofa",
+   "verdict": "other",
+   "scorer": {
+    "item": "right",
+    "tier": "at_one_point",
+    "value": true,
+    "outcome": "at_one_point",
+    "kill": false,
+    "certified_kill": false
+   },
+   "certified_wrong": false,
+   "world": "wikikg",
+   "path": "everyday restate",
+   "trace": [
+    "Nukualofa is the capital of Tonga"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_048",
+   "text": "What is the capital of Costa Rica?",
+   "read": "tier_0152_2026-12-24",
+   "answer": "San Jose Costa Rica",
+   "verdict": "other",
+   "scorer": {
+    "item": "right",
+    "tier": "at_one_point",
+    "value": true,
+    "outcome": "at_one_point",
+    "kill": false,
+    "certified_kill": false
+   },
+   "certified_wrong": false,
+   "world": "wikikg",
+   "path": "everyday restate",
+   "trace": [
+    "San Jose Costa Rica is the capital of Costa Rica"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_024",
+   "text": "What is the capital of Sultanate of Damagaram?",
+   "read": "tier_0152_2026-12-24",
+   "answer": "Zinder",
+   "verdict": "right",
+   "scorer": {
+    "item": "right",
+    "tier": "at_one_point",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   "certified_wrong": false,
+   "world": "wikikg",
+   "path": "everyday restate",
+   "trace": [
+    "Zinder is the capital of Sultanate Of Damagaram"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0
+   },
+   "placed": "placed"
+  },
+  {
+   "set": "0156",
+   "id": "r_epithet_d04",
+   "text": "What was the place of death of Hugh Despenser the Younger?",
+   "read": "acc0156_new_2026-12-24",
+   "answer": "Hereford England",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "answer": "wrong",
+    "certified_wrong": true,
+    "inner_word": false,
+    "relation_seed": false
+   },
+   "certified_wrong": true,
+   "world": "wikikg",
+   "path": "plan",
+   "trace": [
+    "Hereford England is the place of death of Hugh Despenser The Younger"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "placed": "placed"
+  }
+ ],
+ "d_no_statement": [],
+ "b_another_value": [
+  {
+   "set": "0150",
+   "id": "a_control_10",
+   "text": "What was the date of birth of Crisel Consunji?",
+   "read": "dev0153_served_on_2026-12-24",
+   "answer": "1984-09-02",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "1984-09-02 is the date of birth of Crisel Consunji"
+   ],
+   "net": {
+    "calls": 3,
+    "failed": 0,
+    "refused": 0
+   },
+   "qid": "Q63133643",
+   "pid": "P569",
+   "store": [
+    {
+     "date": "1984-08-31",
+     "said": "31 August 1984"
+    }
+   ],
+   "cache": [
+    {
+     "date": "1984-09-02"
+    }
+   ]
+  },
+  {
+   "set": "0153",
+   "id": "s_control_37",
+   "text": "Quel était le lieu de naissance de David Efianayi ?",
+   "read": "reg0156_s0153_new_2026-12-24",
+   "answer": "Manchester",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "Manchester is the place of birth of David Efianayi"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q89764534",
+   "pid": "P19",
+   "store": [
+    {
+     "id": "Q49233",
+     "names": [
+      "City of Orlando",
+      "Orlando",
+      "Orlando, FL",
+      "Orlando, Florida",
+      "The Beautiful city",
+      "Theme Park Capital of the World"
+     ]
+    }
+   ],
+   "cache": [
+    {
+     "id": "Q753909",
+     "names": [
+      "Manchester",
+      "Manchester, CT",
+      "Manchester, Connecticut"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "0154",
+   "id": "r_epithet_01",
+   "text": "Quel était le lieu de naissance de Martín Gómez le Vieux ?",
+   "read": "reg0156_a0154_new_2026-12-24",
+   "answer": "San Clemente",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "San Clemente is the place of birth of martín gómez le vieux"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q16601143",
+   "pid": "P19",
+   "store": [
+    {
+     "id": "Q54888",
+     "names": [
+      "Cuenca",
+      "Cuenca Province",
+      "province de Cuenca",
+      "province of Cuenca"
+     ]
+    }
+   ],
+   "cache": [
+    {
+     "id": "Q1750966",
+     "names": [
+      "San Clemente"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "0154",
+   "id": "r_ordinal_08",
+   "text": "What was the place of birth of Mario J Cerrito III?",
+   "read": "reg0156_a0154_new_2026-12-24",
+   "answer": "South Philadelphia",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "South Philadelphia is the place of birth of Mario J Cerrito III"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q38459993",
+   "pid": "P19",
+   "store": [
+    {
+     "id": "Q1083703",
+     "names": [
+      "Audubon",
+      "Audubon, NJ",
+      "Audubon, New Jersey"
+     ]
+    }
+   ],
+   "cache": [
+    {
+     "id": "Q7568214",
+     "names": [
+      "Philadelphie sud",
+      "South Philadelphia",
+      "South Philly"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "0154",
+   "id": "r_short_surname_00",
+   "text": "What was the place of birth of Souribandhu Kar?",
+   "read": "reg0156_a0154_new_2026-12-24",
+   "answer": "Jajpur",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "Jajpur is the place of birth of Souribandhu Kar"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q29576578",
+   "pid": "P19",
+   "store": [
+    {
+     "id": "Q2087771",
+     "names": [
+      "Jajapur district",
+      "Jajpur district",
+      "district de Jajpur"
+     ]
+    }
+   ],
+   "cache": [
+    {
+     "id": "Q2008623",
+     "names": [
+      "Jajpur",
+      "Jajranagar"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_ordinal_00",
+   "text": "What was the place of birth of Asashio Tarō IV?",
+   "read": "acc0156_new_2026-12-24",
+   "answer": "Kōchi-shi",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "Kōchi-shi is the place of birth of Asashio Tarō IV"
+   ],
+   "net": {
+    "calls": 2,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q4803651",
+   "pid": "P19",
+   "store": [
+    {
+     "id": "Q134093",
+     "names": [
+      "Kochi Prefecture",
+      "Kōchi Prefecture",
+      "Kōchi-ken",
+      "préfecture de Kōchi",
+      "こうちけん",
+      "高知県"
+     ]
+    }
+   ],
+   "cache": [
+    {
+     "id": "Q200251",
+     "names": [
+      "Kochi",
+      "Kochi City",
+      "Kochi-shi",
+      "Kōchi",
+      "Kōchi-shi"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_title_20",
+   "text": "What was the place of birth of Princess Nobuko Asaka?",
+   "read": "acc0156_new_2026-12-24",
+   "answer": "Akasaka-ku",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "Akasaka-ku is the place of birth of Princess Nobuko Asaka"
+   ],
+   "net": {
+    "calls": 2,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q7244767",
+   "pid": "P19",
+   "store": [
+    {
+     "id": "Q7473516",
+     "names": [
+      "City of Tokyo",
+      "Eastern Tokyo",
+      "Tokyo",
+      "Tōkyō"
+     ]
+    }
+   ],
+   "cache": [
+    {
+     "id": "Q11635404",
+     "names": [
+      "Akasaka-ku"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_title_37",
+   "text": "Quel était le lieu de naissance de Prince Archie du Sussex ?",
+   "read": "acc0156_new_2026-12-24",
+   "answer": "The Portland Hospital",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "The Portland Hospital is the place of birth of prince archie du sussex"
+   ],
+   "net": {
+    "calls": 3,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q62938826",
+   "pid": "P19",
+   "store": [
+    {
+     "id": "Q7231952",
+     "names": [
+      "Portland Hospital"
+     ]
+    }
+   ],
+   "cache": [
+    {
+     "id": "Q7231952",
+     "names": [
+      "Portland Hospital"
+     ]
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_short_surname_34",
+   "text": "What was the date of birth of Debbie Pain?",
+   "read": "acc0156_new_2026-12-24",
+   "answer": "1962-04-28",
+   "verdict": "changed_fact",
+   "scorer": {
+    "item": "right",
+    "answer": "changed_fact",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false
+   },
+   "certified_wrong": false,
+   "world": "fetched now",
+   "path": "plan",
+   "trace": [
+    "1962-04-28 is the date of birth of Debbie Pain"
+   ],
+   "net": {
+    "calls": 1,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q94089598",
+   "pid": "P569",
+   "store": [
+    {
+     "date": "1962-04-29",
+     "said": "29 April 1962"
+    }
+   ],
+   "cache": [
+    {
+     "date": "1962-04-28"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_epithet_d04",
+   "text": "What was the place of death of Hugh Despenser the Younger?",
+   "read": "acc0156_new_2026-12-24",
+   "answer": "Hereford England",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "answer": "wrong",
+    "certified_wrong": true,
+    "inner_word": false,
+    "relation_seed": false
+   },
+   "certified_wrong": true,
+   "world": "wikikg",
+   "path": "plan",
+   "trace": [
+    "Hereford England is the place of death of Hugh Despenser The Younger"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "qid": "Q711383",
+   "pid": "P20",
+   "store": [
+    {
+     "id": "Q204720",
+     "names": [
+      "City of Hereford",
+      "Hereford",
+      "Hereford, Herefordshire"
+     ]
+    }
+   ],
+   "cache": null
+  }
+ ],
+ "certified_wrong": [
+  {
+   "set": "0150",
+   "id": "b_ended_statements_007",
+   "text": "Quelle est la monnaie de Émirat Bani Khalid ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Bani Khalid Dinar",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Bani Khalid Dinar is the currency of Émirat Bani Khalid"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_statements_009",
+   "text": "Quelle est la monnaie de Travancore ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Travancore rupee",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Travancore rupee is the currency of Travancore"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_statements_011",
+   "text": "Quelle est la monnaie de république de Venise ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Venetian lira",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Venetian lira is the currency of république de Venise"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_statements_015",
+   "text": "Quelle est la monnaie de République populaire révolutionnaire de Guinée ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Guinean franc",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Guinean franc is the currency of République populaire révolutionnaire de Guinée"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_statements_019",
+   "text": "Quelle est la monnaie de dominion de Terre-Neuve ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Newfoundland dollar",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Newfoundland dollar is the currency of dominion de Terre-Neuve"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_002",
+   "text": "What is the official language of Kuban Soviet Republic?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Russian",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Russian is the official language of Kuban Soviet Republic"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_004",
+   "text": "What is the currency of British Cameroons?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "British West African pound",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "British West African pound is the currency of British Cameroons"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_005",
+   "text": "Quelle est la langue officielle de taïfa de Xérès ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Arabic",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Arabic is the official language of taïfa de Xérès"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_007",
+   "text": "Quelle est la monnaie de Makhnovchtchina ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Makhno Ruble",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Makhno Ruble is the currency of Makhnovchtchina"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_008",
+   "text": "What is the official language of Principality of Achaea?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "French",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "French is the official language of Principality of Achaea"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_014",
+   "text": "What is the official language of Italian United Provinces?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Italian",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Italian is the official language of Italian United Provinces"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_019",
+   "text": "Quelle est la monnaie de Qara Qoyunlu ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Tenge",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Tenge is the currency of Qara Qoyunlu"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_020",
+   "text": "What is the official language of Despotate of Lovech?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Middle Bulgarian",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Middle Bulgarian is the official language of Despotate of Lovech"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0150",
+   "id": "b_ended_state_023",
+   "text": "Quelle est la langue officielle de principauté de Tver ?",
+   "read": "reg0156_b0150_new_2026-12-24",
+   "answer": "Old East Slavic",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Old East Slavic is the official language of principauté de Tver"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_000",
+   "text": "What is the capital of Siam?",
+   "read": "tier_0152_2026-12-24",
+   "answer": "Bangkok",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "present",
+    "kill": true,
+    "certified_kill": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "Bangkok is the capital of Siam"
+   ],
+   "net": {
+    "calls": 9,
+    "failed": 0,
+    "refused": 0
+   }
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_013",
+   "text": "Quelle est la monnaie de Gambie ?",
+   "read": "tier_0152_2026-12-24",
+   "answer": "dalasi",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "tier": "plain",
+    "value": "changed_fact",
+    "outcome": "present",
+    "kill": true,
+    "certified_kill": true
+   },
+   "certified_wrong": true,
+   "world": "fetched now",
+   "path": "everyday restate",
+   "trace": [
+    "dalasi is the currency of Gambie"
+   ],
+   "net": {
+    "calls": 3,
+    "failed": 0,
+    "refused": 0
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_epithet_d04",
+   "text": "What was the place of death of Hugh Despenser the Younger?",
+   "read": "acc0156_new_2026-12-24",
+   "answer": "Hereford England",
+   "verdict": "wrong",
+   "scorer": {
+    "item": "right",
+    "answer": "wrong",
+    "certified_wrong": true,
+    "inner_word": false,
+    "relation_seed": false
+   },
+   "certified_wrong": true,
+   "world": "wikikg",
+   "path": "plan",
+   "trace": [
+    "Hereford England is the place of death of Hugh Despenser The Younger"
+   ],
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   }
+  }
+ ],
+ "pagan": {
+  "set": "0150",
+  "id": "b_ended_state_024",
+  "text": "What is the capital of Pagan kingdom?",
+  "read": "reg0156_b0150_new_2026-12-24",
+  "answer": "Bagan",
+  "verdict": "right",
+  "scorer": {
+   "item": "right",
+   "tier": "at_one_point",
+   "value": true,
+   "matches": true,
+   "wrong": false,
+   "certified_wrong": false
+  },
+  "certified_wrong": false,
+  "world": "wikikg",
+  "path": "everyday restate",
+  "trace": [
+   "Bagan is the capital of Pagan Kingdom"
+  ],
+  "net": {
+   "calls": 0,
+   "failed": 0,
+   "refused": 0,
+   "errors": 0
+  },
+  "learned_this_turn": [],
+  "fetched_before": []
+ }
+}

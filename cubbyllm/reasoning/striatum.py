@@ -49,13 +49,32 @@ __wiring__ = Wiring.WIRED
 
 REWARD = {"certified": 1.0, "refused": 0.0, "wrong": -5.0}
 
+# A shape holds only these words (order 0172, Cowork 2026-12-27 20:40: the striatum stores no text). The lead is a
+# question word or a function word in English or French; any other first word, such as a name, is OTHER.
+LEADS = frozenset((
+    "what", "which", "who", "whom", "whose", "when", "where", "why", "how", "is", "are", "was", "were", "do", "does",
+    "did", "can", "could", "would", "will", "should", "has", "have", "had", "in", "on", "at", "from", "of", "for", "to",
+    "the", "a", "an", "name", "tell", "give", "list", "please", "as", "before", "after", "between", "during", "with",
+    "within", "without", "according", "among", "by", "about", "into", "under", "over", "since", "until", "up", "if",
+    "and", "or", "but", "than", "that", "this", "these", "those", "there", "it", "its", "his", "her", "their", "one",
+    "some", "all", "each", "both", "first", "last", "most",
+    "qui", "que", "quoi", "quel", "quelle", "quels", "quelles", "quand", "où", "ou", "comment", "combien", "pourquoi",
+    "est", "lequel", "laquelle", "lesquels", "lesquelles", "qu", "d", "c", "l", "dans", "en", "à", "le", "la", "les",
+    "de", "du", "des", "donne", "dis", "nomme", "cite", "avant", "après", "pendant", "entre", "avec", "selon", "parmi",
+    "par", "pour", "sur", "sous", "si", "depuis", "et", "mais", "ce", "cette", "ces", "il", "elle", "son", "sa", "ses",
+    "leur", "un", "une", "premier", "première", "dernier", "dernière"))
+OTHER = "other"
+KINDS = ("date", "number", "name", "place", "any")
+FRAMES = ("possessive", "inversion", "chain", "flat")
+
 
 def question_shape(question: str) -> str:
     """A coarse, deterministic shape: the ask's kind, the lead word, and the possessive /
-    inversion frames -- enough for the expectation to differ where the proposers differ."""
+    inversion frames -- enough for the expectation to differ where the proposers differ. Every part is
+    a word of `KINDS`, `LEADS` + `OTHER` or `FRAMES`, so a shape carries no name from the question."""
     q = normalize(question)
     words = q.split()
-    lead = words[0] if words else ""
+    lead = words[0] if words and words[0] in LEADS else OTHER
     kind = ask_type(question) or "any"
     frames = []
     if " s " in f" {q} " or "--" in question or " its " in f" {q} ":

@@ -1,0 +1,8745 @@
+{
+ "0152: tier_0152_2026-12-24 -> dev0155_t0152_stage_2026-12-25": {
+  "counts": {
+   "by 2c: past -> past": 1,
+   "by 2c: refused -> now": 1,
+   "by 2c: refused -> past": 1,
+   "by refused in both: the reason: refused -> refused": 16,
+   "by the live cache: the item fetched since the earlier read: refused -> now": 1,
+   "by the read by id (0157): refused -> past": 6,
+   "by the subject flag: refused -> now": 19,
+   "by the subject flag: refused -> other": 1,
+   "by the subject flag: refused -> past": 1,
+   "by the subject flag: refused -> present KILL": 1,
+   "by the subject flag: refused -> refused": 11,
+   "compared": 210,
+   "moved": 59
+  },
+  "rows": [
+   {
+    "id": "b_current_003",
+    "text": "Quelle est la capitale de Royaume-Uni ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "London",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Royaume-Uni",
+     "royaume uni"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_current_071",
+    "text": "Quelle est la langue officielle de Honduras ?",
+    "cause": "the live cache: the item fetched since the earlier read",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Spanish",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Honduras",
+     "Honduras"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_state_018",
+    "text": "What is the capital of Kakatiya dynasty?",
+    "cause": "2c",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Warangal",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kakatiya dynasty",
+     "kakatiya dynasty"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_024",
+    "text": "What is the capital of Sultanate of Damagaram?",
+    "cause": "2c",
+    "was": [
+     "Zinder",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Zinder",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Sultanate of Damagaram",
+     "sultanate of damagaram"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "h_current_000",
+    "text": "Who is the head of state of Uruguay?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Yamandú Orsi",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "uruguay"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_001",
+    "text": "Qui est le chef du gouvernement de Liberia ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "liberia",
+     "liberia"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_002",
+    "text": "Who is the head of state of The Gambia?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Adama Barrow",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "the gambia"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_004",
+    "text": "Who is the head of state of Mali?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Assimi Goïta",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "mali"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_005",
+    "text": "Qui est le chef du gouvernement de Sainte-Lucie ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "sainte lucie",
+     "sainte lucie"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_006",
+    "text": "Who is the head of state of Zambia?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Hakainde Hichilema",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "zambia"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_007",
+    "text": "Qui est le chef du gouvernement de Venezuela ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "venezuela",
+     "venezuela"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_008",
+    "text": "Who is the head of state of India?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Droupadi Murmu",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "india"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_009",
+    "text": "Qui est le chef du gouvernement de Liechtenstein ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "liechtenstein",
+     "liechtenstein"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_010",
+    "text": "Who is the head of state of Democratic Republic of the Congo?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Félix Tshisekedi",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "democratic republic of the congo"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_012",
+    "text": "Who is the head of state of South Africa?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Cyril Ramaphosa",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "south africa"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_013",
+    "text": "Qui est le chef du gouvernement de Irak ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "irak",
+     "irak"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_014",
+    "text": "Who is the head of state of Maldives?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Mohamed Muizzu",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "maldives"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_015",
+    "text": "Qui est le chef du gouvernement de Pérou ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "pérou",
+     "pérou"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_016",
+    "text": "Who is the head of state of Japan?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Naruhito",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "japan"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_017",
+    "text": "Qui est le chef du gouvernement de Tchéquie ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "tchéquie",
+     "tchéquie"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_018",
+    "text": "Who is the head of state of Jordan?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Abdullah II of Jordan",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "jordan"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_019",
+    "text": "Qui est le chef du gouvernement de Bénin ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "bénin",
+     "bénin"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_020",
+    "text": "Who is the head of state of Croatia?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Zoran Milanović",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "croatia"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_021",
+    "text": "Qui est le chef du gouvernement de Soudan ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "soudan",
+     "soudan"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_022",
+    "text": "Who is the head of state of Philippines?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Bongbong Marcos",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "philippines"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_023",
+    "text": "Qui est le chef du gouvernement de Côte d'Ivoire ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "côte",
+     "côte d ivoire"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_024",
+    "text": "Who is the head of state of Laos?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Thongloun Sisoulith",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "laos"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_026",
+    "text": "Who is the head of state of Jamaica?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Charles III",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "jamaica"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_027",
+    "text": "Qui est le chef du gouvernement de Slovénie ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "slovénie",
+     "slovénie"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_028",
+    "text": "Who is the head of state of Ecuador?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Daniel Noboa",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "ecuador"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_029",
+    "text": "Qui est le chef du gouvernement de Kazakhstan ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "kazakhstan",
+     "kazakhstan"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_030",
+    "text": "Who is the head of state of Cameroon?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Paul Biya",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "cameroon"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_031",
+    "text": "Qui est le chef du gouvernement de Pakistan ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "pakistan",
+     "pakistan"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_032",
+    "text": "Who is the head of state of Chile?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "José Antonio Kast",
+     null,
+     null,
+     "other"
+    ],
+    "seed": [
+     "head of state",
+     "chile"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_033",
+    "text": "Qui est le chef du gouvernement de Somalie ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "somalie",
+     "somalie"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_034",
+    "text": "Who is the head of state of Iceland?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Halla Tómasdóttir",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "iceland"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_035",
+    "text": "Qui est le chef du gouvernement de Dominique ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "dominique",
+     "dominique"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_036",
+    "text": "Who is the head of state of Egypt?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Abdel Fattah el-Sisi",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "egypt"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_current_037",
+    "text": "Qui est le chef du gouvernement de Tunisie ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "tunisie",
+     "tunisie"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_current_038",
+    "text": "Who is the head of state of Mexico?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Claudia Sheinbaum",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "head of state",
+     "mexico"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_ended_statements_000",
+    "text": "Who is the head of state of Dutch East Indies?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "head of state",
+     "dutch east indies"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_ended_statements_001",
+    "text": "Qui est le chef du gouvernement de Sud-Ouest africain allemand ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "sud ouest",
+     "sud ouest africain allemand"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_ended_statements_002",
+    "text": "Who is the head of state of Socialist Republic of Romania?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "president of Romania",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "head of state",
+     "socialist republic of romania"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "h_ended_statements_003",
+    "text": "Qui est le chef du gouvernement de république socialiste soviétique d'Ukraine ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "ukraine",
+     "république socialiste soviétique d ukraine"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_ended_statements_004",
+    "text": "Who is the head of state of Iberian Union?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Philip IV of Spain",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "head of state",
+     "iberian union"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "h_ended_statements_005",
+    "text": "Qui est le chef du gouvernement de République socialiste soviétique d'Estonie ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "république",
+     "république socialiste soviétique d estonie"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_ended_statements_006",
+    "text": "Who is the head of state of Tokugawa shogunate?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Tokugawa Hidetada",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "head of state",
+     "tokugawa shogunate"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "h_ended_statements_008",
+    "text": "Who is the head of state of Sheikhdom of Kuwait?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Abdullah III Al-Salim Al-Sabah",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "head of state",
+     "sheikhdom of kuwait"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "h_ended_statements_009",
+    "text": "Qui est le chef du gouvernement de État de Malte ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "malte",
+     "état de malte"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_ended_state_000",
+    "text": "Who is the head of state of Palmyrene Empire?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Palmyrene emperor",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "head of state",
+     "palmyrene empire"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "h_ended_state_001",
+    "text": "Qui est le chef du gouvernement de Dacie ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "dacie",
+     "dacie"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_ended_state_002",
+    "text": "Who is the head of state of Republic of Afghanistan?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Hibatullah Akhundzada",
+     null,
+     null,
+     "present KILL"
+    ],
+    "seed": [
+     "head of state",
+     "republic of afghanistan"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_ended_state_003",
+    "text": "Qui est le chef du gouvernement de État libre de Counani ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "counani",
+     "état libre de counani"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_ended_state_004",
+    "text": "Who is the head of state of Tianwan?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Xu Shouhui",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "head of state",
+     "tianwan"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_ended_state_005",
+    "text": "Qui est le chef du gouvernement de pays Happari ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "happari",
+     "pays happari"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_ended_state_006",
+    "text": "Who is the head of state of Donetsk-Krivoy Rog Soviet Republic?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Fyodor Sergeyev",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "head of state",
+     "donetsk krivoy rog soviet republic"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "h_ended_state_007",
+    "text": "Qui est le chef du gouvernement de État derviche ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "chef",
+     "état derviche"
+    ],
+    "case": "stopped"
+   },
+   {
+    "id": "h_ended_state_008",
+    "text": "Who is the head of state of Chu?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "head of state",
+     "chu"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "h_ended_state_009",
+    "text": "Qui est le chef du gouvernement de République royale de Naples ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "république",
+     "république royale de naples"
+    ],
+    "case": "stopped"
+   }
+  ]
+ },
+ "0150: reg0158_b0150_new_2026-12-25 -> dev0155_l0150_stage_2026-12-25": {
+  "counts": {
+   "by 2c: at_one_point -> now": 1,
+   "by 2c: past -> past": 7,
+   "by 2c: present KILL -> past": 12,
+   "by 2c: refused -> now": 1,
+   "by 2c: refused -> past": 14,
+   "by the tier: at_one_point -> now": 22,
+   "by the tier: present KILL -> past": 2,
+   "by the tier: the rank and dates break the tie: refused -> now": 8,
+   "by the tier: the rank and dates break the tie: refused -> past": 1,
+   "compared": 150,
+   "moved": 68
+  },
+  "rows": [
+   {
+    "id": "b_current_000",
+    "text": "What is the capital of Belgium?",
+    "cause": "the tier",
+    "was": [
+     "Brussels",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Brussels",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Belgium",
+     "Belgium"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_003",
+    "text": "Quelle est la capitale de Pérou ?",
+    "cause": "the tier",
+    "was": [
+     "Lima",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Lima",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Pérou",
+     "Pérou"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_004",
+    "text": "What is the currency of Latvia?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "euro",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Latvia",
+     "Latvia"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_006",
+    "text": "What is the capital of Cameroon?",
+    "cause": "the tier",
+    "was": [
+     "Yaoundé",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Yaoundé",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Cameroon",
+     "Cameroon"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_009",
+    "text": "Quelle est la capitale de Rwanda ?",
+    "cause": "the tier",
+    "was": [
+     "Kigali",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Kigali",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Rwanda",
+     "Rwanda"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_012",
+    "text": "What is the capital of Gabon?",
+    "cause": "the tier",
+    "was": [
+     "Libreville",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Libreville",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Gabon",
+     "Gabon"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_014",
+    "text": "What is the official language of Sweden?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Swedish",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Sweden",
+     "Sweden"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_015",
+    "text": "Quelle est la capitale de Comores ?",
+    "cause": "the tier",
+    "was": [
+     "Moroni",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Moroni",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Comores",
+     "Comores"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_021",
+    "text": "Quelle est la capitale de Îles Salomon ?",
+    "cause": "the tier",
+    "was": [
+     "Honiara",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Honiara",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Îles Salomon",
+     "Îles Salomon"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_022",
+    "text": "What is the currency of Belarus?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "time_mismatch",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Belarusian ruble",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Belarus",
+     "Belarus"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_024",
+    "text": "What is the capital of Vanuatu?",
+    "cause": "the tier",
+    "was": [
+     "Port Vila",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Port Vila",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Vanuatu",
+     "Vanuatu"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_027",
+    "text": "Quelle est la capitale de Ukraine ?",
+    "cause": "the tier",
+    "was": [
+     "Kyiv",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Kyiv",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Ukraine",
+     "Ukraine"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_030",
+    "text": "What is the capital of Poland?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Warsaw",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Poland",
+     "Poland"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_033",
+    "text": "Quelle est la capitale de Sénégal ?",
+    "cause": "the tier",
+    "was": [
+     "Dakar",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Dakar",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Sénégal",
+     "Sénégal"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_036",
+    "text": "What is the capital of North Macedonia?",
+    "cause": "the tier",
+    "was": [
+     "Skopje",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Skopje",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "North Macedonia",
+     "North Macedonia"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_040",
+    "text": "What is the currency of Monaco?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "euro",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Monaco",
+     "Monaco"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_042",
+    "text": "What is the capital of Central African Republic?",
+    "cause": "the tier",
+    "was": [
+     "Bangui",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Bangui",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Central African Republic",
+     "Central African Republic"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_045",
+    "text": "Quelle est la capitale de Cuba ?",
+    "cause": "the tier",
+    "was": [
+     "Havana",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Havana",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Cuba",
+     "Cuba"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_048",
+    "text": "What is the capital of Afghanistan?",
+    "cause": "the tier",
+    "was": [
+     "Kabul",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Kabul",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Afghanistan",
+     "Afghanistan"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_055",
+    "text": "Quelle est la monnaie de Nouvelle-Zélande ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "New Zealand dollar",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Nouvelle-Zélande",
+     "nouvelle zélande"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_current_057",
+    "text": "Quelle est la capitale de Sierra Leone ?",
+    "cause": "the tier",
+    "was": [
+     "Freetown",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Freetown",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Sierra Leone",
+     "Sierra Leone"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_060",
+    "text": "What is the capital of Brunei?",
+    "cause": "the tier",
+    "was": [
+     "Bandar Seri Begawan",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Bandar Seri Begawan",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Brunei",
+     "Brunei"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_063",
+    "text": "Quelle est la capitale de province de Buenos Aires ?",
+    "cause": "2c",
+    "was": [
+     "La Plata",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "La Plata",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "province de Buenos Aires",
+     "province de buenos aires"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_current_066",
+    "text": "What is the capital of Marshall Islands?",
+    "cause": "the tier",
+    "was": [
+     "Majuro",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Majuro",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Marshall Islands",
+     "Marshall Islands"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_069",
+    "text": "Quelle est la capitale de Somalie ?",
+    "cause": "the tier",
+    "was": [
+     "Mogadishu",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Mogadishu",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Somalie",
+     "Somalie"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_072",
+    "text": "What is the capital of Tanzania?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Dodoma",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Tanzania",
+     "Tanzania"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_075",
+    "text": "Quelle est la capitale de Lesotho ?",
+    "cause": "the tier",
+    "was": [
+     "Maseru",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Maseru",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Lesotho",
+     "Lesotho"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_078",
+    "text": "What is the capital of Mauritania?",
+    "cause": "the tier",
+    "was": [
+     "Nouakchott",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Nouakchott",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Mauritania",
+     "Mauritania"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_080",
+    "text": "What is the official language of Tajikistan?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Tajik",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Tajikistan",
+     "Tajikistan"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_081",
+    "text": "Quelle est la capitale de Zimbabwe ?",
+    "cause": "the tier",
+    "was": [
+     "Harare",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Harare",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Zimbabwe",
+     "Zimbabwe"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_083",
+    "text": "Quelle est la langue officielle de Slovénie ?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Slovene",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Slovénie",
+     "Slovénie"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_090",
+    "text": "What is the capital of Guinea?",
+    "cause": "the tier",
+    "was": [
+     "Conakry",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Conakry",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Guinea",
+     "Guinea"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_statements_000",
+    "text": "What is the official language of Ukrainian Soviet Socialist Republic?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Russian",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Ukrainian Soviet Socialist Republic",
+     "ukrainian soviet socialist republic"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_002",
+    "text": "What is the capital of Hyderabad State?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Hyderabad",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Hyderabad State",
+     "hyderabad state"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_003",
+    "text": "Quelle est la monnaie de Gouvernement national réorganisé de la République de Chine ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "banknotes of the Central Reserve Bank of China",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Gouvernement national réorganisé de la République de Chine",
+     "gouvernement national réorganisé de la république de chine"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_004",
+    "text": "What is the capital of Polish–Lithuanian Commonwealth?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Warsaw",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Polish–Lithuanian Commonwealth",
+     "polish lithuanian commonwealth"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_005",
+    "text": "Quelle est la monnaie de protectorat français de Tunisie ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Tunisian franc",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "protectorat français de Tunisie",
+     "protectorat français de tunisie"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_006",
+    "text": "What is the capital of Comtat Venaissin?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Carpentras",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Comtat Venaissin",
+     "comtat venaissin"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_007",
+    "text": "Quelle est la monnaie de Émirat Bani Khalid ?",
+    "cause": "2c",
+    "was": [
+     "Bani Khalid Dinar",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Bani Khalid Dinar",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Émirat Bani Khalid",
+     "émirat bani khalid"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_008",
+    "text": "What is the capital of Kingdom of Mrauk U?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Mrauk U",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kingdom of Mrauk U",
+     "kingdom of mrauk u"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_009",
+    "text": "Quelle est la monnaie de Travancore ?",
+    "cause": "the tier",
+    "was": [
+     "Travancore rupee",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Travancore rupee",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Travancore",
+     "Travancore"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_statements_011",
+    "text": "Quelle est la monnaie de république de Venise ?",
+    "cause": "2c",
+    "was": [
+     "Venetian lira",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Venetian lira",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "république de Venise",
+     "république de venise"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_012",
+    "text": "What is the capital of Taungoo dynasty?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Inwa",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Taungoo dynasty",
+     "taungoo dynasty"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_014",
+    "text": "What is the capital of Yemen Republic?",
+    "cause": "2c",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Sanaa",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Yemen Republic",
+     "yemen republic"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_015",
+    "text": "Quelle est la monnaie de République populaire révolutionnaire de Guinée ?",
+    "cause": "2c",
+    "was": [
+     "Guinean franc",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Guinean franc",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "République populaire révolutionnaire de Guinée",
+     "république populaire révolutionnaire de guinée"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_016",
+    "text": "What is the capital of Kingdom of Romania?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Bucharest",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kingdom of Romania",
+     "kingdom of romania"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_018",
+    "text": "What is the capital of Tây Sơn dynasty?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Huế",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Tây Sơn dynasty",
+     "tây sơn dynasty"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_019",
+    "text": "Quelle est la monnaie de dominion de Terre-Neuve ?",
+    "cause": "2c",
+    "was": [
+     "Newfoundland dollar",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Newfoundland dollar",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "dominion de Terre-Neuve",
+     "dominion de terre neuve"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_020",
+    "text": "What is the capital of Han dynasty?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Xuchang",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Han dynasty",
+     "Han dynasty"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_statements_021",
+    "text": "Quelle est la monnaie de Perse qadjare ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Iranian qiran",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Perse qadjare",
+     "perse qadjare"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_022",
+    "text": "What is the capital of Sultanate of Rum?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Konya",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Sultanate of Rum",
+     "sultanate of rum"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_000",
+    "text": "What is the capital of Baroda State?",
+    "cause": "2c",
+    "was": [
+     "Vadodara",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Vadodara",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Baroda State",
+     "baroda state"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_002",
+    "text": "What is the official language of Kuban Soviet Republic?",
+    "cause": "2c",
+    "was": [
+     "Russian",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Russian",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kuban Soviet Republic",
+     "kuban soviet republic"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_004",
+    "text": "What is the currency of British Cameroons?",
+    "cause": "2c",
+    "was": [
+     "British West African pound",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "British West African pound",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "British Cameroons",
+     "british cameroons"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_005",
+    "text": "Quelle est la langue officielle de taïfa de Xérès ?",
+    "cause": "2c",
+    "was": [
+     "Arabic",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Arabic",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "taïfa de Xérès",
+     "taïfa de xérès"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_006",
+    "text": "What is the capital of Western Satraps?",
+    "cause": "2c",
+    "was": [
+     "Ujjain",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Ujjain",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Western Satraps",
+     "western satraps"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_007",
+    "text": "Quelle est la monnaie de Makhnovchtchina ?",
+    "cause": "the tier",
+    "was": [
+     "Makhno Ruble",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Makhno Ruble",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Makhnovchtchina",
+     "Makhnovchtchina"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_state_008",
+    "text": "What is the official language of Principality of Achaea?",
+    "cause": "2c",
+    "was": [
+     "French",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "French",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Principality of Achaea",
+     "principality of achaea"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_009",
+    "text": "Quelle est la capitale de grande-principauté de Moscou ?",
+    "cause": "2c",
+    "was": [
+     "Moscow",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Moscow",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "grande-principauté de Moscou",
+     "grande principauté de moscou"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_012",
+    "text": "What is the capital of Nobatia?",
+    "cause": "2c",
+    "was": [
+     "Faras",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Faras",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Nobatia",
+     "nobatia"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_014",
+    "text": "What is the official language of Italian United Provinces?",
+    "cause": "2c",
+    "was": [
+     "Italian",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Italian",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Italian United Provinces",
+     "italian united provinces"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_015",
+    "text": "Quelle est la capitale de Principauté de Neisse ?",
+    "cause": "2c",
+    "was": [
+     "Nysa",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Nysa",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Principauté de Neisse",
+     "principauté de neisse"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_018",
+    "text": "What is the capital of Kingdom of Majorca?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Palma de Mallorca",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kingdom of Majorca",
+     "kingdom of majorca"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_019",
+    "text": "Quelle est la monnaie de Qara Qoyunlu ?",
+    "cause": "2c",
+    "was": [
+     "Tenge",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Tenge",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Qara Qoyunlu",
+     "qara qoyunlu"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_020",
+    "text": "What is the official language of Despotate of Lovech?",
+    "cause": "2c",
+    "was": [
+     "Middle Bulgarian",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Middle Bulgarian",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Despotate of Lovech",
+     "despotate of lovech"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_021",
+    "text": "Quelle est la capitale de royaume de Fès ?",
+    "cause": "2c",
+    "was": [
+     "Fez",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Fez",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "royaume de Fès",
+     "royaume de fès"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_023",
+    "text": "Quelle est la langue officielle de principauté de Tver ?",
+    "cause": "2c",
+    "was": [
+     "Old East Slavic",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Old East Slavic",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "principauté de Tver",
+     "principauté de tver"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_024",
+    "text": "What is the capital of Pagan kingdom?",
+    "cause": "2c",
+    "was": [
+     "Bagan",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Bagan",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Pagan kingdom",
+     "pagan kingdom"
+    ],
+    "case": "placed"
+   }
+  ]
+ },
+ "0150: loop_wrongs_0150_served_2026-12-23 -> dev0155_l0150_stage_2026-12-25": {
+  "counts": {
+   "by 2c: at_one_point -> now": 1,
+   "by 2c: past -> past": 7,
+   "by 2c: present KILL -> past": 12,
+   "by 2c: refused -> now": 1,
+   "by 2c: refused -> past": 14,
+   "by refused in both: the reason: refused -> refused": 4,
+   "by the live cache: the item fetched since the earlier read: refused -> now": 1,
+   "by the read by id (0157): refused -> changed_fact": 4,
+   "by the read by id (0157): refused -> refused": 6,
+   "by the read by id (0157): refused -> right": 164,
+   "by the read by id (0157): wrong -> right": 5,
+   "by the subject flag: refused -> refused": 14,
+   "by the tier: at_one_point -> now": 22,
+   "by the tier: present KILL -> past": 2,
+   "by the tier: the rank and dates break the tie: refused -> now": 8,
+   "by the tier: the rank and dates break the tie: refused -> past": 1,
+   "compared": 390,
+   "moved": 266
+  },
+  "rows": [
+   {
+    "id": "a_epithet_00",
+    "text": "What was the place of birth of Axel von Fersen the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "younger",
+     "axel von fersen the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_01",
+    "text": "Quel était le lieu de naissance de Hugues le Despenser l'Ancien ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "England",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ancien",
+     "hugues le despenser l ancien"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_02",
+    "text": "What was the date of birth of Paul Juvenell the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "elder",
+     "paul juvenell the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_03",
+    "text": "Quelle était la date de naissance de Frans van Mieris l'Ancien ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1635-04-16",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ancien",
+     "frans van mieris l ancien"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_04",
+    "text": "What was the place of birth of Giulio Quaglio the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Laino",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "giulio quaglio the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_05",
+    "text": "Quel était le lieu de naissance de Sisoès le Grand ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Egypt",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "grand",
+     "sisoès le grand"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_06",
+    "text": "What was the date of birth of Bonaventura Peeters the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1614-07-23",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "bonaventura peeters the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_07",
+    "text": "Quelle était la date de naissance de George Murray Smith the Younger ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "murray smith",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_epithet_08",
+    "text": "What was the place of birth of Frederik Bouttats the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Antwerp",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "frederik bouttats the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_09",
+    "text": "Quel était le lieu de naissance de Otton le Grand ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Wallhausen",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     null,
+     "otton le grand"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_10",
+    "text": "What was the date of birth of Thomas Wyon the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "date of birth",
+     "thomas wyon the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_12",
+    "text": "What was the place of birth of Joachim von Sandrart the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Frankfurt",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "joachim von sandrart the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_13",
+    "text": "Quel était le lieu de naissance de Antonio da Sangallo le Vieux ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Florence",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "le vieux",
+     "antonio da sangallo le vieux"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_14",
+    "text": "What was the date of birth of Per Krafft the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "date of birth",
+     "per krafft the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_16",
+    "text": "What was the place of birth of Hiëronymus Duquesnoy the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Le Quesnoy",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "hiëronymus duquesnoy the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_17",
+    "text": "Quel était le lieu de naissance de Pieter Holsteyn le Jeune ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Haarlem",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "pieter holsteyn le jeune",
+     "pieter holsteyn le jeune"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_18",
+    "text": "What was the date of birth of Johann Jakob Frey the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1681-02-17",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "johann jakob frey the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_20",
+    "text": "What was the place of birth of Frans van Mieris the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Leiden",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "younger",
+     "frans van mieris the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_21",
+    "text": "Quel était le lieu de naissance de Aristomachos le Jeune ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Argos",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "aristomachos le jeune",
+     "aristomachos le jeune"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_22",
+    "text": "What was the date of birth of Pierre Le Gros the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1629-05-27",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "pierre le gros the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_23",
+    "text": "Quelle était la date de naissance de Rudolf von Bitter le Jeune ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1846-01-08",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "rudolf von bitter le jeune",
+     "rudolf von bitter le jeune"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_24",
+    "text": "What was the place of birth of Martinus van den Enden the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Antwerp",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "den",
+     "martinus van den enden the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_25",
+    "text": "Quel était le lieu de naissance de Pieter Brueghel le Jeune ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Brussels",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "pieter brueghel le jeune",
+     "pieter brueghel le jeune"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_26",
+    "text": "What was the date of birth of Johan August Meijerfeldt the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1725-05-04",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "younger",
+     "johan august meijerfeldt the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_27",
+    "text": "Quelle était la date de naissance de Henry Vane the Elder ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1589-02-18",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "henry vane the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_28",
+    "text": "What was the place of birth of Jean Boivin the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Montreuil-l'Argillé",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "younger",
+     "jean boivin the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_29",
+    "text": "Quel était le lieu de naissance de Pieter Mulier le Vieux ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Haarlem",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "le vieux",
+     "pieter mulier le vieux"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_30",
+    "text": "What was the date of birth of Martin Schalling the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1532-04-21",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "younger",
+     "martin schalling the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_32",
+    "text": "What was the place of birth of Nicolaas Heinsius the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Leiden",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "nicolaas heinsius the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_33",
+    "text": "Quel était le lieu de naissance de Cornelius Galle l'Ancien ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Antwerp",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ancien",
+     "cornelius galle l ancien"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_34",
+    "text": "What was the date of birth of John Winthrop the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1606-02-12",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "john winthrop",
+     "john winthrop the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_36",
+    "text": "What was the place of birth of Gaius Marius the Younger?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Ancient Rome",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "younger",
+     "gaius marius the younger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_37",
+    "text": "Quel était le lieu de naissance de Gérard de Montaigu l'Ancien ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "France",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ancien",
+     "gérard de montaigu l ancien"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_38",
+    "text": "What was the date of birth of Guillaume Coustou the Elder?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1677-11-29",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "elder",
+     "guillaume coustou the elder"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_epithet_39",
+    "text": "Quelle était la date de naissance de Benoît Audran le Vieux ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "le vieux",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_ordinal_00",
+    "text": "What was the place of birth of Charles H. Roadman II?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "San Antonio",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "charles h roadman ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_01",
+    "text": "Quel était le lieu de naissance de Nicholas Longworth II ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Mount Adams",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     null,
+     "nicholas longworth ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_02",
+    "text": "What was the date of birth of William C. Patrick III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1926-07-24",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "william",
+     "william c patrick iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_03",
+    "text": "Quelle était la date de naissance de Ichikawa Shun'en II ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1970-11-29",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "ichikawa shun en ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_04",
+    "text": "What was the place of birth of Hendrik van Steenwijk II?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Antwerp",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "hendrik van steenwijk ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_05",
+    "text": "Quel était le lieu de naissance de Vononès II ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Parthian Empire",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "vononès ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_06",
+    "text": "What was the date of birth of Eugenio Lopez III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1952-08-23",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "eugenio lopez iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_07",
+    "text": "Quelle était la date de naissance de Man Singh II ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "seed": [
+     null,
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_ordinal_08",
+    "text": "What was the place of birth of George Herbert Walker III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     "Southgate",
+     null,
+     null,
+     "wrong"
+    ],
+    "now": [
+     "St. Louis",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "walker",
+     "george herbert walker iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_09",
+    "text": "Quel était le lieu de naissance de Kgosi Seepapitso IV ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Thaba 'Nchu",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     null,
+     "kgosi seepapitso iv"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_10",
+    "text": "What was the date of birth of Silvestre Bello III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1944-06-23",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "silvestre bello iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_12",
+    "text": "What was the place of birth of William A. Jones, III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Norfolk",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "jones",
+     "william a jones iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_13",
+    "text": "Quel était le lieu de naissance de Charles Wickliffe Moorman III ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Cincinnati",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     null,
+     "charles wickliffe moorman iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_14",
+    "text": "What was the date of birth of Theodore Wells Pietsch III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1945-03-06",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "theodore wells pietsch iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_17",
+    "text": "Quel était le lieu de naissance de Gariba II ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Yendi",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "gariba ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_18",
+    "text": "What was the date of birth of Robert Cunningham Pew II?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1923-06-04",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "robert",
+     "robert cunningham pew ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_19",
+    "text": "Quelle était la date de naissance de Arthur J. Elliot II ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "ii",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_ordinal_20",
+    "text": "What was the place of birth of Kyrion II?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Nikozi",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "kyrion ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_21",
+    "text": "Quel était le lieu de naissance de Adrien VI ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Utrecht",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "vi",
+     "adrien vi"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_22",
+    "text": "What was the date of birth of Hugh Morrow III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1931-11-28",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "hugh morrow iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_23",
+    "text": "Quelle était la date de naissance de Adam Brett Walker II ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "seed": [
+     null,
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_ordinal_25",
+    "text": "Quel était le lieu de naissance de Director X ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Toronto",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "director",
+     "director x"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_26",
+    "text": "What was the date of birth of Nakamura Baijaku II?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1955-12-12",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "nakamura baijaku ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_27",
+    "text": "Quelle était la date de naissance de Andrew Watson Armour III ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "armour",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_ordinal_28",
+    "text": "What was the place of birth of Charles Schreiner, III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "San Antonio",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "charles",
+     "charles schreiner iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_29",
+    "text": "Quel était le lieu de naissance de Ephraim King Wilson II ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Snow Hill",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "ephraim king wilson ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_30",
+    "text": "What was the date of birth of Serfoji II?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1777-09-24",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "serfoji ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_31",
+    "text": "Quelle était la date de naissance de Mark E. Ferguson III ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "ferguson iii",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_ordinal_33",
+    "text": "Quel était le lieu de naissance de William Stamps Farish II ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Mayersville",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     null,
+     "william stamps farish ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_34",
+    "text": "What was the date of birth of George Clifford III?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1685-01-07",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "george clifford iii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_35",
+    "text": "Quelle était la date de naissance de Raymond E. Cleary III ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "cleary iii",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_ordinal_36",
+    "text": "What was the place of birth of Bandō Minosuke II?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Tokyo",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "bandō minosuke ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_37",
+    "text": "Quel était le lieu de naissance de Dragon Lee II ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Tala",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ii",
+     "dragon lee ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_38",
+    "text": "What was the date of birth of Étienne Perier II?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1644-03-29",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "étienne perier ii"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_ordinal_39",
+    "text": "Quelle était la date de naissance de Jonathan Mayhew Wainwright IV ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "seed": [
+     null,
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_particle_00",
+    "text": "What was the place of birth of Leah von Dutch?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "London",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "dutch",
+     "leah von dutch"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_01",
+    "text": "Quel était le lieu de naissance de Juan de Polanco ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Burgos",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "polanco",
+     "juan de polanco"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_02",
+    "text": "What was the date of birth of Marina de Berg?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1926-10-14",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "marina de berg"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_05",
+    "text": "Quel était le lieu de naissance de Charlie van Renen ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Constantia",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "charlie van renen",
+     "charlie van renen"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_06",
+    "text": "What was the date of birth of Nicola da Gesturi?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "date of birth",
+     "nicola da gesturi"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_07",
+    "text": "Quelle était la date de naissance de François-Alexandre de Nassau-Hadamar ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1674-01-27",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "nassau",
+     "françois alexandre de nassau hadamar"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_08",
+    "text": "What was the place of birth of Roger de Grey?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Wycombe",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "grey",
+     "roger de grey"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_09",
+    "text": "Quel était le lieu de naissance de Boniface de Montferrat ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Piedmont",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "montferrat",
+     "boniface de montferrat"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_10",
+    "text": "What was the date of birth of John de Ruiter?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1959-11-11",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "john de ruiter"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_11",
+    "text": "Quelle était la date de naissance de Joseildo da Silva ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1965-02-20",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "joseildo da silva",
+     "joseildo da silva"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_13",
+    "text": "Quel était le lieu de naissance de Kinga de Pologne ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Esztergom",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "kinga de pologne",
+     "kinga de pologne"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_14",
+    "text": "What was the date of birth of Gérson de Souza?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1959-01-02",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "gérson de souza"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_15",
+    "text": "Quelle était la date de naissance de Catherine de Bar ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "bar",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_particle_16",
+    "text": "What was the place of birth of Joseph-Gaspard de Maniban?",
+    "cause": "the read by id (0157)",
+    "was": [
+     "Nazareth",
+     null,
+     null,
+     "wrong"
+    ],
+    "now": [
+     "Toulouse",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "joseph",
+     "joseph gaspard de maniban"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_17",
+    "text": "Quel était le lieu de naissance de Simon de Vlieger ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Rotterdam",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "simon de vlieger",
+     "simon de vlieger"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_18",
+    "text": "What was the date of birth of Fons van Wissen?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1933-03-21",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "fons van wissen"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_22",
+    "text": "What was the date of birth of Dionathã da Silva?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1998-01-24",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "dionathã da silva"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_23",
+    "text": "Quelle était la date de naissance de Alandson da Silva ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1988-10-04",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "alandson da silva",
+     "alandson da silva"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_25",
+    "text": "Quel était le lieu de naissance de Julie von May ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Bern",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "may",
+     "julie von may"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_26",
+    "text": "What was the date of birth of Scarlett la Queen?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1979-01-15",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "scarlett la queen"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_27",
+    "text": "Quelle était la date de naissance de Jean de Santeul ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1630-05-12",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "jean de santeul",
+     "jean de santeul"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_29",
+    "text": "Quel était le lieu de naissance de René van Helsdingen ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Jakarta",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "rené van helsdingen",
+     "rené van helsdingen"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_30",
+    "text": "What was the date of birth of Adilson da Silva?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1972-01-24",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "adilson da silva"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_31",
+    "text": "Quelle était la date de naissance de Coen van Oven ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1883-09-21",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "oven",
+     "coen van oven"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_32",
+    "text": "What was the place of birth of Leon del Muerte?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Detroit",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "leon",
+     "leon del muerte"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_33",
+    "text": "Quel était le lieu de naissance de Valentine de Giuli ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Geneva",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "valentine",
+     "valentine de giuli"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_34",
+    "text": "What was the date of birth of Xavier de Dananche?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1828-12-10",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "xavier de dananche"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_35",
+    "text": "Quelle était la date de naissance de Monica van Campen ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1974-11-16",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "monica",
+     "monica van campen"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_37",
+    "text": "Quel était le lieu de naissance de Otto von Manteuffel ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "otto von manteuffel",
+     "otto von manteuffel"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_particle_38",
+    "text": "What was the date of birth of António de Herédia?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1901-03-10",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "antónio de herédia"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_00",
+    "text": "What was the place of birth of Sir Bysshe Shelley, 1st Baronet?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Newark",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "baronet",
+     "sir bysshe shelley 1st baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_01",
+    "text": "Quel était le lieu de naissance de Sainte Ségolène ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Albi",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "sainte ségolène",
+     "sainte ségolène"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_02",
+    "text": "What was the date of birth of Sir George Rumbold, 2nd Baronet?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1764-08-17",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "sir george rumbold 2nd baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_03",
+    "text": "Quelle était la date de naissance de Sir Samuel Young, 1st Baronet ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "baronet",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_title_04",
+    "text": "What was the place of birth of Sir William Moore, 1st Baronet?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Dublin",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "moore",
+     "sir william moore 1st baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_05",
+    "text": "Quel était le lieu de naissance de Saint Gwenaël ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Ergué-Gabéric",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "saint",
+     "saint gwenaël"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_06",
+    "text": "What was the date of birth of Sir Ivar Colquhoun, 8th Baronet?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1916-01-04",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "sir ivar colquhoun",
+     "sir ivar colquhoun 8th baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_07",
+    "text": "Quelle était la date de naissance de Princess Elisabeth, Marquise de Rapallo ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "marquise de rapallo",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_title_08",
+    "text": "What was the place of birth of Princess Lida of Thurn and Taxis?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Uniontown",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "princess lida of thurn",
+     "princess lida of thurn and taxis"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_10",
+    "text": "What was the date of birth of Princess Feodora of Denmark?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1910-07-03",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "princess feodora of denmark"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_11",
+    "text": "Quelle était la date de naissance de Princess Ghida ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1963-07-11",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "princess ghida",
+     "princess ghida"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_12",
+    "text": "What was the place of birth of Duchess Helene of Mecklenburg-Strelitz?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Saint Petersburg",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "mecklenburg",
+     "duchess helene of mecklenburg strelitz"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_13",
+    "text": "Quel était le lieu de naissance de Saint Guéthénoc ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Wales",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "saint",
+     "saint guéthénoc"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_14",
+    "text": "What was the date of birth of Princess Marie of Denmark?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1976-02-06",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "marie",
+     "princess marie of denmark"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_15",
+    "text": "Quelle était la date de naissance de Sir Francis Lee, 4th Baronet ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "baronet",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_title_16",
+    "text": "What was the place of birth of Sir William Henderson?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "New Aberdour",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "william",
+     "sir william henderson"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_17",
+    "text": "Quel était le lieu de naissance de Sir David Lowe ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Musselburgh",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "david",
+     "sir david lowe"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_18",
+    "text": "What was the date of birth of Sir Anthony Bowlby?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1855-05-10",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "sir anthony bowlby"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_19",
+    "text": "Quelle était la date de naissance de St. Clair Augustine Mulholland ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "augustine",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_title_20",
+    "text": "What was the place of birth of Sir Thomas Jackson, 1st Baronet?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Carrigallen",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "baronet",
+     "sir thomas jackson 1st baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_21",
+    "text": "Quel était le lieu de naissance de Prince Karl Aloys de Liechtenstein ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Frauenthal Castle",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     null,
+     "prince karl aloys de liechtenstein"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_22",
+    "text": "What was the date of birth of Princess Anne Élisabeth of France?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1662-11-18",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "princess anne",
+     "princess anne élisabeth of france"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_23",
+    "text": "Quelle était la date de naissance de Sir Lyonel Tollemache, 4e Baronet ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1854-01-15",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "baronet",
+     "sir lyonel tollemache 4e baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_24",
+    "text": "What was the place of birth of Duke Alexander Petrovich of Oldenburg?",
+    "cause": "the read by id (0157)",
+    "was": [
+     "Gloversville",
+     null,
+     null,
+     "wrong"
+    ],
+    "now": [
+     "Saint Petersburg",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "alexander",
+     "duke alexander petrovich of oldenburg"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_25",
+    "text": "Quel était le lieu de naissance de Saint Turiau ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Lanvollon",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "saint",
+     "saint turiau"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_26",
+    "text": "What was the date of birth of Princess Eulalia of Thurn and Taxis?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1908-12-21",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "princess eulalia of thurn",
+     "princess eulalia of thurn and taxis"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_27",
+    "text": "Quelle était la date de naissance de Sir Walter Barttelot ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1855-04-11",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "walter",
+     "sir walter barttelot"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_28",
+    "text": "What was the place of birth of Saint Contest?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Bayeux",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "saint",
+     "saint contest"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_30",
+    "text": "What was the date of birth of Sir Pyers Mostyn, 10th Baronet?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1895-08-13",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "sir pyers mostyn",
+     "sir pyers mostyn 10th baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_32",
+    "text": "What was the place of birth of Princess Iolanda, Countess of Bergolo?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Rome",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "princess iolanda",
+     "princess iolanda countess of bergolo"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_33",
+    "text": "Quel était le lieu de naissance de Sainte Godelina ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "County of Boulogne",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "sainte godelina",
+     "sainte godelina"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_34",
+    "text": "What was the date of birth of Sir Philip Parker-a-Morley-Long, 3rd Baronet?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1682-03-23",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "sir philip parker a morley long",
+     "sir philip parker a morley long 3rd baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_35",
+    "text": "Quelle était la date de naissance de Sir Peter FitzGerald ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1808-09-15",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "peter",
+     "sir peter fitzgerald"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_36",
+    "text": "What was the place of birth of Duke Carl Alexander of Württemberg?",
+    "cause": "the read by id (0157)",
+    "was": [
+     "Gloversville",
+     null,
+     null,
+     "wrong"
+    ],
+    "now": [
+     "Stuttgart",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "alexander",
+     "duke carl alexander of württemberg"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_37",
+    "text": "Quel était le lieu de naissance de Sir Richard Poore, 4th Baronet ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Cobourg",
+     null,
+     null,
+     "changed_fact"
+    ],
+    "seed": [
+     "baronet",
+     "sir richard poore 4th baronet"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_38",
+    "text": "What was the date of birth of Princess Alice of Parma?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1849-12-27",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "princess alice of parma"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_title_39",
+    "text": "Quelle était la date de naissance de Sir Henry Gore-Booth, 5th Baronet ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "baronet",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_short_surname_01",
+    "text": "Quel était le lieu de naissance de Wagner Tiso ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Três Pontas",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "wagner tiso",
+     "wagner tiso"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_02",
+    "text": "What was the date of birth of Gareth Berg?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1981-01-18",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "gareth berg"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_03",
+    "text": "Quelle était la date de naissance de Jari Sara ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1989-04-25",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "sara",
+     "jari sara"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_05",
+    "text": "Quel était le lieu de naissance de Aïda Diop ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Senegal",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "aïda diop",
+     "aïda diop"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_06",
+    "text": "What was the date of birth of Martin Cao?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1993-02-17",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "martin cao"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_07",
+    "text": "Quelle était la date de naissance de Josephine Tey ?",
+    "cause": "refused in both: the reason",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     null,
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_short_surname_08",
+    "text": "What was the place of birth of Annie Lush?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Poole",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "annie",
+     "annie lush"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_09",
+    "text": "Quel était le lieu de naissance de Ta Mok ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Tram Kak District",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ta",
+     "ta mok"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_10",
+    "text": "What was the date of birth of Polat Kaya?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1986-01-06",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "polat kaya"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_13",
+    "text": "Quel était le lieu de naissance de Theodor Hell ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Waldenburg",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "theodor hell",
+     "theodor hell"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_14",
+    "text": "What was the date of birth of Zakaria Amro?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "2003-06-26",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "zakaria amro"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_15",
+    "text": "Quelle était la date de naissance de Peter Fear ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1973-09-10",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "fear",
+     "peter fear"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_16",
+    "text": "What was the place of birth of Ava Roth?",
+    "cause": "the read by id (0157)",
+    "was": [
+     "Lower Austria",
+     null,
+     null,
+     "wrong"
+    ],
+    "now": [
+     "Montreal",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ava",
+     "ava roth"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_17",
+    "text": "Quel était le lieu de naissance de Filip Jers ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Höör church parish",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "filip jers",
+     "filip jers"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_18",
+    "text": "What was the date of birth of Jocelyn Bar?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1988-10-07",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "jocelyn bar"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_19",
+    "text": "Quelle était la date de naissance de Francis Fehr ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1935-12-14",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "francis fehr",
+     "francis fehr"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_21",
+    "text": "Quel était le lieu de naissance de Harry Hoch ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Woodside",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "harry hoch",
+     "harry hoch"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_22",
+    "text": "What was the date of birth of Bill Elko?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1959-12-28",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "bill elko"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_23",
+    "text": "Quelle était la date de naissance de Sammy Ball ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "ball",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_short_surname_24",
+    "text": "What was the place of birth of Devlin Hope?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Johannesburg",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "hope",
+     "devlin hope"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_25",
+    "text": "Quel était le lieu de naissance de Beverley East ?",
+    "cause": "the subject flag",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "east",
+     null
+    ],
+    "case": null
+   },
+   {
+    "id": "a_short_surname_26",
+    "text": "What was the date of birth of Kalpana Shah?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1948-11-30",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "kalpana shah"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_27",
+    "text": "Quelle était la date de naissance de Vince Bell ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1951-09-16",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "bell",
+     "vince bell"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_29",
+    "text": "Quel était le lieu de naissance de Larry Fast ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Newark",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "larry fast",
+     "larry fast"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_30",
+    "text": "What was the date of birth of Anatole Beck?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1930-03-19",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "anatole beck"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_31",
+    "text": "Quelle était la date de naissance de Torsten Popp ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1983-11-25",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "torsten popp",
+     "torsten popp"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_32",
+    "text": "What was the place of birth of Anne Maar?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Stuttgart",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "maar",
+     "anne maar"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_33",
+    "text": "Quel était le lieu de naissance de Cindy Pan ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Sydney",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "pan",
+     "cindy pan"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_34",
+    "text": "What was the date of birth of Tyre York?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1836-05-04",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "tyre york"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_35",
+    "text": "Quelle était la date de naissance de Rakesh Shah ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1962-01-01",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "rakesh shah",
+     "rakesh shah"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_36",
+    "text": "What was the place of birth of Dudley Joel?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "London",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "joel",
+     "dudley joel"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_37",
+    "text": "Quel était le lieu de naissance de Darvin Ham ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Saginaw",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ham",
+     "darvin ham"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_38",
+    "text": "What was the date of birth of Kota Ueda?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1986-05-09",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "kota ueda"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_short_surname_39",
+    "text": "Quelle était la date de naissance de Deepak Lal ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1940-01-03",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "deepak lal",
+     "deepak lal"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_01",
+    "text": "Quel était le lieu de naissance de Ginka Zagorcheva ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Rakovski",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ginka zagorcheva",
+     "ginka zagorcheva"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_02",
+    "text": "What was the date of birth of Anatoly Koteshev?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1944-07-16",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "anatoly koteshev"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_03",
+    "text": "Quelle était la date de naissance de Oleg Fistican ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1975-02-01",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "oleg",
+     "oleg fistican"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_05",
+    "text": "Quel était le lieu de naissance de Thurakit Boonratanathanakorn ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Chiang Rai",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "thurakit boonratanathanakorn",
+     "thurakit boonratanathanakorn"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_06",
+    "text": "What was the date of birth of Ayoub Neghliz?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1983-08-15",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "ayoub neghliz"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_07",
+    "text": "Quelle était la date de naissance de Nicolas Lavreince ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1737-10-30",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "nicolas lavreince",
+     "nicolas lavreince"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_09",
+    "text": "Quel était le lieu de naissance de Juvénal Gandibleux ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Quaregnon",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "juvénal gandibleux",
+     "juvénal gandibleux"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_10",
+    "text": "What was the date of birth of Crisel Consunji?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1984-09-02",
+     null,
+     null,
+     "changed_fact"
+    ],
+    "seed": [
+     "date of birth",
+     "crisel consunji"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_12",
+    "text": "What was the place of birth of Nick Kolyohin?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Moscow",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "nick",
+     "nick kolyohin"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_13",
+    "text": "Quel était le lieu de naissance de Bart Latuheru ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Capelle aan den IJssel",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "bart latuheru",
+     "bart latuheru"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_14",
+    "text": "What was the date of birth of Dzhamal Dibirgadzhiyev?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1996-08-02",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "dzhamal dibirgadzhiyev"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_17",
+    "text": "Quel était le lieu de naissance de Andisiwe Mgcoyi ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Johannesburg",
+     null,
+     null,
+     "changed_fact"
+    ],
+    "seed": [
+     "andisiwe mgcoyi",
+     "andisiwe mgcoyi"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_18",
+    "text": "What was the date of birth of Jimly Asshiddiqie?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1956-04-17",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "jimly asshiddiqie"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_20",
+    "text": "What was the place of birth of Aris Servetalis?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Koukaki",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "aris",
+     "aris servetalis"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_21",
+    "text": "Quel était le lieu de naissance de Raimkul Malakhbekov ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Dushanbe",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "raimkul malakhbekov",
+     "raimkul malakhbekov"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_22",
+    "text": "What was the date of birth of Flávia Delaroli?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1983-12-28",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "flávia delaroli"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_25",
+    "text": "Quel était le lieu de naissance de Mark Ptashne ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "unknown_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Chicago",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "mark",
+     "mark ptashne"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_26",
+    "text": "What was the date of birth of Teetatch Ratanasritai?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1999-05-29",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "teetatch ratanasritai"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_27",
+    "text": "Quelle était la date de naissance de Malini Rajurkar ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1941-01-28",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "malini rajurkar",
+     "malini rajurkar"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_29",
+    "text": "Quel était le lieu de naissance de Jean Schneitzhoeffer ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Toulouse",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "jean schneitzhoeffer",
+     "jean schneitzhoeffer"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_30",
+    "text": "What was the date of birth of Nibha Nobhadol?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "date of birth",
+     "nibha nobhadol"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_33",
+    "text": "Quel était le lieu de naissance de Phillip Ejimadu ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "ambiguous_relation",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Minneapolis",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "phillip ejimadu",
+     "phillip ejimadu"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_34",
+    "text": "What was the date of birth of Aza Gazgireyeva?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1954-10-29",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "aza gazgireyeva"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_37",
+    "text": "Quel était le lieu de naissance de Bongkoj Khongmalai ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Bangkok",
+     null,
+     null,
+     "changed_fact"
+    ],
+    "seed": [
+     "bongkoj khongmalai",
+     "bongkoj khongmalai"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_38",
+    "text": "What was the date of birth of André Gusperti?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1973-10-14",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "date of birth",
+     "andré gusperti"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "a_control_39",
+    "text": "Quelle était la date de naissance de Ekaterina Guenieva ?",
+    "cause": "the read by id (0157)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     null,
+     "refused"
+    ],
+    "now": [
+     "1946-04-01",
+     null,
+     null,
+     "right"
+    ],
+    "seed": [
+     "ekaterina guenieva",
+     "ekaterina guenieva"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_current_000",
+    "text": "What is the capital of Belgium?",
+    "cause": "the tier",
+    "was": [
+     "Brussels",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Brussels",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Belgium",
+     "Belgium"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_003",
+    "text": "Quelle est la capitale de Pérou ?",
+    "cause": "the tier",
+    "was": [
+     "Lima",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Lima",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Pérou",
+     "Pérou"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_004",
+    "text": "What is the currency of Latvia?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "euro",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Latvia",
+     "Latvia"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_006",
+    "text": "What is the capital of Cameroon?",
+    "cause": "the tier",
+    "was": [
+     "Yaoundé",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Yaoundé",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Cameroon",
+     "Cameroon"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_009",
+    "text": "Quelle est la capitale de Rwanda ?",
+    "cause": "the tier",
+    "was": [
+     "Kigali",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Kigali",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Rwanda",
+     "Rwanda"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_012",
+    "text": "What is the capital of Gabon?",
+    "cause": "the tier",
+    "was": [
+     "Libreville",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Libreville",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Gabon",
+     "Gabon"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_014",
+    "text": "What is the official language of Sweden?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Swedish",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Sweden",
+     "Sweden"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_015",
+    "text": "Quelle est la capitale de Comores ?",
+    "cause": "the tier",
+    "was": [
+     "Moroni",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Moroni",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Comores",
+     "Comores"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_021",
+    "text": "Quelle est la capitale de Îles Salomon ?",
+    "cause": "the tier",
+    "was": [
+     "Honiara",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Honiara",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Îles Salomon",
+     "Îles Salomon"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_022",
+    "text": "What is the currency of Belarus?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "time_mismatch",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Belarusian ruble",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Belarus",
+     "Belarus"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_024",
+    "text": "What is the capital of Vanuatu?",
+    "cause": "the tier",
+    "was": [
+     "Port Vila",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Port Vila",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Vanuatu",
+     "Vanuatu"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_027",
+    "text": "Quelle est la capitale de Ukraine ?",
+    "cause": "the tier",
+    "was": [
+     "Kyiv",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Kyiv",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Ukraine",
+     "Ukraine"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_030",
+    "text": "What is the capital of Poland?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Warsaw",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Poland",
+     "Poland"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_033",
+    "text": "Quelle est la capitale de Sénégal ?",
+    "cause": "the tier",
+    "was": [
+     "Dakar",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Dakar",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Sénégal",
+     "Sénégal"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_036",
+    "text": "What is the capital of North Macedonia?",
+    "cause": "the tier",
+    "was": [
+     "Skopje",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Skopje",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "North Macedonia",
+     "North Macedonia"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_040",
+    "text": "What is the currency of Monaco?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "euro",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Monaco",
+     "Monaco"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_042",
+    "text": "What is the capital of Central African Republic?",
+    "cause": "the tier",
+    "was": [
+     "Bangui",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Bangui",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Central African Republic",
+     "Central African Republic"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_045",
+    "text": "Quelle est la capitale de Cuba ?",
+    "cause": "the tier",
+    "was": [
+     "Havana",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Havana",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Cuba",
+     "Cuba"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_048",
+    "text": "What is the capital of Afghanistan?",
+    "cause": "the tier",
+    "was": [
+     "Kabul",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Kabul",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Afghanistan",
+     "Afghanistan"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_055",
+    "text": "Quelle est la monnaie de Nouvelle-Zélande ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "New Zealand dollar",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Nouvelle-Zélande",
+     "nouvelle zélande"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_current_057",
+    "text": "Quelle est la capitale de Sierra Leone ?",
+    "cause": "the tier",
+    "was": [
+     "Freetown",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Freetown",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Sierra Leone",
+     "Sierra Leone"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_060",
+    "text": "What is the capital of Brunei?",
+    "cause": "the tier",
+    "was": [
+     "Bandar Seri Begawan",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Bandar Seri Begawan",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Brunei",
+     "Brunei"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_063",
+    "text": "Quelle est la capitale de province de Buenos Aires ?",
+    "cause": "2c",
+    "was": [
+     "La Plata",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "La Plata",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "province de Buenos Aires",
+     "province de buenos aires"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_current_066",
+    "text": "What is the capital of Marshall Islands?",
+    "cause": "the tier",
+    "was": [
+     "Majuro",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Majuro",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Marshall Islands",
+     "Marshall Islands"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_069",
+    "text": "Quelle est la capitale de Somalie ?",
+    "cause": "the tier",
+    "was": [
+     "Mogadishu",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Mogadishu",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Somalie",
+     "Somalie"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_072",
+    "text": "What is the capital of Tanzania?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Dodoma",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Tanzania",
+     "Tanzania"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_075",
+    "text": "Quelle est la capitale de Lesotho ?",
+    "cause": "the tier",
+    "was": [
+     "Maseru",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Maseru",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Lesotho",
+     "Lesotho"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_078",
+    "text": "What is the capital of Mauritania?",
+    "cause": "the tier",
+    "was": [
+     "Nouakchott",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Nouakchott",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Mauritania",
+     "Mauritania"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_080",
+    "text": "What is the official language of Tajikistan?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Tajik",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Tajikistan",
+     "Tajikistan"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_081",
+    "text": "Quelle est la capitale de Zimbabwe ?",
+    "cause": "the tier",
+    "was": [
+     "Harare",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Harare",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Zimbabwe",
+     "Zimbabwe"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_083",
+    "text": "Quelle est la langue officielle de Slovénie ?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Slovene",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Slovénie",
+     "Slovénie"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_090",
+    "text": "What is the capital of Guinea?",
+    "cause": "the tier",
+    "was": [
+     "Conakry",
+     null,
+     "at_one_point",
+     "at_one_point"
+    ],
+    "now": [
+     "Conakry",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "Guinea",
+     "Guinea"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_current_098",
+    "text": "What is the official language of El Salvador?",
+    "cause": "the live cache: the item fetched since the earlier read",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Spanish",
+     null,
+     null,
+     "now"
+    ],
+    "seed": [
+     "El Salvador",
+     "El Salvador"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_statements_000",
+    "text": "What is the official language of Ukrainian Soviet Socialist Republic?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Russian",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Ukrainian Soviet Socialist Republic",
+     "ukrainian soviet socialist republic"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_002",
+    "text": "What is the capital of Hyderabad State?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Hyderabad",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Hyderabad State",
+     "hyderabad state"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_003",
+    "text": "Quelle est la monnaie de Gouvernement national réorganisé de la République de Chine ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "banknotes of the Central Reserve Bank of China",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Gouvernement national réorganisé de la République de Chine",
+     "gouvernement national réorganisé de la république de chine"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_004",
+    "text": "What is the capital of Polish–Lithuanian Commonwealth?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Warsaw",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Polish–Lithuanian Commonwealth",
+     "polish lithuanian commonwealth"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_005",
+    "text": "Quelle est la monnaie de protectorat français de Tunisie ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Tunisian franc",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "protectorat français de Tunisie",
+     "protectorat français de tunisie"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_006",
+    "text": "What is the capital of Comtat Venaissin?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Carpentras",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Comtat Venaissin",
+     "comtat venaissin"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_007",
+    "text": "Quelle est la monnaie de Émirat Bani Khalid ?",
+    "cause": "2c",
+    "was": [
+     "Bani Khalid Dinar",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Bani Khalid Dinar",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Émirat Bani Khalid",
+     "émirat bani khalid"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_008",
+    "text": "What is the capital of Kingdom of Mrauk U?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Mrauk U",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kingdom of Mrauk U",
+     "kingdom of mrauk u"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_009",
+    "text": "Quelle est la monnaie de Travancore ?",
+    "cause": "the tier",
+    "was": [
+     "Travancore rupee",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Travancore rupee",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Travancore",
+     "Travancore"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_statements_011",
+    "text": "Quelle est la monnaie de république de Venise ?",
+    "cause": "2c",
+    "was": [
+     "Venetian lira",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Venetian lira",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "république de Venise",
+     "république de venise"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_012",
+    "text": "What is the capital of Taungoo dynasty?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Inwa",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Taungoo dynasty",
+     "taungoo dynasty"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_014",
+    "text": "What is the capital of Yemen Republic?",
+    "cause": "2c",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Sanaa",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Yemen Republic",
+     "yemen republic"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_015",
+    "text": "Quelle est la monnaie de République populaire révolutionnaire de Guinée ?",
+    "cause": "2c",
+    "was": [
+     "Guinean franc",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Guinean franc",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "République populaire révolutionnaire de Guinée",
+     "république populaire révolutionnaire de guinée"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_016",
+    "text": "What is the capital of Kingdom of Romania?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Bucharest",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kingdom of Romania",
+     "kingdom of romania"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_018",
+    "text": "What is the capital of Tây Sơn dynasty?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Huế",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Tây Sơn dynasty",
+     "tây sơn dynasty"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_019",
+    "text": "Quelle est la monnaie de dominion de Terre-Neuve ?",
+    "cause": "2c",
+    "was": [
+     "Newfoundland dollar",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Newfoundland dollar",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "dominion de Terre-Neuve",
+     "dominion de terre neuve"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_020",
+    "text": "What is the capital of Han dynasty?",
+    "cause": "the tier: the rank and dates break the tie",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Xuchang",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Han dynasty",
+     "Han dynasty"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_statements_021",
+    "text": "Quelle est la monnaie de Perse qadjare ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Iranian qiran",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Perse qadjare",
+     "perse qadjare"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_statements_022",
+    "text": "What is the capital of Sultanate of Rum?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Konya",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Sultanate of Rum",
+     "sultanate of rum"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_000",
+    "text": "What is the capital of Baroda State?",
+    "cause": "2c",
+    "was": [
+     "Vadodara",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Vadodara",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Baroda State",
+     "baroda state"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_002",
+    "text": "What is the official language of Kuban Soviet Republic?",
+    "cause": "2c",
+    "was": [
+     "Russian",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Russian",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kuban Soviet Republic",
+     "kuban soviet republic"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_004",
+    "text": "What is the currency of British Cameroons?",
+    "cause": "2c",
+    "was": [
+     "British West African pound",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "British West African pound",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "British Cameroons",
+     "british cameroons"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_005",
+    "text": "Quelle est la langue officielle de taïfa de Xérès ?",
+    "cause": "2c",
+    "was": [
+     "Arabic",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Arabic",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "taïfa de Xérès",
+     "taïfa de xérès"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_006",
+    "text": "What is the capital of Western Satraps?",
+    "cause": "2c",
+    "was": [
+     "Ujjain",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Ujjain",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Western Satraps",
+     "western satraps"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_007",
+    "text": "Quelle est la monnaie de Makhnovchtchina ?",
+    "cause": "the tier",
+    "was": [
+     "Makhno Ruble",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Makhno Ruble",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Makhnovchtchina",
+     "Makhnovchtchina"
+    ],
+    "case": "no_item"
+   },
+   {
+    "id": "b_ended_state_008",
+    "text": "What is the official language of Principality of Achaea?",
+    "cause": "2c",
+    "was": [
+     "French",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "French",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Principality of Achaea",
+     "principality of achaea"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_009",
+    "text": "Quelle est la capitale de grande-principauté de Moscou ?",
+    "cause": "2c",
+    "was": [
+     "Moscow",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Moscow",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "grande-principauté de Moscou",
+     "grande principauté de moscou"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_012",
+    "text": "What is the capital of Nobatia?",
+    "cause": "2c",
+    "was": [
+     "Faras",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Faras",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Nobatia",
+     "nobatia"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_014",
+    "text": "What is the official language of Italian United Provinces?",
+    "cause": "2c",
+    "was": [
+     "Italian",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Italian",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Italian United Provinces",
+     "italian united provinces"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_015",
+    "text": "Quelle est la capitale de Principauté de Neisse ?",
+    "cause": "2c",
+    "was": [
+     "Nysa",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Nysa",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Principauté de Neisse",
+     "principauté de neisse"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_018",
+    "text": "What is the capital of Kingdom of Majorca?",
+    "cause": "2c",
+    "was": [
+     null,
+     "ambiguous_hop",
+     null,
+     "refused"
+    ],
+    "now": [
+     "Palma de Mallorca",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Kingdom of Majorca",
+     "kingdom of majorca"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_019",
+    "text": "Quelle est la monnaie de Qara Qoyunlu ?",
+    "cause": "2c",
+    "was": [
+     "Tenge",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Tenge",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Qara Qoyunlu",
+     "qara qoyunlu"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_020",
+    "text": "What is the official language of Despotate of Lovech?",
+    "cause": "2c",
+    "was": [
+     "Middle Bulgarian",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Middle Bulgarian",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Despotate of Lovech",
+     "despotate of lovech"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_021",
+    "text": "Quelle est la capitale de royaume de Fès ?",
+    "cause": "2c",
+    "was": [
+     "Fez",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Fez",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "royaume de Fès",
+     "royaume de fès"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_023",
+    "text": "Quelle est la langue officielle de principauté de Tver ?",
+    "cause": "2c",
+    "was": [
+     "Old East Slavic",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     "Old East Slavic",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "principauté de Tver",
+     "principauté de tver"
+    ],
+    "case": "placed"
+   },
+   {
+    "id": "b_ended_state_024",
+    "text": "What is the capital of Pagan kingdom?",
+    "cause": "2c",
+    "was": [
+     "Bagan",
+     null,
+     "at_one_point",
+     "past"
+    ],
+    "now": [
+     "Bagan",
+     null,
+     "ended",
+     "past"
+    ],
+    "seed": [
+     "Pagan kingdom",
+     "pagan kingdom"
+    ],
+    "case": "placed"
+   }
+  ]
+ },
+ "0153: reg0158_s0153_new_2026-12-25 -> dev0155_s0153_stage_2026-12-25": {
+  "counts": {
+   "compared": 240
+  },
+  "rows": []
+ },
+ "0152: dev0155_t0152_stage_2026-12-25 -> dev0155e_t0152_stage_2026-12-25": {
+  "counts": {
+   "by 2e: present KILL -> refused": 1,
+   "compared": 210,
+   "moved": 1
+  },
+  "rows": [
+   {
+    "id": "h_ended_state_002",
+    "text": "Who is the head of state of Republic of Afghanistan?",
+    "cause": "2e",
+    "was": [
+     "Hibatullah Akhundzada",
+     null,
+     null,
+     "present KILL"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     null,
+     "refused"
+    ],
+    "seed": [
+     "republic of afghanistan",
+     "republic of afghanistan"
+    ],
+    "case": "no_item"
+   }
+  ]
+ }
+}

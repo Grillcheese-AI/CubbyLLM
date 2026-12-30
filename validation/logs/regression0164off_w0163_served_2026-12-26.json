@@ -1,0 +1,372 @@
+{
+ "rows": 142,
+ "changed": 39,
+ "right lost": [],
+ "new wrong": [],
+ "unchanged": false,
+ "held": true,
+ "moves": [
+  {
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "rows": 39
+  }
+ ],
+ "changes": [
+  {
+   "id": "disagree_P19_000",
+   "subj": "Catherine Flon",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P19_001",
+   "subj": "Bai Guang",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P19_002",
+   "subj": "Martin Waldseemuller",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P19_003",
+   "subj": "Hiroshi Oshima",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P19_004",
+   "subj": "Al Akhtal Al Taghlibi",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P19_005",
+   "subj": "August Schleicher",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P19_006",
+   "subj": "Freeway Ricky Ross",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P19_008",
+   "subj": "Ali Pasha Of Ioannina",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P19_009",
+   "subj": "Edmonia Lewis",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_000",
+   "subj": "Ernst Ludwig Kirchner",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_001",
+   "subj": "Margery Sharp",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_002",
+   "subj": "Ram Mohan Roy",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_003",
+   "subj": "Edith Rosenbaum",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_004",
+   "subj": "Paik Sun Yup",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_005",
+   "subj": "Cecilia Colledge",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_006",
+   "subj": "James I Of Aragon",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_007",
+   "subj": "Raymond Burr",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_008",
+   "subj": "David Farragut",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P20_009",
+   "subj": "Yogi Berra",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_000",
+   "subj": "Yaqub Sanu",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_001",
+   "subj": "Andre Rieu",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_002",
+   "subj": "Mahir Cayan",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_003",
+   "subj": "Mistinguett",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_004",
+   "subj": "Lil Jon",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_005",
+   "subj": "Jons Jacob Berzelius",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_006",
+   "subj": "Bernardino Ramazzini",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_008",
+   "subj": "Rashid Karami",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P569_009",
+   "subj": "Justus Esiri",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_000",
+   "subj": "Mildred Burke",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_001",
+   "subj": "K Inich Janaab Pakal",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_002",
+   "subj": "Velupillai Prabhakaran",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_003",
+   "subj": "Rene Belbenoit",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_004",
+   "subj": "Hidesaburo Ueno",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_005",
+   "subj": "Rachel Ruysch",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_006",
+   "subj": "Gerard Van Honthorst",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_007",
+   "subj": "Roohangiz Saminejad",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "disagree_P570_009",
+   "subj": "Nicolas Desmarest",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "unseen_02_001",
+   "subj": "Fatema Mernissi",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  },
+  {
+   "id": "unseen_02_003",
+   "subj": "Tilahun Gessesse",
+   "before": "refused, both shown",
+   "after": "refused worlds_disagree: the reply does not name both worlds",
+   "cause": "not the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": "worlds_disagree"
+  }
+ ],
+ "before": "acc0163_served_2026-12-26.jsonl",
+ "after": "reg0164off_w0163served_2026-12-26.jsonl",
+ "rejected_subjects": 0
+}

@@ -1,0 +1,763 @@
+{
+ "order": "0134",
+ "step": "1i",
+ "date": "2026-12-23",
+ "kinds": {
+  "eruption": {
+   "source": "eVolv2k v3",
+   "column": "vssi (Tg S)",
+   "unit": "band",
+   "rule": "vssi >= 3; |lat| <= 30 felt everywhere, else its own hemisphere"
+  },
+  "cold": {
+   "source": "PAGES 2k regional reconstructions",
+   "column": "temperature",
+   "unit": "pages2k_region",
+   "rule": "as 1h: > 1 sd below the mean of the 100 years before (>= 10 of them)"
+  },
+  "war": {
+   "source": "Brecke (Conflict Catalog and pre-1400 Europe)",
+   "column": "TotalFatalities",
+   "unit": "brecke_region",
+   "rule": "as 1h: a conflict of >= 1,000 deaths starting that year"
+  },
+  "drought": {
+   "source": "OWDA (Europe), NADA v2 (North America)",
+   "column": "summer scPDSI, mean over the box's cells",
+   "unit": "drought_place",
+   "rule": "mean <= -2 (moderate); <= -3 (severe) read beside; boxes in data/cascades/boxes_1i.csv"
+  },
+  "harvest": {
+   "source": "Mitchell C2",
+   "column": "each crop",
+   "unit": "country",
+   "rule": "< 0.8 x the median of the 10 years before (>= 6 with values)"
+  },
+  "price": {
+   "source": "Mitchell H1; before 1750, England from Clark (cost of living, Wages 2014)",
+   "column": "each index",
+   "unit": "country",
+   "rule": "> 1.25 x the median of the 10 years before (>= 6 with values)"
+  },
+  "death": {
+   "source": "Mitchell A6; before 1750, England from CAMPOP's burials (621 parishes)",
+   "column": "D (crude death rate); burials: a panel's total",
+   "unit": "country",
+   "rule": "> mean + 2 sd of the 10 years before (>= 6 with values); burials: the panel is the parishes with a count in t and each of the 10 years before, at least 20 of them, else empty"
+  },
+  "disputes": {
+   "source": "Mitchell B3",
+   "column": "workers involved",
+   "unit": "country",
+   "rule": "> 2 x the median of the 10 years before (>= 6 with values); Cowork, 11:13"
+  },
+  "trade": {
+   "source": "Mitchell C10",
+   "column": "I and E",
+   "unit": "country",
+   "rule": "< 0.7 x the median of the 10 years before (>= 6 with values)"
+  }
+ },
+ "not_yet": {
+  "crisis": "beside only: CrisisDB is a selection of crises, not a census (169 cases over 155 polities, 142 with one case; median polity span 168 years); its readme claims no completeness",
+  "earthquake": "beside only (Cowork): a second negative control; any link into earthquakes that passes shows recording bias",
+  "plague": "beside only: Biraben/Buentgen outbreaks, gaps noted by the 2018 critique",
+  "REACHES, grape harvests, Dobrovolny": "beside only: checks on PAGES 2k's cold; Maddison is context",
+  "epidemic": "beside only: the books and Chrystal by ruling; the events file is a list too, so no source gives a 'no' year"
+ },
+ "first_year": {
+  "cold": 11,
+  "war": 900,
+  "drought": 0,
+  "harvest": 1802,
+  "price": 1209,
+  "death": 1510,
+  "disputes": 1897,
+  "trade": 1750,
+  "eruption": 1
+ },
+ "eVolv2k_header": [
+  "nerup",
+  "year",
+  "yearCE",
+  "month",
+  "day",
+  "lat",
+  "vssi",
+  "hemi",
+  "sigma_vssi"
+ ],
+ "eVolv2k": {
+  "file": "eVolv2k_v3_ds_1.nc (WDCC, CC BY 4.0), converted to CSV beside it",
+  "eruptions": 256,
+  "ice_core_only": {
+   "45N": 104,
+   "0": 63,
+   "45S": 58
+  },
+  "ice_core_rule": "0 is tropical, felt everywhere; +-45 is felt in its own hemisphere",
+  "not_used": "eVolv2k v2.1 (EVA repo; 'scientific use only') was fetched and is not read"
+ },
+ "held_out": {
+  "by_unit": {
+   "nada_region": [
+    "Western North America"
+   ],
+   "brecke_region": [
+    "1",
+    "4",
+    "9"
+   ],
+   "pages2k_region": [
+    "South America"
+   ],
+   "country": [
+    [
+     "Austria",
+     "Austria-Hungary",
+     "Czechoslovakia",
+     "Hungary"
+    ],
+    [
+     "France"
+    ],
+    [
+     "Norway"
+    ],
+    [
+     "Poland"
+    ],
+    [
+     "Russia"
+    ]
+   ]
+  },
+  "of": {
+   "nada_region": 4,
+   "brecke_region": 12,
+   "pages2k_region": 7,
+   "country": 21
+  },
+  "seed": 0,
+  "rule": "B is held out at the unit where it is observed (war: Brecke region; cold: PAGES 2k region; Mitchell kinds, England's burials and prices, and Europe's drought: country unit; North America's drought: its Seshat region); eruption as B (the negative control) has no place to hold out and is cut in time only"
+ },
+ "pairs": {
+  "eruption->cold": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1890,
+   "learn": 1789
+  },
+  "eruption->war": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1001,
+   "learn": 900
+  },
+  "eruption->drought": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1900,
+   "learn": 1799
+  },
+  "eruption->harvest": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1868,
+   "shared": 82,
+   "learn": 49
+  },
+  "eruption->price": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 646,
+   "learn": 556
+  },
+  "eruption->death": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 379,
+   "learn": 284
+  },
+  "eruption->disputes": {
+   "tried": false,
+   "rule": "first 60%",
+   "cut": 1899,
+   "shared": 4,
+   "learn": 2,
+   "why": "under 30 shared years to learn from"
+  },
+  "eruption->trade": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1846,
+   "shared": 129,
+   "learn": 77
+  },
+  "cold->eruption": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1890,
+   "learn": 1789
+  },
+  "cold->war": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1101,
+   "learn": 900
+  },
+  "cold->drought": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1993,
+   "learn": 1789
+  },
+  "cold->harvest": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1921,
+   "shared": 170,
+   "learn": 102
+  },
+  "cold->price": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 732,
+   "learn": 556
+  },
+  "cold->death": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 467,
+   "learn": 284
+  },
+  "cold->disputes": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1953,
+   "shared": 88,
+   "learn": 52
+  },
+  "cold->trade": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1890,
+   "shared": 197,
+   "learn": 118
+  },
+  "war->eruption": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1001,
+   "learn": 900
+  },
+  "war->cold": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1101,
+   "learn": 900
+  },
+  "war->drought": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1101,
+   "learn": 900
+  },
+  "war->harvest": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1921,
+   "shared": 170,
+   "learn": 102
+  },
+  "war->price": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 725,
+   "learn": 552
+  },
+  "war->death": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 465,
+   "learn": 282
+  },
+  "war->disputes": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1954,
+   "shared": 87,
+   "learn": 52
+  },
+  "war->trade": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1885,
+   "shared": 189,
+   "learn": 113
+  },
+  "drought->eruption": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1900,
+   "learn": 1799
+  },
+  "drought->cold": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1993,
+   "learn": 1789
+  },
+  "drought->war": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 1101,
+   "learn": 900
+  },
+  "drought->harvest": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1921,
+   "shared": 170,
+   "learn": 102
+  },
+  "drought->price": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 732,
+   "learn": 556
+  },
+  "drought->death": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 467,
+   "learn": 284
+  },
+  "drought->disputes": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1953,
+   "shared": 88,
+   "learn": 52
+  },
+  "drought->trade": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1890,
+   "shared": 197,
+   "learn": 118
+  },
+  "harvest->eruption": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1868,
+   "shared": 82,
+   "learn": 49
+  },
+  "harvest->cold": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1921,
+   "shared": 170,
+   "learn": 102
+  },
+  "harvest->war": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1921,
+   "shared": 170,
+   "learn": 102
+  },
+  "harvest->drought": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1921,
+   "shared": 170,
+   "learn": 102
+  },
+  "harvest->price": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1933,
+   "shared": 128,
+   "learn": 76
+  },
+  "harvest->death": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1928,
+   "shared": 151,
+   "learn": 90
+  },
+  "harvest->disputes": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1955,
+   "shared": 85,
+   "learn": 51
+  },
+  "harvest->trade": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1939,
+   "shared": 108,
+   "learn": 64
+  },
+  "price->eruption": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 646,
+   "learn": 556
+  },
+  "price->cold": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 732,
+   "learn": 556
+  },
+  "price->war": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 725,
+   "learn": 552
+  },
+  "price->drought": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 732,
+   "learn": 556
+  },
+  "price->harvest": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1933,
+   "shared": 128,
+   "learn": 76
+  },
+  "price->death": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 393,
+   "learn": 240
+  },
+  "price->disputes": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1955,
+   "shared": 75,
+   "learn": 45
+  },
+  "price->trade": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1897,
+   "shared": 105,
+   "learn": 63
+  },
+  "death->eruption": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 379,
+   "learn": 284
+  },
+  "death->cold": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 467,
+   "learn": 284
+  },
+  "death->war": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 465,
+   "learn": 282
+  },
+  "death->drought": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 467,
+   "learn": 284
+  },
+  "death->harvest": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1928,
+   "shared": 151,
+   "learn": 90
+  },
+  "death->price": {
+   "tried": true,
+   "rule": "before 1800",
+   "cut": 1800,
+   "shared": 393,
+   "learn": 240
+  },
+  "death->disputes": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1955,
+   "shared": 85,
+   "learn": 51
+  },
+  "death->trade": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1883,
+   "shared": 136,
+   "learn": 81
+  },
+  "disputes->eruption": {
+   "tried": false,
+   "rule": "first 60%",
+   "cut": 1899,
+   "shared": 4,
+   "learn": 2,
+   "why": "under 30 shared years to learn from"
+  },
+  "disputes->cold": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1953,
+   "shared": 88,
+   "learn": 52
+  },
+  "disputes->war": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1954,
+   "shared": 87,
+   "learn": 52
+  },
+  "disputes->drought": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1953,
+   "shared": 88,
+   "learn": 52
+  },
+  "disputes->harvest": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1955,
+   "shared": 85,
+   "learn": 51
+  },
+  "disputes->price": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1955,
+   "shared": 75,
+   "learn": 45
+  },
+  "disputes->death": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1955,
+   "shared": 85,
+   "learn": 51
+  },
+  "disputes->trade": {
+   "tried": false,
+   "rule": "first 60%",
+   "cut": 1970,
+   "shared": 34,
+   "learn": 20,
+   "why": "under 30 shared years to learn from"
+  },
+  "trade->eruption": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1846,
+   "shared": 129,
+   "learn": 77
+  },
+  "trade->cold": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1890,
+   "shared": 197,
+   "learn": 118
+  },
+  "trade->war": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1885,
+   "shared": 189,
+   "learn": 113
+  },
+  "trade->drought": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1890,
+   "shared": 197,
+   "learn": 118
+  },
+  "trade->harvest": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1939,
+   "shared": 108,
+   "learn": 64
+  },
+  "trade->price": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1897,
+   "shared": 105,
+   "learn": 63
+  },
+  "trade->death": {
+   "tried": true,
+   "rule": "first 60%",
+   "cut": 1883,
+   "shared": 136,
+   "learn": 81
+  },
+  "trade->disputes": {
+   "tried": false,
+   "rule": "first 60%",
+   "cut": 1970,
+   "shared": 34,
+   "learn": 20,
+   "why": "under 30 shared years to learn from"
+  }
+ },
+ "pairs_tried": 68,
+ "era_pairs": {
+  "eruption->cold": [
+   1,
+   2
+  ],
+  "eruption->war": [
+   1,
+   2
+  ],
+  "eruption->drought": [
+   1,
+   2
+  ],
+  "eruption->price": [
+   1,
+   2
+  ],
+  "eruption->death": [
+   1,
+   2
+  ],
+  "cold->eruption": [
+   1,
+   2
+  ],
+  "cold->war": [
+   1,
+   2
+  ],
+  "cold->drought": [
+   1,
+   2
+  ],
+  "cold->price": [
+   1,
+   2
+  ],
+  "cold->death": [
+   1,
+   2
+  ],
+  "war->eruption": [
+   1
+  ],
+  "war->cold": [
+   1
+  ],
+  "war->drought": [
+   1
+  ],
+  "war->price": [
+   1
+  ],
+  "war->death": [
+   1
+  ],
+  "drought->eruption": [
+   1,
+   2
+  ],
+  "drought->cold": [
+   1,
+   2
+  ],
+  "drought->war": [
+   1,
+   2
+  ],
+  "drought->price": [
+   1,
+   2
+  ],
+  "drought->death": [
+   1,
+   2
+  ],
+  "price->eruption": [
+   1
+  ],
+  "price->cold": [
+   1
+  ],
+  "price->war": [
+   1
+  ],
+  "price->drought": [
+   1
+  ],
+  "price->death": [
+   1
+  ]
+ },
+ "tests": {
+  "short_and_long": 136,
+  "era_to_era": 40,
+  "bh_q": 0.1
+ },
+ "learn_floor": 30,
+ "controls": {
+  "positive": "eruption->cold, short window",
+  "negative": "the links into eruption",
+  "negative_beside": "the links into earthquakes (NCEI), beside: recording bias",
+  "own_past": "B's own last 10 years and its era's base rate",
+  "shuffled": "A circularly shifted within its place, 100 draws",
+  "bootstrap": "block bootstrap over regions, 1,000, seed 0",
+  "spatial_noise": "era links: 100 fields with A's spatial correlation, seed 0"
+ },
+ "era_to_era": "transitions into eras before 1600 learned; into 1600-1799 and later scored"
+}

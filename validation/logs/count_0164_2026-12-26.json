@@ -1,0 +1,1635 @@
+{
+ "triples": 365923,
+ "after hygiene": 361626,
+ "hygiene": {
+  "dropped_not_a_name": 315,
+  "dropped_self_reference": 3982,
+  "relations_respelled": 1,
+  "same_place": 7
+ },
+ "time properties": {
+  "P2031": "start of work period",
+  "P2960": "archive date",
+  "P569": "date of birth",
+  "P570": "date of death",
+  "P571": "inception",
+  "P580": "start time",
+  "P585": "point in time"
+ },
+ "time relations": {
+  "ARCHIVE_OF": "P2960",
+  "BEGAN": "P580",
+  "BORN_ON": "P569",
+  "CAREER_START": "P2031",
+  "COMPLETED": "P571",
+  "CREATED": "P571",
+  "DATE_OF": "P585",
+  "DIED_ON": "P570",
+  "FOUNDATION_OF": "P571",
+  "FOUNDED_ON": "P571",
+  "INITIATED": "P571",
+  "JOINED": "P580",
+  "OCCURRED_ON": "P585",
+  "STARTED_IN": "P580"
+ },
+ "seed": 164,
+ "minutes": 0.1,
+ "totals": {
+  "triples": 7468,
+  "walk: date": 7274,
+  "class: date": 7320,
+  "check: date": 7321,
+  "non-date, date-like": 75,
+  "non-date, the store holds the subject: several": 19,
+  "non-date, no date in it": 72,
+  "non-date, the store holds the subject: one": 90,
+  "non-date, the store holds the subject: none": 38
+ },
+ "by relation": {
+  "BORN_ON": {
+   "pid": "P569",
+   "triples": 4364,
+   "walk: date": 4277,
+   "class: date": 4290,
+   "check: date": 4291,
+   "impossible day": 0,
+   "non-date, date-like": 51,
+   "non-date, the store holds the subject: several": 12,
+   "non-date, no date in it": 22,
+   "non-date, the store holds the subject: one": 51,
+   "non-date, the store holds the subject: none": 10,
+   "taken by some readers only": [
+    {
+     "shape": "999-99-99",
+     "taken by": [
+      "class",
+      "check"
+     ],
+     "triples": 10
+    },
+    {
+     "shape": "999-99",
+     "taken by": [
+      "class",
+      "check"
+     ],
+     "triples": 3
+    },
+    {
+     "shape": "99 a 9999",
+     "taken by": [
+      "check"
+     ],
+     "triples": 1
+    }
+   ]
+  },
+  "DIED_ON": {
+   "pid": "P570",
+   "triples": 3065,
+   "walk: date": 2980,
+   "class: date": 3013,
+   "check: date": 3013,
+   "impossible day": 0,
+   "non-date, date-like": 22,
+   "non-date, the store holds the subject: several": 7,
+   "non-date, no date in it": 30,
+   "non-date, the store holds the subject: none": 15,
+   "non-date, the store holds the subject: one": 30,
+   "taken by some readers only": [
+    {
+     "shape": "999-99-99",
+     "taken by": [
+      "class",
+      "check"
+     ],
+     "triples": 29
+    },
+    {
+     "shape": "999-99",
+     "taken by": [
+      "class",
+      "check"
+     ],
+     "triples": 1
+    },
+    {
+     "shape": "99-99-99",
+     "taken by": [
+      "class",
+      "check"
+     ],
+     "triples": 1
+    },
+    {
+     "shape": "999 a",
+     "taken by": [
+      "class",
+      "check"
+     ],
+     "triples": 1
+    },
+    {
+     "shape": "99",
+     "taken by": [
+      "class",
+      "check"
+     ],
+     "triples": 1
+    }
+   ]
+  },
+  "FOUNDED_ON": {
+   "pid": "P571",
+   "triples": 22,
+   "walk: date": 16,
+   "class: date": 16,
+   "check: date": 16,
+   "impossible day": 0,
+   "non-date, no date in it": 6,
+   "non-date, the store holds the subject: none": 2,
+   "non-date, the store holds the subject: one": 4,
+   "taken by some readers only": []
+  },
+  "FOUNDATION_OF": {
+   "pid": "P571",
+   "triples": 4,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, no date in it": 4,
+   "non-date, the store holds the subject: none": 4,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "DATE_OF": {
+   "pid": "P585",
+   "triples": 2,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, no date in it": 2,
+   "non-date, the store holds the subject: one": 2,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "OCCURRED_ON": {
+   "pid": "P585",
+   "triples": 2,
+   "walk: date": 1,
+   "class: date": 1,
+   "check: date": 1,
+   "non-date, no date in it": 1,
+   "non-date, the store holds the subject: one": 1,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "INITIATED": {
+   "pid": "P571",
+   "triples": 2,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, date-like": 1,
+   "non-date, the store holds the subject: one": 1,
+   "impossible day": 0,
+   "non-date, no date in it": 1,
+   "non-date, the store holds the subject: none": 1,
+   "taken by some readers only": []
+  },
+  "BEGAN": {
+   "pid": "P580",
+   "triples": 1,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, no date in it": 1,
+   "non-date, the store holds the subject: none": 1,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "ARCHIVE_OF": {
+   "pid": "P2960",
+   "triples": 1,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, no date in it": 1,
+   "non-date, the store holds the subject: none": 1,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "COMPLETED": {
+   "pid": "P571",
+   "triples": 1,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, no date in it": 1,
+   "non-date, the store holds the subject: none": 1,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "CAREER_START": {
+   "pid": "P2031",
+   "triples": 1,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, no date in it": 1,
+   "non-date, the store holds the subject: one": 1,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "CREATED": {
+   "pid": "P571",
+   "triples": 1,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, no date in it": 1,
+   "non-date, the store holds the subject: none": 1,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "STARTED_IN": {
+   "pid": "P580",
+   "triples": 1,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, date-like": 1,
+   "non-date, the store holds the subject: none": 1,
+   "impossible day": 0,
+   "taken by some readers only": []
+  },
+  "JOINED": {
+   "pid": "P580",
+   "triples": 1,
+   "walk: date": 0,
+   "class: date": 0,
+   "check: date": 0,
+   "non-date, no date in it": 1,
+   "non-date, the store holds the subject: none": 1,
+   "impossible day": 0,
+   "taken by some readers only": []
+  }
+ },
+ "20 non-dates": [
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Henry Bessemer",
+   "value": "Date18130119",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Candy Barr",
+   "value": "VictoriaTexas",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Sesshu Toyo",
+   "value": "c. 1420",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Richard Neville16th Earl Of Warwick",
+   "value": "BattleOfBarnet",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "FOUNDED_ON",
+   "pid": "P571",
+   "subject": "State Of San Marino",
+   "value": "HistoryOfSanMarino",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Gianni Versace",
+   "value": "DeathDate19970715",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Robert1st Earl Of Gloucester",
+   "value": "c. 1090",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "David Irving",
+   "value": "HuttonEssexEngland",
+   "kind": "no date in it",
+   "store": "several"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Wang Danfeng",
+   "value": "Date20180502",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Samuel Langley",
+   "value": "AikenSouthCarolina",
+   "kind": "no date in it",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Yevgeny Zamyatin",
+   "value": "Date18840201",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Alka Yagnik",
+   "value": "Date19660320",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Gertrude Ederle",
+   "value": "NewYorkNewYorkUS",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Beate Uhse Rotermund",
+   "value": "BeateUhseRotermund_DeathDateEntity",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Zeuxis Painter",
+   "value": "c. 4th century BCE",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Matilda I Countess Of Boulogne",
+   "value": "c.1105",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Gediminas",
+   "value": "c. 1341",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "James J Hill",
+   "value": "Date18380916",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "ARCHIVE_OF",
+   "pid": "P2960",
+   "subject": "Past Marine Variability",
+   "value": "AnnualRings",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Pope Damasus I",
+   "value": "c. 305",
+   "kind": "date-like",
+   "store": "one"
+  }
+ ],
+ "every non-date": [
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Jackie Stewart",
+   "value": "June111939",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Yevgeny Zamyatin",
+   "value": "Date18840201",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Joel Thomas Zimmerman",
+   "value": "Deadmau5",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Al Goldstein",
+   "value": "January101936",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Candy Barr",
+   "value": "EdnaTexas",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Maharishi Mahesh Yogi",
+   "value": "12 January 191?",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Matthew Webb",
+   "value": "DawleyShropshireEngland",
+   "kind": "no date in it",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Zeuxis Painter",
+   "value": "c. 464 BCE",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Justus Esiri",
+   "value": "Abraka",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Barghash Bin Said Of Zanzibar",
+   "value": "c. 1836",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Maud Menten",
+   "value": "PortLambtonOntarioCanada",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Liutprand King Of The Lombards",
+   "value": "c. 680",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Ambrogio Lorenzetti",
+   "value": "c.1290",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Dutty Boukman",
+   "value": "c. 1767",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Aly Raisman",
+   "value": "Date19940525",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Errico Malatesta",
+   "value": "ErricoMalatesta_BirthDateEntity",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Lautaro",
+   "value": "c. 1534",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Bong Joon Ho",
+   "value": "BongdeokDongNamGuDaeguSouthKorea",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Germain Henri Hess",
+   "value": "GenevaFrance",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "James J Hill",
+   "value": "Date18380916",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Royce Gracie",
+   "value": "RoyceGracieBirthDate",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "David Irving",
+   "value": "HuttonEssexEngland",
+   "kind": "no date in it",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Carl Blegen",
+   "value": "Date18870127",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Quentin Crisp",
+   "value": "BirthDate19081225",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Henry Bessemer",
+   "value": "Date18130119",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Peter Chrysologus",
+   "value": "c. 380",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Gerard Van Honthorst",
+   "value": "Date15921104",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Abraham Ortelius",
+   "value": "1527-04-04 or 1527-04-14",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Matilda I Countess Of Boulogne",
+   "value": "c.1105",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Pope Damasus I",
+   "value": "c. 305",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Robert1st Earl Of Gloucester",
+   "value": "c. 1090",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Alcuin",
+   "value": "c. 735",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Antigonus II Gonatas",
+   "value": "c. 320 BC",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Fan Bingbing",
+   "value": "Date19810916",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Dobrodeia Of Kiev",
+   "value": "c. 1108",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Charli D Amelio",
+   "value": "May12004",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Gianni Versace",
+   "value": "BirthDate19461202",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Elizabeth Short",
+   "value": "BlackDahlia",
+   "kind": "no date in it",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "William J Seymour",
+   "value": "Date18700502",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Gertrude Ederle",
+   "value": "NewYorkNewYorkUS",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Jalal Ud Din Khalji",
+   "value": "c. 1220",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "HB Reese",
+   "value": "YorkCountyPennsylvania",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "A Mei",
+   "value": "Date19720809",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Simone Martini",
+   "value": "c. 1284",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Enya",
+   "value": "EithnePadraiginNiBhraonain",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Simon De Montfort6th Earl Of Leicester",
+   "value": "c.1208",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Wang Danfeng",
+   "value": "Date19240823",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Saadia Gaon",
+   "value": "c. July 892",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Alka Yagnik",
+   "value": "Date19660320",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "William Caslon",
+   "value": "1692/93",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Archilochus",
+   "value": "c. 680 BC",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Judy Sheindlin",
+   "value": "BedfordStuyvesantBrooklynNewYorkUS",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "James II Iof Scotland",
+   "value": "1451-07-10/1452-05",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Jim Thorpe",
+   "value": "May 22 or 28, 1887",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "DT Suzuki",
+   "value": "BirthDate18701018",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Marsilius Of Inghen",
+   "value": "c. 1340",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Rupert Brooke",
+   "value": "RugbyWarwickshireEngland",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Mary Mc Carthy Author",
+   "value": "Date19120621",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Bob Simpson Cricketer",
+   "value": "MarrickvilleNewSouthWalesAustralia",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Gediminas",
+   "value": "c. 1275",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Alfonso II Of Asturias",
+   "value": "c. 760",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Samuel Wallis",
+   "value": "FentenwoonCornwall",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Sequoyah",
+   "value": "c. 1770",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Lucas Vazquez De Ayllon",
+   "value": "c.1480",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Vali Racz",
+   "value": "Golle",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Sesshu Toyo",
+   "value": "c. 1420",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Vasco Nunez De Balboa",
+   "value": "c.1475",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Eugenio Maria De Hostos",
+   "value": "MayaguezPuertoRico",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Andre Marie Ampere",
+   "value": "Date17750120",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Jan Zizka",
+   "value": "c. 1360",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Juan Ramon Jimenez",
+   "value": "Moguer",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Bernard Rene Jourdan De Launay",
+   "value": "1740-04-08/09",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Andre Hazes",
+   "value": "Amsterdam",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Yevgeny Zamyatin",
+   "value": "Date19370310",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Liu Hui",
+   "value": "c. 295",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Ibrahim II Of Ifriqiya",
+   "value": "DeathOfIbrahimII",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Al Goldstein",
+   "value": "December192013",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Candy Barr",
+   "value": "VictoriaTexas",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Beate Uhse Rotermund",
+   "value": "BeateUhseRotermund_DeathDateEntity",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Andrew Irvine Mountaineer",
+   "value": "1924-06-08/1924-06-09",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Zeuxis Painter",
+   "value": "c. 4th century BCE",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Tamar Of Georgia",
+   "value": "Date1213_1_18",
+   "kind": "date-like",
+   "store": "several"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Fred Spofforth",
+   "value": "LongDittonSurreyEngland",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Isaac Babel",
+   "value": "Date19400127",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Beatrice Cenci",
+   "value": "BeatriceCenciMurderTrial",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Kim Ku",
+   "value": "AhnDoohee",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "James J Hill",
+   "value": "Date19160529",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Amy Johnson",
+   "value": "AmyJohnsonDeath",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Duke Of Kent",
+   "value": "during active service",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Carl Blegen",
+   "value": "Date19710824",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Quentin Crisp",
+   "value": "DeathDate19991121",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Henry Bessemer",
+   "value": "Date18980315",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Gerard Van Honthorst",
+   "value": "Date16560427",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Vincenzo Sacco",
+   "value": "JohnRoselli",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Elizabeth Of Bosnia",
+   "value": "MaryQueenOfHungary",
+   "kind": "no date in it",
+   "store": "several"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Kenneth Corc Mackenzie",
+   "value": "CarletonIsland",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Henry I Vof France",
+   "value": "AssassinationOfHenryIV",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Ninoy Aquino",
+   "value": "ManilaInternationalAirport",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Gianni Versace",
+   "value": "DeathDate19970715",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "William J Seymour",
+   "value": "Date19220928",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Aileen Wuornos",
+   "value": "AileenWuornos_DeathDateEntity",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Samuel Langley",
+   "value": "AikenSouthCarolina",
+   "kind": "no date in it",
+   "store": "several"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Richard Von Blum",
+   "value": "BattleOfTagliacozzo",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Valerie Solanas",
+   "value": "Date19880425",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "HB Reese",
+   "value": "WestPalmBeachFlorida",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Jim Mc Kay",
+   "value": "MonktonMarylandUS",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Wang Danfeng",
+   "value": "Date20180502",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Henry H Arnold",
+   "value": "SonomaCalifornia",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Archilochus",
+   "value": "c. 645 BC",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Charles Clerke",
+   "value": "ThirdVoyageOfJamesCook",
+   "kind": "no date in it",
+   "store": "several"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "DT Suzuki",
+   "value": "DeathDate19660712",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Huayna Capac",
+   "value": "EuropeanDisease",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Annette Kellerman",
+   "value": "SouthportQueenslandAustralia",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Rupert Brooke",
+   "value": "Skyros",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Mary Mc Carthy Author",
+   "value": "Date19891025",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Gediminas",
+   "value": "c. 1341",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Al Jackson Jr",
+   "value": "BookerTAndTheMGs",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Harold Alexander1st Earl Alexander Of Tunis",
+   "value": "Date1969_6_16",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Richard Neville16th Earl Of Warwick",
+   "value": "BattleOfBarnet",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Samuel Wallis",
+   "value": "DevonshireStreetLondon",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Nikolai Gumilev",
+   "value": "Cheka",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Andre Marie Ampere",
+   "value": "Date18360610",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Hidesaburo Ueno",
+   "value": "Hachiko",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Andre Hazes",
+   "value": "Woerden",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Emperor Min Of Jin",
+   "value": "JinDynasty266420",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "FOUNDED_ON",
+   "pid": "P571",
+   "subject": "State Of San Marino",
+   "value": "HistoryOfSanMarino",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "FOUNDED_ON",
+   "pid": "P571",
+   "subject": "Royal Alberta Museum",
+   "value": "RoyalAlbertaMuseum_Established",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "FOUNDED_ON",
+   "pid": "P571",
+   "subject": "The Straits Times",
+   "value": "TheStraitsTimesAndSingaporeJournalOfCommerce",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "FOUNDED_ON",
+   "pid": "P571",
+   "subject": "International Fitness And Bodybuilding Federation",
+   "value": "InternationalFederationOfBodybuilders",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "FOUNDED_ON",
+   "pid": "P571",
+   "subject": "Paris Saint Germain FC",
+   "value": "ParisFC",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "FOUNDED_ON",
+   "pid": "P571",
+   "subject": "Paris Saint Germain FC",
+   "value": "StadeSaintGermain",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "FOUNDATION_OF",
+   "pid": "P571",
+   "subject": "Location Enabled Services",
+   "value": "LocationIntelligenceApplications",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "FOUNDATION_OF",
+   "pid": "P571",
+   "subject": "Traditional English Weight Systems",
+   "value": "GrainUnit",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "FOUNDATION_OF",
+   "pid": "P571",
+   "subject": "Solid State Devices",
+   "value": "BandTheory",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "FOUNDATION_OF",
+   "pid": "P571",
+   "subject": "Religion In Ancient Rome",
+   "value": "MosMaiorum",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "DATE_OF",
+   "pid": "P585",
+   "subject": "29 BC",
+   "value": "FourthBuddhistCouncil",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "DATE_OF",
+   "pid": "P585",
+   "subject": "1887-09-21",
+   "value": "FirstMovementFirstScore",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "OCCURRED_ON",
+   "pid": "P585",
+   "subject": "Highway Of Death",
+   "value": "Highway80",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "INITIATED",
+   "pid": "P571",
+   "subject": "Pope Pius X",
+   "value": "CodeOfCanonLaw1917",
+   "kind": "date-like",
+   "store": "one"
+  },
+  {
+   "relation": "INITIATED",
+   "pid": "P571",
+   "subject": "Martin Niemoller",
+   "value": "StuttgartDeclarationOfGuilt",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "BEGAN",
+   "pid": "P580",
+   "subject": "Maurice Fernez",
+   "value": "FernezUnderwaterBreathingExperiments",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "ARCHIVE_OF",
+   "pid": "P2960",
+   "subject": "Past Marine Variability",
+   "value": "AnnualRings",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "COMPLETED",
+   "pid": "P571",
+   "subject": "Lin Dan",
+   "value": "SuperGrandSlamBadminton",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "CAREER_START",
+   "pid": "P2031",
+   "subject": "Akshay Kumar",
+   "value": "Saugandh",
+   "kind": "no date in it",
+   "store": "one"
+  },
+  {
+   "relation": "CREATED",
+   "pid": "P571",
+   "subject": "Committee Of Experts African Charter",
+   "value": "AfricanCharterOnHumanAndPeoplesRights",
+   "kind": "no date in it",
+   "store": "none"
+  },
+  {
+   "relation": "STARTED_IN",
+   "pid": "P580",
+   "subject": "Gran Turismo Series",
+   "value": "Year1997",
+   "kind": "date-like",
+   "store": "none"
+  },
+  {
+   "relation": "JOINED",
+   "pid": "P580",
+   "subject": "Pyotr Wrangel",
+   "value": "VolunteerArmy",
+   "kind": "no date in it",
+   "store": "none"
+  }
+ ],
+ "place relations, values that parse as a date": {
+  "BORN_IN": {
+   "pid": "P19",
+   "triples": 3964,
+   "walk: parses as a date": 0,
+   "class: parses as a date": 0,
+   "check: parses as a date": 0
+  },
+  "DIED_IN": {
+   "pid": "P20",
+   "triples": 1678,
+   "walk: parses as a date": 0,
+   "class: parses as a date": 0,
+   "check: parses as a date": 0
+  }
+ },
+ "place relations, every value some reader takes as a date": []
+}

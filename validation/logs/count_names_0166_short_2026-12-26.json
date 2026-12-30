@@ -1,0 +1,18 @@
+{
+ "since": "2026-12-25 00:51:57",
+ "unique questions": 5025,
+ "by path": {
+  "bench / no name": 467,
+  "bench / rest": 3778,
+  "claim / rest": 780
+ },
+ "the reader against the set's language": {
+  "bench / en / no name / right": 106,
+  "bench / en / rest / right": 2166,
+  "bench / fr / no name / right": 361,
+  "bench / fr / rest / right": 1612,
+  "claim / en / rest / right": 561,
+  "claim / fr / rest / right": 219
+ },
+ "the reader wrong, listed": []
+}

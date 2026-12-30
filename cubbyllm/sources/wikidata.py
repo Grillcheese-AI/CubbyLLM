@@ -30,8 +30,9 @@ from .wikidata_resolve import WikiResolve
 from .wikidata_namesakes import WikiNamesakes  # noqa: E402 -- order 0043: a shared name decided by the relation
 from .wikidata_units import quantity_text  # noqa: E402 -- order 0047: a quantity with its unit
 from .wikidata_ledger import WikiLedger  # noqa: E402 -- the files beside the cache, the choice ledger's key
-from .wikidata_times import WikiTimes  # noqa: E402 -- a statement's time qualifiers
+from .wikidata_times import WikiTimes, time_obj  # noqa: E402 -- a statement's time qualifiers; a time as said
 from . import wikidata_parallel as par  # noqa: E402 -- order 0092 (CB_WD_PARALLEL): no pause, calls in flight together
+from . import cache_keyed  # noqa: E402 -- order 0175 (CB_CACHE_KEYED): no asker's words on disk
 from ..reasoning.ask_budget import over as _over_budget  # noqa: E402 -- order 0092 (CB_ASK_BUDGET): past it, a miss
 from ..reasoning.heldout import on as heldout_on  # noqa: E402
 
@@ -79,29 +80,22 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
         self.aliases = aliases if aliases is not None else property_aliases()
         self.online_relations = online_relations
         self.use_choices = bool(use_choices)             # serving learns what askers mean; the benches do not
-        self.choices: dict[str, dict[str, int]] = {}
-        cp = self._choices_path()
-        if self.use_choices and cp is not None and cp.exists():
-            try:
-                self.choices = json.loads(cp.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                self.choices = {}
-        # label -> the item(s) it named in claims this source served; persisted beside the cache
-        self.links: dict[str, list[str]] = {}
-        self._links_dirty = False
-        p = self._links_path()
-        if p is not None and p.exists():
-            try:
-                self.links = {k: list(v) for k, v in json.loads(p.read_text(encoding="utf-8")).items()}
-            except (OSError, ValueError):
-                self.links = {}
+        # order 0175 (CB_CACHE_KEYED=1): a new folder beside the cache, keyed names, no asker's words; the old folder
+        # only read. Off: None, and the cache is written as before
+        self.keyed = cache_keyed.Keyed(self.cache) if self.cache and cache_keyed.on() else None
+        self._load_tables()                              # the choice ledger, and the name table (label -> items)
 
     # -- transport, cached ---------------------------------------------------------------
     def _get(self, params: dict) -> dict | None:
+        self.miss = None                                   # order 0157: why a call came back empty (None: it was read)
         params = dict(params, format="json")
         key = hashlib.sha256(urllib.parse.urlencode(sorted(params.items())).encode()).hexdigest()[:24]
-        path = self.cache / f"{key}.json" if self.cache else None
-        if path and path.exists():
+        path = self.cache / f"{key}.json" if self.cache and self.keyed is None else None
+        if self.keyed is not None:                         # 0175: the new folder, then the old one, read-only
+            got = self.keyed.read(params, _api_error)
+            if got is not None:
+                return got
+        elif path and path.exists():
             try:
                 got = json.loads(path.read_text(encoding="utf-8"))
             except ValueError:                             # a write a stopped process left torn (2026-11-05): moved
@@ -111,6 +105,7 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
                     return got
                 path.replace(path.with_suffix(".error"))   # an error body an older run cached: aside, and a miss
         if self.offline or _over_budget():                 # past an ask's budget (0092): a miss, as offline
+            self.miss = "offline" if self.offline else "over_budget"
             return None
         if self.fetch is None:
             raise RuntimeError("an online WikidataSource needs fetch= (cubby_serve.sources.http.wikidata()): "
@@ -118,17 +113,17 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
         url = f"{API}?{urllib.parse.urlencode(params)}"
         with par.CALLS:                                    # its workers count too (order 0092)
             self.calls += 1
-        data = None
+        data, why = None, "failed"
         for attempt in range(2):                           # one retry (2026-10-24, live: a label call failed once,
             try:                                           #   and "where was stephen g. breyer born?" lost its fact)
                 data = json.loads(self.fetch(url).decode("utf-8"))
             except Exception:                              # noqa: BLE001 -- a source that fails returns nothing
-                data = None
+                data, why = None, "failed"
             if _api_error(data):                           # the API's error at HTTP 200: a failed call, like the above
                 code = str((data.get("error") or {}).get("code"))
                 with par.CALLS:
                     (MISSING if code in ANSWERS else ERRORS)[code] += 1
-                data = None
+                data, why = None, None if code in ANSWERS else "error_body"
                 if code in ANSWERS:
                     break
             if data is not None:
@@ -136,8 +131,11 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
             if attempt == 0:
                 time.sleep(RETRY_S)
         if data is None:
+            self.miss = why                                # a failed call or an error body; None: the API's answer
             return None
-        if path:                                           # whole or not at all: a temp file renamed into place
+        if self.keyed is not None:
+            self.keyed.write(params, data)
+        elif path:                                         # whole or not at all: a temp file renamed into place
             tmp = path.with_suffix(".part")
             tmp.write_text(json.dumps(data), encoding="utf-8")
             tmp.replace(path)
@@ -222,7 +220,8 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
         qid, label = r
         alias = _normalize(label) != _normalize(entity)
         self.last.update(qid=qid, label=label, alias=alias)
-        subj = entity if alias or self.last.get("how") == "the name as asked" else label    # the user's words (0047: the walk's seed)
+        vouched = not (alias or self.last.get("how") == "the name as asked")       # 0175: the item's own label
+        subj = label if vouched else entity                  # else the user's words (0047: the walk's seed)
         claims = self._claims(qid)
         self.last["n_claims"] = sum(len(v) for v in claims.values())
         # collect item targets and property ids, one label round-trip for all of them
@@ -246,6 +245,9 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
                 if dv.get("type") == "wikibase-entityid":
                     targets.append(dv["value"]["id"])
         labels = self._labels_for(props + targets)
+        from ..reasoning import statement_time as st_time  # order 0152 (CB_STATEMENT_TIME=1): rank and the item's end
+        dated_st = st_time.on()
+        end_of_item = st_time.item_end(claims) if dated_st else None
         out: list[str] = []
         for p in props:
             rel = labels.get(p)
@@ -260,15 +262,9 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
                 if t == "wikibase-entityid":
                     obj = labels.get(v["id"])
                     if obj:                          # the claim points at an ITEM: a walk through this fact asks about it, not about its name
-                        self._link(f"{obj} is the {rel} of {subj}", v["id"])
-                elif t == "time":
-                    ts, prec = v.get("time", ""), v.get("precision", 11)
-                    obj = ts[1:5] if prec <= 9 else ts[1:11]
-                    if ts.startswith("-"):
-                        # A negative year is BEFORE the era. The fact TEXT is what gets spoken, so it
-                        # says so: "2560 BC", not "2560". Day precision on a BCE date is noise -- the
-                        # year is the claim. (self.times keeps the signed ISO for the machine side.)
-                        obj = (ts[1:5].lstrip("0") or "0") + " BC"
+                        self._link(f"{obj} is the {rel} of {subj}", v["id"], vouched)
+                elif t == "time":                    # the day, the year, or "2560 BC" (self.times keeps the signed ISO)
+                    obj = time_obj(v.get("time", ""), v.get("precision", 11))
                 elif t == "quantity":                # with its unit, or not served (order 0047; CB_HELDOUT_FIXES=0 off)
                     obj = quantity_text(self, p, v) if heldout_on() else v.get("amount", "").lstrip("+")
                 elif t == "string":
@@ -280,8 +276,11 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
                 if obj and " is the " not in obj:
                     out.append(Triple(obj=obj, rel=rel, subj=subj))     # structured: the store is told where REL ends
                     when = self._qual_times(st)
+                    key = _normalize(f"{obj} is the {rel} of {subj}")
+                    if dated_st:                     # beside its dates, its rank; one text, the standing statement
+                        when = st_time.merge(self.times.get(key), st_time.read(st, when, end_of_item))
                     if when:
-                        self.times[_normalize(f"{obj} is the {rel} of {subj}")] = when
+                        self.times[key] = when
                 if len(out) >= self.max_facts:
                     self._save_links()
                     return out

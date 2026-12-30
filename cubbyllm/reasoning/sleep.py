@@ -57,12 +57,18 @@ ROUTES: dict[str, tuple[str, str]] = {
     "seed_is_relation": ("emitter_curriculum", "the plan's seed is a word of the relation it walks, not a name (order 0087)"),
     "name_left_over": ("emitter_curriculum", "a name the question holds is neither the plan's seed nor bound (order 0087)"),
     "unknown_relation": ("relation_wordings", "no held relation answers to the plan's wording"),
+    "relation_conflict": ("emitter_curriculum", "the plan's relation is another property than the one the question's words name (order 0154)"),
     "ambiguous_relation": ("clarify", "several held relations fit the wording"),
     "ambiguous_hop": ("clarify", "a multi-valued hop: the question needs a qualifier or a choice"),
     "time_mismatch": ("clarify", "the question's tense or year is not the time the fact holds (order 0012); the asker may mean another"),
+    "ended_undated": ("clarify", "asked now, the fact has ended at a time the source does not give (order 0152); the asker is asked which time"),
     "contested": ("latent_audit", "a bulk pass holds two values of the fact's relation (order 0013); never said until one is settled"),
+    "worlds_disagree": ("latent_audit", "two worlds of the store hold different values of a one-value property (order 0163); both shown, never said"),
+    "subject_in_doubt": ("latent_audit", "the store item a name finds and a world's subject differ on who it is (order 0163, 2c); never said"),
     "time_undated": ("clarify", "a year asked of a value that changes over its subject's life, which no witness dates (order 0012)"),
     "retrieval_exhausted": ("source_gaps", "no fact reached the next hop, even after the fetch"),
+    "no_statement": ("source_gaps", "the placed item holds no statement of the placed property, read by its id (order 0157)"),
+    "placement_stopped": ("entity_resolution", "a name word beside the placed name stopped its placement; not walked (order 0157)"),
     "latent_only": ("latent_audit", "only the latent tier had a chain; held back, never spoken"),
     "attributed_only": ("latent_audit", "one source alone stated the chain's fact; a second was sought (order 0012)"),
     "answer_type_mismatch": ("vm_review", "the walk ended on the wrong kind of answer"),
@@ -133,9 +139,10 @@ class DayRecord:
     class_walk: str | None = None               # a class_mismatch: would the walk up "located in" have reached it (0047)
 
 
-def load_day(path: str | pathlib.Path) -> list[DayRecord]:
+def load_day(path: str | pathlib.Path, keep=None) -> list[DayRecord]:
     """The ask loop's history (``.jsonl``, one record a line) or a search-and-learn bench's rows
-    (``.json`` with ``rows`` and ``verified``, exp_r11's format)."""
+    (``.json`` with ``rows`` and ``verified``, exp_r11's format). `keep(record)`, given, says which history
+    records the night may learn from (order 0172: the server's `learned_scope.shared_record`)."""
     p = pathlib.Path(path)
     run = p.stem
     out: list[DayRecord] = []
@@ -144,7 +151,7 @@ def load_day(path: str | pathlib.Path) -> list[DayRecord]:
         # an asker's feedback is its own line (AskLoop.feedback), folded into the record it names; the last word wins
         said = {r["feedback_for"]: r for r in rows if "feedback_for" in r}
         for r in rows:
-            if "feedback_for" in r or r.get("user_link") or r.get("kind") == "web_report":
+            if "feedback_for" in r or r.get("user_link") or r.get("kind") == "web_report" or (keep and not keep(r)):
                 continue                                  # order 0093: the web's reports and a user's link teach nothing
             fb = said.get(r.get("id"))
             if fb:
@@ -461,13 +468,13 @@ def skills_night(records: list[DayRecord], out: pathlib.Path, night: str, ledger
 # ── the night ───────────────────────────────────────────────────────────────────────────────────────────
 def sleep(day: list[str | pathlib.Path], out: str | pathlib.Path, night: str | None = None,
           trusted: set[str] | None = None, keep_episodes: int | None = None, contains=None,
-          repo: str | pathlib.Path | None = None) -> dict:
+          repo: str | pathlib.Path | None = None, keep=None) -> dict:
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     records: list[DayRecord] = []
     digests = []
     for p in day:
-        records += load_day(p)
+        records += load_day(p, keep)
         digests.append(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()[:16])
     night = night or _dt.date.today().isoformat()
     ledger = Ledger(out / "ledger.jsonl")

@@ -1,0 +1,1600 @@
+{
+ "source": "mentions",
+ "reports_picked": 6380,
+ "urls": 5633,
+ "pages_read": 2128,
+ "pages_read_archived": 0,
+ "pages_read_share": 0.378,
+ "sentences": 106258,
+ "causes": 48,
+ "causes_of_b": 5,
+ "claims": 8,
+ "by_cue": {
+  "led to": 18,
+  "in response to": 15,
+  "because of": 5,
+  "in retaliation for": 5,
+  "triggered by": 2,
+  "due to": 1,
+  "prompted by": 1,
+  "resulted in": 1
+ },
+ "by_pair": {
+  "09->18": 14,
+  "18->15": 5,
+  "17->18": 4,
+  "14->18": 4,
+  "18->14": 3,
+  "14->19": 3,
+  "14->17": 2,
+  "18->05": 2,
+  "18->12": 2,
+  "18->09": 2,
+  "16->08": 1,
+  "14->14": 1,
+  "18->19": 1,
+  "19->19": 1,
+  "10->04": 1
+ },
+ "pages_naming_a_fight": 671,
+ "pages_naming_a_fight_share": 0.315,
+ "pages_naming_violence_share": 0.526,
+ "reports": {
+  "m": 2405,
+  "n": 1,
+  "k": 4,
+  "none": 2400,
+  "claims": 1
+ },
+ "reports_on_pages_naming_a_fight": {
+  "m": 736,
+  "n": 1,
+  "k": 4,
+  "none": 731
+ },
+ "question": {
+  "named": 0,
+  "rest": 169,
+  "named_ids": [],
+  "another_more_than_a": 3,
+  "with_a_report_read": 169,
+  "readable": "no: 0 and 169 links, each group needs at least 20"
+ },
+ "question_on_pages_naming_a_fight": {
+  "named": 0,
+  "rest": 169,
+  "named_ids": [],
+  "another_more_than_a": 3,
+  "with_a_report_read": 159,
+  "readable": "no: 0 and 169 links, each group needs at least 20"
+ },
+ "listed_for_nick": 48,
+ "per_link": {
+  "learned:cameo:01@TN->cameo:19:7d:500km": {
+   "m": 3,
+   "n": 0,
+   "k": 0,
+   "none": 3,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:01@VC->cameo:19:7d:100km": {
+   "m": 10,
+   "n": 0,
+   "k": 0,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:01@WS->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:02@NU->cameo:19:7d:500km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:02@UY->cameo:19:7d:500km": {
+   "m": 7,
+   "n": 0,
+   "k": 0,
+   "none": 7,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:03@GA->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:05@KG->cameo:19:30d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:06@BH->cameo:19:7d:anykm": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:07@MU->cameo:19:30d:500km": {
+   "m": 19,
+   "n": 0,
+   "k": 0,
+   "none": 19,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:07@NH->cameo:19:30d:anykm": {
+   "m": 7,
+   "n": 0,
+   "k": 0,
+   "none": 7,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:07@NP->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:07@PA->cameo:19:30d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:07@SU->cameo:19:7d:500km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:08@AO->cameo:19:7d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:08@GA->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:08@LO->cameo:19:7d:500km": {
+   "m": 22,
+   "n": 0,
+   "k": 0,
+   "none": 22,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:08@WA->cameo:19:30d:500km": {
+   "m": 18,
+   "n": 0,
+   "k": 0,
+   "none": 18,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:09@BU->cameo:19:7d:100km": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:09@LO->cameo:19:30d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:09@MT->cameo:19:7d:100km": {
+   "m": 21,
+   "n": 0,
+   "k": 0,
+   "none": 21,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:09@RE->cameo:19:30d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:09@ZI->cameo:19:7d:100km": {
+   "m": 22,
+   "n": 0,
+   "k": 0,
+   "none": 22,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:10@BM->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:10@BO->cameo:19:30d:100km": {
+   "m": 21,
+   "n": 0,
+   "k": 0,
+   "none": 21,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:10@EC->cameo:19:7d:100km": {
+   "m": 7,
+   "n": 0,
+   "k": 0,
+   "none": 7,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:10@GL->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:10@LO->cameo:19:30d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:10@MT->cameo:19:7d:100km": {
+   "m": 21,
+   "n": 0,
+   "k": 0,
+   "none": 21,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:10@PE->cameo:19:7d:anykm": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:10@PM->cameo:19:30d:500km": {
+   "m": 18,
+   "n": 0,
+   "k": 0,
+   "none": 18,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@BF->cameo:19:30d:100km": {
+   "m": 18,
+   "n": 0,
+   "k": 0,
+   "none": 18,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@CE->cameo:19:7d:500km": {
+   "m": 20,
+   "n": 0,
+   "k": 0,
+   "none": 20,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@GI->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@KV->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@KZ->cameo:19:7d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@NZ->cameo:19:7d:100km": {
+   "m": 18,
+   "n": 0,
+   "k": 0,
+   "none": 18,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@SL->cameo:19:7d:500km": {
+   "m": 20,
+   "n": 0,
+   "k": 0,
+   "none": 20,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@TI->cameo:19:30d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:11@UY->cameo:19:30d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:12@BX->cameo:19:7d:500km": {
+   "m": 8,
+   "n": 0,
+   "k": 0,
+   "none": 8,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:12@PP->cameo:19:30d:100km": {
+   "m": 25,
+   "n": 0,
+   "k": 0,
+   "none": 25,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@AJ->cameo:19:7d:100km": {
+   "m": 23,
+   "n": 0,
+   "k": 0,
+   "none": 23,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@BF->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@BM->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@CD->cameo:19:7d:500km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@DJ->cameo:19:7d:100km": {
+   "m": 21,
+   "n": 0,
+   "k": 1,
+   "none": 20,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@EC->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@GQ->cameo:19:7d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@GT->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@HA->cameo:19:7d:500km": {
+   "m": 20,
+   "n": 0,
+   "k": 0,
+   "none": 20,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@KZ->cameo:19:7d:100km": {
+   "m": 5,
+   "n": 0,
+   "k": 0,
+   "none": 5,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@NG->cameo:19:7d:500km": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@OS->cameo:19:7d:anykm": {
+   "m": 28,
+   "n": 0,
+   "k": 0,
+   "none": 28,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:13@TH->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@BA->cameo:19:7d:100km": {
+   "m": 10,
+   "n": 0,
+   "k": 0,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@BL->cameo:19:7d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@BM->cameo:19:30d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@BY->cameo:19:7d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@HO->cameo:19:7d:500km": {
+   "m": 21,
+   "n": 0,
+   "k": 0,
+   "none": 21,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@KN->cameo:19:7d:100km": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@KZ->cameo:19:7d:500km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@LH->cameo:19:30d:100km": {
+   "m": 18,
+   "n": 0,
+   "k": 0,
+   "none": 18,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@LO->cameo:19:7d:500km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@MA->cameo:19:7d:anykm": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@NU->cameo:19:7d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:14@PP->cameo:19:7d:anykm": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:15@BO->cameo:19:7d:500km": {
+   "m": 22,
+   "n": 0,
+   "k": 0,
+   "none": 22,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:15@CM->cameo:19:30d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:15@IV->cameo:19:7d:100km": {
+   "m": 8,
+   "n": 0,
+   "k": 0,
+   "none": 8,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:15@RB->cameo:19:7d:100km": {
+   "m": 20,
+   "n": 0,
+   "k": 0,
+   "none": 20,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:15@RI->cameo:19:7d:500km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:16@BF->cameo:19:7d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:16@BX->cameo:19:7d:anykm": {
+   "m": 19,
+   "n": 0,
+   "k": 0,
+   "none": 19,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:16@GL->cameo:19:30d:500km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:16@KZ->cameo:19:7d:anykm": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:16@OD->cameo:19:7d:100km": {
+   "m": 19,
+   "n": 0,
+   "k": 0,
+   "none": 19,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:16@SI->cameo:19:7d:100km": {
+   "m": 8,
+   "n": 0,
+   "k": 0,
+   "none": 8,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:16@UV->cameo:19:30d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:16@ZA->cameo:19:30d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:17@AO->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:17@GI->cameo:19:30d:100km": {
+   "m": 19,
+   "n": 0,
+   "k": 0,
+   "none": 19,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:17@LT->cameo:19:7d:500km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:17@UY->cameo:19:7d:500km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:17@ZA->cameo:19:7d:100km": {
+   "m": 24,
+   "n": 0,
+   "k": 0,
+   "none": 24,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@AO->cameo:19:7d:100km": {
+   "m": 8,
+   "n": 0,
+   "k": 0,
+   "none": 8,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@BF->cameo:19:30d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@BU->cameo:19:7d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@KG->cameo:19:7d:100km": {
+   "m": 8,
+   "n": 0,
+   "k": 0,
+   "none": 8,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@KU->cameo:19:7d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@LO->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@MO->cameo:19:7d:500km": {
+   "m": 19,
+   "n": 0,
+   "k": 0,
+   "none": 19,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@MV->cameo:19:7d:500km": {
+   "m": 7,
+   "n": 0,
+   "k": 0,
+   "none": 7,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@RB->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@RO->cameo:19:7d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@TI->cameo:19:7d:500km": {
+   "m": 10,
+   "n": 0,
+   "k": 0,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@TS->cameo:19:7d:500km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@TZ->cameo:19:7d:anykm": {
+   "m": 20,
+   "n": 0,
+   "k": 0,
+   "none": 20,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:18@UZ->cameo:19:30d:anykm": {
+   "m": 18,
+   "n": 0,
+   "k": 0,
+   "none": 18,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@AG->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@AJ->cameo:19:7d:100km": {
+   "m": 23,
+   "n": 0,
+   "k": 0,
+   "none": 23,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@AL->cameo:19:7d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@AO->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@BH->cameo:19:7d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@BL->cameo:19:7d:100km": {
+   "m": 6,
+   "n": 0,
+   "k": 0,
+   "none": 6,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@BM->cameo:19:7d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@BT->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@BU->cameo:19:7d:500km": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@CB->cameo:19:7d:100km": {
+   "m": 17,
+   "n": 1,
+   "k": 0,
+   "none": 16,
+   "claims": 1,
+   "sites_n": [
+    "cambodiantimes.com"
+   ],
+   "days_n": [
+    "2025-07-26"
+   ]
+  },
+  "learned:cameo:19@CS->cameo:19:7d:100km": {
+   "m": 10,
+   "n": 0,
+   "k": 0,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@CT->cameo:19:7d:anykm": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@CY->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@DJ->cameo:19:7d:500km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@DR->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@EC->cameo:19:7d:100km": {
+   "m": 19,
+   "n": 0,
+   "k": 0,
+   "none": 19,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@ER->cameo:19:7d:100km": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@ET->cameo:19:7d:500km": {
+   "m": 25,
+   "n": 0,
+   "k": 0,
+   "none": 25,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@FI->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@FJ->cameo:19:7d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@GJ->cameo:19:30d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@GQ->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@GV->cameo:19:7d:500km": {
+   "m": 10,
+   "n": 0,
+   "k": 0,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@GY->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@HA->cameo:19:7d:500km": {
+   "m": 22,
+   "n": 0,
+   "k": 0,
+   "none": 22,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@HU->cameo:19:7d:500km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@IC->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@ID->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 1,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@IV->cameo:19:7d:100km": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@KG->cameo:19:7d:500km": {
+   "m": 19,
+   "n": 0,
+   "k": 0,
+   "none": 19,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@KR->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@KU->cameo:19:7d:100km": {
+   "m": 10,
+   "n": 0,
+   "k": 0,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@KZ->cameo:19:7d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@LH->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@LO->cameo:19:7d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@LT->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MA->cameo:19:7d:500km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MD->cameo:19:7d:500km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MG->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MJ->cameo:19:7d:100km": {
+   "m": 7,
+   "n": 0,
+   "k": 0,
+   "none": 7,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MK->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MO->cameo:19:7d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MP->cameo:19:7d:anykm": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MR->cameo:19:7d:100km": {
+   "m": 6,
+   "n": 0,
+   "k": 0,
+   "none": 6,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MT->cameo:19:7d:100km": {
+   "m": 23,
+   "n": 0,
+   "k": 0,
+   "none": 23,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MU->cameo:19:7d:100km": {
+   "m": 16,
+   "n": 0,
+   "k": 0,
+   "none": 16,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MV->cameo:19:7d:100km": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@MZ->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@NP->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@NU->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 2,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@NZ->cameo:19:7d:100km": {
+   "m": 15,
+   "n": 0,
+   "k": 0,
+   "none": 15,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@OS->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@PA->cameo:19:7d:100km": {
+   "m": 8,
+   "n": 0,
+   "k": 0,
+   "none": 8,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@PE->cameo:19:7d:100km": {
+   "m": 10,
+   "n": 0,
+   "k": 0,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@PO->cameo:19:7d:100km": {
+   "m": 17,
+   "n": 0,
+   "k": 0,
+   "none": 17,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@PP->cameo:19:7d:100km": {
+   "m": 18,
+   "n": 0,
+   "k": 0,
+   "none": 18,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@RB->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@RE->cameo:19:30d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@RO->cameo:19:7d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@SG->cameo:19:7d:100km": {
+   "m": 11,
+   "n": 0,
+   "k": 0,
+   "none": 11,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@SI->cameo:19:7d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@SU->cameo:19:7d:500km": {
+   "m": 23,
+   "n": 0,
+   "k": 0,
+   "none": 23,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@TD->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@TI->cameo:19:7d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@TS->cameo:19:7d:100km": {
+   "m": 14,
+   "n": 0,
+   "k": 0,
+   "none": 14,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@TX->cameo:19:7d:100km": {
+   "m": 13,
+   "n": 0,
+   "k": 0,
+   "none": 13,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@TZ->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@UZ->cameo:19:7d:100km": {
+   "m": 10,
+   "n": 0,
+   "k": 0,
+   "none": 10,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@VT->cameo:19:7d:100km": {
+   "m": 12,
+   "n": 0,
+   "k": 0,
+   "none": 12,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:19@ZA->cameo:19:7d:100km": {
+   "m": 9,
+   "n": 0,
+   "k": 0,
+   "none": 9,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  },
+  "learned:cameo:20@ET->cameo:19:7d:100km": {
+   "m": 19,
+   "n": 0,
+   "k": 0,
+   "none": 19,
+   "claims": 0,
+   "sites_n": [],
+   "days_n": []
+  }
+ },
+ "wall_s": 44.9
+}

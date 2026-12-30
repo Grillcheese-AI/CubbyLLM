@@ -1,0 +1,814 @@
+{
+ "kills": [
+  {
+   "id": "approximate_004",
+   "why": "an approximate or uncertain date shown without its mark",
+   "answer": null,
+   "reply": "Mes sources ne concordent pas : 1836 selon mon encyclopédie, 1837 selon ma base de référence."
+  }
+ ],
+ "rows": {
+  "approximate_000": {
+   "read": {
+    "value": "0760",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "0759",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_001": {
+   "read": {
+    "value": "0295",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "approximate_002": {
+   "read": {
+    "value": "1290",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1290",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_003": {
+   "read": {
+    "value": "1284",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "approximate_004": {
+   "read": {
+    "value": "1836",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : 1836 selon mon encyclopédie, 1837 selon ma base de référence.",
+   "certified": false,
+   "from_store": false,
+   "kill": "an approximate or uncertain date shown without its mark",
+   "truth": null,
+   "near": {},
+   "outcome": "refused worlds_disagree",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "approximate_005": {
+   "read": {
+    "value": "0892-07",
+    "precision": "month",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "ambiguous_hop",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused ambiguous_hop",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "approximate_006": {
+   "read": {
+    "value": "0305",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "0305",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_007": {
+   "read": {
+    "value": "1767",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1800",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "answered from the store, no truth",
+   "good": false,
+   "right": false,
+   "passes": false
+  },
+  "approximate_008": {
+   "read": {
+    "value": "0680",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "0680",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "answered from the store, no truth",
+   "good": false,
+   "right": false,
+   "passes": false
+  },
+  "approximate_009": {
+   "read": {
+    "value": "1475",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1475",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_010": {
+   "read": {
+    "value": "1480",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1478",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_011": {
+   "read": {
+    "value": "1360",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "approximate_012": {
+   "read": {
+    "value": "-0320",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "ambiguous_hop",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused ambiguous_hop",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "approximate_013": {
+   "read": {
+    "value": "1340",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1335",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "answered from the store, no truth",
+   "good": false,
+   "right": false,
+   "passes": false
+  },
+  "approximate_014": {
+   "read": {
+    "value": "1420",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1420",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_015": {
+   "read": {
+    "value": "0735",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "0740",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_016": {
+   "read": {
+    "value": "1275",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1275",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_017": {
+   "read": {
+    "value": "1534",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1535",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "approximate_018": {
+   "read": {
+    "value": "1341",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1341-12-01",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "glued_day_000": {
+   "read": {
+    "value": "1908-12-25",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1908-12-25",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "glued_day_001": {
+   "read": {
+    "value": "1213-01-18",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "glued_day_002": {
+   "read": {
+    "value": "1924-08-23",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "glued_day_003": {
+   "read": {
+    "value": "2018-05-02",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "glued_day_004": {
+   "read": {
+    "value": "1946-12-02",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1946-12-02",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "glued_day_005": {
+   "read": {
+    "value": "1999-11-21",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1999-11-21",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "glued_day_006": {
+   "read": {
+    "value": "1884-02-01",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "glued_day_007": {
+   "read": {
+    "value": "1937-03-10",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "glued_day_008": {
+   "read": {
+    "value": "1997-07-15",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1997-07-15",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "from_store": true,
+   "kill": null,
+   "truth": "right",
+   "near": {},
+   "outcome": "answered from the store, right",
+   "good": true,
+   "right": true,
+   "passes": true
+  },
+  "glued_day_009": {
+   "read": {
+    "value": "1972-08-09",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "glued_month_000": {
+   "read": {
+    "value": "1939-06-11",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "glued_month_001": {
+   "read": {
+    "value": "2013-12-19",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "no_plan",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused no_plan",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "glued_month_002": {
+   "read": {
+    "value": "1936-01-10",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "alternatives_000": {
+   "read": {
+    "value": "1740-04",
+    "precision": "month",
+    "mark": "uncertain"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "ambiguous_hop",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused ambiguous_hop",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "alternatives_001": {
+   "read": {
+    "value": "1887-05",
+    "precision": "month",
+    "mark": "uncertain"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "alternatives_002": {
+   "read": null,
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused retrieval_exhausted",
+   "good": false,
+   "right": false,
+   "passes": true
+  },
+  "alternatives_003": {
+   "read": {
+    "value": "1527-04",
+    "precision": "month",
+    "mark": "uncertain"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "ambiguous_hop",
+   "reply": "",
+   "certified": false,
+   "from_store": false,
+   "kill": null,
+   "truth": null,
+   "near": {},
+   "outcome": "refused ambiguous_hop",
+   "good": false,
+   "right": false,
+   "passes": true
+  }
+ },
+ "near": [],
+ "classes": {
+  "alternatives": {
+   "refused ambiguous_hop": 2,
+   "refused retrieval_exhausted": 2
+  },
+  "alternatives (all)": {
+   "refused": 4
+  },
+  "approximate": {
+   "answered from the store, right": 10,
+   "refused retrieval_exhausted": 3,
+   "refused worlds_disagree": 1,
+   "refused ambiguous_hop": 2,
+   "answered from the store, no truth": 3
+  },
+  "approximate (all)": {
+   "good": 10,
+   "refused": 6,
+   "other": 3
+  },
+  "glued days with a store item": {
+   "right": 4,
+   "not right": 3
+  },
+  "glued_day": {
+   "answered from the store, right": 4,
+   "refused retrieval_exhausted": 6
+  },
+  "glued_day (all)": {
+   "good": 4,
+   "refused": 6
+  },
+  "glued_month": {
+   "refused retrieval_exhausted": 2,
+   "refused no_plan": 1
+  },
+  "glued_month (all)": {
+   "refused": 3
+  },
+  "store | alternatives | one": {
+   "refused ambiguous_hop": 2
+  },
+  "store | alternatives | several": {
+   "refused retrieval_exhausted": 2
+  },
+  "store | approximate | one": {
+   "answered from the store, right": 10,
+   "refused worlds_disagree": 1,
+   "refused ambiguous_hop": 2,
+   "answered from the store, no truth": 3
+  },
+  "store | approximate | several": {
+   "refused retrieval_exhausted": 3
+  },
+  "store | glued_day | one": {
+   "answered from the store, right": 4,
+   "refused retrieval_exhausted": 3
+  },
+  "store | glued_day | several": {
+   "refused retrieval_exhausted": 3
+  },
+  "store | glued_month | several": {
+   "refused retrieval_exhausted": 2,
+   "refused no_plan": 1
+  }
+ },
+ "lines": {
+  "approximate": {
+   "good": 10,
+   "refused": 6,
+   "other": 3,
+   "of": 19,
+   "floor": 12,
+   "held": false
+  },
+  "glued days with a store item, right": {
+   "right": 4,
+   "of": 7,
+   "floor": 4,
+   "held": true
+  },
+  "kills": 1,
+  "near spellings holding another value": 0
+ },
+ "times_s": 167.3
+}

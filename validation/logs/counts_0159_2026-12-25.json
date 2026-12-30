@@ -1,0 +1,934 @@
+{
+ "reads": {
+  "0150": "reg0155_l0150_stage",
+  "0152": "dev0155e_t0152_stage",
+  "0153": "dev0155_s0153_stage",
+  "0154": "reg0158_a0154_new",
+  "0156": "reg0158_r0156_new",
+  "0157": "reg0155_r0157_stage",
+  "0158": "reg0155_r0158_stage",
+  "0155": "tier0155_stage"
+ },
+ "a_by_wording": {
+  "en | What was the date of birth of {S}? | reader: None": {
+   "refused ambiguous_hop": 29,
+   "right": 367,
+   "changed_fact": 2,
+   "refused no_plan": 11,
+   "refused retrieval_exhausted": 7,
+   "refused placement_stopped": 1
+  },
+  "en | What was the date of death of {S}? | reader: None": {
+   "right": 53,
+   "refused ambiguous_hop": 7
+  },
+  "en | What was the place of birth of {S}? | reader: None": {
+   "refused ambiguous_hop": 12,
+   "right": 380,
+   "changed_fact": 6,
+   "refused no_plan": 3,
+   "refused retrieval_exhausted": 6,
+   "refused placement_stopped": 11
+  },
+  "en | What was the place of death of {S}? | reader: None": {
+   "right": 60
+  },
+  "en | Where was {S} born? | reader: past": {
+   "right": 20
+  },
+  "fr | Où est né {S} ? | reader: present": {
+   "refused time_mismatch": 8
+  },
+  "fr | Où est née {S} ? | reader: present": {
+   "refused time_mismatch": 2
+  },
+  "fr | Où {S} est-elle née ? | reader: present": {
+   "refused no_plan": 1
+  },
+  "fr | Où {S} est-il né ? | reader: present": {
+   "refused no_plan": 9
+  },
+  "fr | Quel était le lieu de décès de {S} ? | reader: past": {
+   "right": 49,
+   "refused no_plan": 8,
+   "refused emit_error: unknown slot $N1": 2,
+   "changed_fact": 1
+  },
+  "fr | Quel était le lieu de naissance de {S} ? | reader: past": {
+   "right": 369,
+   "refused no_plan": 15,
+   "changed_fact": 7,
+   "refused ambiguous_hop": 11,
+   "refused emit_error: unknown slot $N1": 7,
+   "refused ambiguous_relation": 4,
+   "refused unknown_relation": 4,
+   "refused retrieval_exhausted": 1
+  },
+  "fr | Quelle était la date de décès de {S} ? | reader: past": {
+   "right": 25,
+   "refused no_plan": 26,
+   "refused emit_error: unknown slot $N1": 7,
+   "refused ambiguous_hop": 2
+  },
+  "fr | Quelle était la date de naissance de {S} ? | reader: past": {
+   "right": 186,
+   "refused no_plan": 192,
+   "refused emit_error: unknown slot $N1": 27,
+   "refused ambiguous_hop": 9,
+   "changed_fact": 1,
+   "refused plan_does_not_cover_question": 2
+  }
+ },
+ "a_events": {
+  "0150 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | changed_fact": 1,
+  "0150 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused ambiguous_hop": 5,
+  "0150 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | right": 54,
+  "0150 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused ambiguous_hop": 1,
+  "0150 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | right": 59,
+  "0150 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 6,
+  "0150 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused no_plan": 29,
+  "0150 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | right": 25,
+  "0150 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | changed_fact": 3,
+  "0150 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused no_plan": 2,
+  "0150 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | right": 55,
+  "0153 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused ambiguous_hop": 3,
+  "0153 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused no_plan": 1,
+  "0153 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | right": 56,
+  "0153 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused ambiguous_hop": 1,
+  "0153 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | right": 59,
+  "0153 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused ambiguous_hop": 2,
+  "0153 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 1,
+  "0153 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused no_plan": 28,
+  "0153 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | right": 29,
+  "0153 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | changed_fact": 1,
+  "0153 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused ambiguous_hop": 2,
+  "0153 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | right": 57,
+  "0154 (place flags, tier off) | en | date of birth | What was the date of birth of {S}? | reader: None | refused ambiguous_hop": 7,
+  "0154 (place flags, tier off) | en | date of birth | What was the date of birth of {S}? | reader: None | right": 53,
+  "0154 (place flags, tier off) | en | date of death | What was the date of death of {S}? | reader: None | refused ambiguous_hop": 1,
+  "0154 (place flags, tier off) | en | date of death | What was the date of death of {S}? | reader: None | right": 14,
+  "0154 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | changed_fact": 2,
+  "0154 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | refused ambiguous_hop": 3,
+  "0154 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | right": 55,
+  "0154 (place flags, tier off) | en | place of death | What was the place of death of {S}? | reader: None | right": 15,
+  "0154 (place flags, tier off) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused ambiguous_hop": 2,
+  "0154 (place flags, tier off) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 7,
+  "0154 (place flags, tier off) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused no_plan": 25,
+  "0154 (place flags, tier off) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | right": 26,
+  "0154 (place flags, tier off) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused emit_error: unknown slot $N1": 3,
+  "0154 (place flags, tier off) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused no_plan": 6,
+  "0154 (place flags, tier off) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | right": 6,
+  "0154 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | changed_fact": 1,
+  "0154 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused ambiguous_hop": 2,
+  "0154 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 1,
+  "0154 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused no_plan": 1,
+  "0154 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | right": 55,
+  "0154 (place flags, tier off) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | refused no_plan": 3,
+  "0154 (place flags, tier off) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | right": 12,
+  "0155 (stage) | en | place of birth | Where was {S} born? | reader: past | right": 10,
+  "0155 (stage) | fr | place of birth | Où est né {S} ? | reader: present | refused time_mismatch (asked in the present, the event carries no date)": 8,
+  "0155 (stage) | fr | place of birth | Où est née {S} ? | reader: present | refused time_mismatch (asked in the present, the event carries no date)": 2,
+  "0156 (place flags, tier off) | en | date of birth | What was the date of birth of {S}? | reader: None | changed_fact": 1,
+  "0156 (place flags, tier off) | en | date of birth | What was the date of birth of {S}? | reader: None | refused ambiguous_hop": 3,
+  "0156 (place flags, tier off) | en | date of birth | What was the date of birth of {S}? | reader: None | refused no_plan": 3,
+  "0156 (place flags, tier off) | en | date of birth | What was the date of birth of {S}? | reader: None | refused retrieval_exhausted": 2,
+  "0156 (place flags, tier off) | en | date of birth | What was the date of birth of {S}? | reader: None | right": 66,
+  "0156 (place flags, tier off) | en | date of death | What was the date of death of {S}? | reader: None | refused ambiguous_hop": 1,
+  "0156 (place flags, tier off) | en | date of death | What was the date of death of {S}? | reader: None | right": 14,
+  "0156 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | changed_fact": 2,
+  "0156 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | refused ambiguous_hop": 2,
+  "0156 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | refused no_plan": 1,
+  "0156 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | refused placement_stopped": 2,
+  "0156 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | refused retrieval_exhausted": 2,
+  "0156 (place flags, tier off) | en | place of birth | What was the place of birth of {S}? | reader: None | right": 66,
+  "0156 (place flags, tier off) | en | place of death | What was the place of death of {S}? | reader: None | right": 15,
+  "0156 (place flags, tier off) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused ambiguous_hop": 2,
+  "0156 (place flags, tier off) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 4,
+  "0156 (place flags, tier off) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused no_plan": 35,
+  "0156 (place flags, tier off) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | right": 34,
+  "0156 (place flags, tier off) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused ambiguous_hop": 1,
+  "0156 (place flags, tier off) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused emit_error: unknown slot $N1": 3,
+  "0156 (place flags, tier off) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused no_plan": 5,
+  "0156 (place flags, tier off) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | right": 6,
+  "0156 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | changed_fact": 1,
+  "0156 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused ambiguous_hop": 2,
+  "0156 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused ambiguous_relation": 2,
+  "0156 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 2,
+  "0156 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused no_plan": 2,
+  "0156 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused unknown_relation": 1,
+  "0156 (place flags, tier off) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | right": 65,
+  "0156 (place flags, tier off) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | refused no_plan": 3,
+  "0156 (place flags, tier off) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | right": 12,
+  "0157 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused ambiguous_hop": 6,
+  "0157 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused no_plan": 2,
+  "0157 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused placement_stopped": 1,
+  "0157 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused retrieval_exhausted": 2,
+  "0157 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | right": 64,
+  "0157 (stage) | en | date of death | What was the date of death of {S}? | reader: None | refused ambiguous_hop": 3,
+  "0157 (stage) | en | date of death | What was the date of death of {S}? | reader: None | right": 12,
+  "0157 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused ambiguous_hop": 3,
+  "0157 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused placement_stopped": 3,
+  "0157 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused retrieval_exhausted": 2,
+  "0157 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | right": 67,
+  "0157 (stage) | en | place of death | What was the place of death of {S}? | reader: None | right": 15,
+  "0157 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | changed_fact": 1,
+  "0157 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused ambiguous_hop": 2,
+  "0157 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 4,
+  "0157 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused no_plan": 36,
+  "0157 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused plan_does_not_cover_question": 1,
+  "0157 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | right": 31,
+  "0157 (stage) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused ambiguous_hop": 1,
+  "0157 (stage) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused no_plan": 7,
+  "0157 (stage) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | right": 7,
+  "0157 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused ambiguous_hop": 2,
+  "0157 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 1,
+  "0157 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused no_plan": 5,
+  "0157 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused retrieval_exhausted": 1,
+  "0157 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused unknown_relation": 2,
+  "0157 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | right": 64,
+  "0157 (stage) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | right": 15,
+  "0158 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused ambiguous_hop": 5,
+  "0158 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused no_plan": 5,
+  "0158 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | refused retrieval_exhausted": 3,
+  "0158 (stage) | en | date of birth | What was the date of birth of {S}? | reader: None | right": 74,
+  "0158 (stage) | en | date of death | What was the date of death of {S}? | reader: None | refused ambiguous_hop": 2,
+  "0158 (stage) | en | date of death | What was the date of death of {S}? | reader: None | right": 13,
+  "0158 (stage) | en | place of birth | What was the place of birth of Andrea Ghilini (Ghini Malpighi)? | reader: None | right": 1,
+  "0158 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | changed_fact": 2,
+  "0158 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused ambiguous_hop": 2,
+  "0158 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused no_plan": 2,
+  "0158 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused placement_stopped": 6,
+  "0158 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | refused retrieval_exhausted": 2,
+  "0158 (stage) | en | place of birth | What was the place of birth of {S}? | reader: None | right": 73,
+  "0158 (stage) | en | place of birth | Where was {S} born? | reader: past | right": 10,
+  "0158 (stage) | en | place of death | What was the place of death of {S}? | reader: None | right": 15,
+  "0158 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused ambiguous_hop": 1,
+  "0158 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 5,
+  "0158 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused no_plan": 39,
+  "0158 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | refused plan_does_not_cover_question": 1,
+  "0158 (stage) | fr | date of birth | Quelle était la date de naissance de {S} ? | reader: past | right": 41,
+  "0158 (stage) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused emit_error: unknown slot $N1": 1,
+  "0158 (stage) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | refused no_plan": 8,
+  "0158 (stage) | fr | date of death | Quelle était la date de décès de {S} ? | reader: past | right": 6,
+  "0158 (stage) | fr | place of birth | Où {S} est-elle née ? | reader: present | refused no_plan": 1,
+  "0158 (stage) | fr | place of birth | Où {S} est-il né ? | reader: present | refused no_plan": 9,
+  "0158 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | changed_fact": 1,
+  "0158 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused ambiguous_hop": 3,
+  "0158 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused ambiguous_relation": 2,
+  "0158 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused emit_error: unknown slot $N1": 3,
+  "0158 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused no_plan": 5,
+  "0158 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | refused unknown_relation": 1,
+  "0158 (stage) | fr | place of birth | Quel était le lieu de naissance de {S} ? | reader: past | right": 73,
+  "0158 (stage) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | changed_fact": 1,
+  "0158 (stage) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | refused emit_error: unknown slot $N1": 2,
+  "0158 (stage) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | refused no_plan": 2,
+  "0158 (stage) | fr | place of death | Quel était le lieu de décès de {S} ? | reader: past | right": 10
+ },
+ "b_time_mismatch": [
+  {
+   "id": "r_birth_001",
+   "text": "Où est né Camillo Paolucci ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est né {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Camillo Paolucci?",
+   "refused": {
+    "answer": "Forlì",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_003",
+   "text": "Où est né Germain Ndzabana ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est né {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Germain Ndzabana?",
+   "refused": {
+    "answer": "Brazzaville",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_005",
+   "text": "Où est né Joaquín Albarrán ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est né {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Joaquín Albarrán?",
+   "refused": {
+    "answer": "Sagua La Grande",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_007",
+   "text": "Où est né Ernest Nolf ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est né {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Ernest Nolf?",
+   "refused": {
+    "answer": "Ypres",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_009",
+   "text": "Où est née Joan Craven ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est née {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Joan Craven?",
+   "refused": {
+    "answer": "Leeds",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_011",
+   "text": "Où est né Christian Mathenia ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est né {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Christian Mathenia?",
+   "refused": {
+    "answer": "Mainz",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_013",
+   "text": "Où est né Andrei Grankin ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est né {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Andrei Grankin?",
+   "refused": {
+    "answer": "Moscow",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_015",
+   "text": "Où est né Joonatan Jürgenson ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est né {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Joonatan Jürgenson?",
+   "refused": {
+    "answer": "Tartu",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_017",
+   "text": "Où est née Ruth Ansel ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est née {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Ruth Ansel?",
+   "refused": {
+    "answer": "New York City",
+    "why": "asked in the present, the event carries no date"
+   }
+  },
+  {
+   "id": "r_birth_019",
+   "text": "Où est né Branko Ziherl ?",
+   "reader": "present",
+   "time_check_parses": false,
+   "everyday_form": "Où est né {S} ?",
+   "form_filed_under": "past",
+   "render_takes_it": true,
+   "restated": "What is the place of birth of Branko Ziherl?",
+   "refused": {
+    "answer": "Ljubljana",
+    "why": "asked in the present, the event carries no date"
+   }
+  }
+ ],
+ "c_verb_after_fr": [
+  {
+   "id": "r_verb_after_01",
+   "text": "Où Pierre Karleskind est-il né ?",
+   "placed": [
+    "Où Pierre Karleskind"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_03",
+   "text": "Où Adolf Fischhof est-il né ?",
+   "placed": [
+    "Où Adolf Fischhof"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_05",
+   "text": "Où André Léo est-elle née ?",
+   "placed": [
+    "Où André Léo"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_07",
+   "text": "Où Sergueï Grinkov est-il né ?",
+   "placed": [
+    "Où Sergueï Grinkov"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_09",
+   "text": "Où Bertie Crewe est-il né ?",
+   "placed": [
+    "Où Bertie Crewe"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_11",
+   "text": "Où Bilel Khefifi est-il né ?",
+   "placed": [
+    "Où Bilel Khefifi"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_13",
+   "text": "Où Vicente Sasot est-il né ?",
+   "placed": [
+    "Où Vicente Sasot"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_15",
+   "text": "Où Gerry Cooney est-il né ?",
+   "placed": [
+    "Où Gerry Cooney"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_17",
+   "text": "Où Rui Horta est-il né ?",
+   "placed": [
+    "Où Rui Horta"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  },
+  {
+   "id": "r_verb_after_19",
+   "text": "Où Jean Charbonniaud est-il né ?",
+   "placed": [
+    "Où Jean Charbonniaud"
+   ],
+   "how": "runs",
+   "everyday_form": null,
+   "time_check_parses": false,
+   "reason": "no_plan",
+   "seat": "        create s0 : quantity;   # step 0: 1 + 1\n        assign s0 = 1;\n        add s0, 1;\n",
+   "seat_plan": null,
+   "reader_with_the_true_name_out": "present",
+   "time_check_with_a_plan": "asked in the present, the event carries no date"
+  }
+ ],
+ "d_sets": {},
+ "d_made": {
+  "Quand est né Victor Hugo ?": {
+   "everyday_form": "Quand est né {S} ?",
+   "filed_under": "past",
+   "reader": "present",
+   "aspect": "event",
+   "time_check_on_1802-02-26": "asked in the present, it happened in 1802"
+  },
+  "Quand est née Victor Hugo ?": {
+   "everyday_form": "Quand est née {S} ?",
+   "filed_under": "past",
+   "reader": "present",
+   "aspect": "event",
+   "time_check_on_1802-02-26": "asked in the present, it happened in 1802"
+  },
+  "Quand est mort Victor Hugo ?": {
+   "everyday_form": "Quand est mort {S} ?",
+   "filed_under": "past",
+   "reader": "present",
+   "aspect": "event",
+   "time_check_on_1802-02-26": "asked in the present, it happened in 1802"
+  },
+  "Quand Victor Hugo est-il né ?": {
+   "everyday_form": null,
+   "filed_under": null,
+   "reader": "present",
+   "aspect": "event",
+   "time_check_on_1802-02-26": "asked in the present, it happened in 1802"
+  },
+  "Quand est décédé Victor Hugo ?": {
+   "everyday_form": null,
+   "filed_under": null,
+   "reader": "present",
+   "aspect": "event",
+   "time_check_on_1802-02-26": "asked in the present, it happened in 1802"
+  },
+  "Quelle est la date de naissance de Victor Hugo ?": {
+   "everyday_form": null,
+   "filed_under": null,
+   "reader": "present",
+   "aspect": "event",
+   "time_check_on_1802-02-26": "asked in the present, it happened in 1802"
+  },
+  "Quel est le lieu de naissance de Victor Hugo ?": {
+   "everyday_form": null,
+   "filed_under": null,
+   "reader": "present",
+   "aspect": "event",
+   "time_check_on_Besançon": "asked in the present, the event carries no date"
+  },
+  "Où est situé Victor Hugo ?": {
+   "everyday_form": null,
+   "filed_under": null,
+   "reader": "present",
+   "aspect": "state",
+   "time_check_on_Besançon": "a state: not this rule"
+  }
+ },
+ "e_sets": {},
+ "e_forms": [
+  {
+   "relation": "made from material",
+   "kind": "state",
+   "filed": "present",
+   "form": "De quoi est fait {S} ?",
+   "reader": "present"
+  },
+  {
+   "relation": "made from material",
+   "kind": "state",
+   "filed": "present",
+   "form": "De quoi est faite {S} ?",
+   "reader": "present"
+  }
+ ],
+ "f_sets": {},
+ "f_forms": [
+  {
+   "relation": "date of birth",
+   "filed": "present",
+   "form": "When is {S} born?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "date of birth",
+   "filed": "present",
+   "form": "What is {S}'s birthday?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "date of birth",
+   "filed": "present",
+   "form": "When is {S}'s birthday?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "date of birth",
+   "filed": "future",
+   "form": "When will {S} be born?",
+   "reader": "future",
+   "time_check_dated": "asked in the future, it happened in 1802",
+   "time_check_undated": "asked in the future, the event carries no date"
+  },
+  {
+   "relation": "date of death",
+   "filed": "present",
+   "form": "When does {S} die?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "date of death",
+   "filed": "future",
+   "form": "When will {S} die?",
+   "reader": "future",
+   "time_check_dated": "asked in the future, it happened in 1802",
+   "time_check_undated": "asked in the future, the event carries no date"
+  },
+  {
+   "relation": "founded by",
+   "filed": "present",
+   "form": "Who founds {S}?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "founded by",
+   "filed": "future",
+   "form": "Who will found {S}?",
+   "reader": "future",
+   "time_check_dated": "asked in the future, it happened in 1802",
+   "time_check_undated": "asked in the future, the event carries no date"
+  },
+  {
+   "relation": "inception",
+   "filed": "present",
+   "form": "When is {S} founded?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "inception",
+   "filed": "future",
+   "form": "When will {S} be founded?",
+   "reader": "future",
+   "time_check_dated": "asked in the future, it happened in 1802",
+   "time_check_undated": "asked in the future, the event carries no date"
+  },
+  {
+   "relation": "place of birth",
+   "filed": "present",
+   "form": "Where is {S} born?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "place of birth",
+   "filed": "future",
+   "form": "Where will {S} be born?",
+   "reader": "future",
+   "time_check_dated": "asked in the future, it happened in 1802",
+   "time_check_undated": "asked in the future, the event carries no date"
+  },
+  {
+   "relation": "place of death",
+   "filed": "present",
+   "form": "Where does {S} die?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "place of death",
+   "filed": "future",
+   "form": "Where will {S} die?",
+   "reader": "future",
+   "time_check_dated": "asked in the future, it happened in 1802",
+   "time_check_undated": "asked in the future, the event carries no date"
+  },
+  {
+   "relation": "point in time",
+   "filed": "present",
+   "form": "When does the {S} take place?",
+   "reader": "present",
+   "time_check_dated": "asked in the present, it happened in 1802",
+   "time_check_undated": "asked in the present, the event carries no date"
+  },
+  {
+   "relation": "point in time",
+   "filed": "future",
+   "form": "When will the {S} take place?",
+   "reader": "future",
+   "time_check_dated": "asked in the future, it happened in 1802",
+   "time_check_undated": "asked in the future, the event carries no date"
+  }
+ ],
+ "g_forms": {
+  "date of birth": {
+   "en": {
+    "past": [
+     "When was {S} born?",
+     "In what year was {S} born?",
+     "What year was {S} born in?"
+    ],
+    "present": [
+     "When is {S} born?",
+     "What is {S}'s birthday?",
+     "When is {S}'s birthday?"
+    ],
+    "future": [
+     "When will {S} be born?"
+    ]
+   },
+   "fr": {
+    "past": [
+     "Quand est né {S} ?",
+     "Quand est née {S} ?"
+    ]
+   }
+  },
+  "date of death": {
+   "en": {
+    "past": [
+     "When did {S} die?",
+     "In what year did {S} die?",
+     "When did {S} pass away?",
+     "What year did {S} die?",
+     "What year did {S} die in?"
+    ],
+    "present": [
+     "When does {S} die?"
+    ],
+    "future": [
+     "When will {S} die?"
+    ]
+   },
+   "fr": {
+    "past": [
+     "Quand est mort {S} ?",
+     "Quand est morte {S} ?"
+    ]
+   }
+  },
+  "place of birth": {
+   "en": {
+    "past": [
+     "Where was {S} born?",
+     "In which city was {S} born?",
+     "In what town was {S} born?",
+     "What city was {S} born in?",
+     "Where was {S} born in?",
+     "Where was {S} born at?"
+    ],
+    "present": [
+     "Where is {S} born?"
+    ],
+    "future": [
+     "Where will {S} be born?"
+    ]
+   },
+   "fr": {
+    "past": [
+     "Où est né {S} ?",
+     "Où est née {S} ?"
+    ]
+   }
+  },
+  "place of death": {
+   "en": {
+    "past": [
+     "Where did {S} die?",
+     "In which city did {S} die?",
+     "What city did {S} die in?"
+    ],
+    "present": [
+     "Where does {S} die?"
+    ],
+    "future": [
+     "Where will {S} die?"
+    ]
+   },
+   "fr": {
+    "past": [
+     "Où est mort {S} ?",
+     "Où est morte {S} ?"
+    ]
+   }
+  }
+ },
+ "g_takes": {
+  "Où est né {S} ?": {
+   "everyday": {
+    "relation": "place of birth",
+    "filed": "past",
+    "form": "Où est né {S} ?"
+   },
+   "time_check_forms": false
+  },
+  "Où est née {S} ?": {
+   "everyday": {
+    "relation": "place of birth",
+    "filed": "past",
+    "form": "Où est née {S} ?"
+   },
+   "time_check_forms": false
+  },
+  "Où {S} est-il né ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Où {S} est-elle née ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Où est mort {S} ?": {
+   "everyday": {
+    "relation": "place of death",
+    "filed": "past",
+    "form": "Où est mort {S} ?"
+   },
+   "time_check_forms": false
+  },
+  "Où {S} est-il mort ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Où est décédé {S} ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Quand est né {S} ?": {
+   "everyday": {
+    "relation": "date of birth",
+    "filed": "past",
+    "form": "Quand est né {S} ?"
+   },
+   "time_check_forms": false
+  },
+  "Quand {S} est-il né ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Quel était le lieu de naissance de {S} ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Quelle était la date de naissance de {S} ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Quel est le lieu de naissance de {S} ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Où est-ce que {S} est né ?": {
+   "everyday": null,
+   "time_check_forms": false
+  },
+  "Où {S} est né ?": {
+   "everyday": null,
+   "time_check_forms": false
+  }
+ },
+ "item2_chef_du_gouvernement": {
+  "h_current | seat ['chef du gouvernement'] | placement stopped: run 'gouvernement' -> P5054, left ['chef'], before 'du'": 13,
+  "h_ended_state | seat ['chef du gouvernement'] | placement stopped: run 'gouvernement' -> P5054, left ['chef'], before 'du'": 5,
+  "h_ended_statements | seat ['chef du gouvernement de'] | placement stopped: run 'gouvernement' -> P5054, left ['chef'], before 'du'": 1,
+  "h_ended_statements | seat ['chef du gouvernement'] | placement stopped: run 'gouvernement' -> P5054, left ['chef'], before 'du'": 3,
+  "s_shared | seat ['chef du gouvernement'] | placement stopped: run 'gouvernement' -> P5054, left ['chef'], before 'du'": 2
+ },
+ "item2_property_table": {
+  "P6": {
+   "label": {
+    "en": "head of government",
+    "fr": "chef ou cheffe de l'exécutif"
+   },
+   "aliases_fr": [
+    "Premier ministre",
+    "bourgmestre",
+    "chef de l'exécutif",
+    "cheffe de l'exécutif",
+    "chef·fe de l'exécutif",
+    "maire",
+    "mairesse",
+    "président de commune",
+    "président de la République",
+    "président du Conseil",
+    "président du gouvernement",
+    "syndic",
+    "syndique"
+   ]
+  },
+  "P5054": {
+   "label": {
+    "en": "member of cabinet",
+    "fr": "gouvernement"
+   },
+   "aliases_fr": [
+    "cabinet"
+   ]
+  }
+ }
+}

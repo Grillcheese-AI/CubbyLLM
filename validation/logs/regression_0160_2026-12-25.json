@@ -1,0 +1,1259 @@
+{
+ "flag off: 0159's 320, the stage, against its read": {
+  "against": "fr0159_stage_2026-12-25.jsonl",
+  "rows": 320,
+  "changed": [],
+  "reason_only": [],
+  "holds": true
+ },
+ "flag off: 0158's 430, the placement flags, against acc0158_new": {
+  "against": "acc0158_new_2026-12-25.jsonl",
+  "rows": 430,
+  "changed": [],
+  "reason_only": [],
+  "holds": true
+ },
+ "flag on: 0159's 320, the stage": {
+  "against": "fr0159_stage_2026-12-25.jsonl",
+  "rows": 320,
+  "right_lost": [],
+  "new_wrong": [],
+  "by_cause": {
+   "a 0160 form: Dans quelle ville est né {S} ?": 10,
+   "a 0160 form: {S} est née où ?": 4,
+   "a 0160 form: {S} est né où ?": 6,
+   "a 0160 form: Où est-ce que {S} est née ?": 4,
+   "a 0160 form: Où est-ce que {S} est né ?": 6,
+   "a 0160 form: Quelle est la ville natale de {S} ?": 10,
+   "a 0160 form: Où est décédé {S} ?": 9,
+   "a 0160 form: Où est décédée {S} ?": 1,
+   "a 0160 form: En quelle année est né {S} ?": 8,
+   "a 0160 form: En quelle année est née {S} ?": 2,
+   "the noun rule (the table's names)": 10,
+   "a 0160 form: Where did {S} pass away?": 10
+  },
+  "changes": [
+   {
+    "id": "unseen_00_000",
+    "text": "Dans quelle ville est né Maurice Barreau ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Cuq",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_001",
+    "text": "Dans quelle ville est né Nikolaus Harnoncourt ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_002",
+    "text": "Dans quelle ville est né Ludvig Kornerup ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Frederiksberg",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_003",
+    "text": "Dans quelle ville est né Joshua Crane ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brookline",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_004",
+    "text": "Dans quelle ville est né Petteri Rasi ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Kuopio",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_005",
+    "text": "Dans quelle ville est né Ferdinando Mezzasoma ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Rome",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_006",
+    "text": "Dans quelle ville est né Júlio Isidro ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Lisbon",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_007",
+    "text": "Dans quelle ville est né Zabihollah Rezaee ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Isfahan",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_008",
+    "text": "Dans quelle ville est né Lars Sæter ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Surnadal Municipality",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_00_009",
+    "text": "Dans quelle ville est né Tetsundo Iwakuni ?",
+    "cause": "a 0160 form: Dans quelle ville est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Osaka",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_000",
+    "text": "Meritxell Mas est née où ?",
+    "cause": "a 0160 form: {S} est née où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Granollers",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_001",
+    "text": "Genny Uzoma est née où ?",
+    "cause": "a 0160 form: {S} est née où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Nigeria",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_002",
+    "text": "Yutaka Ohashi est né où ?",
+    "cause": "a 0160 form: {S} est né où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Hiroshima",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_003",
+    "text": "Charles Sainctelette est né où ?",
+    "cause": "a 0160 form: {S} est né où ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brussels",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_004",
+    "text": "Don Vogan est né où ?",
+    "cause": "a 0160 form: {S} est né où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Regina",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_005",
+    "text": "Xia Xinyi est née où ?",
+    "cause": "a 0160 form: {S} est née où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Ürümqi",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_006",
+    "text": "Iván Domínguez est né où ?",
+    "cause": "a 0160 form: {S} est né où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Havana",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_007",
+    "text": "Albina Africano est née où ?",
+    "cause": "a 0160 form: {S} est née où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Luanda",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_008",
+    "text": "Robert Chabbal est né où ?",
+    "cause": "a 0160 form: {S} est né où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Nîmes",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_01_009",
+    "text": "Gianni Vernetti est né où ?",
+    "cause": "a 0160 form: {S} est né où ?",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Turin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_000",
+    "text": "Où est-ce que Zenia Stampe est née ?",
+    "cause": "a 0160 form: Où est-ce que {S} est née ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Roskilde",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_001",
+    "text": "Où est-ce que Franco Davín est né ?",
+    "cause": "a 0160 form: Où est-ce que {S} est né ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Pehuajó",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_002",
+    "text": "Où est-ce que Éric Elena est né ?",
+    "cause": "a 0160 form: Où est-ce que {S} est né ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Monaco",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_003",
+    "text": "Où est-ce que Marty Malone est né ?",
+    "cause": "a 0160 form: Où est-ce que {S} est né ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Appleton",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_004",
+    "text": "Où est-ce que Judith Rodin est née ?",
+    "cause": "a 0160 form: Où est-ce que {S} est née ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Philadelphia",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_005",
+    "text": "Où est-ce que Nong Zhigao est né ?",
+    "cause": "a 0160 form: Où est-ce que {S} est né ?",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Quảng Uyên",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_006",
+    "text": "Où est-ce que Marina Chepurkova est née ?",
+    "cause": "a 0160 form: Où est-ce que {S} est née ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Moscow",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_007",
+    "text": "Où est-ce que Kengo Kotani est né ?",
+    "cause": "a 0160 form: Où est-ce que {S} est né ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Hioki",
+     null,
+     "changed"
+    ]
+   },
+   {
+    "id": "unseen_02_008",
+    "text": "Où est-ce que Daryna Maxymets est née ?",
+    "cause": "a 0160 form: Où est-ce que {S} est née ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Potelych",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_02_009",
+    "text": "Où est-ce que Mostafa Musallami est né ?",
+    "cause": "a 0160 form: Où est-ce que {S} est né ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Iran",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_000",
+    "text": "Quelle est la ville natale de Helga Liné ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_001",
+    "text": "Quelle est la ville natale de Pierre Érard ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Paris",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_002",
+    "text": "Quelle est la ville natale de Parit Watcharasindhu ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Bangkok",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_003",
+    "text": "Quelle est la ville natale de Amir Kubura ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Kakanj",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_004",
+    "text": "Quelle est la ville natale de Martí Vilà ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Berga",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_005",
+    "text": "Quelle est la ville natale de Sofia Barclay ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Westminster",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_006",
+    "text": "Quelle est la ville natale de Takayuki Takabayashi ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Kanagawa Prefecture",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_007",
+    "text": "Quelle est la ville natale de Abdula Bagamayev ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Nyagan",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_008",
+    "text": "Quelle est la ville natale de Robin Fontes ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Washington",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_03_009",
+    "text": "Quelle est la ville natale de Tiémoko Konaté ?",
+    "cause": "a 0160 form: Quelle est la ville natale de {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Abidjan",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_000",
+    "text": "Où est décédé Bernhard Ankermann ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_001",
+    "text": "Où est décédé Douglas Baulch ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Melbourne",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_002",
+    "text": "Où est décédé Jack Bilbo ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_003",
+    "text": "Où est décédé Mustafa Toptchubachov ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Baku",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_004",
+    "text": "Où est décédé Theunis Theodorus ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Potchefstroom",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_005",
+    "text": "Où est décédé Gordon Persons ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Montgomery",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_006",
+    "text": "Où est décédée Miriam Nesbitt ?",
+    "cause": "a 0160 form: Où est décédée {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Hollywood",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_007",
+    "text": "Où est décédé Ed Robson ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Hexham",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_008",
+    "text": "Où est décédé Hillis Layne ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Signal Mountain",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_04_009",
+    "text": "Où est décédé Simon Bellaïche ?",
+    "cause": "a 0160 form: Où est décédé {S} ?",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Tunis",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_000",
+    "text": "En quelle année est né Michael Trajkovski ?",
+    "cause": "a 0160 form: En quelle année est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1997-05-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_001",
+    "text": "En quelle année est né Michael Detlefsen ?",
+    "cause": "a 0160 form: En quelle année est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1948-10-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_002",
+    "text": "En quelle année est née Jane Broadbent ?",
+    "cause": "a 0160 form: En quelle année est née {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1952-03-03",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_003",
+    "text": "En quelle année est né Georges Freiburghaus ?",
+    "cause": "a 0160 form: En quelle année est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1927-07-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_004",
+    "text": "En quelle année est né Braulio Estima ?",
+    "cause": "a 0160 form: En quelle année est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1980-06-10",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_005",
+    "text": "En quelle année est né Brett Hauer ?",
+    "cause": "a 0160 form: En quelle année est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1971-07-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_006",
+    "text": "En quelle année est né Fabio Maggi ?",
+    "cause": "a 0160 form: En quelle année est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1975-01-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_007",
+    "text": "En quelle année est née Cecilia Colledge ?",
+    "cause": "a 0160 form: En quelle année est née {S} ?",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1920-11-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_008",
+    "text": "En quelle année est né Eric Gates ?",
+    "cause": "a 0160 form: En quelle année est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1955-06-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_009",
+    "text": "En quelle année est né Emil Bovin ?",
+    "cause": "a 0160 form: En quelle année est né {S} ?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1868-08-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_000",
+    "text": "What is the birthplace of Madiha Kotb?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Giza",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_001",
+    "text": "What is the birthplace of John Salka?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Utica",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_002",
+    "text": "What is the birthplace of Liezel Huber?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Durban",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_003",
+    "text": "What is the birthplace of Andy Currier?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Widnes",
+     null,
+     "changed"
+    ]
+   },
+   {
+    "id": "unseen_06_004",
+    "text": "What is the birthplace of Rosmarie Pamer?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Merano",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_005",
+    "text": "What is the birthplace of Hans Spaan?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Assen",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_006",
+    "text": "What is the birthplace of Stefano Quintarelli?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Negrar di Valpolicella",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_007",
+    "text": "What is the birthplace of Werner Thierfelder?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_008",
+    "text": "What is the birthplace of Rudolf Sremec?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Vinkovci",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_009",
+    "text": "What is the birthplace of Natalia Boyarskaya?",
+    "cause": "the noun rule (the table's names)",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Priargunsk",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_000",
+    "text": "Where did Frantz Liouville pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "15th arrondissement of Paris",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_001",
+    "text": "Where did Adolf Láng pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Vienna",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_002",
+    "text": "Where did George Fanto pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Stamford",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_003",
+    "text": "Where did Bill Aylett pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Palm Beach",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_004",
+    "text": "Where did Nélida Bilbao pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Buenos Aires",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_005",
+    "text": "Where did Natalie Myburgh pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Knysna",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_006",
+    "text": "Where did Norbert Christian pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_007",
+    "text": "Where did Victor Razafimahatratra pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Antananarivo",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_008",
+    "text": "Where did Cyrille Besset pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Nice",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_009",
+    "text": "Where did Julien Cosmao pass away?",
+    "cause": "a 0160 form: Where did {S} pass away?",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brest",
+     null,
+     "right"
+    ]
+   }
+  ],
+  "holds": true
+ },
+ "flag on: 0155's 206, the stage": {
+  "against": "reg0159_t0155_2026-12-25.jsonl",
+  "rows": 206,
+  "right_lost": [],
+  "new_wrong": [],
+  "by_cause": {},
+  "changes": [],
+  "holds": true,
+  "kills_0155": {
+   "a wrong current value": 0,
+   "an ended fact said in the present": 0
+  },
+  "current_rows": {
+   "counts": {
+    "read": 84,
+    "not reached": 22
+   },
+   "read_as_past": []
+  }
+ }
+}

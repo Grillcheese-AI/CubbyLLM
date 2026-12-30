@@ -1,0 +1,242 @@
+{
+ "total": {
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0177_0171_2026-12-28.jsonl vs reg0173_0171_2026-12-28.jsonl": {
+  "rows": 120,
+  "the same": 96,
+  "words only": 24,
+  "words by cause": {
+   "other words": 19,
+   "the question's language": 5
+  },
+  "other words": [
+   {
+    "id": "talk_ctl_fr_000",
+    "text": "J'ai commencé à apprendre la guitare.",
+    "said before": "J'ai commencé à apprendre la guitare.",
+    "said now": "Je suis tombé sur le sujet.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_001",
+    "text": "Désolé, j'étais absent un moment.",
+    "said before": "Je n'étais pas absent.",
+    "said now": "Avez-vous eu une guitare?",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_003",
+    "text": "J'ai enfin fini de peindre la cuisine.",
+    "said before": "J'ai terminé de peindre la cuisine.",
+    "said now": "J'ai terminé la peinture de la cuisine.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_004",
+    "text": "Nous avons adopté un chiot la semaine dernière.",
+    "said before": "Nous avons adopté un chiot la semaine dernière.",
+    "said now": "Les autres participants ont commencé à peindre la cuisine.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_006",
+    "text": "Je m'ennuie cet après-midi.",
+    "said before": "Je m'ennuie cet après-midi.",
+    "said now": "C'est simple !",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_007",
+    "text": "Je crois que je vais me coucher tôt ce soir.",
+    "said before": "Je crois que je vais me coucher tôt ce soir.",
+    "said now": "Je serai en train et je suis à côté de vous !",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_008",
+    "text": "Bonjour, j'espère que tu as bien dormi.",
+    "said before": "Je ne peux pas vous dire ce que tu as vu là.\n\nJe vais la lire.",
+    "said now": "Je crois que tu as bien dormi !",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_009",
+    "text": "Merci pour ton aide tout à l'heure.",
+    "said before": "Je ne peux pas vous dire ce que tu as vu ici.",
+    "said now": "On vous lit toujours.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_en_001",
+    "text": "Howdy!",
+    "said before": "What does your question say?",
+    "said now": "hello!",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_en_004",
+    "text": "Thank you",
+    "said before": "Hello!",
+    "said now": "Hi!",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_en_008",
+    "text": "Good night",
+    "said before": "Okay",
+    "said now": "Hello!",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_001",
+    "text": "À plus !",
+    "said before": "Vous avez la réponse !",
+    "said now": "Au revoir",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_003",
+    "text": "À demain !",
+    "said before": "Bonjour !",
+    "said now": "Je ne me suis pas encore rangée.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_004",
+    "text": "Merci !",
+    "said before": "Je voudrais vous parler.",
+    "said now": "Quelles sont les deux mots ?",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_005",
+    "text": "Bon matin",
+    "said before": "Bon matin",
+    "said now": "Mon téléphone et mon téléphone",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_006",
+    "text": "Salut",
+    "said before": "Salut",
+    "said now": "Bon matin",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_007",
+    "text": "Re-bonjour",
+    "said before": "Merci",
+    "said now": "Bonjour",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_008",
+    "text": "Coucou !",
+    "said before": "Moi !",
+    "said now": "Ce qui est le même ?",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_009",
+    "text": "Bonne nuit",
+    "said before": "Je n'ai pas la bonne idée de comment ça va.",
+    "said now": "Bienvenue",
+    "cause": "talk drew another draft"
+   }
+  ],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {
+   "talk drew another draft": 19
+  },
+  "own": null
+ },
+ "reg0177_0170_2026-12-28.jsonl vs reg0173_0170_2026-12-28.jsonl": {
+  "rows": 80,
+  "the same": 80,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0166_2026-12-28.jsonl vs reg0173_0166_2026-12-28.jsonl": {
+  "rows": 100,
+  "the same": 100,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0167_2026-12-28.jsonl vs reg0173_0167_2026-12-28.jsonl": {
+  "rows": 36,
+  "the same": 36,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0164_2026-12-28.jsonl vs reg0173_0164_2026-12-28.jsonl": {
+  "rows": 68,
+  "the same": 68,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0165_2026-12-28.jsonl vs reg0173_0165_2026-12-28.jsonl": {
+  "rows": 70,
+  "the same": 70,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0163_2026-12-28.jsonl vs reg0173_0163_2026-12-28.jsonl": {
+  "rows": 142,
+  "the same": 142,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0162_2026-12-28.jsonl vs reg0173_0162_2026-12-28.jsonl": {
+  "rows": 475,
+  "the same": 475,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ }
+}

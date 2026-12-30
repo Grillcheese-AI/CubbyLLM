@@ -8,14 +8,13 @@ from __future__ import annotations
 
 import json
 import os
-import threading
 import time
 import unicodedata
 from cubbyllm.reasoning.planner import Triple, normalize as _normalize   # noqa: E402
 from .wikidata_aliases import _META
 from . import wikidata_parallel as par
 
-_FILES = threading.Lock()                                 # the links and choices files, written whole (order 0092)
+from .wikidata_ledger import _FILES                       # the links and choices files, written whole (order 0092)
 
 __wiring__ = "WIRED"
 
@@ -56,7 +55,7 @@ class WikiResolve:
         the prior into its own past), never 'the VM verified it', never the absence of a correction."""
         if not self.use_choices or not among:
             return
-        key = self._key(entity, among)
+        key = self._choice_key(entity, among)
         self.choices.setdefault(key, {})[str(asker or "anon")] = {"item": qid, "t": int(time.time())}
         p = self._choices_path()
         if p is not None:
@@ -79,7 +78,7 @@ class WikiResolve:
         """
         if not self.use_choices or not among:
             return None
-        votes = self.choices.get(self._key(entity, among)) or {}
+        votes = self.choices.get(self._choice_key(entity, among)) or {}
         now = time.time()
         mine = votes.get(str(asker or "anon"))
         if mine and mine.get("item") in among:
@@ -103,28 +102,6 @@ class WikiResolve:
             return top[0], f"asker history ({top[1]:.1f} of {total:.1f}, {n_askers} askers)"
         return None
 
-    def _link(self, fact: str, qid: str) -> None:
-        """Remember which ITEM the object of a served claim IS, keyed by the FACT ('jim haslam is
-        the father of bill haslam' -> Q6195484), so the walk's next hop, reached through that
-        fact, asks about that item and not about a string several items are labelled with.
-        Keyed by the fact, never by the name alone (2026-09-14: a name-keyed link sent 'Marie
-        Curie' to a film named after her, the object of one of her own claims)."""
-        key = _normalize(fact)
-        if not key or qid in self.links.get(key, ()):
-            return
-        self.links.setdefault(key, []).append(qid)  # two items behind one fact text: the link tier stands aside (see resolve)
-        self._links_dirty = True
-
-    def _save_links(self) -> None:
-        p = self._links_path()
-        if p is not None and self._links_dirty:
-            try:
-                with _FILES:
-                    p.write_text(json.dumps(self.links, ensure_ascii=False), encoding="utf-8")
-                self._links_dirty = False
-            except OSError:
-                pass
-
     def _one_kind(self, cands) -> bool:
         """Every candidate shares a class (P31): two of a kind, which no attribute and no label separates."""
         classes = [{(st.get("mainsnak") or {}).get("datavalue", {}).get("value", {}).get("id")
@@ -142,7 +119,8 @@ class WikiResolve:
         if e.get("lastrevid"):
             return {"revision": e["lastrevid"]}
         key = hashlib.sha256(urllib.parse.urlencode(sorted(params.items())).encode()).hexdigest()[:24]
-        path = self.cache / f"{key}.json" if self.cache else None
+        path = self.keyed.where(params) if getattr(self, "keyed", None) is not None else \
+            self.cache / f"{key}.json" if self.cache else None              # 0175: the new folder, else the old one
         if path is None or not path.exists():
             return {}
         t = datetime.datetime.fromtimestamp(path.stat().st_mtime, datetime.timezone.utc)
@@ -164,8 +142,8 @@ class WikiResolve:
         if pin:                                              # the loop answering each namesake apart (order 0043)
             self.last.update(how="pinned (answered each)")
             return pin[0], pin[1] or self._labels_for([pin[0]]).get(pin[0]) or entity
-        if via and not qid and len(self.links.get(_normalize(via), ())) == 1:
-            qid = self.links[_normalize(via)][0]
+        if via and not qid and len(self.links.get(self._link_key(via), ())) == 1:
+            qid = self.links[self._link_key(via)][0]
             self.last.update(how="linked", via=via)
             return qid, self._labels_for([qid]).get(qid) or entity
         store = getattr(self, "store_decided", None)     # order 0066: the hot store made the name stand for an item

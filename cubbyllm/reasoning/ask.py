@@ -34,6 +34,7 @@ from .ask_claims import (BACKWARD_CUES, FORWARD_CUES, _BEGIN, _CAUSAL_REL, _END,
                          _aliases, _cue, _learned, _mentions, branch_clarify, claim_check, parse_choose, talk_reply)
 from .ask_namesakes import after_walk, also, seed_for
 from . import slot_refusal, uncertified as unc   # slot_refusal: order 0165 item 2
+from . import place_relation                    # order 0154 (CB_PLACE_RELATION=1): the host places the relation
 from ..spatial.scene_ask import scene_ask
 from .ask_memory import AskMemory
 from .ask_recall import AskRecall
@@ -199,7 +200,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                      "learned": [], "entities": [], "aliased": [], "snapped": None, "trace": [], "wall_s": 0.0}
         with self._lock:
             self.calls["asked"] += 1
-            from . import ask_self, fact_items, hop_values, web_report_answer   # 0079 item 6; 0093; 0017; 0147
+            from . import ask_self, event_wordings, fact_items, hop_values, id_read, restate_place, web_report_answer   # 0079; 0160; 0093; 0017; 0147; 0157; 0155
             got = ask_self.answer(self, question, t0) if ask_self.on() and ask_self.about(question) else \
                 web_report_answer.before(self, question, t0)
             if got is not None:
@@ -219,7 +220,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
             sa = scene_ask(question, self.scene) if self.scene is not None else None
             ed = None if sa or self._everyday is None else self._everyday.restate(question)   # (restated, relation, seed)
             pa = None if sa or ed or (self._forms is not None and self._forms.parse(question)) else \
-                profile_ask(question, self._is_relation)   # the host reads the shape off the question (gen 2 cannot emit it yet)
+                event_wordings.profile(self, question, profile_ask(question, self._is_relation))   # the shape off the question; 0160: a placed name
             if pa:
                 rec = self.profile(question, pa[0], pa[1], t0, how="the question's shape (who / what / where / when)", item=item, asker=asker)
                 self._keep(rec)
@@ -243,27 +244,36 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                     rec = self.profile(question, pp[0], pp[1], t0, how="the emitter's program (ASK role)", item=item, asker=asker)
                     self._keep(rec)
                     return rec
-                ep = emitted_plan(program, normalize)
+                ep = emitted_plan(program, id_read.seed_norm(asked, normalize))   # 0157: a placed name as placed
             except Exception as e:                       # noqa: BLE001 -- the proposer failed; the loop has nothing to dispose
                 ep = None; rec["reason"] = slot_refusal.reason(e)   # 0165: a slot refusal named for what happened
             if sa:
                 ep, rec["scene_shape"] = ([sa[1]], sa[2]), sa[0]
-            if ed:
-                ep, rec["restated"] = ([ed[1]], ed[2]), ed[0]
+            if ed:                                       # 0155 2c (both place flags): its name and relation placed
+                ep, ed = restate_place.plan(self, asked, ed, rec); rec["restated"] = ed[0]
             if mem:
                 ep = mem["rels"], mem["seed"]
+            if ep and ep[1] and not (sa or ed or mem) and id_read.stopped(asked):   # 0157: rule 7 stopped the seat's seed
+                ep, rec["reason"] = None, "placement_stopped"
             if not ep or not ep[0] or not ep[1]:
                 rec["reason"] = rec["reason"] or "no_plan"
                 qid = ev.emit("question", text=question, source=getattr(self.source, "name", None))
                 ev.emit("answer", qid, answer=None, verified=False, reason=rec["reason"])
                 rec["wall_s"] = round(time.perf_counter() - t0, 3); self._keep(rec); return rec
             rels, seed = ep
+            if place_relation.on() and not (sa or ed or mem):    # off: the seat's plan as it was
+                rels = place_relation.apply(self, asked, rels, seed, rec)
+                if rels is None:                                 # the seat and the placement name two properties
+                    qid = ev.emit("question", text=question, source=getattr(self.source, "name", None))
+                    ev.emit("answer", qid, answer=None, verified=False, reason=rec["reason"])
+                    rec["wall_s"] = round(time.perf_counter() - t0, 3); self._keep(rec); return rec
             if mem:                                      # a remembered plan, already walked and certified (order 0083)
                 plan, learn, lr = mem["plan"], mem["learn"], mem["lr"]
             else:
                 plan, _source, learn, one_item = self._walk_setup(question, sa[0] if sa else ed[0] if ed else question,
                                                                   rels, seed, item, choose, rec)
-                if self.loci is not None:                # the trunk reads first; a miss is looked up once (order 0007)
+                learn = id_read.walker(self, learn, rec) if id_read.placed(rec) else learn   # order 0157: by its ids
+                if self.loci is not None and not id_read.placed(rec):                # the trunk reads first; a miss is looked up once (order 0007)
                     from .loci_reader import through_loci
                     if through_loci(self, rec, rels, seed, learn) is not None:
                         rec["wall_s"] = round(time.perf_counter() - t0, 3)

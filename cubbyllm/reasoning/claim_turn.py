@@ -30,7 +30,7 @@ import re
 
 from . import claim, premise
 from . import claim_items as CI
-from .claim_say import _say
+from .claim_say import _say, dont_know_for, lang_for, which_line
 from .claim_store import _subject_items, store_ids, store_values, store_within  # noqa: F401  (re-exported)
 from .planner import normalize
 
@@ -151,8 +151,8 @@ def question(res: dict, time: str) -> str:
 
 
 def _year(rec: dict) -> str | None:
-    m = re.match(r"\s*As of (\S+?),", rec.get("reply") or "")
-    return m.group(1) if m and rec.get("tier") == "as_of" else None
+    m = re.match(r"\s*(?:As of (\S+?),|En date de (\S+?) :)", rec.get("reply") or "")    # 0166: either language
+    return (m.group(1) or m.group(2)) if m and rec.get("tier") == "as_of" else None
 
 
 def by_store(res: dict, got, ids, store_vals) -> list | None:
@@ -192,6 +192,7 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
     out = {"claim": c, "verdict": "cant_confirm", "why": "not_held", "premise": None, "asked": None, "loop": None,
            "held_value": None, "near": None, "as_of": None, "tier": None, "reply": None}
     res, rec = _settle(c, worlds, ask, fr_table, pin, pick)
+    out, c = lang_for(out, text, c, res)                 # order 0166 (CB_REPLY_LANG=1): the turn's one reader; off: as was
     if res is None:
         return out
     out["premise"] = res
@@ -203,8 +204,8 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
     out.update(loop={k: rec.get(k) for k in ("answer", "verified", "tier", "reason")}, tier=rec.get("tier"),
                as_of=_year(rec))
     changes = any(rel in getattr(w, "time_sensitive", ()) for w in worlds)
-    if got is None:
-        return {**out, "why": rec.get("reason") or "loop_refused"}
+    if got is None or (rec.get("loose_date") or {}).get("mark"):   # 0167: a loose date is never confirmed as exact
+        return {**out, "why": rec.get("reason") or "loop_refused"} if got is None else {**out, "why": "loose_date"}
     out["held_value"] = got
     by_items = CI.recorded(rec)                          # 0147: the loop's record holds its facts' items (CB_FACT_ITEMS)
     names = {res["item"]} if res.get("item") else (ids(res["subj"]) if ids else None)
@@ -274,9 +275,6 @@ def turn(brain, text: str, route: dict | None, feedback: str | None, dont_know: 
     ask = ask or (loop.ask if loop is not None else None)
     if ask is None or claim.read(text) is None:
         return None
-    if dont_know is None:
-        from cubbyllm.speech.identity import T, guess_lang
-        dont_know = T(brain.facts, "dont_know_line", guess_lang(text))
     held_by = getattr(brain, "worlds", None) or {}
     # the loop's world first, whichever path calls (c130, 2026-12-23): the talk route handed the routed "facts" world
     # first, whose screen saw no namesakes, so a tag phrasing went to the loop while the neutral one asked "which"
@@ -289,9 +287,11 @@ def turn(brain, text: str, route: dict | None, feedback: str | None, dont_know: 
     v = verdict(text, ws, ask, pin=pin, ids=store_ids(ws), within=store_within(ws), store_vals=store_values(ws),
                 pick=pick)
     getattr(brain, "trace", lambda kind, **d: None)("claim", verdict=v["verdict"], why=v["why"], asked=v["asked"])
-    said = premise.line(v["premise"]) if v["verdict"] == "which" else v["reply"]
+    dont_know = dont_know_for(v, brain.facts, text, dont_know)    # 0166 (CB_REPLY_LANG=1): in the verdict's `lang`
+    said = which_line(v) if v["verdict"] == "which" else v["reply"]
     rec = brain.chat.mediate(text, [said, dont_know] if said else [dont_know], rejected=[], feedback=feedback)
     spoke = v["verdict"] in ("yes", "no", "not_quite")
     rec.update({"kind": "claim", "claim": {k: v[k] for k in v if k != "claim"}, "reason": v["why"],
-                "spoke_safe": not spoke, "task": {"speak_ok": spoke, "vm_answer": v["reply"], "verdict": v["verdict"]}})
+                "spoke_safe": not spoke, "task": {"speak_ok": spoke, "vm_answer": v["reply"], "verdict": v["verdict"]},
+                **({"lang": v["lang"]} if "lang" in v else {})})
     return rec

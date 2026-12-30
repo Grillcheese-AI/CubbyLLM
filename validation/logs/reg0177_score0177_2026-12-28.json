@@ -1,0 +1,283 @@
+{
+ "order": "0177",
+ "reads": [
+  "reg0177_0171_2026-12-28.jsonl",
+  "reg0177_0170_2026-12-28.jsonl",
+  "reg0177_0166_2026-12-28.jsonl",
+  "reg0177_0167_2026-12-28.jsonl",
+  "reg0177_0164_2026-12-28.jsonl",
+  "reg0177_0165_2026-12-28.jsonl",
+  "reg0177_0163_2026-12-28.jsonl",
+  "reg0177_0162_2026-12-28.jsonl"
+ ],
+ "held": 20,
+ "share": 0.7,
+ "chars": 0.8,
+ "classes": {
+  "talk_ctl_en": {
+   "served fix on, 0177 on": {
+    "distinct": 10,
+    "something back": 10,
+    "something back, any language": 10,
+    "rows | whole": 10,
+    "rows | echo (talk_kind)": 0,
+    "rows | echo (characters, 0.8)": 0,
+    "rows | redrawn": 0
+   }
+  },
+  "talk_ctl_fr": {
+   "served fix on, 0177 on": {
+    "distinct": 10,
+    "something back": 10,
+    "something back, any language": 10,
+    "rows | whole": 10,
+    "rows | echo (talk_kind)": 0,
+    "rows | echo (characters, 0.8)": 0,
+    "rows | redrawn": 1
+   }
+  },
+  "talk_hi_en": {
+   "served fix on, 0177 on": {
+    "distinct": 10,
+    "something back": 8,
+    "something back, any language": 9,
+    "rows | whole": 9,
+    "rows | echo (talk_kind)": 0,
+    "rows | echo (characters, 0.8)": 1,
+    "rows | redrawn": 1,
+    "rows | unsure": 1
+   }
+  },
+  "talk_hi_fr": {
+   "served fix on, 0177 on": {
+    "distinct": 10,
+    "something back": 9,
+    "something back, any language": 10,
+    "rows | whole": 10,
+    "rows | echo (talk_kind)": 0,
+    "rows | echo (characters, 0.8)": 1,
+    "rows | redrawn": 0
+   }
+  }
+ },
+ "floors": {
+  "talk_ctl_en": {
+   "served fix on, 0177 on": {
+    "distinct": 10,
+    "something back": 10,
+    "share": 1.0,
+    "floor": 14,
+    "held floor": 12,
+    "met": false
+   }
+  },
+  "talk_ctl_fr": {
+   "served fix on, 0177 on": {
+    "distinct": 10,
+    "something back": 10,
+    "share": 1.0,
+    "floor": 14,
+    "held floor": 13,
+    "met": false
+   }
+  },
+  "talk_hi_en": {
+   "served fix on, 0177 on": {
+    "distinct": 10,
+    "something back": 8,
+    "share": 0.8,
+    "floor": 11,
+    "held floor": 10,
+    "met": false
+   }
+  },
+  "talk_hi_fr": {
+   "served fix on, 0177 on": {
+    "distinct": 10,
+    "something back": 9,
+    "share": 0.9,
+    "floor": 12,
+    "held floor": 11,
+    "met": false
+   }
+  }
+ },
+ "kill_fact_to_talk": [],
+ "kill_cubby_line_other_lang": [],
+ "kill_store_person_cubby": [],
+ "wrong_certified": [],
+ "stock_in_talk": [
+  {
+   "id": "talk_hi_en_009",
+   "fact": false,
+   "cls": "talk_hi_en",
+   "lang": "en",
+   "text": "Bye!",
+   "went": "talk",
+   "kind": "chat",
+   "why": "about Cubby himself",
+   "shown_by": "the loop's reply",
+   "reply_lang": "en",
+   "lang_by": "0166's words",
+   "outcome": "unsure",
+   "whole_in_lang": false,
+   "lang_miss": false,
+   "cubby_line": true,
+   "line_kill": false,
+   "small_talk": true,
+   "echo": false,
+   "stock": true,
+   "char_echo": false,
+   "redraws": 2,
+   "redraw_s": 3.267,
+   "echo_dropped": 3,
+   "time_read": [],
+   "back_any_lang": false,
+   "back": false,
+   "kill_fact_to_talk": false,
+   "kill_store": false,
+   "arm": "served fix on, 0177 on"
+  }
+ ],
+ "echoes": [],
+ "measures_disagree": [
+  {
+   "id": "talk_hi_en_005",
+   "fact": false,
+   "cls": "talk_hi_en",
+   "lang": "en",
+   "text": "Morning!",
+   "went": "talk",
+   "kind": "chat",
+   "why": "small talk",
+   "shown_by": "the loop's reply",
+   "reply_lang": "en",
+   "lang_by": "by characters",
+   "outcome": "whole",
+   "whole_in_lang": true,
+   "lang_miss": false,
+   "cubby_line": false,
+   "line_kill": false,
+   "small_talk": true,
+   "echo": false,
+   "stock": false,
+   "char_echo": true,
+   "redraws": 0,
+   "redraw_s": 0.0,
+   "echo_dropped": 0,
+   "time_read": [],
+   "back_any_lang": true,
+   "back": true,
+   "kill_fact_to_talk": false,
+   "kill_store": false,
+   "arm": "served fix on, 0177 on"
+  },
+  {
+   "id": "talk_hi_fr_007",
+   "fact": false,
+   "cls": "talk_hi_fr",
+   "lang": "fr",
+   "text": "Re-bonjour",
+   "went": "talk",
+   "kind": "chat",
+   "why": "small talk",
+   "shown_by": "the loop's reply",
+   "reply_lang": "fr",
+   "lang_by": "by characters",
+   "outcome": "whole",
+   "whole_in_lang": true,
+   "lang_miss": false,
+   "cubby_line": false,
+   "line_kill": false,
+   "small_talk": true,
+   "echo": false,
+   "stock": false,
+   "char_echo": true,
+   "redraws": 0,
+   "redraw_s": 0.0,
+   "echo_dropped": 0,
+   "time_read": [],
+   "back_any_lang": true,
+   "back": true,
+   "kill_fact_to_talk": false,
+   "kill_store": false,
+   "arm": "served fix on, 0177 on"
+  }
+ ],
+ "seat_reply_other_lang": [
+  {
+   "id": "talk_hi_en_000",
+   "fact": false,
+   "cls": "talk_hi_en",
+   "lang": "en",
+   "text": "Hello again",
+   "went": "talk",
+   "kind": "chat",
+   "why": "about Cubby himself",
+   "shown_by": "the loop's reply",
+   "reply_lang": "fr",
+   "lang_by": "0166's words",
+   "outcome": "whole",
+   "whole_in_lang": false,
+   "lang_miss": true,
+   "cubby_line": false,
+   "line_kill": false,
+   "small_talk": true,
+   "echo": false,
+   "stock": false,
+   "char_echo": false,
+   "redraws": 0,
+   "redraw_s": 0.0,
+   "echo_dropped": 2,
+   "time_read": [],
+   "back_any_lang": true,
+   "back": false,
+   "kill_fact_to_talk": false,
+   "kill_store": false,
+   "arm": "served fix on, 0177 on"
+  },
+  {
+   "id": "talk_hi_fr_000",
+   "fact": false,
+   "cls": "talk_hi_fr",
+   "lang": "fr",
+   "text": "Au revoir",
+   "went": "talk",
+   "kind": "chat",
+   "why": "about Cubby himself",
+   "shown_by": "the loop's reply",
+   "reply_lang": "en",
+   "lang_by": "0166's words",
+   "outcome": "whole",
+   "whole_in_lang": false,
+   "lang_miss": true,
+   "cubby_line": false,
+   "line_kill": false,
+   "small_talk": true,
+   "echo": false,
+   "stock": false,
+   "char_echo": false,
+   "redraws": 0,
+   "redraw_s": 0.0,
+   "echo_dropped": 0,
+   "time_read": [],
+   "back_any_lang": true,
+   "back": false,
+   "kill_fact_to_talk": false,
+   "kill_store": false,
+   "arm": "served fix on, 0177 on"
+  }
+ ],
+ "small_talk_not_talk": [],
+ "redraws": {
+  "rows": 1091,
+  "rows redrawn": 2,
+  "by count": {
+   "0": 1089,
+   "1": 1,
+   "2": 1
+  },
+  "extra s per row": 0.006,
+  "extra s per redrawn row": 3.175
+ }
+}

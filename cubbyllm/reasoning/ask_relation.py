@@ -62,7 +62,7 @@ class AskRelation:
         return False
 
     def feedback(self, record_id: str, verdict: str | None = None, relation: str | None = None,
-                 asker: str | None = None) -> dict:
+                 asker: str | None = None, session: str | None = None) -> dict:
         """The asker on one of the loop's records: `verdict` right / wrong, and for a relation ask the relation
         they say it is. Written to the history as its own line, which the sleep cycle folds into the record:
         a spoken answer called wrong is a defect, and a relation the asker states makes the ask an episode
@@ -70,7 +70,10 @@ class AskRelation:
         Several askers are needed: the library counts distinct askers as support, so one asker alone cannot
         put a rule in."""
         from cubbyllm.reasoning.planner import normalize
-        rec = next((r for r in reversed(self.history) if r.get("id") == record_id), None)
+        rec = next((r for r in reversed(self.history) if r.get("id") == record_id
+                    and (session is None or r.get("session") == session)), None)
+        if session is not None and rec is None:          # order 0172: from an API session, only its own records;
+            return {"ok": False, "record": record_id, "known": False}   # another's is not found, and nothing is written
         if verdict not in (None, "right", "wrong"):
             raise ValueError("verdict is 'right' or 'wrong'")
         if relation is not None and rec is not None and rec.get("kind") != "relation":

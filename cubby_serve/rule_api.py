@@ -40,6 +40,7 @@ import threading
 from collections import OrderedDict
 
 from cubby_serve.api_sessions import Session, swapped
+from cubby_serve.learned_scope import scoped
 from cubbyllm.speech.rule_book import RuleBook
 from cubbyllm.speech.rule_stack import RuleStack, compile_prompt
 
@@ -62,12 +63,15 @@ class Refused(Exception):
 
 class RuleStore:
     def __init__(self) -> None:
-        self.lock, self.turn_lock = threading.Lock(), threading.Lock()
+        # turn_lock: every POST with sessions runs under it (post.handle_post, order 0172 reopened), the API's turn
+        # takes it again inside (rule_api._run), so it is re-entrant
+        self.lock, self.turn_lock = threading.Lock(), threading.RLock()
         self.books: dict = {}                      # (level, place) -> RuleBook, kept across prompts (rules never deleted)
         self.prompts: dict = {}                    # (level, place) -> the last compile {"text", "set_by", "result"}
         self.sessions: OrderedDict = OrderedDict()
         self.clock = 0                             # the server's turns under the flag: every book's turn
         self.moods: dict = {}                      # ("company", tenant) | ("user", sub) | ("session", id) -> a mood
+        self.learned: OrderedDict = OrderedDict()  # (store, owner) -> what that owner taught (learned_scope)
 
     def book(self, key: tuple) -> RuleBook:
         if key not in self.books:
@@ -96,10 +100,16 @@ class RuleStore:
         return RuleStack(books, s.conversation if s is not None else RuleBook(prefix="conversation-rule"), self.clock)
 
 
+_MADE = threading.Lock()
+
+
 def store_of(brain) -> RuleStore:
     st = getattr(brain, "_rule_store", None)
     if st is None:
-        st = brain._rule_store = RuleStore()
+        with _MADE:                                # one store a brain, even when a watch's thread asks first (0172)
+            st = getattr(brain, "_rule_store", None)
+            if st is None:
+                st = brain._rule_store = RuleStore()
     return st
 
 
@@ -202,20 +212,41 @@ def turn(h, brain, req: dict, run) -> tuple[int, dict]:
 def _run(brain, store: RuleStore, session, text: str, run, audience: str) -> dict:
     """The turn on the one chat, with this session's rules, conversation and mood swapped in (none: the chat's own)."""
     chat, (sid, s) = getattr(brain, "chat", None), session or (None, None)
+    loop = getattr(brain, "ask_loop", None)
     with store.turn_lock:
         old = getattr(chat, "rules", None)
         if chat is not None:
             chat.rules = store.stack(sid, s)
+        if loop is not None:
+            loop.turn_session = sid                    # order 0172: the records this turn keeps are this session's
         try:
-            with swapped(chat, sid, s, store.moods):
+            with swapped(chat, sid, s, store.moods), scoped(brain, sid, s, store.learned):
                 rec = run(text)
         finally:
             if chat is not None:
                 chat.rules = old
+            if loop is not None:
+                loop.turn_session = None
             store.clock += 1
     if rec.get("rules"):
         rec["rules"] = shown_rows(rec["rules"], audience)
     return rec
+
+
+def feedback(h, brain, loop, req: dict) -> tuple[int, dict]:
+    """`POST /ask/feedback` with the flag on (order 0172): on a record of the caller's own session only. A record of
+    another session, or of no session, is not found (404), and nothing is written."""
+    try:
+        sid = req.get("session")
+        if not sid:
+            raise Refused(404, "no such record")
+        sid, _ = store_of(brain).session(sid, caller(h, brain))
+    except Refused as e:
+        return e.code, {"error": e.why}
+    got = loop.feedback(str(req.get("id") or ""), verdict=req.get("verdict") or None,
+                        relation=req.get("relation") or None,
+                        asker=(str(req.get("asker")) if req.get("asker") else None), session=sid)
+    return (200, got) if got.get("ok") else (404, {"error": "no such record"})
 
 
 def rules_post(h, brain, path: str, req: dict) -> tuple[int, dict]:
@@ -256,4 +287,4 @@ def rules_post(h, brain, path: str, req: dict) -> tuple[int, dict]:
         return e.code, {"error": e.why}
 
 
-__all__ = ["RuleStore", "on", "rules_post", "turn"]
+__all__ = ["RuleStore", "feedback", "on", "rules_post", "turn"]

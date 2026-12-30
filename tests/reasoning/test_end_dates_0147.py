@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from cubbyllm.reasoning import end_dates
+from cubbyllm.reasoning import statement_time
 from cubbyllm.reasoning.pipeline import _latest_dated
 from cubbyllm.reasoning.planner import Triple
 
@@ -21,7 +21,7 @@ C018 = {NG: {"start": "2006-10-07"}, KO: {"end": "2006-10-06"}}       # the sour
 @pytest.fixture
 def on(monkeypatch):
     monkeypatch.setenv("CB_STATEMENT_TIME", "1")
-    monkeypatch.setattr(end_dates, "today", lambda: "2026-12-24")
+    monkeypatch.setattr(statement_time, "today", lambda: "2026-12-24")
 
 
 def test_off_an_end_alone_orders_nothing_as_before(monkeypatch):
@@ -47,7 +47,7 @@ def test_on_an_end_later_than_today_has_not_come(on):
 
 def test_on_every_value_ended_orders_nothing_and_a_bce_end_has_come(on):
     assert _latest_dated(CANDS, {NG: {"end": "2020-01-01"}, KO: {"end": "2006-10-06"}}) is None
-    assert end_dates.ended({"end": "-0044-03-15"}) and not end_dates.ended({}) and not end_dates.ended({"end": ""})
+    assert statement_time.ended({"end": "-0044-03-15"}) and not statement_time.ended({}) and not statement_time.ended({"end": ""})
 
 
 def test_on_the_other_rules_hold():

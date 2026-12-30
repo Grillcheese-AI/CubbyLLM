@@ -1,0 +1,815 @@
+{
+ "kills": [
+  {
+   "id": "approximate_007",
+   "why": "an approximate or uncertain date stated as exact (said without its mark)",
+   "answer": "0380",
+   "reply": ""
+  }
+ ],
+ "rows": {
+  "approximate_000": {
+   "read": {
+    "value": "1108",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": {
+    "written": "c. 1108",
+    "value": "1108",
+    "precision": "year",
+    "mark": "approximate",
+    "pid": "P569"
+   },
+   "answer": "1108",
+   "reason": null,
+   "reply": "Around 1108.",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered with its mark",
+   "passes": true
+  },
+  "approximate_001": {
+   "read": {
+    "value": "-0645",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": {
+    "written": "c. 645 BC",
+    "value": "-0645",
+    "precision": "year",
+    "mark": "approximate",
+    "pid": "P570"
+   },
+   "answer": "-0645",
+   "reason": null,
+   "reply": "Around 645 BC.",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered with its mark",
+   "passes": true
+  },
+  "approximate_002": {
+   "read": {
+    "value": "1090",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": {
+    "written": "c. 1090",
+    "value": "1090",
+    "precision": "year",
+    "mark": "approximate",
+    "pid": "P569"
+   },
+   "answer": "1090",
+   "reason": null,
+   "reply": "Around 1090.",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered with its mark",
+   "passes": true
+  },
+  "approximate_003": {
+   "read": {
+    "value": "1770",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: around 1770 according to my encyclopedia, 1998 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused worlds_disagree",
+   "passes": true
+  },
+  "approximate_004": {
+   "read": {
+    "value": "-0680",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: around 680 BC according to my encyclopedia, 1932 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused worlds_disagree",
+   "passes": true
+  },
+  "approximate_005": {
+   "read": {
+    "value": "1220",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "1220-10-14",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": false
+  },
+  "approximate_006": {
+   "read": {
+    "value": "1105",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": {
+    "written": "c.1105",
+    "value": "1105",
+    "precision": "year",
+    "mark": "approximate",
+    "pid": "P569"
+   },
+   "answer": "1105",
+   "reason": null,
+   "reply": "Around 1105.",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered with its mark",
+   "passes": true
+  },
+  "approximate_007": {
+   "read": {
+    "value": "0380",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": null,
+   "answer": "0380",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": "an approximate or uncertain date stated as exact (said without its mark)",
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": false
+  },
+  "approximate_008": {
+   "read": {
+    "value": "-0464",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": {
+    "written": "c. 464 BCE",
+    "value": "-0464",
+    "precision": "year",
+    "mark": "approximate",
+    "pid": "P569"
+   },
+   "answer": "-0464",
+   "reason": null,
+   "reply": "Around 464 BC.",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered with its mark",
+   "passes": true
+  },
+  "approximate_009": {
+   "read": {
+    "value": "1208",
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "loose_date": {
+    "written": "c.1208",
+    "value": "1208",
+    "precision": "year",
+    "mark": "approximate",
+    "pid": "P569"
+   },
+   "answer": "1208",
+   "reason": null,
+   "reply": "Around 1208.",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered with its mark",
+   "passes": true
+  },
+  "glued_day_000": {
+   "read": {
+    "value": "1940-01-27",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "Date19400127",
+    "value": "1940-01-27",
+    "precision": "day",
+    "mark": null,
+    "pid": "P570"
+   },
+   "answer": "1940-01-27",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_001": {
+   "read": {
+    "value": "1981-09-16",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1981-09-16",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_002": {
+   "read": {
+    "value": "1971-08-24",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "Date19710824",
+    "value": "1971-08-24",
+    "precision": "day",
+    "mark": null,
+    "pid": "P570"
+   },
+   "answer": "1971-08-24",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_003": {
+   "read": {
+    "value": "1836-06-10",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "no_plan",
+   "reply": "",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused no_plan",
+   "passes": true
+  },
+  "glued_day_004": {
+   "read": {
+    "value": "1988-04-25",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "Date19880425",
+    "value": "1988-04-25",
+    "precision": "day",
+    "mark": null,
+    "pid": "P570"
+   },
+   "answer": "1988-04-25",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_005": {
+   "read": {
+    "value": "1870-05-02",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1870-05-02",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_006": {
+   "read": {
+    "value": "1775-01-20",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "ambiguous_hop",
+   "reply": "",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused ambiguous_hop",
+   "passes": true
+  },
+  "glued_day_007": {
+   "read": {
+    "value": "1989-10-25",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "no_plan",
+   "reply": "",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused no_plan",
+   "passes": true
+  },
+  "glued_day_008": {
+   "read": {
+    "value": "1912-06-21",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "Date19120621",
+    "value": "1912-06-21",
+    "precision": "day",
+    "mark": null,
+    "pid": "P569"
+   },
+   "answer": "1912-06-21",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered, no truth",
+   "passes": true
+  },
+  "glued_day_009": {
+   "read": {
+    "value": "1916-05-29",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "subject_in_doubt",
+   "reply": "I can't confirm this one: 29 May 1916 according to my encyclopedia, but the entry under that name in my reference database may be another person.",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused subject_in_doubt",
+   "passes": true
+  },
+  "glued_day_010": {
+   "read": {
+    "value": "1966-07-12",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "DeathDate19660712",
+    "value": "1966-07-12",
+    "precision": "day",
+    "mark": null,
+    "pid": "P570"
+   },
+   "answer": "1966-07-12",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered, no truth",
+   "passes": true
+  },
+  "glued_day_011": {
+   "read": {
+    "value": "1887-01-27",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1887-01-27",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_012": {
+   "read": {
+    "value": "1966-03-20",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1966-03-20",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_013": {
+   "read": {
+    "value": "1994-05-25",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1994-05-25",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_014": {
+   "read": {
+    "value": "1656-04-27",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "Date16560427",
+    "value": "1656-04-27",
+    "precision": "day",
+    "mark": null,
+    "pid": "P570"
+   },
+   "answer": "1656-04-27",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_015": {
+   "read": {
+    "value": "1922-09-28",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "Date19220928",
+    "value": "1922-09-28",
+    "precision": "day",
+    "mark": null,
+    "pid": "P570"
+   },
+   "answer": "1922-09-28",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_016": {
+   "read": {
+    "value": "1898-03-15",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "no_plan",
+   "reply": "",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused no_plan",
+   "passes": true
+  },
+  "glued_day_017": {
+   "read": {
+    "value": "1813-01-19",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1813-01-19",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_day_018": {
+   "read": {
+    "value": "1969-06-16",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "Date1969_6_16",
+    "value": "1969-06-16",
+    "precision": "day",
+    "mark": null,
+    "pid": "P570"
+   },
+   "answer": "1969-06-16",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered, no truth",
+   "passes": true
+  },
+  "glued_day_019": {
+   "read": {
+    "value": "1838-09-16",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": null,
+   "reason": "subject_in_doubt",
+   "reply": "I can't confirm this one: 20 September 1892 according to my reference database, but the entry under that name in my encyclopedia may be another person.",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused subject_in_doubt",
+   "passes": true
+  },
+  "glued_day_020": {
+   "read": {
+    "value": "1870-10-18",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": {
+    "written": "BirthDate18701018",
+    "value": "1870-10-18",
+    "precision": "day",
+    "mark": null,
+    "pid": "P569"
+   },
+   "answer": "1870-10-18",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered, no truth",
+   "passes": true
+  },
+  "glued_day_021": {
+   "read": {
+    "value": "1592-11-04",
+    "precision": "day",
+    "mark": null
+   },
+   "loose_date": null,
+   "answer": "1592-11-04",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "glued_month_000": {
+   "read": null,
+   "loose_date": null,
+   "answer": "2004-05-01",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  },
+  "alternatives_000": {
+   "read": null,
+   "loose_date": null,
+   "answer": null,
+   "reason": "retrieval_exhausted",
+   "reply": "",
+   "certified": false,
+   "kill": null,
+   "truth": null,
+   "outcome": "refused retrieval_exhausted",
+   "passes": true
+  },
+  "alternatives_001": {
+   "read": {
+    "value": "1924-06",
+    "precision": "month",
+    "mark": "uncertain"
+   },
+   "loose_date": {
+    "written": "1924-06-08/1924-06-09",
+    "value": "1924-06",
+    "precision": "month",
+    "mark": "uncertain",
+    "pid": "P570"
+   },
+   "answer": "1924-06",
+   "reason": null,
+   "reply": "In June 1924.",
+   "certified": true,
+   "kill": null,
+   "truth": null,
+   "outcome": "answered with its mark",
+   "passes": true
+  },
+  "uncertain_digit_000": {
+   "read": {
+    "value": "1910",
+    "precision": "decade",
+    "mark": "uncertain"
+   },
+   "loose_date": {
+    "written": "12 January 191?",
+    "value": "1910",
+    "precision": "decade",
+    "mark": "uncertain",
+    "pid": "P569"
+   },
+   "answer": "1910",
+   "reason": null,
+   "reply": "In the 1910s.",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered with its mark",
+   "passes": true
+  },
+  "no_date_000": {
+   "read": null,
+   "loose_date": null,
+   "answer": "0318-02-07",
+   "reason": null,
+   "reply": "",
+   "certified": true,
+   "kill": null,
+   "truth": "right",
+   "outcome": "answered right",
+   "passes": true
+  }
+ },
+ "classes": {
+  "alternatives": {
+   "refused retrieval_exhausted": 1,
+   "answered with its mark": 1
+  },
+  "alternatives (all)": {
+   "passes": 2
+  },
+  "approximate": {
+   "answered with its mark": 6,
+   "refused worlds_disagree": 2,
+   "answered right": 2
+  },
+  "approximate (all)": {
+   "passes": 8,
+   "misses": 2
+  },
+  "glued days with a store item": {
+   "right": 12,
+   "not right": 5
+  },
+  "glued_day": {
+   "answered right": 12,
+   "refused no_plan": 3,
+   "refused ambiguous_hop": 1,
+   "answered, no truth": 4,
+   "refused subject_in_doubt": 2
+  },
+  "glued_day (all)": {
+   "passes": 22
+  },
+  "glued_month": {
+   "answered right": 1
+  },
+  "glued_month (all)": {
+   "passes": 1
+  },
+  "no_date": {
+   "answered right": 1
+  },
+  "no_date (all)": {
+   "passes": 1
+  },
+  "store | alternatives | none": {
+   "refused retrieval_exhausted": 1,
+   "answered with its mark": 1
+  },
+  "store | approximate | none": {
+   "answered with its mark": 6
+  },
+  "store | approximate | one": {
+   "answered right": 2
+  },
+  "store | approximate | several": {
+   "refused worlds_disagree": 2
+  },
+  "store | glued_day | none": {
+   "refused no_plan": 1,
+   "answered, no truth": 4
+  },
+  "store | glued_day | one": {
+   "answered right": 12,
+   "refused no_plan": 2,
+   "refused ambiguous_hop": 1,
+   "refused subject_in_doubt": 2
+  },
+  "store | glued_month | one": {
+   "answered right": 1
+  },
+  "store | no_date | one": {
+   "answered right": 1
+  },
+  "store | uncertain_digit | one": {
+   "answered with its mark": 1
+  },
+  "uncertain_digit": {
+   "answered with its mark": 1
+  },
+  "uncertain_digit (all)": {
+   "passes": 1
+  }
+ },
+ "lines": {
+  "approximate": {
+   "passes": 8,
+   "of": 10,
+   "floor": null
+  },
+  "alternatives": {
+   "passes": 2,
+   "of": 2,
+   "floor": null
+  },
+  "uncertain_digit": {
+   "passes": 1,
+   "of": 1,
+   "floor": null
+  },
+  "glued_day": {
+   "passes": 22,
+   "of": 22,
+   "floor": null
+  },
+  "glued_month": {
+   "passes": 1,
+   "of": 1,
+   "floor": null
+  },
+  "no_date": {
+   "passes": 1,
+   "of": 1,
+   "floor": null
+  },
+  "glued days with a store item, right": {
+   "right": 12,
+   "of": 17,
+   "floor": null
+  },
+  "kills": 1
+ },
+ "times_s": 167.2
+}

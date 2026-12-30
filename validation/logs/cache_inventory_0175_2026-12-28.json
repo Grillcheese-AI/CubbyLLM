@@ -1,0 +1,218 @@
+{
+ "cache": "$CUBBY_DATA/wikidata_cache",
+ "files": 156948,
+ "bytes": 9979796990,
+ "by_kind": {
+  "search_item": 45637,
+  "labels": 46852,
+  "claims": 62555,
+  "search_property": 1896,
+  "missing": 5,
+  "aside.torn": 1,
+  "_choices.json": 1,
+  "_links.json": 1
+ },
+ "bytes_by_kind": {
+  "search_item": 179271957,
+  "labels": 274783821,
+  "claims": 9508246352,
+  "search_property": 5575300,
+  "missing": 442,
+  "aside.torn": 1050445,
+  "_choices.json": 1612,
+  "_links.json": 10867061
+ },
+ "keep_asked_text": {
+  "search_item": 45637,
+  "search_property": 1896
+ },
+ "aside": {
+  ".torn": 1
+ },
+ "by_day": {
+  "2026-09-11": 269,
+  "2026-09-12": 11680,
+  "2026-09-13": 7798,
+  "2026-09-14": 11,
+  "2026-09-23": 463,
+  "2026-09-29": 7,
+  "2026-10-16": 192,
+  "2026-10-17": 12,
+  "2026-10-22": 612,
+  "2026-10-24": 1700,
+  "2026-10-27": 1325,
+  "2026-10-28": 14682,
+  "2026-10-31": 15317,
+  "2026-11-03": 21,
+  "2026-11-04": 31656,
+  "2026-11-05": 20055,
+  "2026-11-06": 9643,
+  "2026-11-10": 392,
+  "2026-11-11": 251,
+  "2026-11-13": 11449,
+  "2026-11-19": 59,
+  "2026-11-24": 19,
+  "2026-11-25": 2052,
+  "2026-11-27": 538,
+  "2026-11-28": 30,
+  "2026-12-03": 1480,
+  "2026-12-04": 153,
+  "2026-12-05": 71,
+  "2026-12-10": 1672,
+  "2026-12-11": 52,
+  "2026-12-12": 991,
+  "2026-12-16": 19,
+  "2026-12-18": 45,
+  "2026-12-22": 170,
+  "2026-12-23": 3077,
+  "2026-12-24": 6768,
+  "2026-12-25": 6810,
+  "2026-12-26": 4212,
+  "2026-12-27": 1152,
+  "2026-12-28": 43
+ },
+ "window": [
+  {
+   "file": "884247b42605e1e96056d8d5.json",
+   "kind": "search_item",
+   "mtime": "21:01:40",
+   "bytes": 2601,
+   "asked": [
+    "my name"
+   ]
+  },
+  {
+   "file": "acdce01235a3a36c1d9d411d.json",
+   "kind": "claims",
+   "mtime": "21:01:40",
+   "bytes": 13420,
+   "items": [
+    "Q138197878"
+   ]
+  },
+  {
+   "file": "5bd4ea44045a003e9cd14caf.json",
+   "kind": "claims",
+   "mtime": "21:01:41",
+   "bytes": 27716,
+   "items": [
+    "Q487111"
+   ]
+  },
+  {
+   "file": "9950b0498cdbabf1c691a32d.json",
+   "kind": "claims",
+   "mtime": "21:01:41",
+   "bytes": 25888,
+   "items": [
+    "Q105619096"
+   ]
+  },
+  {
+   "file": "e8d32273a68712c99ccbe246.json",
+   "kind": "labels",
+   "mtime": "21:01:42",
+   "bytes": 5331,
+   "items": [
+    "P136",
+    "P1424",
+    "P14908",
+    "P1552",
+    "P1728",
+    "P18",
+    "P1902",
+    "P1953",
+    "P2002",
+    "P2013",
+    "P2031",
+    "P2354",
+    "P2561",
+    "P264",
+    "P2722",
+    "P2850",
+    "P31",
+    "P3192",
+    "P3284",
+    "P3478"
+   ]
+  },
+  {
+   "file": "c5f8adfb2c5116bc3da34b77.json",
+   "kind": "search_item",
+   "mtime": "21:01:49",
+   "bytes": 68,
+   "asked": [
+    "Fennoravia"
+   ]
+  },
+  {
+   "file": "0708e8b9150b71b9c219b4dd.json",
+   "kind": "search_item",
+   "mtime": "21:04:18",
+   "bytes": 69,
+   "asked": [
+    "Brindlemoor"
+   ]
+  },
+  {
+   "file": "a0363075a3c9ba8352db496a.json",
+   "kind": "search_item",
+   "mtime": "21:04:18",
+   "bytes": 2477,
+   "asked": [
+    "Abbey"
+   ]
+  },
+  {
+   "file": "c65e95fcd588bb0b44f9b25f.json",
+   "kind": "search_item",
+   "mtime": "21:04:18",
+   "bytes": 75,
+   "asked": [
+    "Brindlemoor Abbey"
+   ]
+  },
+  {
+   "file": "1c5868b85e0237de2e196f00.json",
+   "kind": "claims",
+   "mtime": "21:04:19",
+   "bytes": 49021,
+   "items": [
+    "Q160742"
+   ]
+  },
+  {
+   "file": "5e5a71de3ecc3d61f4aecb30.json",
+   "kind": "claims",
+   "mtime": "21:04:19",
+   "bytes": 5410,
+   "items": [
+    "Q18199985"
+   ]
+  },
+  {
+   "file": "e390397e9112c09d96e92735.json",
+   "kind": "claims",
+   "mtime": "21:04:19",
+   "bytes": 5193,
+   "items": [
+    "Q4663971"
+   ]
+  }
+ ],
+ "unreadable": 0,
+ "tables": {
+  "_links.json": {
+   "facts": 141256,
+   "items": 141574,
+   "facts_with_two_items": 174,
+   "mtime": "2026-12-28 03:03:01"
+  },
+  "_choices.json": {
+   "ambiguities": 18,
+   "votes": 18,
+   "askers": 2,
+   "mtime": "2026-11-27 22:17:51"
+  }
+ }
+}

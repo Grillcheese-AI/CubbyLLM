@@ -32,7 +32,8 @@ class AskMemory:
         now, so a reload splits it the same way) and WHEN the source said it was true. Inside an ask,
         the record gets its thought graph first, so the history keeps how the answer came about."""
         from ..speech.audience import mouth, record_hash
-        from ..speech import fact_kinds                  # order 0079 (CB_FACT_KINDS=1): no record kept apart from a
+        from ..speech import fact_kinds, reply_lang      # order 0079 (CB_FACT_KINDS=1): no record kept apart from a
+        reply_lang.keep(rec)                             # order 0166 (CB_REPLY_LANG=1): its `lang`, a refusal's line
         if fact_kinds.on():                              # record that holds otherwise, for the talk seat's wording
             rec["record"] = fact_kinds.record_kind(rec)
         mouth(rec, self.guard)                           # the last check before it is spoken (order 0016)
@@ -45,6 +46,8 @@ class AskMemory:
         ts = time.strftime("%Y-%m-%dT%H:%M:%S")
         rec.setdefault("ts", ts)
         rec.setdefault("id", f"{ts}-{len(self.history) + 1}")   # the handle an asker's feedback names
+        if getattr(self, "turn_session", None) is not None:      # order 0172: an API session's turn (the server sets
+            rec.setdefault("session", self.turn_session)         # it for the turn): its feedback finds it, no other's
         rec["hash"] = record_hash(rec)                   # the audit chain's seal (audience.audit_chain)
         self.history.append(rec)
         if self.history_path is None:
@@ -123,7 +126,8 @@ class AskMemory:
         if not marks:
             return ""
         rec["news_changes"] = marks
-        return f" Reports on {marks[-1]['day']} say this may have changed."
+        from ..speech.reply_lang import line                # order 0166: in the record's `lang`; off: as it was
+        return line("changed", rec.get("lang")).format(day=marks[-1]['day'])
 
     def _checked(self, question: str, lr, rec: dict, again=None) -> None:
         """The checks a walked answer passes before it is said, on its record: the bulk pass's veto (order 0013), the
@@ -136,11 +140,20 @@ class AskMemory:
         from .ask_source_first import source_wins
         if not lr.result.verified or not rec.get("verified"):
             return
+        from ..speech.reply_lang import line, of, twin   # order 0166 (CB_REPLY_LANG=1): the record's one `lang`; off:
+        lang = of(rec, question)                          # None, every line below as it was
+        from . import worlds_agree                         # order 0163 (CB_WORLDS_AGREE=1): two worlds, one value
+        from ..worlds.wiki_loose_dates import say as loose_say
+        if worlds_agree.on() and worlds_agree.check(self, question, lr, rec):
+            return ran(rec, "worlds agree", False)
         from .ask_class import check as class_check       # an answer of the class asked (order 0047; CB_HELDOUT_FIXES=0 off)
         ok = class_check(self, question, lr, rec)
         ran(rec, "answer class", ok)
         if not ok:
             return
+        from . import statement_time                      # order 0152 (CB_STATEMENT_TIME=1): ended, asked now
+        if statement_time.say_ended(self, question, lr, rec):
+            return ran(rec, "ended", True)
         why = self._time_check(question, lr) if self.tense else None
         if self.tense:
             ran(rec, "tense", not why)
@@ -151,7 +164,7 @@ class AskMemory:
             self._dates(lr, rec)                         # the value's own date and the dump's, apart (0066, check 4)
         if snap and snap[0] != "as_of":                   # a snapshot's value asked about another time (order 0014)
             why = snap[1]
-        undated = self._undated(question, lr) if not why and not snap else None
+        undated = self._undated(question, lr, lang or "en") if not why and not snap else None
         if not why and not snap:
             ran(rec, "time rule", not (undated and undated[0] == "refuse"))
         h = lr.result.trace[-1] if lr.result.trace else None
@@ -165,22 +178,25 @@ class AskMemory:
                        refused={"answer": lr.result.answer, "why": "the sources disagree on it"})
         elif why:                                           # the question's tense or year is not the fact's: not said
             rec.update(answer=None, verified=False, reason="time_mismatch", refused={"answer": lr.result.answer, "why": why})
+        elif loose_say(self.world, h, rec, lang, question):   # order 0167 (CB_WIKI_LOOSE_DATES=1): a loose date, its mark
+            pass
         elif snap:                                        # a value that changes, from a dated snapshot: said "as of"
-            rec.update(tier="as_of", reply=f"As of {snap[1]}, {rec['answer']}." + self._changed(h, snap[1], rec))
+            rec.update(tier="as_of", reply=line("as_of", lang).format(y=snap[1], x=rec['answer']) + self._changed(h, snap[1], rec))
         elif undated and undated[0] == "refuse":          # the time rule (0012): a year asked, the books date nothing
             rec.update(answer=None, verified=False, reason="time_undated", refused={"answer": lr.result.answer, "why": undated[1]})
         elif undated and undated[0] == "as_of":           # a world's undated value that changes, with the world's date
-            rec.update(tier="as_of", reply=f"As of {undated[1]}, {rec['answer']}." + self._changed(h, undated[1], rec))
+            rec.update(tier="as_of", reply=line("as_of", lang).format(y=undated[1], x=rec['answer']) + self._changed(h, undated[1], rec))
         elif undated:                                     # a value that changes, undated: true at one point, said so
-            rec.update(tier="at_one_point", reply=hedged(undated[1].rstrip(".")) if lr.attributed else undated[1])
+            rec.update(tier="at_one_point", reply=hedged(undated[1].rstrip("."), lang or "en") if lr.attributed else undated[1])
         elif lr.attributed:                               # one witness only: said hedged, the source never named
-            rec.update(tier="attributed", reply=hedged(rec["answer"]))
+            rec.update(tier="attributed", reply=hedged(rec["answer"], lang or "en"))
         elif h is not None and h.triple is not None and hasattr(self.world, "held_by"):   # order 0094: an event's date
             w = self.world.held_by(h.fact)               # flagged approx or tradition, said as the record has it
             word = w.wording(h.triple) if hasattr(w, "wording") else None
             if word:                                     # a year of the era under 1000 said "AD 1", not a bare "1"
                 a = str(rec["answer"])
-                rec.update(tier="event", reply=word.format(f"AD {a}" if a.isdigit() and int(a) < 1000 else a))
+                rec.update(tier="event", reply=twin(word, lang).format(
+                    line("ad", lang).format(a) if a.isdigit() and int(a) < 1000 else a))
 
     def _dates(self, lr, rec: dict) -> None:
         h = lr.result.trace[-1] if lr.result.trace else None
@@ -219,7 +235,7 @@ class AskMemory:
                 out[k] = year(t.obj)
         return tuple(out)
 
-    def _undated(self, question: str, lr):
+    def _undated(self, question: str, lr, lang: str = "en"):
         """The time rule (`time_rule`): for an answer whose last fact the books witness on a relation that changes
         over its subject's life, and not every witness dates it -- ('refuse', why) when the question names a year,
         ('hedge', the answer at one point) otherwise; None when the rule does not apply."""
@@ -239,7 +255,8 @@ class AskMemory:
         if ws is None:                                   # a world's own fact (0015, Addendum 2): its "as of", or "at one point"
             from ..worlds.time_rule import changes, dated
             when = (getattr(self.world, "times", None) or {}).get(key) or {}
-            if not self.time_rule or not changes(h.triple.rel) or dated(when):
+            from .statement_time import standing          # order 0152: a statement still standing is current
+            if not self.time_rule or not changes(h.triple.rel) or dated(when) or (standing(when) and not year):
                 return None
             held = holder(self.world, h.fact) if hasattr(self.world, "held_by") else None
             own = held.fact_year(h.triple) if hasattr(held, "fact_year") else None   # (CB_VALUE_DATE=1, 0066)
@@ -249,12 +266,12 @@ class AskMemory:
                        ("refuse", f"asked about {year}, the world holds it as of {as_of}")
             if year is not None:
                 return ("refuse", f"the world does not date when {h.triple.obj} was the {say(h.triple.rel)} of {subj}")
-            return ("hedge", at_one_point(lr.result.answer, say(h.triple.rel), subj))
+            return ("hedge", at_one_point(lr.result.answer, say(h.triple.rel), subj, lang))
         if not undated(h.triple.rel, ws):
             return None
         if year is not None:
             return ("refuse", f"no witness dates when {h.triple.obj} was the {say(h.triple.rel)} of {subj}")
-        return ("hedge", at_one_point(lr.result.answer, say(h.triple.rel), subj))
+        return ("hedge", at_one_point(lr.result.answer, say(h.triple.rel), subj, lang))
 
     def _time_check(self, question: str, lr) -> str | None:
         """Why the answer's last fact cannot be what the question asks about in time, or None: its tense (the
@@ -271,7 +288,8 @@ class AskMemory:
         times = getattr(self.world, "times", None) or {}
         when = times.get(" ".join(h.fact.split())) or times.get(normalize(h.fact))
         kind = self._forms.aspect(h.triple.rel)
-        tense = p[2] if p else tense_of(question)
+        from . import statement_time                   # order 0159 (CB_STATEMENT_TIME=1): the restate's form's tense
+        tense = p[2] if p else statement_time.form_tense(self, question) or tense_of(question)
         if p is None and kind == "event":                # "What is the date of birth of X?": the noun's "is", no tense
             tense = noun_tense(question, h.triple.rel, tense)
         return time_check(kind, tense, int(year) if year else None, when, h.triple.obj, time.localtime().tm_year)

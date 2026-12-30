@@ -116,6 +116,19 @@ def test_a_type_a_size_or_a_status_is_refused(resp, why):
     assert why in e.value.reason
 
 
+def test_a_page_cut_off_mid_read_is_refused_not_raised():
+    """A page whose body breaks off (a chunked response cut short, a reset) is a page that did not load (order 0134's
+    real pages met one: ``IncompleteRead`` escaped the fetcher)."""
+    import http.client
+
+    class Cut(Resp):
+        def read(self, n=-1):
+            raise http.client.IncompleteRead(b"partial")
+    with pytest.raises(F.Refused) as e:
+        get("https://example.org/p", {("example.org", "/p"): Cut(200, HTML)}, robots=False)
+    assert e.value.reason == "the page did not load (IncompleteRead)"
+
+
 def test_robots_txt_that_disallows_is_refused_and_too_many_redirects_too():
     pages = {("example.org", "/robots.txt"): Resp(200, {"Content-Type": "text/plain"}, b"User-agent: *\nDisallow: /\n")}
     with pytest.raises(F.Refused) as e:

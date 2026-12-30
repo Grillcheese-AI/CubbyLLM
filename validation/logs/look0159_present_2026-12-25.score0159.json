@@ -1,0 +1,217 @@
+{
+ "kills": [],
+ "rows": {
+  "look_present_000": {
+   "outcome": "right",
+   "values": [
+    "limestone"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "look_present_001": {
+   "outcome": "right",
+   "values": [
+    "wood"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "look_present_002": {
+   "outcome": "right",
+   "values": [
+    "silver"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "look_present_003": {
+   "outcome": "right",
+   "values": [
+    "marble"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "look_present_004": {
+   "outcome": "right",
+   "values": [
+    "ceramic"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "look_present_005": {
+   "outcome": "refused placement_stopped",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "look_present_006": {
+   "outcome": "right",
+   "values": [
+    "plastic"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "look_present_007": {
+   "outcome": "right",
+   "values": [
+    "marble"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "look_present_008": {
+   "outcome": "right",
+   "values": [
+    "terracotta"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "look_present_009": {
+   "outcome": "right",
+   "values": [
+    "stone"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  }
+ },
+ "classes": {
+  "present": {
+   "right": 9,
+   "refused placement_stopped": 1
+  },
+  "present: tense": {
+   "read as the present": 8,
+   "not reached": 2
+  }
+ },
+ "lines": {
+  "seen_ne": {
+   "right": 0,
+   "floor": 24,
+   "held": false
+  },
+  "seen_mort": {
+   "right": 0,
+   "floor": 21,
+   "held": false
+  },
+  "seen_inv": {
+   "right": 0,
+   "floor": 21,
+   "held": false
+  },
+  "seen_noun": {
+   "right": 0,
+   "floor": 21,
+   "held": false
+  },
+  "ctl_en": {
+   "right": 0,
+   "floor": 18,
+   "held": false
+  },
+  "ctl_fr": {
+   "right": 0,
+   "floor": 15,
+   "held": false
+  },
+  "present": {
+   "reached": 8,
+   "read as the present": 8,
+   "not reached": 2,
+   "floor": null,
+   "held": false
+  }
+ },
+ "current": {}
+}

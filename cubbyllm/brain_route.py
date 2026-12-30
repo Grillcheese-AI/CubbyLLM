@@ -18,6 +18,24 @@ __wiring__ = "WIRED"
 class BrainRoute:
     """CubbyBrain's thalamus and routing (a mixin; order 0031)."""
 
+    @property
+    def lookup_offer(self):
+        """Order 0079's kept offer to look something up (``CB_ASK_COMMANDS=1``), or None. It is the conversation's, so
+        it is kept on the chat, in `api_sessions.CONVERSATION` (order 0172: one session's offer was taken by another
+        session's yes). With no sessions, the one chat's, as before."""
+        return getattr(getattr(self, "chat", None), "lookup_offer", None)
+
+    @lookup_offer.setter
+    def lookup_offer(self, value) -> None:
+        self.chat.lookup_offer = value
+
+    def learn_world(self, name: str):
+        """The world a taught fact goes into: the routed one. Under an API session whose taught facts are its owner's
+        own, the owner's own fork of it, which the session layer hands in for the turn (``_own_world``, order 0172,
+        `cubby_serve.learned_scope`)."""
+        own = getattr(self, "_own_world", None)
+        return own(name) if own is not None else self.worlds[name]
+
     # ── the thalamus: what needs FACTS, and what does not ───────────────────
     # Owner's shape (2026-09-02): input neurons (sense) -> THALAMUS (this) ->
     # the routed cortex -> CubbyTalk (the LLM speaks) -> routed again -> the
@@ -97,20 +115,29 @@ class BrainRoute:
             return False, "a how-to, not a fact"       # before the grammar: "what is the best way to learn piano?" parses as a fact shape
         if parse_question(text) is not None:
             return True, "the fact grammar parses it"
+        from .reasoning import fact_route                # order 0170 (CB_FACT_ROUTE=1): "could you give me X's P?" and
+        names_p = fact_route.on() and fact_route.asks(text) is not None   # "tell me X's P." ask the store; off, as before
+        from .reasoning import talk_route                # order 0173 (CB_TALK_ROUTE=1): a framed property of a
+        why_p = fact_route.WHY if names_p else talk_route.WHY_FRAMED     # subject, any case, there too
+        names_p = names_p or (talk_route.on() and talk_route.framed(text))
         if self._CAPABILITY.search(text):                # "do you know how to write code?" (live misroute 2026-09-03): about Cubby, not the world
-            return False, "about Cubby himself"
-        if self._CASUAL_Q.search(text):
+            return (True, why_p) if names_p else (False, "about Cubby himself")
+        plain = talk_route.unnamed(text) if talk_route.on() else text    # order 0173: a name is not a song
+        if self._CASUAL_Q.search(plain):
             return False, "casual chat"
-        if self._NO_FACTS.search(text) and not (self._WH_FACT.search(text) and not self._ASK_TO_PRODUCE.search(text)):
+        if self._NO_FACTS.search(plain) and not (self._WH_FACT.search(text) and not self._ASK_TO_PRODUCE.search(text)):
             return False, "a feeling, opinion or creative ask"
-        if self._QUESTION.search(text):
+        if self._QUESTION.search(text):            # order 0173 (CB_TALK_ROUTE=1): a question that names nothing,
+            got = talk_route.question(text) if talk_route.on() else None   # to Cubby or of the person, is not the
+            if got is not None:                                            # world's (talk_route's rules 2 and 3)
+                return got
             from .speech import fact_kinds               # 0079 (CB_FACT_KINDS): only a question asking for a fact;
             if fact_kinds.on() and not fact_kinds.asks_fact(text):   # 29 chat messages with a "?" went to the lookup
                 return False, "chat with a question in it"           # in the API test, all empty
             return True, "a question about the world"
         if self._PERSONAL_STMT.search(text):
             return False, "casual chat"
-        return False, "small talk"
+        return (True, why_p) if names_p else (False, "small talk")
 
     def route(self, text: str) -> dict:
         """Learn-detect, commands, plugin cortices, then the thalamus:
@@ -164,7 +191,11 @@ class BrainRoute:
         # confident retrieval engages reasoning only for residual small talk: a definite no-facts read (about Cubby,
         # a feeling, a creative ask) stands whatever the store resembles ('do you know how to write code?' hit an
         # 'audio album ... write you a song' fact at 0.377 > tau 0.319 and was answered 'audio album', 2026-09-03)
-        if facts or (not spiked and score >= tau_eff and why == "small talk"):   # the spikes decide both (0097)
+        from .reasoning import talk_route                # order 0173 (CB_TALK_ROUTE=1): retrieval needs a name; a
+        if why == talk_route.WHY_PERSON:                 # question about the person is the brain's `own`, refused
+            return {"cortex": "own", "score": score, "tau_eff": round(tau_eff, 3), "needs_facts": False, "why": why}
+        named = not talk_route.on() or talk_route.retrieves(text)
+        if facts or (not spiked and score >= tau_eff and why == "small talk" and named):   # the spikes decide both (0097)
             return {"cortex": "reasoning", "world": world, "score": score, "tau_eff": round(tau_eff, 3),
                     "needs_facts": True, "why": why if facts else "retrieval", **extra}
         return {"cortex": "talk", "score": score, "tau_eff": round(tau_eff, 3), "needs_facts": False, "why": why}

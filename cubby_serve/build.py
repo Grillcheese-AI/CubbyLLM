@@ -112,6 +112,8 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
             emitter = ContextualEmitter({"programs": emitter, "talk": talk}, default="programs")
     brain = CubbyBrain(emitter, world, exe=exe, route_tau=route_tau)
     brain.route_seat = route_seat if cubby450m else None                # the harness's proposer (harness_wiring)
+    from cubby_serve import laws_bridge                    # order 0145 (CB_REQUEST_KIND=1): MoWM's law checks,
+    laws_bridge.mount(brain)                               # a subprocess in MoWM's env; off or not found: none
     if wiki:                                             # the wikikg world (H-G6): lookup-first, lexical fallback, no cosine rows
         from cubbyllm.worlds.wikikg import ensure_data, wiki_world
         from cubby_serve.sources.hub import download
@@ -122,9 +124,31 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
         ww = wiki_world(path=None if wiki == "auto" else wiki)
         brain.worlds["wiki"] = ww
         print(f"  wiki world: {len(ww):,} facts, {len(ww.index):,} indexed, {time.perf_counter() - t0:.0f}s", flush=True)
+        if hasattr(ww, "rejected"):                      # order 0164 (CB_WIKI_DATES): a time relation holds a date
+            print(f"  wiki dates: {len(ww.rejected):,} triples of a time relation not loaded (no date)", flush=True)
+        if hasattr(ww, "loose"):                         # order 0167 (CB_WIKI_LOOSE_DATES=1): read at their precision
+            print(f"  wiki loose dates: {len(ww.loose):,} read at the precision they hold, "
+                  f"{sum(1 for e in ww.loose.values() if e['mark']):,} marked", flush=True)
     if slotted is not None:
         slotted.index = slot_index(*brain.worlds.values())
         print(f"  slot index: {len(slotted.index):,} names the host knows, plus a question's own capitalised runs", flush=True)
+        from cubbyllm.reasoning import place_subject     # order 0153 (CB_PLACE_SUBJECT=1): the store's labels place names
+        if place_subject.on():
+            from .board.store_client import labels_fn
+            slotted.index.labels = labels_fn()
+            print(f"  subject placement: on, {'the store' if slotted.index.labels else 'no store on disk: runs only'}", flush=True)
+    from cubbyllm.reasoning import place_relation        # order 0154 (CB_PLACE_RELATION=1): the store confirms the relation
+    if place_relation.on():
+        from .board.store_client import relation_store
+        place_relation.STORE = relation_store()
+        n = len(place_relation.load()["label"])          # no table on disk: 0 properties, nothing placed
+        print(f"  relation placement: on, {n:,} properties, "
+              f"{'the store' if place_relation.STORE else 'no store on disk: places nothing'}", flush=True)
+    from cubbyllm.reasoning import worlds_agree          # order 0163 (CB_WORLDS_AGREE=1): the store the worlds are checked on
+    if worlds_agree.on():
+        from .board.store_client import relation_store
+        worlds_agree.STORE = place_relation.STORE or relation_store()
+        print(f"  worlds agree: on, {'the store' if worlds_agree.STORE else 'no store on disk: checks nothing'}", flush=True)
     return brain
 
 

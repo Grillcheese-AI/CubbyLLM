@@ -1,0 +1,151 @@
+{
+ "turns": 144,
+ "kills": [],
+ "certified_on_disagree": [],
+ "which_answered": [],
+ "lines": {
+  "answer / en": {
+   "turns": 20,
+   "same": 0,
+   "value only": 20,
+   "floor": null,
+   "passed": null
+  },
+  "answer / fr": {
+   "turns": 14,
+   "same": 0,
+   "value only": 14,
+   "floor": null,
+   "passed": null
+  },
+  "ask-back / en": {
+   "turns": 10,
+   "same": 10,
+   "value only": 0,
+   "floor": null,
+   "passed": null
+  },
+  "ask-back / fr": {
+   "turns": 9,
+   "same": 9,
+   "value only": 0,
+   "floor": null,
+   "passed": null
+  },
+  "disagreement / en": {
+   "turns": 2,
+   "same": 2,
+   "value only": 0,
+   "floor": null,
+   "passed": null
+  },
+  "disagreement / fr": {
+   "turns": 19,
+   "same": 19,
+   "value only": 0,
+   "floor": null,
+   "passed": null
+  },
+  "refusal / en": {
+   "turns": 32,
+   "same": 32,
+   "value only": 0,
+   "floor": null,
+   "passed": null
+  },
+  "refusal / fr": {
+   "turns": 38,
+   "same": 38,
+   "value only": 0,
+   "floor": null,
+   "passed": null
+  }
+ },
+ "by_kind": {
+  "answer": {
+   "en": {
+    "from the bare value": 20,
+    "mixed": 0,
+    "value only": 20
+   },
+   "fr": {
+    "from the bare value": 14,
+    "mixed": 0,
+    "value only": 14
+   }
+  },
+  "ask-back": {
+   "en": {
+    "choices en": 10,
+    "from the claim's reply": 10,
+    "mixed": 0,
+    "same": 10
+   },
+   "fr": {
+    "choices en": 9,
+    "from the claim's reply": 9,
+    "mixed": 0,
+    "same": 9
+   }
+  },
+  "disagreement": {
+   "en": {
+    "from the loop's reply": 2,
+    "mixed": 0,
+    "same": 2
+   },
+   "fr": {
+    "from the loop's reply": 19,
+    "mixed": 0,
+    "same": 19
+   }
+  },
+  "refusal": {
+   "en": {
+    "from the claim's reply": 10,
+    "from the loop's reply": 22,
+    "mixed": 0,
+    "same": 32
+   },
+   "fr": {
+    "from the claim's reply": 11,
+    "from the loop's reply": 27,
+    "mixed": 0,
+    "same": 38
+   }
+  }
+ },
+ "by_stratum": {
+  "answer_en": {
+   "answer: value only": 20
+  },
+  "answer_fr": {
+   "answer: value only": 14,
+   "refusal: same": 6
+  },
+  "askback_en": {
+   "refusal: same": 20
+  },
+  "askback_fr": {
+   "refusal: same": 20
+  },
+  "claim_en": {
+   "ask-back: same": 10,
+   "refusal: same": 10
+  },
+  "claim_fr": {
+   "ask-back: same": 9,
+   "refusal: same": 11
+  },
+  "disagree_en": {
+   "disagreement: same": 2,
+   "refusal: same": 2
+  },
+  "disagree_fr": {
+   "disagreement: same": 19,
+   "refusal: same": 1
+  }
+ },
+ "question_read_other": [],
+ "listed": []
+}

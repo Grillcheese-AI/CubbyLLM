@@ -157,15 +157,19 @@ class CubbyBrain(BrainRoute):
     def _turn(self, user_text: str, feedback: str | None, route: dict | None, sensed: bool) -> dict:
         if not sensed:
             self.sense(user_text)
-        lang = guess_lang(user_text)
+        from .speech import turn_lang                    # order 0173 (CB_TALK_ROUTE=1): read by its characters; off,
+        lang = turn_lang.of(user_text)                   # guess_lang
         dont_know = T(self.facts, "dont_know_line", lang)
         route = route or self.route(user_text)           # the harness senses and routes once, outside the frame, then hands the route in
         self.trace("route", **route)
         cortex = route["cortex"]
         from .reasoning import math_turn                 # order 0119 (CB_MATH_HELPER=1): explicit mathematics, found by
         maths = math_turn.answer(user_text) if math_turn.on() else None    # the grammar, goes to the helper, then the VM
+        from .worlds import request_world                # order 0145 (CB_REQUEST_KIND=1): imagine, make (the reality
+        kind, made = request_world.at_turn(self, user_text, feedback, maths)    # world's laws checked) or ask
         from .reasoning import premise                   # order 0135 (CB_PREMISE_CHECK=1): a stated premise the store
-        held = premise.turn(self, user_text, route, feedback) if premise.on() and maths is None else None   # does not confirm
+        held = made or (premise.turn(self, user_text, route, feedback) if premise.on() and maths is None   # does not
+                        and kind != "imagine" else None)    # confirm; never an imagined world's premise (0145)
         from .reasoning import claim_turn                # order 0017 (CB_CLAIM_CHECK=1): a claim asked to be agreed with
         held = held or (claim_turn.turn(self, user_text, route, feedback, dont_know)
                         if claim_turn.on() and maths is None else None)   # gets the ask loop's verdict on it
@@ -189,13 +193,16 @@ class CubbyBrain(BrainRoute):
             rec = self.chat.turn(user_text, feedback, mediate=self.mediate_chat)
             self.chat.turn_facts = None
             rec["kind"] = "chat"
+        elif cortex == "own":                            # order 0173: about the person, never the world store; no
+            rec = self.chat.mediate(user_text, [dont_know], rejected=[], feedback=feedback)   # facts of their own
+            rec["kind"] = "own"                          # are kept apart from the world's: refused, in their language
         elif cortex == "help":
             line = self.help_line("fr" if re.search(r"\b(aide|que sais)", user_text, re.I) else lang)
             rec = self.chat.mediate(user_text, [line, dont_know] if voice_ok(line, self.facts) else [dont_know],
                                     rejected=[], feedback=feedback)
             rec["kind"] = "help"
         elif cortex == "memory":
-            world = self.worlds[route.get("world", "facts")]
+            world = self.learn_world(route.get("world", "facts"))
             learn = self.memory.learn(user_text, route["fact"], world)
             self.trace("learn", fact=learn["fact"], accepted=learn["accepted"],
                        reason=learn["reason"], vm_written=learn["vm_written"])
@@ -223,6 +230,7 @@ class CubbyBrain(BrainRoute):
             rec.update({"kind": f"plugin:{cortex}", "plugin": res.get("meta")})
 
         rec["route"] = route
+        rec.update({"request_kind": kind} if kind else {})    # order 0145: imagine, make or ask
         if agreed is not None:
             rec["premise"] = agreed["premise"]
         from .affect import stress_axis                  # order 0130 (CB_HPA=1): a program the VM caught, or a turn out of

@@ -197,10 +197,16 @@ def turn(brain, text: str, route: dict | None, feedback: str | None = None, worl
                                                     held=res.get("held"))
     if res["code"] == "premise_agrees":
         return premise_handoff.agreed(res, text) if premise_handoff.on() else None
+    from ..speech import reply_lang                      # order 0166 (CB_REPLY_LANG=1): the turn's one reader, the
+    res = {**res, "lang": reply_lang.read(text, [res["subj"], res.get("x")])} if reply_lang.on() else res   # names out
     rec = brain.chat.mediate(text, [line(res)], rejected=[], feedback=feedback)
     rec.update({"kind": "refused", "reason": res["code"], "premise": res, "spoke_safe": True,
                 "task": {"speak_ok": False, "vm_answer": None, "verdict": res["code"]}})
     if res["code"] == "ambiguous_entity":
         from .ask_namesakes import refuse
         refuse(rec, res["choices"], res["of"])
+        if reply_lang.on() and res["lang"] == "fr":
+            rec["clarify"]["question"] = reply_lang.line("which_one", "fr")
+    if reply_lang.on():
+        rec["lang"] = res["lang"]
     return rec

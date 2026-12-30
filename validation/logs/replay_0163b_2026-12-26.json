@@ -1,0 +1,464 @@
+{
+ "commit of the check": "e8063ff6",
+ "census": {
+  "by property": {
+   "P569": {
+    "certified: agree": 2965,
+    "subject_in_doubt": 23,
+    "worlds_disagree": 133
+   },
+   "P19": {
+    "certified: agree": 2056,
+    "worlds_disagree": 585,
+    "subject_in_doubt": 32
+   },
+   "P570": {
+    "certified: agree": 2185,
+    "subject_in_doubt": 21,
+    "worlds_disagree": 98
+   },
+   "P106": {
+    "certified: not a one-value property": 2035
+   },
+   "P26": {
+    "the form so: not replayed": 1596,
+    "certified: not a one-value property": 231,
+    "mixed forms: not replayed": 8
+   },
+   "P69": {
+    "certified: not a one-value property": 1556
+   },
+   "P50": {
+    "mixed forms: not replayed": 148,
+    "certified: not a one-value property": 814,
+    "the form so: not replayed": 387
+   },
+   "P20": {
+    "worlds_disagree": 282,
+    "certified: agree": 969,
+    "subject_in_doubt": 18
+   },
+   "P276": {
+    "certified: not a one-value property": 736,
+    "the form so: not replayed": 358,
+    "mixed forms: not replayed": 72
+   },
+   "P175": {
+    "certified: not a one-value property": 807
+   },
+   "P40": {
+    "the form so: not replayed": 757
+   },
+   "P101": {
+    "certified: not a one-value property": 683
+   },
+   "P112": {
+    "the form so: not replayed": 304,
+    "certified: not a one-value property": 245,
+    "mixed forms: not replayed": 79
+   },
+   "P170": {
+    "the form so: not replayed": 156,
+    "mixed forms: not replayed": 28,
+    "certified: not a one-value property": 410
+   },
+   "P108": {
+    "certified: not a one-value property": 520
+   },
+   "P119": {
+    "certified: not a one-value property": 411
+   },
+   "P57": {
+    "certified: not a one-value property": 286,
+    "the form so: not replayed": 85,
+    "mixed forms: not replayed": 6
+   },
+   "P1038": {
+    "the form so: not replayed": 283
+   },
+   "P36": {
+    "the form so: not replayed": 270
+   },
+   "P828": {
+    "certified: not a one-value property": 176,
+    "the form so: not replayed": 80,
+    "mixed forms: not replayed": 2
+   },
+   "P27": {
+    "certified: not a one-value property": 253
+   },
+   "P136": {
+    "certified: not a one-value property": 252
+   },
+   "P3373": {
+    "the form so: not replayed": 251
+   },
+   "P802": {
+    "the form so: not replayed": 245
+   },
+   "P910": {
+    "the form so: not replayed": 203
+   },
+   "P54": {
+    "certified: not a one-value property": 200
+   },
+   "P1066": {
+    "the form so: not replayed": 135
+   },
+   "P138": {
+    "certified: not a one-value property": 129,
+    "the form so: not replayed": 1
+   },
+   "P155": {
+    "certified: not a one-value property": 88,
+    "the form so: not replayed": 39
+   },
+   "P162": {
+    "certified: not a one-value property": 121
+   },
+   "P551": {
+    "certified: not a one-value property": 119
+   },
+   "P61": {
+    "certified: not a one-value property": 101
+   },
+   "P123": {
+    "certified: not a one-value property": 101
+   },
+   "P355": {
+    "the form so: not replayed": 82
+   },
+   "P1343": {
+    "certified: not a one-value property": 66
+   },
+   "P159": {
+    "certified: not a one-value property": 63
+   },
+   "P140": {
+    "certified: not a one-value property": 50,
+    "the form so: not replayed": 1
+   },
+   "P118": {
+    "certified: not a one-value property": 49
+   },
+   "P127": {
+    "certified: not a one-value property": 22,
+    "the form so: not replayed": 23,
+    "mixed forms: not replayed": 1
+   },
+   "P172": {
+    "certified: not a one-value property": 45
+   },
+   "P452": {
+    "certified: not a one-value property": 28
+   },
+   "P941": {
+    "certified: not a one-value property": 26
+   },
+   "P974": {
+    "the form so: not replayed": 25
+   },
+   "P1889": {
+    "certified: not a one-value property": 22
+   },
+   "P1399": {
+    "certified: not a one-value property": 20
+   },
+   "P110": {
+    "certified: not a one-value property": 16
+   },
+   "P655": {
+    "certified: not a one-value property": 16
+   },
+   "P86": {
+    "certified: not a one-value property": 13,
+    "the form so: not replayed": 3
+   },
+   "P1416": {
+    "certified: not a one-value property": 15
+   },
+   "P571": {
+    "worlds_disagree": 4,
+    "certified: agree": 11
+   },
+   "P749": {
+    "the form so: not replayed": 14
+   },
+   "P800": {
+    "the form so: not replayed": 8,
+    "certified: not a one-value property": 2
+   },
+   "P1327": {
+    "the form so: not replayed": 9
+   },
+   "P921": {
+    "certified: not a one-value property": 7,
+    "the form so: not replayed": 1
+   },
+   "P2176": {
+    "certified: not a one-value property": 8
+   },
+   "P4791": {
+    "the form so: not replayed": 7
+   },
+   "P793": {
+    "the form so: not replayed": 4,
+    "certified: not a one-value property": 3
+   },
+   "P451": {
+    "certified: not a one-value property": 4,
+    "the form so: not replayed": 3
+   },
+   "P137": {
+    "certified: not a one-value property": 7
+   },
+   "P178": {
+    "certified: not a one-value property": 7
+   },
+   "P825": {
+    "certified: not a one-value property": 6
+   },
+   "P1366": {
+    "certified: not a one-value property": 5
+   },
+   "P98": {
+    "the form so: not replayed": 5
+   },
+   "P180": {
+    "certified: not a one-value property": 5
+   },
+   "P2632": {
+    "certified: not a one-value property": 5
+   },
+   "P113": {
+    "the form so: not replayed": 5
+   },
+   "P177": {
+    "certified: not a one-value property": 5
+   },
+   "P885": {
+    "the form so: not replayed": 4
+   },
+   "P199": {
+    "the form so: not replayed": 4
+   },
+   "P1431": {
+    "the form so: not replayed": 4
+   },
+   "P585": {
+    "the form so: not replayed": 2,
+    "worlds_disagree": 1,
+    "certified: agree": 1
+   },
+   "P414": {
+    "certified: not a one-value property": 4
+   },
+   "P8031": {
+    "the form so: not replayed": 1,
+    "certified: not a one-value property": 2
+   },
+   "P533": {
+    "the form so: not replayed": 3
+   },
+   "P664": {
+    "certified: not a one-value property": 2,
+    "the form so: not replayed": 1
+   },
+   "P88": {
+    "certified: not a one-value property": 3
+   },
+   "P366": {
+    "certified: not a one-value property": 3
+   },
+   "P176": {
+    "certified: not a one-value property": 3
+   },
+   "P4647": {
+    "certified: agree": 2,
+    "worlds_disagree": 1
+   },
+   "P35": {
+    "the form so: not replayed": 3
+   },
+   "P3075": {
+    "the form so: not replayed": 3
+   },
+   "P282": {
+    "the form so: not replayed": 3
+   },
+   "P1268": {
+    "certified: not a one-value property": 2
+   },
+   "P1056": {
+    "certified: not a one-value property": 2
+   },
+   "P1027": {
+    "certified: not a one-value property": 2
+   },
+   "P461": {
+    "the form so: not replayed": 2
+   },
+   "P397": {
+    "worlds_disagree": 1,
+    "certified: agree": 1
+   },
+   "P2438": {
+    "certified: not a one-value property": 2
+   },
+   "P1411": {
+    "certified: not a one-value property": 2
+   },
+   "P3189": {
+    "certified: not a one-value property": 2
+   },
+   "P3602": {
+    "certified: not a one-value property": 2
+   },
+   "P1013": {
+    "certified: not a one-value property": 1
+   },
+   "P8546": {
+    "certified: not a one-value property": 1
+   },
+   "P5004": {
+    "certified: not a one-value property": 1
+   },
+   "P2389": {
+    "certified: not a one-value property": 1
+   },
+   "P1346": {
+    "the form so: not replayed": 1
+   },
+   "P3342": {
+    "the form so: not replayed": 1
+   },
+   "P1840": {
+    "certified: not a one-value property": 1
+   },
+   "P2974": {
+    "the form so: not replayed": 1
+   },
+   "P1382": {
+    "certified: not a one-value property": 1
+   },
+   "P2650": {
+    "certified: not a one-value property": 1
+   },
+   "P2575": {
+    "certified: not a one-value property": 1
+   },
+   "P1441": {
+    "certified: not a one-value property": 1
+   },
+   "P1365": {
+    "certified: not a one-value property": 1
+   },
+   "P807": {
+    "certified: not a one-value property": 1
+   },
+   "P47": {
+    "certified: not a one-value property": 1
+   },
+   "P193": {
+    "the form so: not replayed": 1
+   },
+   "P608": {
+    "certified: not a one-value property": 1
+   },
+   "P488": {
+    "the form so: not replayed": 1
+   },
+   "P1817": {
+    "certified: not a one-value property": 1
+   },
+   "P12328": {
+    "certified: not a one-value property": 1
+   },
+   "P8111": {
+    "certified: not a one-value property": 1
+   },
+   "P400": {
+    "the form so: not replayed": 1
+   },
+   "P1891": {
+    "the form so: not replayed": 1
+   },
+   "P421": {
+    "the form so: not replayed": 1
+   },
+   "P1318": {
+    "certified: not a one-value property": 1
+   },
+   "P1598": {
+    "certified: not a one-value property": 1
+   },
+   "P37": {
+    "the form so: not replayed": 1
+   },
+   "P2094": {
+    "certified: not a one-value property": 1
+   },
+   "P702": {
+    "certified: not a one-value property": 1
+   },
+   "P568": {
+    "certified: not a one-value property": 1
+   },
+   "P1433": {
+    "certified: not a one-value property": 1
+   },
+   "P1809": {
+    "certified: not a one-value property": 1
+   },
+   "P371": {
+    "certified: not a one-value property": 1
+   },
+   "P85": {
+    "the form so: not replayed": 1
+   },
+   "P1050": {
+    "the form so: not replayed": 1
+   },
+   "P750": {
+    "certified: not a one-value property": 1
+   },
+   "P822": {
+    "the form so: not replayed": 1
+   },
+   "P4149": {
+    "the form so: not replayed": 1
+   },
+   "P511": {
+    "the form so: not replayed": 1
+   },
+   "P2031": {
+    "certified: not a one-value property": 1
+   },
+   "P3876": {
+    "the form so: not replayed": 1
+   },
+   "P200": {
+    "the form so: not replayed": 1
+   },
+   "P1049": {
+    "certified: not a one-value property": 1
+   },
+   "P1406": {
+    "certified: not a one-value property": 1
+   },
+   "P2286": {
+    "the form so: not replayed": 1
+   },
+   "P1303": {
+    "certified: not a one-value property": 1
+   },
+   "P2152": {
+    "the form so: not replayed": 1
+   },
+   "P11738": {
+    "certified: not a one-value property": 1
+   }
+  }
+ },
+ "minutes": 7.2
+}

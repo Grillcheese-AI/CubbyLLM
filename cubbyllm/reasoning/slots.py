@@ -231,8 +231,13 @@ class NameIndex(SpanIndex):
     over it; frame words (Who, The, In) are not names, a lone capital at the start of the question is not
     either, and a lowercase name the index lacks stays unslotted -- that refusal is measured, not hidden."""
 
+    labels = None                                        # order 0153: the store's label lookup, handed by the server
+
     def spans(self, question: str) -> list:
         out = list(super().spans(question))
+        from . import first_ask, place_subject            # order 0153 (CB_PLACE_SUBJECT=1): the whole name, placed
+        if place_subject.on() and not getattr(self, "raw", False):
+            return place_subject.place(question, out, self.labels)
         taken = [(s, e) for _, s, e in out]
         for m in _CAP_RX.finditer(question):
             s, e = m.start(), m.end()
@@ -246,10 +251,14 @@ class NameIndex(SpanIndex):
                 continue
             text = question[s:e].strip()
             s = question.index(text, s); e = s + len(text)
+            text, e = first_ask.possessive(text, e, self.labels)   # order 0162 (CB_FIRST_ASK=1): "X's" is X
             if s == 0 and len(words) == 1:
                 continue                                     # a sentence-initial capital alone is the sentence's
             if any(a < e and s < b for a, b in taken):
-                continue
+                kept = first_ask.run_over(out, s, e)     # order 0162 (CB_FIRST_ASK=1): a run holding a shorter name wins
+                if kept is None:
+                    continue
+                out, taken = kept, [(a, b) for _, a, b in kept]
             out.append((text, s, e)); taken.append((s, e))
         out.sort(key=lambda t: t[1])
         return out

@@ -572,6 +572,12 @@ reference each other), and `CubbyBridge` tier (b2) (centroid winner short of `ta
 cleared it; route-vs-spawn untouched; `tau_answer=None` disables). 8 new tests pin the delegation geometry — a near-miss
 world outranks the true holder on centroids and the query still lands on the holder — plus the no-spawn guarantee.
 
+**H-F2 M3, measured in the served loop (2026-12-23, order 0150; Code C; the status is unchanged):** asked in the present,
+23 of 34 current capitals (and no currency or official language) were said "at one point", the same with the store
+mounted; 0 wrong values on 100 current facts. On 50 former states, an ended value was said plainly in the present 14 times
+(5 of 25 whose statements carry end dates, 9 of 25 dissolved states whose statements carry none), all certified.
+Log: `validation/logs/loop_wrongs_0150_{served,store}_2026-12-23.score.json`.
+
 **H-B4 — Multi-factor unbinding needs chained F=2 hops, not one large resonator solve.** This is a hard capacity
 ceiling, not an implementation weakness: flat F=5 factorization is mathematically proven impossible at D=10000 (P_cap ≈
 0.64·D^(1/(F-1))), and cubby-concepts ships a passing regression test (`test_resonator_quadrillion_is_beyond_capacity`)

@@ -72,7 +72,8 @@ class MemoryCortex:
 
     def learn(self, user_text: str, fact: str, world) -> dict:
         t0 = time.perf_counter()
-        lang = guess_lang(user_text)
+        from .speech import turn_lang                    # order 0173 (CB_TALK_ROUTE=1): the turn's characters
+        lang = turn_lang.of(user_text)
         rec = {"kind": "learn", "fact": fact, "accepted": False, "vm_written": False,
                "reason": None, "line": None}
         if parse_fact(fact) is None:

@@ -27,10 +27,10 @@ NOT_ANSWERING = {"client"}                                           # the board
 # (file, enclosing function, callee) -> why it may answer outside doors.through
 ALLOWED = {
     ("cubby_serve/doors.py", "through", "harness.turn"): "the door itself",
-    ("cubby_serve/post.py", "handle_post", "_board_turn"): "the board's chat: _board_door inside",
-    ("cubby_serve/post.py", "handle_post", "_turn"): "POST /turn: the harness's own turn inside (door 'turn')",
-    ("cubby_serve/post.py", "handle_post", "rule_api.turn"): "roles (0067): runs _board_turn or _turn",
-    ("cubby_serve/post.py", "handle_post", "watch.chat_turn"): "the eye's line, made before its door; said through it",
+    ("cubby_serve/post.py", "_handle", "_board_turn"): "the board's chat: _board_door inside",
+    ("cubby_serve/post.py", "_handle", "_turn"): "POST /turn: the harness's own turn inside (door 'turn')",
+    ("cubby_serve/post.py", "_handle", "rule_api.turn"): "roles (0067): runs _board_turn or _turn",
+    ("cubby_serve/post.py", "_handle", "watch.chat_turn"): "the eye's line, made before its door; said through it",
     ("cubby_serve/post.py", "_board_turn", "_board_door"): "the board's door",
     ("cubby_serve/post.py", "_ask_rec", "loop.ask"): "the body of the 'ask' door",
     ("cubby_serve/post.py", "_board_rec", "link_turn.turn"): "the body of the 'board' and 'lab' doors",
@@ -101,9 +101,10 @@ def test_a_body_runs_only_as_a_doors_body():
 
 def test_every_path_post_answers_is_named():
     tree = ast.parse((ROOT / "cubby_serve/post.py").read_text(encoding="utf-8"))
-    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "handle_post")
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_handle")   # handle_post's body (0172)
     paths = {c.value for c in ast.walk(fn) if isinstance(c, ast.Constant) and isinstance(c.value, str)
              and c.value.startswith("/") and len(c.value) > 1}
+    assert {"/turn", "/ask", "/pac/say"} <= paths, "the routes moved: read them where post.py dispatches"
     assert paths <= set(POST_PATHS) | {"/lab"}, sorted(paths - set(POST_PATHS))
     assert {d for d in POST_PATHS.values() if d} <= set(doors.DOORS)
 

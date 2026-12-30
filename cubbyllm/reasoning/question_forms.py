@@ -101,10 +101,14 @@ def load_csv(path: str, forms=None) -> dict:
 
 
 def tense_of(question: str) -> str | None:
+    from .event_wordings import not_names              # order 0160 (CB_EVENT_WORDINGS=1): "Mattie Do" is no auxiliary
+    from .place_subject import unnamed                 # order 0158 (CB_PLACE_SUBJECT=1): a placed name is not its grammar
+    question = not_names(unnamed(question))
     for rx, tense in _TENSE_OF:
         if rx.search(question):
             return tense
-    return None
+    from . import statement_time                       # order 0152 (CB_STATEMENT_TIME=1): French auxiliaries too
+    return statement_time.tense_fr(question) if statement_time.on() else None
 
 
 def noun_tense(question: str, relation: str, tense: str | None) -> str | None:
@@ -113,7 +117,12 @@ def noun_tense(question: str, relation: str, tense: str | None) -> str | None:
     the check on always, Nick, and the host's own grammar for an event was refused). A state keeps its auxiliary:
     "What is the currency of Germany?" asks what it is now."""
     words = r"\s+".join(re.escape(w) for w in (relation or "").split())
-    return None if words and re.search(rf"\bthe\s+{words}\s+of\b", question or "", re.I) else tense
+    if words and re.search(rf"\bthe\s+{words}\s+of\b", question or "", re.I):
+        return None
+    from . import event_wordings, statement_time       # 0159 (CB_STATEMENT_TIME=1): the French noun form too; 0160
+    if statement_time.on() and statement_time.noun_fr(question, relation) or event_wordings.noun(question, relation):
+        return None                                    # (CB_EVENT_WORDINGS=1): the table's nouns, "the N of", "X's N";
+    return "present" if event_wordings.contracted(question, relation) else tense   # "X's born where?": 's is "is"
 
 
 def _pattern(form: str) -> re.Pattern:

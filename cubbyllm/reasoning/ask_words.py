@@ -2,10 +2,14 @@
 dates and "as of", categories, the grounded prose of a profile, and whether a value is the one held. Split out of
 ask.py (order 0031), verbatim; ask.py re-exports every name.
 
+Flag: ``CB_GROUND_WHOLE=1`` (order 0179, read by `grounded_prose` at each call): a name or a number is held only as a
+whole word of the facts, never inside a longer one; off (the default), the substring test stands, byte for byte.
+
 Wired: WIRED (the ask loop; the SFT builders read grounded_prose).
 """
 from __future__ import annotations
 
+import os as _os
 import re as _re
 
 __wiring__ = "WIRED"
@@ -145,12 +149,52 @@ def category_claims(text: str) -> list[str]:
     return out
 
 
+_ELIDED = _re.compile(r"^(?:d|l|j|m|n|s|t|c|qu|jusqu|lorsqu|puisqu)['’]", _re.I)
+
+
+def _word(tok: str) -> str:
+    """A token as the whole-word test reads it (order 0179): case aside, its leading elided article and its
+    possessive dropped, so "d'Igor" is "igor" and "Haslam's" is "haslam"."""
+    low = _ELIDED.sub("", tok).lower().strip("'’-.,:")
+    return low[:-2] if low.endswith(("'s", "’s")) else low
+
+
+def _grounded_whole(text: str, facts: list[str], entity: str, hay: str, nums: set) -> tuple[bool, list[str]]:
+    """Order 0179 (``CB_GROUND_WHOLE=1``): no substring fallback. A number is held only if its digits are one of the
+    facts' (or the entity's) numbers or a whole date word; a capitalised word only as a whole word of the facts, the
+    entity or the date words. 2026-12-28, the committed reads: "You are 12 years old." passed on the crisis line's
+    "112", "24 inches" on "24/7", "14 ans" on "3114". Both sides drop a possessive and a leading elided article
+    (Cowork's rulings on item 0's list): the turn's "d'Igor" holds "Igor", and a reply's "d'Ivan" is tested as
+    "Ivan", a name the substring test never looked at. Categories are read as off."""
+    dates = date_words(facts)
+    words = {_word(t) for t in _TOKEN.findall(" ".join(facts + [entity] + dates))}
+    days = {d.lower() for d in dates}
+    bad: list[str] = []
+    for tok in _TOKEN.findall(text):
+        low = _word(tok)
+        if not low or low in _SMALL:
+            continue
+        is_num = tok[0].isdigit()
+        is_name = tok[0].isupper() or _ELIDED.sub("", tok)[:1].isupper()
+        if is_num and (_num_key(low) in nums or low in days):
+            continue
+        if is_name and low in words:
+            continue
+        if is_name or is_num:
+            bad.append(tok.strip("'’-.,:"))
+    bad += [c for c in category_claims(text) if c not in hay]
+    return (not bad), bad
+
+
 def grounded_prose(text: str, facts: list[str], entity: str) -> tuple[bool, list[str]]:
     """Every capitalised word and every number in the paraphrase must occur in the facts (or the entity's
     name, or a date the facts hold written out): the talk adapter says what the store says, in its words,
-    and nothing it adds is spoken. -> (ok, the offending tokens)."""
+    and nothing it adds is spoken. -> (ok, the offending tokens). ``CB_GROUND_WHOLE=1``: as whole words
+    (`_grounded_whole`)."""
     hay = " ".join(facts + [entity] + date_words(facts)).lower()
     nums = {_num_key(t) for t in _TOKEN.findall(" ".join(facts + [entity])) if t[:1].isdigit()}
+    if _os.environ.get("CB_GROUND_WHOLE") == "1":
+        return _grounded_whole(text, facts, entity, hay, nums)
     bad: list[str] = []
     for tok in _TOKEN.findall(text):
         low = tok.lower().strip("'’-.,:")
