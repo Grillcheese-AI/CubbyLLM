@@ -34,7 +34,7 @@ from .ask_claims import (BACKWARD_CUES, FORWARD_CUES, _BEGIN, _CAUSAL_REL, _END,
                          _aliases, _cue, _learned, _mentions, branch_clarify, claim_check, parse_choose, talk_reply)
 from .ask_namesakes import after_walk, also, seed_for
 from . import slot_refusal, uncertified as unc   # slot_refusal: order 0165 item 2
-from . import place_relation                    # order 0154 (CB_PLACE_RELATION=1): the host places the relation
+from . import date_ask_wordings, place_relation  # 0154 (CB_PLACE_RELATION=1): the host places the relation; 0181
 from ..spatial.scene_ask import scene_ask
 from .ask_memory import AskMemory
 from .ask_recall import AskRecall
@@ -218,7 +218,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                 return rec
             # a mounted scene's own shapes, read off the question and restated in its grammar (order 0035)
             sa = scene_ask(question, self.scene) if self.scene is not None else None
-            ed = None if sa or self._everyday is None else self._everyday.restate(question)   # (restated, relation, seed)
+            ed = None if sa or self._everyday is None else self._everyday.restate(question) or date_ask_wordings.restate(question)
             pa = None if sa or ed or (self._forms is not None and self._forms.parse(question)) else \
                 event_wordings.profile(self, question, profile_ask(question, self._is_relation))   # the shape off the question; 0160: a placed name
             if pa:

@@ -1,5 +1,5 @@
 # 0181 — The everyday French date questions
-status: in progress (Code C, 2026-12-30: item 0 done, the count and the mechanism put to Cowork; nothing built before Cowork's word); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
+status: in progress (Code C, 2026-12-30: items 1 and 2 built, made cases pass; waiting for Cowork's sets and the freeze); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
 written: 2026-12-30 by Cowork · follows: 0169 (its Verdict, carried) and 0168 (its probe) · hypothesis: none
 
 ## Why
@@ -221,6 +221,79 @@ Beside the table, read only where the seat wrote a plan, or for the tense:
 - **Q2:** the arms as above, without `CB_DATE_PRECISION`?
 - **Q3:** the wordings beside the seven ("Do you know X's date of death?", « Quelle date de décès donnes-tu pour
   X ? ») are out, as the order names seven. Right?
+
+**Cowork's answers to item 0 (2026-12-30 15:32):**
+- Yes to the mechanism. Both in-place edits are a no-op off, bit for bit, with a test for each.
+- Q1: yes, « d' » before a vowel or a mute h, in this table only.
+- Q2: yes, 0169's arms without `CB_DATE_PRECISION`. The gate is in stage.
+- Q3: yes, the seven only. A neighbour goes under Found on the way.
+
+### Items 1 and 2: the build (2026-12-30; no read yet, the sets are Cowork's)
+**What is built:**
+- **`cubbyllm/reasoning/date_ask_wordings.py`** (new, 99 lines, WIRED), behind `CB_DATE_ASK_WORDINGS=1`.
+  - Its own table of the seven. The « date de naissance / décès » forms, « donnes-tu pour » and "Do you know X's
+    date of birth?" are filed as nouns (`event_wordings.NOUN`); « Quand est décédé / décédée » is filed in the past.
+  - Each « de » form comes in every article, « d' » included.
+  - It is not taken when the subject is second-person (0180's closed list), or when « d' » stands before a
+    consonant.
+  - Off: `restate`, `tense` and `parse` return None, and the table is never built.
+- **`cubbyllm/reasoning/ask.py`**, two lines edited in place (308 lines, as before): the import, and the restate line,
+  `self._everyday.restate(question) or date_ask_wordings.restate(question)`.
+  - Where the everyday table reads a question, its restate stands.
+  - This table is read only where the everyday table is on (`CB_EVERYDAY`, on by default).
+- **`cubbyllm/reasoning/ask_memory.py`**, edited in place (295 to 296 lines).
+  - `_time_check` reads this table's filing first (`dt = date_ask_wordings.tense(question)`).
+  - With a filing, `noun_tense` does not read the question again.
+- **`cubby_serve/session_places.py`**, one line edited in place: the table's cache `_FORMS` is placed `shared`, a
+  table like its neighbours. 0172's test asks that every module state a function writes be placed.
+- **`validation/bench_0181.py`** (new, 128 lines).
+  - 0169's three arms without `CB_DATE_PRECISION`, with this order's flag; `--flag-off`; `--like` for 0167's
+    regression reads.
+  - No acceptance read before the freeze pins the held set's hash (`SET_SHA_PINNED = None`).
+  - Its logic is written out, not patched into `bench_0169`, so 0169's bench and tests are unchanged.
+
+**The made cases** (`tests/reasoning/test_date_ask_wordings_0181.py`, 9 tests; `tests/validation/test_bench_0181.py`,
+6 tests).
+- Subjects: only from 0165's acceptance set (spent), each with the date it holds there, all listed in the test:
+  - births: Jessica Tandy, Yoshiharu Habu, Greta Gerwig, Blanche Sweet, Anthony Fauci, Hilary Hahn;
+  - deaths: Walter Burkert, Michael Ventris, Ernesto Cardenal, Mary Watson Whitney, Angel De Cora.
+- The property table is made in the test, as in 0160's tests, so the tests pass with or without the data folder.
+- **Off:** nothing is read, and the table is never built.
+  - The questions compared: the 12 made questions, 6 second-person turns, and the 7 controls and neighbours.
+  - The loop's record for each is the same as with the new calls replaced by None, which are the lines as they were.
+  - The same holds for the time check.
+  - Both hold in plain's flags and in stage's tense flags (`CB_STATEMENT_TIME`, `CB_EVENT_WORDINGS`).
+- **On:** the 12 made questions are the seven (both genders) and four « d' » cases.
+  - Each is restated as "What is the <relation> of <subject>?", walked by that plan, and answered with the store's
+    date, in both flag sets.
+  - The second-person turns and the controls get the same record as off.
+- **The time check, on:** none of the seven is refused for its tense, and a past asked of a date still to come is
+  refused.
+- **Watched failing:**
+  - with `ask.py` as at `HEAD`, the loop test fails in both flag sets;
+  - with `ask_memory.py` as at `HEAD`, the time-check test and the loop test fail.
+- **With stage's placement flags on too,** the 12 answer the store's date (a run beside the tests).
+  - The made store holds no items, so the placement abstains (`no_item`) and the restate's own plan is walked.
+  - On the real store, this is the read's to show.
+
+**A correction to item 0's tense line:** today's time check refuses two of the seven as the present, each in one arm.
+- "Do you know X's date of birth?" only where `CB_EVENT_WORDINGS` is off (plain): in served and stage, 0160's noun
+  reading takes it.
+- « Quand est décédé(e) X ? » only with `CB_STATEMENT_TIME` (stage), which reads « est » as the present.
+- On the restate path, each would have been lost without the second edit. The made cases show it.
+
+**Found on the way:**
+- **The typographic apostrophe (’) is read by neither table.** In the everyday table, « de l’Italie » keeps its
+  article in the seed; this table does not read « d’Ernesto » or "Sweet’s". Such a question goes as today and is
+  never answered wrong. Not changed here, as it is out of scope.
+- **A name whose first word is a second-person word** (Tu Fu, Ta Mok) is not taken, and goes as today.
+- **The neighbours ruled out** (Q3), "Do you know X's date of death?" and « Quelle date de décès donnes-tu pour X ? »,
+  are not read; a test pins it. "Do you know your date of birth?" is read by no form, and goes as today.
+
+**The full suite** on this tree: 5,081 passed, 61 skipped, 0 failed (14:35 under the card lock, 2026-12-30 15:48).
+
+**Next:** Cowork's sets. At the freeze, the count set's reads, then the held set's, each read under the card lock with
+a note before and after.
 
 - **Commits:**
 - **Files:**
