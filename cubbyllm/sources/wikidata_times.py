@@ -2,18 +2,24 @@
 under 300 lines; no behaviour change).
 
 Wired: WIRED (a base of ``wikidata.WikidataSource``; read by its ``facts``; ``time_obj`` also by
-``reasoning.id_read``).
+``reasoning.id_read``; with ``CB_DATE_PRECISION=1``, ``time_obj`` says ``date_precision.said``, order 0169).
 """
 from __future__ import annotations
 
 __wiring__ = "WIRED"
 
 
-def time_obj(ts: str, prec: int) -> str:
+def time_obj(ts: str, prec: int, rdf: bool = False) -> str:
     """A time value as a fact says it: the day ("1895-06-12"), the year at year precision or coarser, and a negative
     year BEFORE the era -- "2560 BC", not "2560" (day precision on a BCE date is noise; the year is the claim). Moved
     out of ``WikidataSource.facts`` unchanged, so a statement read by id from the store (order 0157) says its date
-    the way the live source does."""
+    the way the live source does. Order 0169 (``CB_DATE_PRECISION=1``): said at the precision the source holds
+    (`date_precision.said`: a decade, a century, a millennium, a month as such; coarser than a millennium, None and
+    the statement is not said; `rdf`: the store's literal, in the RDF dump's BC numbering); off, as it was, `rdf`
+    unread."""
+    from . import date_precision
+    if date_precision.on():
+        return date_precision.said(ts, int(prec if prec is not None else 11), rdf)
     if ts.startswith("-"):
         return (ts[1:5].lstrip("0") or "0") + " BC"
     return ts[1:5] if prec <= 9 else ts[1:11]

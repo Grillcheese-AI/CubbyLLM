@@ -43,7 +43,8 @@ def said(value, lang: str) -> str:
     text = str(value).strip()
     got = as_date(text) if ISO.match(text) or SAID.match(text) else None
     if got is None:
-        return str(value)
+        from ..sources import date_precision as D       # order 0169 (CB_DATE_PRECISION=1): "le XIIe siècle"
+        return D.fr(text) if lang == "fr" and D.on() else str(value)
     y, mo, d = got
     year = f"{-y} BC" if y < 0 and lang != "fr" else f"{-y} av. J.-C." if y < 0 else str(y)
     if not mo:

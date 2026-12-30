@@ -18,7 +18,9 @@ folded) and ``entity(qid)`` (the item's record: ``names`` as ``[lang, rank, text
     the other way: no conflict); `side by side`; `unresolved` (the value names no place in the store);
   - for an item that is no place: `differ`.
 - **Dates** (`date_kind`): `same` at the store's precision as the walk says it (`say_time`: a Julian date as its
-  year), `coarser` when the world gives fewer parts and those agree (no conflict), else `differ`.
+  year), `coarser` when the world gives fewer parts and those agree (no conflict), else `differ`. Order 0169
+  (``CB_DATE_PRECISION=1``): the store's date at its own precision, a century included, and the two met at the
+  coarser precision (`worlds_agree_precision`; `finer`, the world's inside the store's, is no conflict).
 - **The subject in doubt** (2c, `doubt`): the store item and the world's subject disagree on another identifying
   property both hold: for an item value, the date of birth, else of death; for a date, the place of birth, else of
   death. Place against place takes nesting as agreement.
@@ -32,7 +34,7 @@ import unicodedata
 
 __wiring__ = "WIRED"
 
-AGREE = ("same", "spelling", "more words", "nested", "coarser")
+AGREE = ("same", "spelling", "more words", "nested", "coarser", "finer")    # "finer": order 0169's flag only
 CONSTRAINTS = {"Q19474404": "single value", "Q52060874": "single best value"}
 IDENT = {"item": ("P569", "P570"), "date": ("P19", "P20")}
 ISO = re.compile(r"^(-?\d{1,4})(?:-(\d{2}))?(?:-(\d{2}))?$")
@@ -90,11 +92,15 @@ def as_date(text) -> tuple | None:
 def store_values(st, qid: str, pid: str) -> list:
     """The item's truthy values of the property: ``{"id", "names"}`` for an item, ``{"date", "said"}`` for a date."""
     from ..worlds.wd_store_values import say_time
+    from . import worlds_agree_precision as P            # order 0169 (CB_DATE_PRECISION=1): at the store's precision
     out, nodes = [], (st.entity(qid) or {}).get("nodes") or {}
     for s in truthy(st, qid, pid):
         v = s.get("value") if isinstance(s.get("value"), dict) else {}
         if "entity" in v:
             out.append({"id": v["entity"], "names": names(st, v["entity"])})
+        elif "typed" in v and v["typed"][1:] == ["xsd:dateTime"] and P.on():
+            got = P.store_value(v["typed"][0], nodes.get(s.get("value_node") or ""))
+            out += [got] if got else []
         elif "typed" in v and v["typed"][1:] == ["xsd:dateTime"]:
             said = say_time(v["typed"][0], nodes.get(s.get("value_node") or ""))
             if said and as_date(said):
@@ -103,6 +109,9 @@ def store_values(st, qid: str, pid: str) -> list:
 
 
 def date_kind(value, store: list) -> str:
+    from . import worlds_agree_precision as P            # order 0169 (CB_DATE_PRECISION=1): met at the coarser
+    if P.on():
+        return P.meet(value, store)
     w = as_date(value)
     if w is None:
         return "differ"

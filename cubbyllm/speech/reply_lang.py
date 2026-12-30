@@ -21,6 +21,10 @@ forms were seen, 4 of 4, still 467 of 467; no spent row with a name takes it):
   that language;
 - else the question's first word put back with what is left, read by `guess_lang` ("Who Désiré Dihau?": "Who").
 
+**A date in French** (order 0169, with ``CB_DATE_PRECISION=1`` too; Cowork's ruling A): at `keep`, a French record's
+certified answer that has a French form ("the 12th century": « le XIIe siècle ») is said in it
+(`date_precision.in_french`).
+
 **Off** (the default): no ``lang`` on a record, no line added, every line as it was.
 
 Wired: WIRED (`ask_memory._keep` and `_checked`, `worlds_agree.check`, `ask_class.check`, `ask_namesake_answer`,
@@ -182,6 +186,9 @@ def keep(rec: dict, question: str | None = None) -> None:
         cl["question"] = line("which_one", "fr")
     if _no_line(rec, cl):
         rec["reply"], rec["dont_know"] = dont_know(lang), True
+    if lang == "fr":
+        from ..sources import date_precision            # order 0169 (CB_DATE_PRECISION=1): a date in French
+        date_precision.in_french(rec)
 
 
 def _no_line(rec: dict, cl) -> bool:
