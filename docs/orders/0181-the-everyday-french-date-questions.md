@@ -80,11 +80,48 @@ refused when they are asked in the most ordinary ways:
   floor of the held set.
   - The floors are 70% of the count set's rate on the held size, rounded down, from 10 or more distinct subjects a
     wording. Cowork pins them at the freeze.
+  - **The floors, pinned (Cowork, 2026-12-30 18:11),** on the count read at `e03293d0`, scored by `score_0181` at
+    `b7e47607`. Cowork read the six score files and counted the stage rows against the set again, apart from the
+    scorer: the same numbers.
+
+    | wording | count, stage, flag on (of 12) | floor on the held 12 |
+    |---|---|---|
+    | `fr_dob_etait` | 11 | 7 |
+    | `fr_dob_est` | 12 | 8 |
+    | `fr_dod_etait` | 12 | 8 |
+    | `fr_dod_est` | 12 | 8 |
+    | `fr_quand_decede` | 12 | 8 |
+    | `fr_dob_donnes` | 12 | 8 |
+    | `en_dob_know` | 12 | 8 |
+
+    70% of 11 in 12, on 12, is 7.7: 7. 70% of 12 in 12, on 12, is 8.4: 8. Twelve distinct subjects a wording.
 - **The controls:** the three control wordings, flag off and on. A loss is the second kill.
 - **Reported, no line:** served and plain, flag on and off, by wording.
 - **The regression:** 0167's eight regression reads, flag on and off: 0 right answers lost, 0 new wrong.
 - **Tests pin** each wording's reading in each language, flag on and off, and that the flag off changes nothing.
 - A missed line stays missed. Nothing is re-scored.
+- **Read by Cowork's eye on the count read, and two readings for the held read** (Cowork, 2026-12-30 18:11; written
+  after the count rows were seen and before any held row was read; counted and listed as rules written late: 2).
+  - **What the eye found.** In the served arm, with the flag on and off alike, two rows of the control
+    `ctl_en_dod_was` certify a date that belongs to another item:
+    - `c_ctl_en_dod_was_04`, Bill W. Spiller: the store has 2004-09-23; the seed was cut to "spiller"; said
+      2013-02-16, certified;
+    - `c_ctl_en_dod_was_06`, Sir Walter Riddell, 12th Baronet: the store has 1934-06-05; the seed was cut to
+      "baronet"; said 1881-04-05, certified.
+  - **How they are counted.** The scorer as frozen classes a value fetched live as "changed", never as wrong
+    (0160's reading, kept by every scorer since), so it reports 0 kills. By this order's own sentence they are wrong
+    answers certified in a flag-on arm. They are the same, row for row and value for value, with the flag off, on a
+    wording the flag doesn't read. So they are not counted as this flag's kill. They are listed in the Verdict as
+    certified and not the store's, and the cut seed goes to order 0186.
+  - **The size of it, on this set:** on "What was X's date of death?", served, 8 of the 12 seeds are cut where the
+    name holds an initial, a hyphen or a comma ("ad", "stephen chase", "daly", "spiller", "hannan", "baronet",
+    "macerola", "b"). 6 of them refuse, 2 certify another item's date. In stage none certifies a wrong date.
+  - **Reading 1, the seven wordings:** in any flag-on arm, a certified value that isn't the store's is wrong and a
+    kill, fetched live or not. The scorer's "changed" does not excuse it.
+  - **Reading 2, the three controls:** a certified value that isn't the store's is a kill, unless the flag-off read
+    of the same arm certifies the same value on the same row. Then it is listed, and goes to 0186.
+  - **The scorer runs as frozen** (`b7e47607`). Code C lists every certified row whose value isn't the store's, with
+    its seed and the flag-off row beside it. Cowork applies the two readings by eye.
 
 ## Constraints
 - The rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim).

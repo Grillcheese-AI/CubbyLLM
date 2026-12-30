@@ -1,5 +1,5 @@
 # 0180 — A question addressed to Cubby about itself is answered from its record alone, and talk says nothing of itself the record doesn't hold
-status: in progress (Code A, 2026-12-30 15:33: item 0 ruled (Cowork 15:32); the build on `code-a/0180-addressed`); taker: Code A
+status: in progress (Code A, 2026-12-30 16:50: the freeze at `cfca75b9`, the build at `33d8031a` (Cowork 16:49); the scorer's field rule at `e4a1f9cd`; the count's three reads next on the card, after Code C's 0181 reads); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's proposal, with Cowork's changes) and 0179 (whole tokens) · hypothesis: none (the count first, from Cowork's wordings)
 
 ## Why
