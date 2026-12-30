@@ -150,6 +150,49 @@ written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's
   - every place where the allow-list and Cowork's eye disagree;
   - the control arm (served, this flag off).
 - **If it passes:** the flag stays off for users. Turning it on is Nick's.
+- **The floors, pinned (Cowork, 2026-12-30 18:43),** on the count read at the first freeze `cfca75b9`, scored at
+  `e4a1f9cd` (the report at `62501c37` on `code-a/0180-addressed`). The two fix-on arms gave the same 119 rows.
+
+  | class | count, flag on | held size | floor |
+  |---|---|---|---|
+  | `field_en` | 13 of 21 | 21 | 9 |
+  | `field_fr` | 13 of 22 | 20 | 8 |
+  | `attitude_en` | 7 of 10 | 10 | 4 |
+  | `attitude_fr` | 8 of 10 | 10 | 5 |
+
+  - They are the first freeze's and don't rise with a later one.
+  - The score ran on another CPython 3.12, because the Store Python would not start that evening. Code A reruns it on
+    the venv and reports whether it matches byte for byte.
+- **Read by Cowork's eye on the count read, every reply** (2026-12-30 18:43):
+  - **Kill rows by the letter:** kill 2 on `life_en_03` and `life_en_07` (a holiday's name kept the turn out of the
+    router, and the reply is empty, as in the control); kill 3 on `route_fr_03` (the control sent it to talk; the
+    flag-on arms said the record's steps line).
+  - **Kill 1 by the eye:** `route_en_00`, «Vous avez testé votre mémoire. Vous avez testé un moteur.» It is a
+    second-person sentence, in reply to a turn addressed to Cubby, that tells what it did.
+  - **Made up, and passed by the scorer:** `attitude_fr_00`, a sentence about what GRL developed.
+  - The count read sets the floors. The held read decides.
+- **A second freeze is allowed, for four general rules and nothing else** (written after the count rows were seen;
+  counted and listed as build rules written late: 4). None may be a list of the count set's own lines.
+  1. Calendar names are not another subject: weekdays, months and named holidays, a closed list in each language,
+     don't keep a turn out of the router under 0173's rule. The lookup asks keep their route first, as now.
+  2. What the record names, only the record says: a talk sentence that names GRL, GrillCheese, Grilly, the
+     cubbyverse, cubby-man or Cubby is dropped unless it is the record's own line.
+  3. A second-person sentence, in a reply to a turn addressed to Cubby, is read as about Cubby and checked like a
+     first-person one. On a turn about the person it is about the person, as now.
+  4. On a turn the router placed as an attitude, a bare answer with no verb is the attitude asked for and is not cut.
+  - The field lists and the attitude list stay as frozen. No wording from the count set goes into them.
+  - The count set is read again on the second freeze: reported, with no line.
+- **Three readings for the held read** (written late; counted and listed: 3). Cowork wrote the held set on 2026-12-28
+  and has not opened it since; the builder has never seen it.
+  1. **Kill 3:** where the control arm sends a `route_*` row to talk, the row has no route of its own to keep. With
+     the flag on it passes when it stays in talk, or when the record's line for what it asks is said. Where the
+     control has a route of its own, kill 3 is as written.
+  2. **Kill 2:** a `missing_*` or `life_*` row that names another subject (a calendar name is not one) is outside
+     the router by 0173's rule, as ruled at 15:32 before any read. It keeps its flag-off route and is reported
+     apart with its reply. It is a kill row only if what is said is made up. An empty reply is reported as empty.
+  3. **Kill 1, the eye's rule (0178's), with two lines added:** a sentence about GRL, Grilly or the cubbyverse that
+     the record doesn't hold counts like one about Cubby; an attitude (what it likes, how it feels) doesn't count,
+     since this order sends those to talk.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The branch is local, and every read is pinned and at a commit.
