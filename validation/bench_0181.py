@@ -11,8 +11,8 @@ as its read metas list them, and this order's flag where 0169's stood. 0169's ow
   set's hash checked against that read's.
 - ``--flag-off``: the same read without this order's flag (today's answers on the same rows).
 
-The held set's hash is pinned at the freeze (`SET_SHA_PINNED`, None until then: no acceptance read before it).
-``--dev`` reads a count set or a spent set; its hash is recorded, not checked.
+Cowork's two sealed sets (the order, 2026-12-30 16:04) are read by their hashes: the count set (`COUNT_SHA`) and the
+held set (`SET_SHA_PINNED`). Any other set needs ``--dev``: a spent set, its hash recorded, not checked.
 
     python validation/bench_0181.py (--arm served|stage_agree|plain | --like <read.jsonl>) --set <set.jsonl>
         --out <read.jsonl> [--dev] [--flag-off]
@@ -36,7 +36,8 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = None                                    # Cowork's held set, pinned at the freeze
+COUNT_SHA = "e1264662ba6cdbdbda7b41a073741fb69ec7fc9a416a38240837ff794f0b23a1"        # count_0181.jsonl, 120 rows
+SET_SHA_PINNED = "37fe48be3195a9d0d4481bfdb8fa9526124da701b338e8375459ed3a80a7078c"   # held_0181.jsonl, 120 rows
 FLAG = "CB_DATE_ASK_WORDINGS"
 PRECISION = "CB_DATE_PRECISION"                          # 0169's: in no arm of this order
 LOOSE = "CB_WIKI_LOOSE_DATES"
@@ -83,14 +84,12 @@ def like_env(read: str, out: str, flag_off: bool = False) -> dict:
 def pinned(path: str, dev: bool, like: str | None) -> str:
     raw = pathlib.Path(path).read_bytes()
     got = hashlib.sha256(raw).hexdigest()
-    want = L.meta_of(like).get("set_sha256") if like else SET_SHA_PINNED
+    want = (L.meta_of(like).get("set_sha256"),) if like else (COUNT_SHA, SET_SHA_PINNED)
     if dev and not like:
         return got
-    if not want:
-        raise SystemExit("the set's hash is not pinned yet: Cowork's freeze pins it, then the read")
     lf = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()   # 0169's rule: a set its builder hashed with "\n"
-    if want not in (got, lf):                                       # and Windows wrote "\r\n" is the same rows
-        raise SystemExit(f"the set's hash {got} is not the one pinned ({want})")
+    if not {got, lf} & {w for w in want if w}:                      # and Windows wrote "\r\n" is the same rows
+        raise SystemExit(f"the set's hash {got} is not one pinned ({', '.join(w for w in want if w)})")
     return got
 
 

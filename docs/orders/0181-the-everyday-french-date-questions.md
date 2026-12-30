@@ -272,7 +272,8 @@ Beside the table, read only where the seat wrote a plan, or for the tense:
 - **`validation/bench_0181.py`** (new, 128 lines).
   - 0169's three arms without `CB_DATE_PRECISION`, with this order's flag; `--flag-off`; `--like` for 0167's
     regression reads.
-  - No acceptance read before the freeze pins the held set's hash (`SET_SHA_PINNED = None`).
+  - It reads Cowork's two sealed sets by their hashes (count `e1264662…`, held `37fe48be…`); any other set needs
+    `--dev`, its hash recorded, not checked.
   - Its logic is written out, not patched into `bench_0169`, so 0169's bench and tests are unchanged.
 
 **The made cases** (`tests/reasoning/test_date_ask_wordings_0181.py`, 10 tests; `tests/validation/test_bench_0181.py`,
@@ -313,7 +314,8 @@ Beside the table, read only where the seat wrote a plan, or for the tense:
 The ’ change after it: its tests, the everyday table's, 0172's and the guards, 62 passed, with and without the data
 folder.
 
-**The freeze:** Cowork's sets are sealed (`1b8c237d`). The build is frozen at the commit that writes this line.
+**The freeze:** Cowork's sets are sealed (`1b8c237d`). The build is frozen at the commit that writes this line
+(the ’ reading at `1a0709df`, then the bench's two pinned hashes).
 - **Next:** the count set's reads in each arm, flag on and off, each under the card lock with a note in each inbox.
 - Then Cowork pins the floors, and the held set comes.
 

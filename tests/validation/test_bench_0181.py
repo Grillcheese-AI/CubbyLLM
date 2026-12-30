@@ -57,12 +57,20 @@ def test_like_repeats_a_reads_flags_without_0169s_and_adds_this_one(tmp_path):
     assert FLAG not in X.like_env(str(read), str(tmp_path / "new.jsonl"), flag_off=True)
 
 
-def test_no_read_before_the_freeze_pins_the_set(tmp_path):
+def test_only_the_two_sealed_sets_are_read_without_dev(tmp_path, monkeypatch):
+    """Cowork's hashes (the order, 16:04): the count set and the held set; any other set needs ``--dev``."""
+    assert X.COUNT_SHA == "e1264662ba6cdbdbda7b41a073741fb69ec7fc9a416a38240837ff794f0b23a1"
+    assert X.SET_SHA_PINNED == "37fe48be3195a9d0d4481bfdb8fa9526124da701b338e8375459ed3a80a7078c"
     s = tmp_path / "set.jsonl"
     s.write_text('{"id": "a"}\n', encoding="utf-8")
     with pytest.raises(SystemExit):
         X.pinned(str(s), dev=False, like=None)
-    assert len(X.pinned(str(s), dev=True, like=None)) == 64
+    got = X.pinned(str(s), dev=True, like=None)
+    assert len(got) == 64
+    for name in ("COUNT_SHA", "SET_SHA_PINNED"):                # either sealed hash is read without --dev
+        monkeypatch.setattr(X, name, got)
+        assert X.pinned(str(s), dev=False, like=None) == got
+        monkeypatch.undo()
 
 
 def test_the_card_lock_names_code_c_and_this_order():
