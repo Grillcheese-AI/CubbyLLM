@@ -22,6 +22,8 @@ On, each is read as the question it is, and goes the way an answered wording goe
    are Cubby's turn, as today.
 5. **« d' » only before a vowel or a mute h, as French writes it** (Cowork, Q1). The everyday table's articles are
    unchanged.
+6. **The typographic apostrophe (’) is read as the straight one,** in « d’ » and in "’s" (Cowork, 16:05), in this
+   table only.
 
 Wired: WIRED (``AskLoop._ask``'s restate line, ``AskMemory._time_check``'s tense).
 """
@@ -82,15 +84,16 @@ def parse(question: str) -> tuple[str, str, str] | None:
     """(the subject, the relation, the tense it is filed under), or None: off, no form, or a subject not taken."""
     if not on() or not question:
         return None
-    p = _forms().parse(question)
-    return p if p and _taken(question, p[0]) else None
+    q = question.replace("’", "'")
+    p = _forms().parse(q)
+    return p if p and _taken(q, p[0]) else None
 
 
 def restate(question: str) -> tuple[str, str, str] | None:
     """(the question in the host's grammar, the relation, the seed), as `EverydayForms.restate` gives them, or None."""
     if parse(question) is None:
         return None
-    return _forms().restate(question)
+    return _forms().restate(question.replace("’", "'"))
 
 
 def tense(question: str) -> str | None:

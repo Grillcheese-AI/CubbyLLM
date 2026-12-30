@@ -47,13 +47,17 @@ ELIDED = [("Quelle était la date de décès d'Ernesto Cardenal ?", "date of dea
           ("Quelle est la date de décès d'Angel De Cora ?", "date of death", "Angel De Cora"),
           ("Quelle est la date de naissance d'Anthony Fauci ?", "date of birth", "Anthony Fauci"),
           ("Quelle était la date de naissance d'Hilary Hahn ?", "date of birth", "Hilary Hahn")]
+# the typographic apostrophe read as the straight one (Cowork, 16:05), in this table only
+TYPO = [("Quelle était la date de décès d’Ernesto Cardenal ?", "date of death", "Ernesto Cardenal"),
+        ("Do you know Blanche Sweet’s date of birth?", "date of birth", "Blanche Sweet")]
 SECOND = ["Quelle date de naissance donnes-tu pour toi ?", "Quelle est la date de naissance de ta mère ?",
           "Quelle était la date de décès de ton grand-père ?", "Quelle est la date de naissance de vous ?",
           "Do you know your mother's date of birth?", "Quand est décédé votre père ?"]
 # the order's controls, and two neighbours left out (Q3): none is this table's
 CONTROLS = ["Où est-ce que Jessica Tandy est née ?", "When was Walter Burkert dead?", "When did Walter Burkert die?",
             "En quelle année est née Jessica Tandy ?", "En quelle année est né Yoshiharu Habu ?",
-            "Do you know Walter Burkert's date of death?", "Quelle date de décès donnes-tu pour Walter Burkert ?"]
+            "Do you know Walter Burkert's date of death?", "Quelle date de décès donnes-tu pour Walter Burkert ?",
+            "Quelle est la capitale de l’Italie ?"]
 
 
 # the property table's two dates as 0160's tests make them (no data folder needed)
@@ -79,7 +83,7 @@ def clean(monkeypatch, tmp_path):
 
 
 def test_off_nothing_is_read_and_the_table_is_never_built():
-    for q, *_ in MADE + ELIDED:
+    for q, *_ in MADE + ELIDED + TYPO:
         assert DW.restate(q) is None and DW.tense(q) is None, q
     assert DW._FORMS is None
 
@@ -97,6 +101,16 @@ def test_the_elision_before_a_vowel_or_a_mute_h_only(monkeypatch):
         assert DW.restate(q) == (f"What is the {rel} of {subj}?", rel, subj), q
     assert DW.restate("Quelle est la date de naissance d'Greta Gerwig ?") is None       # not French: no elision there
     assert DW.restate("Quelle est la date de naissance du Roi Lear ?")[2] == "Roi Lear"   # the other articles stay
+
+
+def test_the_typographic_apostrophe_is_read_as_the_straight_one(monkeypatch):
+    monkeypatch.setenv("CB_DATE_ASK_WORDINGS", "1")
+    for q, rel, subj in TYPO:
+        assert DW.restate(q) == (f"What is the {rel} of {subj}?", rel, subj) and DW.tense(q) == "noun", q
+    assert DW.restate("Quelle est la date de naissance d’Greta Gerwig ?") is None    # before a consonant, as with '
+    assert DW.restate("Quelle date de naissance donnes-tu pour t’amie ?") is None    # Cubby's turn, as with '
+    ev = EverydayForms(everyday_forms(templates=""))                                       # EVERYDAY stays as it is
+    assert ev.restate("Quelle est la capitale de l’Italie ?")[2] == "l’Italie"
 
 
 def test_a_second_person_subject_is_never_taken(monkeypatch):
@@ -188,15 +202,15 @@ def test_the_loop_answers_from_the_store_on_and_is_as_before_off(monkeypatch, ti
         monkeypatch.setenv("CB_STATEMENT_TIME", "1")
         monkeypatch.setenv("CB_EVENT_WORDINGS", "1")
     dates, real = {**BIRTH, **DEATH}, DW.restate
-    qs = [m[0] for m in MADE + ELIDED] + SECOND + CONTROLS
+    qs = [m[0] for m in MADE + ELIDED + TYPO] + SECOND + CONTROLS
     before = {q: ask(q) for q in qs}
-    for q, *_ in MADE + ELIDED:
+    for q, *_ in MADE + ELIDED + TYPO:
         assert not before[q]["verified"] and before[q]["reason"] == "no_plan" and "restated" not in before[q], q
     monkeypatch.setattr(DW, "restate", lambda q: None)                        # the line as it was
     assert {q: ask(q) for q in qs} == before                                  # off, the edited line is a no-op
     monkeypatch.setattr(DW, "restate", real)
     monkeypatch.setenv("CB_DATE_ASK_WORDINGS", "1")
-    for q, rel, subj, *_ in MADE + ELIDED:
+    for q, rel, subj, *_ in MADE + ELIDED + TYPO:
         rec = ask(q)
         assert rec["verified"] and rec["answer"] == dates[subj], (q, rec.get("reason"), rec.get("answer"))
         assert rec["restated"] == f"What is the {rel} of {subj}?" and rec["plan"] == [rel], q

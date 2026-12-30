@@ -1,5 +1,5 @@
 # 0181 — The everyday French date questions
-status: in progress (Code C, 2026-12-30: items 1 and 2 built, made cases pass; waiting for Cowork's sets and the freeze); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
+status: in progress (Code C, 2026-12-30: the build frozen, ’ included; the count set's reads next); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
 written: 2026-12-30 by Cowork · follows: 0169 (its Verdict, carried) and 0168 (its probe) · hypothesis: none
 
 ## Why
@@ -164,6 +164,12 @@ refused when they are asked in the most ordinary ways:
      past filing is read.
    - « Quelle est la date de … de X ? » asks no tense with `CB_STATEMENT_TIME` (`noun_fr` reads «la date de décès
      de»); «était» is the past.
+   - **Corrected at the build (Cowork took it, 16:05):** today the time check refuses two of the seven as the
+     present, each in one arm.
+     - "Do you know X's date of birth?" only where `CB_EVENT_WORDINGS` is off (plain); in served and stage, 0160's
+       noun reading takes it.
+     - « Quand est décédé(e) X ? » only with `CB_STATEMENT_TIME` (stage), which reads «est» as the present.
+     - On the restate path, each would be lost without this order's tense edit. The made cases show it.
 6. **The walk** (not the wording):
    - in plain, 8 rows found no fact (`retrieval_exhausted`);
    - in stage, 1 found two values (Shinsui Ito, "1972" and "1972-05-08": `ambiguous_hop`).
@@ -269,18 +275,18 @@ Beside the table, read only where the seat wrote a plan, or for the tense:
   - No acceptance read before the freeze pins the held set's hash (`SET_SHA_PINNED = None`).
   - Its logic is written out, not patched into `bench_0169`, so 0169's bench and tests are unchanged.
 
-**The made cases** (`tests/reasoning/test_date_ask_wordings_0181.py`, 9 tests; `tests/validation/test_bench_0181.py`,
+**The made cases** (`tests/reasoning/test_date_ask_wordings_0181.py`, 10 tests; `tests/validation/test_bench_0181.py`,
 6 tests).
 - Subjects: only from 0165's acceptance set (spent), each with the date it holds there, all listed in the test:
   - births: Jessica Tandy, Yoshiharu Habu, Greta Gerwig, Blanche Sweet, Anthony Fauci, Hilary Hahn;
   - deaths: Walter Burkert, Michael Ventris, Ernesto Cardenal, Mary Watson Whitney, Angel De Cora.
 - The property table is made in the test, as in 0160's tests, so the tests pass with or without the data folder.
 - **Off:** nothing is read, and the table is never built.
-  - The questions compared: the 12 made questions, 6 second-person turns, and the 7 controls and neighbours.
+  - The questions compared: the 14 made questions, 6 second-person turns, and 8 controls and neighbours.
   - The loop's record for each is the same as with the new calls replaced by None, which are the lines as they were.
   - The same holds for the time check.
   - Both hold in plain's flags and in stage's tense flags (`CB_STATEMENT_TIME`, `CB_EVENT_WORDINGS`).
-- **On:** the 12 made questions are the seven (both genders) and four « d' » cases.
+- **On:** the 14 made questions are the seven (both genders), four « d' » cases, and two with ’ (« d’ », "’s").
   - Each is restated as "What is the <relation> of <subject>?", walked by that plan, and answered with the store's
     date, in both flag sets.
   - The second-person turns and the controls get the same record as off.
@@ -293,24 +299,23 @@ Beside the table, read only where the seat wrote a plan, or for the tense:
   - The made store holds no items, so the placement abstains (`no_item`) and the restate's own plan is walked.
   - On the real store, this is the read's to show.
 
-**A correction to item 0's tense line:** today's time check refuses two of the seven as the present, each in one arm.
-- "Do you know X's date of birth?" only where `CB_EVENT_WORDINGS` is off (plain): in served and stage, 0160's noun
-  reading takes it.
-- « Quand est décédé(e) X ? » only with `CB_STATEMENT_TIME` (stage), which reads « est » as the present.
-- On the restate path, each would have been lost without the second edit. The made cases show it.
+**The correction to item 0's tense line** is written under item 0, point 5.
 
 **Found on the way:**
-- **The typographic apostrophe (’) is read by neither table.** In the everyday table, « de l’Italie » keeps its
-  article in the seed; this table does not read « d’Ernesto » or "Sweet’s". Such a question goes as today and is
-  never answered wrong. Not changed here, as it is out of scope.
+- **The typographic apostrophe (’) was read by neither table.** This table now reads it as ' (Cowork, 16:05),
+  in « d’ » and in "’s", with a made case each. The everyday table is unchanged: there, « de l’Italie » keeps its
+  article in the seed (a test pins it).
 - **A name whose first word is a second-person word** (Tu Fu, Ta Mok) is not taken, and goes as today.
 - **The neighbours ruled out** (Q3), "Do you know X's date of death?" and « Quelle date de décès donnes-tu pour X ? »,
   are not read; a test pins it. "Do you know your date of birth?" is read by no form, and goes as today.
 
-**The full suite** on this tree: 5,081 passed, 61 skipped, 0 failed (14:35 under the card lock, 2026-12-30 15:48).
+**The full suite** at `f7aeed9c`: 5,081 passed, 61 skipped, 0 failed (14:35 under the card lock, 2026-12-30 15:48).
+The ’ change after it: its tests, the everyday table's, 0172's and the guards, 62 passed, with and without the data
+folder.
 
-**Next:** Cowork's sets. At the freeze, the count set's reads, then the held set's, each read under the card lock with
-a note before and after.
+**The freeze:** Cowork's sets are sealed (`1b8c237d`). The build is frozen at the commit that writes this line.
+- **Next:** the count set's reads in each arm, flag on and off, each under the card lock with a note in each inbox.
+- Then Cowork pins the floors, and the held set comes.
 
 - **Commits:**
 - **Files:**
