@@ -55,6 +55,23 @@ refused when they are asked in the most ordinary ways:
   - the same number of subjects in every wording, in each set: a draw stratified by wording, 0169's lesson;
   - controls: three wordings that answer today in stage (`fr_estceque`, `en_dod_was`, and 0169's « En quelle année
     est né(e) … »), each with its own subjects.
+- **The sets are written and sealed (Cowork, 2026-12-30 16:04).** 240 rows, one subject each, 240 distinct
+  subjects, drawn with a salt and split by a second within each wording: 12 in the count set and 12 in the held set
+  for each of the ten wordings (the seven and the three controls).
+  - **`count_0181.jsonl`:** 120 rows, sha256 `e1264662ba6cdbdbda7b41a073741fb69ec7fc9a416a38240837ff794f0b23a1`.
+  - **`held_0181.jsonl`:** 120 rows, sha256 `37fe48be3195a9d0d4481bfdb8fa9526124da701b338e8375459ed3a80a7078c`.
+  - **The pool:** 0169's (one truthy value of each property, its precision), 11,610 people with both dates at day
+    precision, Gregorian; none of the 43 spent sets' items or 4,761 subjects.
+  - **The draw rules, written before the draw:** the row's language has a label and a Wikipedia page; the name names
+    that item alone in the store, with one best value of the asked property (0165's rule); French « de » before a
+    vowel is written « d' » (17 rows); a French « de » wording leaves out names starting with H, since h muet or
+    aspiré isn't decided here (980 left out, counted); the gendered forms follow the store's sex.
+  - **Grepped before sealing:** every name against every branch's committed files and the untracked and ignored files
+    under `validation/`, `tests/` and `docs/` of the three checkouts. 9 names were seen and replaced; now 0 match.
+    Corpora and name lists under `standin/data` are not reads of any set, so they don't count.
+  - **The rows are in the bench's form** (0165's `worlds_set_0163.draw`): `cls`, `text`, `subj`, `qid`, `pid`,
+    `truth`, `form`, `control`. The controls' `cls` starts with `ctl_`.
+  - Code C gets the count set at the freeze, and the held set after the floors are pinned.
 
 ## Acceptance (pre-registered)
 - **Kill: a wrong answer certified, one,** in any flag-on arm. Truth is the store's value.
