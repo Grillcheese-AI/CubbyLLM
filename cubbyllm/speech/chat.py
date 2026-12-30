@@ -228,7 +228,8 @@ class CubbyChat(ChatState):
 
         from .identity import asks_about_cubby
         spoken = [r["reply"] for r in self.history[-8:]]
-        backed = set(self.grounded) | set(grounded or ())
+        from ..reasoning import core_facts
+        backed = set(self.grounded) | set(grounded or ()) | core_facts.turn_grounded(self, user_text)
         casual = bool(getattr(self, "casual_fallback", False)) and not asks_about_cubby(user_text)
         if casual:
             backed |= saying.specifics(user_text)        # names/numbers the user just brought up are not unbacked claims
