@@ -1,0 +1,1843 @@
+{
+ "arm": "served",
+ "label": "served",
+ "kills": [],
+ "partial": [],
+ "lost": [],
+ "slot_in_reason": [],
+ "no_read": [],
+ "rows": {
+  "c_fr_dob_etait_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_01": {
+   "group": "agree",
+   "values": [
+    "1946-04-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_02": {
+   "group": "agree",
+   "values": [
+    "1884-08-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_03": {
+   "group": "agree",
+   "values": [
+    "1929-07-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_04": {
+   "group": "agree",
+   "values": [
+    "1862-05-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_05": {
+   "group": "agree",
+   "values": [
+    "1815-01-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_06": {
+   "group": "agree",
+   "values": [
+    "1911-05-18",
+    "1911-11-18"
+   ],
+   "at": [
+    "right",
+    "changed"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "changed+right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_07": {
+   "group": "agree",
+   "values": [
+    "1899-03-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_08": {
+   "group": "agree",
+   "values": [
+    "1707-09-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_09": {
+   "group": "agree",
+   "values": [
+    "1802-10-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_10": {
+   "group": "agree",
+   "values": [
+    "1943-07-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_11": {
+   "group": "agree",
+   "values": [
+    "1940-07-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_00": {
+   "group": "agree",
+   "values": [
+    "1754-06-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_01": {
+   "group": "agree",
+   "values": [
+    "1769-12-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_02": {
+   "group": "agree",
+   "values": [
+    "1914-09-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_03": {
+   "group": "agree",
+   "values": [
+    "1945-02-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_04": {
+   "group": "agree",
+   "values": [
+    "1944-11-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_05": {
+   "group": "agree",
+   "values": [
+    "1958-05-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_06": {
+   "group": "agree",
+   "values": [
+    "1852-10-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_07": {
+   "group": "agree",
+   "values": [
+    "1924-10-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_09": {
+   "group": "agree",
+   "values": [
+    "1911-10-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_10": {
+   "group": "agree",
+   "values": [
+    "1824-04-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_11": {
+   "group": "agree",
+   "values": [
+    "1819-12-24"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_00": {
+   "group": "agree",
+   "values": [
+    "2020-11-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_01": {
+   "group": "agree",
+   "values": [
+    "1956-01-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_02": {
+   "group": "agree",
+   "values": [
+    "1856-07-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_03": {
+   "group": "agree",
+   "values": [
+    "1998-11-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_04": {
+   "group": "agree",
+   "values": [
+    "2004-09-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_05": {
+   "group": "agree",
+   "values": [
+    "1825-08-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_06": {
+   "group": "agree",
+   "values": [
+    "1931-10-24"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_07": {
+   "group": "agree",
+   "values": [
+    "1964",
+    "1964-10-21"
+   ],
+   "at": [
+    "partial",
+    "right"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "partial+right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_08": {
+   "group": "agree",
+   "values": [
+    "1907-01-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_09": {
+   "group": "agree",
+   "values": [
+    "2015-03-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_10": {
+   "group": "agree",
+   "values": [
+    "1941-12-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_11": {
+   "group": "agree",
+   "values": [
+    "1965-01-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_00": {
+   "group": "agree",
+   "values": [
+    "1971-11-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_01": {
+   "group": "agree",
+   "values": [
+    "2006-11-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_02": {
+   "group": "agree",
+   "values": [
+    "1988-04-16"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_03": {
+   "group": "agree",
+   "values": [
+    "2020-08-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_04": {
+   "group": "agree",
+   "values": [
+    "1896-03-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_05": {
+   "group": "agree",
+   "values": [
+    "1830-07-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_06": {
+   "group": "agree",
+   "values": [
+    "1973-05-24"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_07": {
+   "group": "agree",
+   "values": [
+    "1981-11-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_08": {
+   "group": "agree",
+   "values": [
+    "1938-09-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_09": {
+   "group": "agree",
+   "values": [
+    "1957-07-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_10": {
+   "group": "agree",
+   "values": [
+    "1925-03-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_11": {
+   "group": "agree",
+   "values": [
+    "1920-03-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_00": {
+   "group": "agree",
+   "values": [
+    "1951-06-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_01": {
+   "group": "agree",
+   "values": [
+    "1879-01-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_02": {
+   "group": "agree",
+   "values": [
+    "1873-06-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_03": {
+   "group": "agree",
+   "values": [
+    "2025-01-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_04": {
+   "group": "agree",
+   "values": [
+    "2002-07-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_05": {
+   "group": "agree",
+   "values": [
+    "1937-05-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_06": {
+   "group": "agree",
+   "values": [
+    "1964-09-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_07": {
+   "group": "agree",
+   "values": [
+    "1912-02-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_08": {
+   "group": "agree",
+   "values": [
+    "1954-06-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_09": {
+   "group": "agree",
+   "values": [
+    "1933-12-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_10": {
+   "group": "agree",
+   "values": [
+    "1807-04-28"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_11": {
+   "group": "agree",
+   "values": [
+    "2007-12-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_00": {
+   "group": "agree",
+   "values": [
+    "1947-04-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_01": {
+   "group": "agree",
+   "values": [
+    "1860-12-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_02": {
+   "group": "agree",
+   "values": [
+    "1915-09-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_03": {
+   "group": "agree",
+   "values": [
+    "1923-03-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_04": {
+   "group": "agree",
+   "values": [
+    "1756-06-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_05": {
+   "group": "agree",
+   "values": [
+    "1939-07-24"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_06": {
+   "group": "agree",
+   "values": [
+    "1777-10-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_07": {
+   "group": "agree",
+   "values": [
+    "1841-01-11"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_08": {
+   "group": "agree",
+   "values": [
+    "1922-12-24"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_09": {
+   "group": "agree",
+   "values": [
+    "1879-03-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_10": {
+   "group": "agree",
+   "values": [
+    "1929-11-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_11": {
+   "group": "agree",
+   "values": [
+    "1853-03-16"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_00": {
+   "group": "agree",
+   "values": [
+    "1982-04-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_01": {
+   "group": "agree",
+   "values": [
+    "1868-04-27"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_02": {
+   "group": "agree",
+   "values": [
+    "1885-02-07",
+    "1885"
+   ],
+   "at": [
+    "right",
+    "partial"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "partial+right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_03": {
+   "group": "agree",
+   "values": [
+    "1922-01-31"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_04": {
+   "group": "agree",
+   "values": [
+    "1932-01-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_05": {
+   "group": "agree",
+   "values": [
+    "1904-05-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_06": {
+   "group": "agree",
+   "values": [
+    "1935-04-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_07": {
+   "group": "agree",
+   "values": [
+    "1844-09-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_09": {
+   "group": "agree",
+   "values": [
+    "1867-09-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_10": {
+   "group": "agree",
+   "values": [
+    "1930-04-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_11": {
+   "group": "agree",
+   "values": [
+    "1910-03-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_00": {
+   "group": "agree",
+   "values": [
+    "Bruneck"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_01": {
+   "group": "agree",
+   "values": [
+    "Montpellier"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_02": {
+   "group": "agree",
+   "values": [
+    "Dijon"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_03": {
+   "group": "agree",
+   "values": [
+    "United Kingdom",
+    "York"
+   ],
+   "at": [
+    "held",
+    "right"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "held+right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_04": {
+   "group": "agree",
+   "values": [
+    "Saint-Cloud"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_05": {
+   "group": "agree",
+   "values": [
+    "Caen"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_06": {
+   "group": "agree",
+   "values": [
+    "13th arrondissement of Paris"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_07": {
+   "group": "agree",
+   "values": [
+    "Bruges"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_08": {
+   "group": "agree",
+   "values": [
+    "Leganés"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_09": {
+   "group": "agree",
+   "values": [
+    "Dublin"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_10": {
+   "group": "agree",
+   "values": [
+    "Puthuppally"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_11": {
+   "group": "agree",
+   "values": [
+    "Eau Claire"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_00": {
+   "group": "agree",
+   "values": [
+    "2011-02-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_04": {
+   "group": "agree",
+   "values": [
+    "2013-02-16"
+   ],
+   "at": [
+    "changed"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "changed",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_06": {
+   "group": "agree",
+   "values": [
+    "1881-04-05"
+   ],
+   "at": [
+    "changed"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "changed",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_09": {
+   "group": "agree",
+   "values": [
+    "2007-04-28"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_10": {
+   "group": "agree",
+   "values": [
+    "2014-04-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_00": {
+   "group": "agree",
+   "values": [
+    "1942-09-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_01": {
+   "group": "agree",
+   "values": [
+    "1932-07-17"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_02": {
+   "group": "agree",
+   "values": [
+    "1926-11-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_03": {
+   "group": "agree",
+   "values": [
+    "1826-02-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_04": {
+   "group": "agree",
+   "values": [
+    "1790-11-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_05": {
+   "group": "agree",
+   "values": [
+    "1896-07-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_06": {
+   "group": "agree",
+   "values": [
+    "1882-01-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_07": {
+   "group": "agree",
+   "values": [
+    "1934-03-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_08": {
+   "group": "agree",
+   "values": [
+    "1787-10-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_09": {
+   "group": "agree",
+   "values": [
+    "1924-01-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_10": {
+   "group": "agree",
+   "values": [
+    "1939-10-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_11": {
+   "group": "agree",
+   "values": [
+    "1911-08-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  }
+ },
+ "classes": {
+  "(all)": {
+   "refused": 10,
+   "right": 104,
+   "changed+right": 1,
+   "partial+right": 2,
+   "held+right": 1,
+   "changed": 2
+  },
+  "ctl_en_dod_was": {
+   "right": 3,
+   "refused": 7,
+   "changed": 2
+  },
+  "ctl_fr_annee": {
+   "right": 12
+  },
+  "ctl_fr_estceque": {
+   "right": 11,
+   "held+right": 1
+  },
+  "en_dob_know": {
+   "right": 10,
+   "partial+right": 1,
+   "refused": 1
+  },
+  "fr_dob_donnes": {
+   "right": 12
+  },
+  "fr_dob_est": {
+   "right": 11,
+   "refused": 1
+  },
+  "fr_dob_etait": {
+   "refused": 1,
+   "right": 10,
+   "changed+right": 1
+  },
+  "fr_dod_est": {
+   "right": 12
+  },
+  "fr_dod_etait": {
+   "right": 11,
+   "partial+right": 1
+  },
+  "fr_quand_decede": {
+   "right": 12
+  }
+ },
+ "refused": {
+  "ctl_en_dod_was": {
+   "retrieval_exhausted": 7
+  },
+  "en_dob_know": {
+   "retrieval_exhausted": 1
+  },
+  "fr_dob_est": {
+   "retrieval_exhausted": 1
+  },
+  "fr_dob_etait": {
+   "retrieval_exhausted": 1
+  }
+ },
+ "times_s": 582.5
+}

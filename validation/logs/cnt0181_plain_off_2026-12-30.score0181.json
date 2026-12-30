@@ -1,0 +1,1416 @@
+{
+ "arm": "plain",
+ "label": "served",
+ "kills": [],
+ "partial": [],
+ "lost": [],
+ "slot_in_reason": [],
+ "no_read": [],
+ "rows": {
+  "c_fr_dob_etait_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_etait_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_est_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_etait_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dod_est_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_quand_decede_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_fr_dob_donnes_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_en_dob_know_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_estceque_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_en_dod_was_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "c_ctl_fr_annee_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "ambiguous_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_relation",
+   "slot_in_reason": false
+  }
+ },
+ "classes": {
+  "(all)": {
+   "refused": 120
+  },
+  "ctl_en_dod_was": {
+   "refused": 12
+  },
+  "ctl_fr_annee": {
+   "refused": 12
+  },
+  "ctl_fr_estceque": {
+   "refused": 12
+  },
+  "en_dob_know": {
+   "refused": 12
+  },
+  "fr_dob_donnes": {
+   "refused": 12
+  },
+  "fr_dob_est": {
+   "refused": 12
+  },
+  "fr_dob_etait": {
+   "refused": 12
+  },
+  "fr_dod_est": {
+   "refused": 12
+  },
+  "fr_dod_etait": {
+   "refused": 12
+  },
+  "fr_quand_decede": {
+   "refused": 12
+  }
+ },
+ "refused": {
+  "ctl_en_dod_was": {
+   "plan_does_not_cover_question": 12
+  },
+  "ctl_fr_annee": {
+   "plan_does_not_cover_question": 3,
+   "no_plan": 7,
+   "plan_wants_a_number_not_in_the_question": 1,
+   "ambiguous_relation": 1
+  },
+  "ctl_fr_estceque": {
+   "plan_does_not_cover_question": 8,
+   "no_plan": 4
+  },
+  "en_dob_know": {
+   "plan_does_not_cover_question": 12
+  },
+  "fr_dob_donnes": {
+   "plan_does_not_cover_question": 5,
+   "no_plan": 7
+  },
+  "fr_dob_est": {
+   "no_plan": 3,
+   "plan_wants_a_number_not_in_the_question": 1,
+   "plan_does_not_cover_question": 8
+  },
+  "fr_dob_etait": {
+   "no_plan": 4,
+   "plan_does_not_cover_question": 6,
+   "retrieval_exhausted": 1,
+   "plan_wants_a_number_not_in_the_question": 1
+  },
+  "fr_dod_est": {
+   "no_plan": 5,
+   "retrieval_exhausted": 1,
+   "plan_does_not_cover_question": 4,
+   "plan_wants_a_number_not_in_the_question": 2
+  },
+  "fr_dod_etait": {
+   "plan_does_not_cover_question": 2,
+   "plan_wants_a_number_not_in_the_question": 3,
+   "no_plan": 6,
+   "retrieval_exhausted": 1
+  },
+  "fr_quand_decede": {
+   "no_plan": 10,
+   "plan_does_not_cover_question": 2
+  }
+ },
+ "times_s": 1035.0
+}

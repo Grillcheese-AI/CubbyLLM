@@ -331,8 +331,42 @@ folder.
 
 **The freeze:** Cowork's sets are sealed (`1b8c237d`). The build is frozen at the commit that writes this line
 (the ’ reading at `1a0709df`, then the bench's two pinned hashes).
-- **Next:** the count set's reads in each arm, flag on and off, each under the card lock with a note in each inbox.
-- Then Cowork pins the floors, and the held set comes.
+
+**The count set's reads** (2026-12-30 16:15 to 17:59, under the card lock, a note in each inbox before and after):
+six reads, from a clean worktree at `e03293d0`, the set's hash checked (`e1264662`), 120 rows each, none unread.
+- **The scorer:** `score_0181` (`b7e47607`), ruled after the freeze and before any row was scored (Constraints).
+  Unchanged since; no rule was written after the rows were seen.
+- **Right of 12, flag on / off** (`validation/logs/cnt0181_{served,stage_agree,plain}[_off]_2026-12-30.score0181.json`):
+
+  | wording | served | stage_agree | plain |
+  |---|---|---|---|
+  | fr_dob_etait | 10 / 0 | 11 / 5 | 0 / 0 |
+  | fr_dob_est | 11 / 0 | 12 / 9 | 0 / 0 |
+  | fr_dod_etait | 11 / 0 | 12 / 3 | 0 / 0 |
+  | fr_dod_est | 12 / 0 | 12 / 5 | 0 / 0 |
+  | fr_quand_decede | 12 / 0 | 12 / 0 | 0 / 0 |
+  | fr_dob_donnes | 12 / 0 | 12 / 0 | 0 / 0 |
+  | en_dob_know | 10 / 0 | 12 / 0 | 0 / 0 |
+  | ctl_fr_estceque | 11 / 11 | 12 / 12 | 0 / 0 |
+  | ctl_en_dod_was | 3 / 3 | 3 / 3 | 0 / 0 |
+  | ctl_fr_annee | 12 / 12 | 12 / 12 | 0 / 0 |
+  | (all) | 104 / 26 | 110 / 49 | 0 / 0 |
+
+- **Both kills, on the count:** 0 certified wrong in any read, flag on or off; 0 right answers lost to the flag in
+  any arm, row by row. Every control row has the same outcome on and off, in every arm. No partial.
+- **Not right and not refused** (several verified values said), listed for Cowork:
+  - served: `c_fr_dod_etait_07` (1964 and 1964-10-21) and `c_en_dob_know_02` (1885-02-07 and 1885), both
+    partial+right, flag on only;
+  - served and stage: `c_fr_dob_etait_06`, the store's day and one fetched live (changed+right);
+  - controls, the same on and off: `c_ctl_en_dod_was_01` in stage (changed+right); in served, `c_ctl_fr_estceque_03`
+    (held+right) and `c_ctl_en_dod_was_04`/`_06` (changed).
+- **Refused, flag on:**
+  - stage: none of the seven wordings;
+  - served: 3 `retrieval_exhausted`, each right in stage;
+  - plain: all 84 rows of the seven wordings restated, then `retrieval_exhausted`. Plain answered none of its 120 rows
+    on or off, as in 0169 (0 of 110).
+- **The count set is spent:** `$CUBBY_DATASETS/benches/date_ask_0181/counts/set.jsonl` (hash `e1264662`).
+- **Next:** Cowork pins the floors from this read, then the held set is read once, then the regression.
 
 - **Commits:**
 - **Files:**
