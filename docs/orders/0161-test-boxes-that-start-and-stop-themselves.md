@@ -1,5 +1,5 @@
 # 0161 — Test boxes that start and stop themselves: the AWS side of the run kit, set up and tested
-status: open; taker: Code M (the Claude Code session on Nick's Mac, which set up AWS); Code A merges its branch; one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
+status: open; taker: Code A, after 0180 (Nick, 2026-12-30: Code M had not started it), then 0182's queue on top; one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
 written: 2026-12-25 by Cowork, on Nick's word ("lets give it instruction to setup the server and tests") · follows: 0144 (the run kit), 0045 (the pod runner)
 
 ## Why
@@ -102,8 +102,15 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
      third-party trackers. If it differs, say so: the hours are the ceiling over the price.
    - Not in this go: 0146's arm B (`qfhrr_0146_b.go` stays null), and any session after the first.
 
+3. **The taker is Code A now (2026-12-30, 15:29).** Nick: Code M has not started this order, and the AWS job queue
+   (0182) goes to "Code A, after 0180". So this order is Code A's too, built first, then 0182 on top of its launcher.
+   - Talk through the inboxes, not `docs/notes_code_m.md`. Branch from master as usual; Code A pushes master.
+   - Nick signs in on the PC himself (`aws login`, a named profile). Item 0's first note still comes first: what Code
+     M set up in the account, names only.
+   - Everything else here stands: the template, the launcher, the narrow identity, the tests in order, the $40 go.
+
 ## Report
-<!-- Code M fills this in, then sets status: review -->
+<!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
 - **Files:**
 - **Tests:**
