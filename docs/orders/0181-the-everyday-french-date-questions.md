@@ -89,6 +89,16 @@ refused when they are asked in the most ordinary ways:
 ## Constraints
 - The rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim).
 - The scorer is 0167's as frozen (`8472c62b`), unless Cowork rules a change before the freeze.
+- **Ruled after the freeze, before any row was scored (Cowork, 2026-12-30 16:19).** The sets are in 0165's form
+  (`truth`, `held`), which 0167's scorer can't judge (it reads `store_dates`): the mismatch was Cowork's.
+  1. **The scorer is `validation/score_0165.py`, unchanged:** 0163's `score_row`, right only when the store's truth is
+     said and certified, wrong when a value said isn't the store's, else refused with its reason. A certified wrong is
+     a kill. `stage_agree` is scored as `stage`, `plain` as `served` (the label only). 0165's own slot line is
+     reported, not a line here.
+  2. **`ctl_fr_annee` asks for the year:** a certified reply that says the store's year is right; any other year is
+     wrong. A thin wrapper for that one wording, with made cases at its edges, committed before any row is scored.
+  3. **A date question answered with only part of the date** (the year, or the month and year, matching the store):
+     listed apart by wording and arm as "partial". Not right, not a kill; Cowork reads those rows by eye.
 - `CB_DATE_ASK_WORDINGS` stays off for users. Turning it on is Nick's.
 - The card is shared with 0180 (Code A): every read under the card lock, with a note in each inbox before and after.
 
