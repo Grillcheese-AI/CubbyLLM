@@ -1,5 +1,5 @@
 # 0180 — A question addressed to Cubby about itself is answered from its record alone, and talk says nothing of itself the record doesn't hold
-status: approved (Cowork, 2026-12-28 18:43); taker: Code A, after 0179
+status: in progress (Code A, 2026-12-30 15:19: item 0, the routes, before any code; the branch `code-a/0180-addressed` from `eac15ff7`, Cowork 15:05); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's proposal, with Cowork's changes) and 0179 (whole tokens) · hypothesis: none (the count first, from Cowork's wordings)
 
 ## Why
