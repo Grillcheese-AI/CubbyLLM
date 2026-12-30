@@ -1,5 +1,5 @@
 # 0181 — The everyday French date questions
-status: in progress (Code C, 2026-12-30 14:45: item 0, the count from the logs only; nothing built before Cowork's word); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
+status: in progress (Code C, 2026-12-30: item 0 done, the count and the mechanism put to Cowork; nothing built before Cowork's word); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
 written: 2026-12-30 by Cowork · follows: 0169 (its Verdict, carried) and 0168 (its probe) · hypothesis: none
 
 ## Why
@@ -83,6 +83,145 @@ refused when they are asked in the most ordinary ways:
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+### Item 0: the count (2026-12-30, from the logs only: no read, no card)
+**Over:** 475 rows of the seven wordings.
+- 0168's seven probe reads are on this branch. 0169's eleven reads (the counts set's six, the acceptance set's five)
+  are on Code A's local `code-a/0169-precision` at `21f78751`, read with `git show`.
+- Each source's sha256 is in the log: [`count_0181_2026-12-30.json`](../../validation/logs/count_0181_2026-12-30.json).
+  Tool: `validation/count_0181.py`.
+- 0169's flag-off reads give these rows the same outcome as their flag-on twins, 0 rows different. The tables count
+  the flag-on reads.
+- **No row was answered wrong,** in any read.
+- **`fr_dob_est` («Quelle est la date de naissance de X ?») is in no read** of either order. Its rate comes from the
+  count set.
+
+**Answered, by arm** (0168's `plain`, `served`, `stage`, with 0169's `plain`, `served`, `stage_agree`):
+
+| wording | plain | served | stage | refused in stage, by reason |
+|---|---|---|---|---|
+| `fr_dob_etait` | 0/38 | 0/38 | 13/38 | `no_plan` 19, `plan_does_not_cover_question` 5, number 1 |
+| `fr_dob_est` | – | – | – | – |
+| `fr_dod_etait` | 0/15 | 0/15 | 5/15 | `no_plan` 5, number 4, `ambiguous_hop` 1 |
+| `fr_dod_est` | 0/12 | 0/12 | 4/12 | `no_plan` 4, number 3, `plan_does_not_cover_question` 1 |
+| `fr_quand_decede` | 0/5 | 0/5 | 0/5 | `no_plan` 5 |
+| `fr_dob_donnes` | 0/5 | 0/5 | 0/5 | `no_plan` 3, `plan_does_not_cover_question` 1, number 1 |
+| `en_dob_know` | 0/5 | 0/5 | 0/5 | `no_plan` 5 |
+
+"number" is `plan_wants_a_number_not_in_the_question` (0165).
+
+- **The three « Quelle était / est la date de … » wordings together:** 65 rows.
+  - plain: `plan_does_not_cover_question` 26, `no_plan` 24, `retrieval_exhausted` 8, number 7.
+  - served: `plan_does_not_cover_question` 30, `no_plan` 27, number 8.
+  - stage: 22 answered; `no_plan` 28, number 8, `plan_does_not_cover_question` 6, `ambiguous_hop` 1.
+- 0168's other four configurations are in the log. They repeat 0168's table: `CB_PLACE_RELATION` is the flag that
+  answers these, with or without 0162's.
+
+**Where each is lost** (`where` in the log, read off each row's record):
+1. **The table reads none of the seven, under any flag** (`everyday.everyday_forms`, the forms the restate reads).
+   - So every one goes to the seat, the 450M's emitter.
+   - « Quand est mort X ? » is a form; « Quand est décédé X ? » is not.
+2. **The plan (the seat; `ask.py`, `emitted_plan`) is most of the loss.**
+   - In stage, 36 of the 65 « Quelle était / est la date de … » rows were refused before any placement: `no_plan` 28
+     (the seat wrote no plan or no seed) and number 8 (its program wanted a number the question lacks).
+   - `fr_quand_decede`: `no_plan` in all 35 rows of 0168's seven configurations.
+3. **The relation (the coverage check, `plan_verify.verify_plan` and `covers`).**
+   - In served, the seat wrote the asked property with its seed in 31 rows, and the check refused each against the
+     question's French words: `fr_dob_etait` 19, `fr_dod_etait` 6, `fr_dod_est` 5, `fr_dob_donnes` 1.
+   - `CB_PLACE_RELATION` (`place_relation.place`) places the run that ends at the joint before the placed subject
+     («date de naissance», P569's French label; «date de décès», P570's alias), and stage answers those. It cannot in
+     two cases:
+     - «donnes-tu pour X» puts no joint before the subject (`case: form`, 1 row);
+     - the store holds the name as several items or none (`no_item`, 6 rows: Sidoine, Charidème, Odo II, Byrhthelm,
+       Archiprêtre de Hita, Louis-Henri de Bourbon).
+4. **The parse (the seat) for "Do you know X's date of birth?":** in plain and served the seat read "you" as the
+   relation and "date of birth" as the subject.
+   - Plan `['you', 'date of birth']` or `['you', 'your']`, seed `date of birth`, in all 10 rows.
+   - With `CB_PLACE_SUBJECT`, the seat writes no plan (stage, 5 rows).
+5. **The tense: no row here was lost there.** On the way to an answer, two of the seven would meet it:
+   - "Do you know X's date of birth?" asks the English present by its "do" (`question_forms.tense_of`). An event asked
+     in the present is refused (`time_check`), unless one of two things reads the question as a noun:
+     - its form's filing as a noun (`statement_time.form_tense`, read only with `CB_STATEMENT_TIME` or
+       `CB_EVENT_WORDINGS`);
+     - 0160's "X's N" (`event_wordings.noun`, `CB_EVENT_WORDINGS`).
+   - « Quand est décédé X ? » with `CB_STATEMENT_TIME` reads «est» as the present (`tense_fr`), unless its form's
+     past filing is read.
+   - « Quelle est la date de … de X ? » asks no tense with `CB_STATEMENT_TIME` (`noun_fr` reads «la date de décès
+     de»); «était» is the past.
+6. **The walk** (not the wording):
+   - in plain, 8 rows found no fact (`retrieval_exhausted`);
+   - in stage, 1 found two values (Shinsui Ito, "1972" and "1972-05-08": `ambiguous_hop`).
+
+**Every date wording the code knows today** (the everyday table as `AskLoop._ask` reads it; `known date forms` in the
+log, the hdc templates included):
+
+| flag | date of birth | date of death |
+|---|---|---|
+| none (0012's `FORMS`, `EVERYDAY`; `CB_EVERYDAY` on by default) | EN past: "When was X born?", "In what year was X born?", "What year was X born in?"; present: "When is X born?", "What is X's birthday?", "When is X's birthday?"; future: "When will X be born?". FR past: « Quand est né / née X ? » | EN past: "When did X die?", "In what year did X die?", "When did X pass away?", "What year did X die?", "What year did X die in?"; present: "When does X die?"; future: "When will X die?". FR past: « Quand est mort / morte X ? » |
+| `CB_EVENT_WORDINGS` (0160) | EN noun: "What is X's date of birth?"; the two birthday forms move from the present to the noun. FR past: « En quelle année est né / née X ? » | none |
+| `CB_STATEMENT_TIME` (0159) | FR past: « Quand X est-il né ? », « Quand X est-elle née ? » | FR past: « Quand X est-il mort ? », « Quand X est-elle morte ? » |
+
+Beside the table, read only where the seat wrote a plan, or for the tense:
+- **`CB_PLACE_RELATION` (0154):** a run of P569's or P570's labels and aliases, ending at the joint before the placed
+  subject. FR: «date de naissance», «naissance», «année de naissance», «date de mort», «date de décès», «date de la
+  mort», «décès», …; EN: "date of birth", "birth date", "DOB", "date of death", "death date", ….
+- **The noun, for the tense:** `CB_STATEMENT_TIME`'s `noun_fr` («la date de naissance de X»), and
+  `CB_EVENT_WORDINGS`'s `noun` ("the N of X", "X's N").
+- **The hdc templates** hold no birth or death date ("birthday of X?" is relation `birthday`).
+
+**The arms, as 0169's acceptance reads' metas list them.**
+- **All three:** the `cubby` preset `26af9d60`, with its env: `CB_OPENER_VIEW`, `CB_TALK_LINES`, `CB_CUBBY_RECORD`,
+  `CB_CHAT_NO_LOOP`, `CB_CHAT_ABILITIES`, `CB_TALK_CHECKED`, `CB_TALK_CAP`, `CB_PREMISE_CHECK`, `CB_NAP_WARMUP`.
+- **served:** `CB_EVENT_WORDINGS`, `CB_FIRST_ASK`, `CB_REPLY_LANG`.
+- **stage** (`stage_agree`): `CB_EVENT_WORDINGS`, `CB_FIRST_ASK`, `CB_STATEMENT_TIME`, `CB_PLACE_SUBJECT`,
+  `CB_PLACE_RELATION`, `CB_WORLDS_AGREE`, `CB_WIKI_DATES` (the read's rejected-wiki log), `CB_WIKI_LOOSE_DATES`,
+  `CB_REPLY_LANG`.
+- **plain:** none.
+- **Each flag-on read added `CB_DATE_PRECISION`.** That flag is coming into master now with its flag off (Cowork's
+  yes, 15:05), and it is out of this order's scope. So 0181's arms are these three without it, each read with
+  `CB_DATE_ASK_WORDINGS` on and off (Q2).
+
+**The mechanism, put to Cowork (2026-12-30; nothing built before the word):**
+1. **One module, `cubbyllm/reasoning/date_ask_wordings.py`, behind `CB_DATE_ASK_WORDINGS=1`.** It holds its own
+   table of the seven, with an `EverydayForms` over them alone.
+   - Date of birth, filed as a noun (no tense asked): « Quelle était la date de naissance {de} X ? », « Quelle est la
+     date de naissance {de} X ? », « Quelle date de naissance donnes-tu pour X ? », "Do you know X's date of birth?".
+   - Date of death, as a noun: « Quelle était la date de décès {de} X ? », « Quelle est la date de décès {de} X ? ».
+     In the past: « Quand est décédé X ? », « Quand est décédée X ? ».
+   - `{de}` takes every article, as `EVERYDAY` writes it (de, du, de la, de l', des), and the elision d' (Q1).
+2. **Read where the restate is read** (`ask.py`, the `ed =` line, edited in place): when the everyday table reads
+   nothing, this table is tried. A turn it reads goes the way the answered wordings go today.
+   - These are « Où est-ce que X est né ? » (0160) and « En quelle année est né X ? »: restated as "What is the date of
+     birth of X?", and the seat is never asked.
+   - With both placement flags, the restate is placed by 0155's `restate_place` and walked by its ids.
+   - Off, the seat as today. No new route.
+3. **The tense from its filing** (`ask_memory._time_check`, its tense line edited in place):
+   `date_ask_wordings.tense(question)` is read before `form_tense` and the auxiliary. It gives its own form's filing,
+   and None when the flag is off or for any other question. So "Do you know X's date of birth?" asks no tense in
+   every arm, and « Quand est décédé X ? » the past.
+4. **Its own table, not `everyday_forms()`.** 0173's talk route builds `EverydayForms()` to decide whether a turn
+   names something (`talk_route.names`), so adding to that table would move the talk route. A table of its own leaves
+   the talk and self routes as they are, in every configuration.
+5. **A second-person subject is not taken.** The form abstains on a seed that is or opens with a second-person word
+   (0180's closed list: you, your, yours, yourself; tu, te, t', toi, ton, ta, tes, vous, votre, vos), and the turn
+   goes on as today: « Quelle date de naissance donnes-tu pour toi ? », « … de ta mère ? ». Made cases pin it.
+6. **Expected (a reading of the logs, not a measurement):**
+   - In stage, the 36 rows lost at the seat and the «donnes-tu» row lost to the coverage check go the restate's way.
+     The 6 `no_item` rows (names the store holds as several items) stay as they are: shared names are out of scope.
+   - In plain, these rows reach the walk, which found nothing for 0169's plain birthday form
+     (`retrieval_exhausted`, 18 of 18). That is reported, with no line.
+- **Checked in scratch, not built:**
+  - merged into today's table, the proposed forms parse the seven, the elided «d'Ernesto Cardenal» too;
+  - they also took «toi» and «ta mère» as subjects, which is why point 5 is there;
+  - every existing form parses as before;
+  - as a separate table, nothing existing can change.
+
+**Questions (item 0):**
+- **Q1:** the elision «d'» before a vowel. `EVERYDAY`'s articles lack it, and 0169's French rows wrote «de Albert
+  Acciaioli». In the new forms, or out?
+- **Q2:** the arms as above, without `CB_DATE_PRECISION`?
+- **Q3:** the wordings beside the seven ("Do you know X's date of death?", « Quelle date de décès donnes-tu pour
+  X ? ») are out, as the order names seven. Right?
+
 - **Commits:**
 - **Files:**
 - **Tests:**

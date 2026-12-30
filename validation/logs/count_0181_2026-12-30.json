@@ -1,0 +1,6827 @@
+{
+ "order": "0181",
+ "item": 0,
+ "sources": [
+  {
+   "read": "0168",
+   "arm": "plain",
+   "commit": "this tree",
+   "path": "validation/logs/probe0168_2026-12-26_plain.jsonl",
+   "sha256": "42a35ac7fcd8337da75335504dd0d319342106691763b109eeaf34a1a530fea8"
+  },
+  {
+   "read": "0168",
+   "arm": "served",
+   "commit": "this tree",
+   "path": "validation/logs/probe0168_2026-12-26_served.jsonl",
+   "sha256": "421d2db377ca579c21b1461b5e1a71c20248ef0f5543e9bcbcb058fbd13ea199"
+  },
+  {
+   "read": "0168",
+   "arm": "stage",
+   "commit": "this tree",
+   "path": "validation/logs/probe0168_2026-12-26_stage.jsonl",
+   "sha256": "a9275e3f6a137040f8e3b405dc526935ffae45d416336b2bcc9904a9ef95bf74"
+  },
+  {
+   "read": "0168",
+   "arm": "served_time",
+   "commit": "this tree",
+   "path": "validation/logs/probe0168_2026-12-26_served_time.jsonl",
+   "sha256": "6f121dc50e314bffeb9999b59a42fffd8bf56e93cadb707d34181928989771be"
+  },
+  {
+   "read": "0168",
+   "arm": "served_subject",
+   "commit": "this tree",
+   "path": "validation/logs/probe0168_2026-12-26_served_subject.jsonl",
+   "sha256": "e9eb2ed02914343d82d7074455ab7fba9c4f2baf04201bd7cbcd526e3a465864"
+  },
+  {
+   "read": "0168",
+   "arm": "served_relation",
+   "commit": "this tree",
+   "path": "validation/logs/probe0168_2026-12-26_served_relation.jsonl",
+   "sha256": "d338e7a6b03a2e3bcc2cb699df7282d8fb8708ee93406db82b19eb293c0ad10e"
+  },
+  {
+   "read": "0168",
+   "arm": "plain_place",
+   "commit": "this tree",
+   "path": "validation/logs/probe0168_2026-12-26_plain_place.jsonl",
+   "sha256": "3c41652319e2dc2d5d04d906ea837e2328825a1fa2864d2804d9ec4fdf6aba49"
+  },
+  {
+   "read": "counts0169",
+   "arm": "served",
+   "commit": "21f78751",
+   "path": "validation/logs/counts0169_served_2026-12-27.jsonl",
+   "sha256": "005587d8505e35a0ac776d13e5cda82783dc13cba4bf709ef264ed0b2454d5e0"
+  },
+  {
+   "read": "counts0169",
+   "arm": "served_off",
+   "commit": "21f78751",
+   "path": "validation/logs/counts0169_served_off_2026-12-27.jsonl",
+   "sha256": "9452b8defd9bfe574e1d1ed16576292a0a1bf2959197dcb066051d2caa39ce13"
+  },
+  {
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "commit": "21f78751",
+   "path": "validation/logs/counts0169_stage_agree_2026-12-27.jsonl",
+   "sha256": "f54aea1abd5d596606edf6dd39cd9011c5b6fddc284ed9055341b3bbcab293a8"
+  },
+  {
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "commit": "21f78751",
+   "path": "validation/logs/counts0169_stage_agree_off_2026-12-27.jsonl",
+   "sha256": "16faa4c0b70f8686e2e84f7da9266bdf5a5b1c70ec4fef569eef48b2e96ef1b2"
+  },
+  {
+   "read": "counts0169",
+   "arm": "plain",
+   "commit": "21f78751",
+   "path": "validation/logs/counts0169_plain_2026-12-27.jsonl",
+   "sha256": "49ad9e27a915025e90b7c50921e59e9495512f1874aaef65a1f2e56d044cec61"
+  },
+  {
+   "read": "counts0169",
+   "arm": "plain_off",
+   "commit": "21f78751",
+   "path": "validation/logs/counts0169_plain_off_2026-12-27.jsonl",
+   "sha256": "276957c1297fcff2322554fa5b25bd54c11bdbb8d5be48e4a58695f05ac4d1a7"
+  },
+  {
+   "read": "acc0169",
+   "arm": "served",
+   "commit": "21f78751",
+   "path": "validation/logs/acc0169_served_2026-12-27.jsonl",
+   "sha256": "1132d9d879eeb504ef1261ca4ae024b84c1619a2d0233343238677df9e02ba06"
+  },
+  {
+   "read": "acc0169",
+   "arm": "served_off",
+   "commit": "21f78751",
+   "path": "validation/logs/acc0169_served_off_2026-12-27.jsonl",
+   "sha256": "5cc2398cb47ea77c8f98346b08928761fb8a489fb7d7f85357e40d6422398213"
+  },
+  {
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "commit": "21f78751",
+   "path": "validation/logs/acc0169_stage_agree_2026-12-27.jsonl",
+   "sha256": "5378dfb22a1be5c9d63820690f000d4720fe29ed44cca9f2241945cb21f36fb9"
+  },
+  {
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "commit": "21f78751",
+   "path": "validation/logs/acc0169_stage_agree_off_2026-12-27.jsonl",
+   "sha256": "0c2c9f8447afdc2dea640025cd7ae330d907ea7564d95c8cb3f41aa6e84f75e9"
+  },
+  {
+   "read": "acc0169",
+   "arm": "plain",
+   "commit": "21f78751",
+   "path": "validation/logs/acc0169_plain_2026-12-27.jsonl",
+   "sha256": "ecb2894dd4ddec5d311e7de21685b6eaa8cb01fda50bc5cea5856320d0716658"
+  }
+ ],
+ "wordings": [
+  [
+   "fr_dob_etait",
+   "^Quelle était la date de naissance d",
+   "birth"
+  ],
+  [
+   "fr_dob_est",
+   "^Quelle est la date de naissance d",
+   "birth"
+  ],
+  [
+   "fr_dod_etait",
+   "^Quelle était la date de décès d",
+   "death"
+  ],
+  [
+   "fr_dod_est",
+   "^Quelle est la date de décès d",
+   "death"
+  ],
+  [
+   "fr_quand_decede",
+   "^Quand est décédée? ",
+   "death"
+  ],
+  [
+   "fr_dob_donnes",
+   "donnes-tu pour ",
+   "birth"
+  ],
+  [
+   "en_dob_know",
+   "^Do you know .+'s date of birth",
+   "birth"
+  ]
+ ],
+ "by wording and arm": {
+  "en_dob_know": {
+   "0168 plain": {
+    "plan_does_not_cover_question": 5
+   },
+   "0168 served": {
+    "plan_does_not_cover_question": 5
+   },
+   "0168 stage": {
+    "no_plan": 5
+   },
+   "0168 served_time": {
+    "plan_does_not_cover_question": 5
+   },
+   "0168 served_subject": {
+    "no_plan": 5
+   },
+   "0168 served_relation": {
+    "plan_does_not_cover_question": 5
+   },
+   "0168 plain_place": {
+    "no_plan": 5
+   }
+  },
+  "fr_dob_etait": {
+   "0168 plain": {
+    "plan_does_not_cover_question": 3,
+    "no_plan": 2
+   },
+   "0168 served": {
+    "plan_does_not_cover_question": 3,
+    "no_plan": 2
+   },
+   "0168 stage": {
+    "answered": 3,
+    "no_plan": 2
+   },
+   "0168 served_time": {
+    "plan_does_not_cover_question": 3,
+    "no_plan": 2
+   },
+   "0168 served_subject": {
+    "plan_does_not_cover_question": 3,
+    "no_plan": 2
+   },
+   "0168 served_relation": {
+    "answered": 3,
+    "no_plan": 2
+   },
+   "0168 plain_place": {
+    "answered": 3,
+    "no_plan": 2
+   },
+   "counts0169 served": {
+    "plan_does_not_cover_question": 4,
+    "no_plan": 6
+   },
+   "counts0169 served_off": {
+    "plan_does_not_cover_question": 4,
+    "no_plan": 6
+   },
+   "counts0169 stage_agree": {
+    "answered": 3,
+    "no_plan": 6,
+    "plan_does_not_cover_question": 1
+   },
+   "counts0169 stage_agree_off": {
+    "answered": 3,
+    "no_plan": 6,
+    "plan_does_not_cover_question": 1
+   },
+   "counts0169 plain": {
+    "plan_does_not_cover_question": 6,
+    "no_plan": 4
+   },
+   "counts0169 plain_off": {
+    "plan_does_not_cover_question": 6,
+    "no_plan": 4
+   },
+   "acc0169 served": {
+    "no_plan": 10,
+    "plan_does_not_cover_question": 12,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "acc0169 served_off": {
+    "no_plan": 10,
+    "plan_does_not_cover_question": 12,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "acc0169 stage_agree": {
+    "no_plan": 11,
+    "answered": 7,
+    "plan_does_not_cover_question": 4,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "acc0169 stage_agree_off": {
+    "no_plan": 11,
+    "answered": 7,
+    "plan_does_not_cover_question": 4,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "acc0169 plain": {
+    "no_plan": 10,
+    "plan_does_not_cover_question": 12,
+    "plan_wants_a_number_not_in_the_question": 1
+   }
+  },
+  "fr_dod_etait": {
+   "0168 plain": {
+    "plan_does_not_cover_question": 1,
+    "no_plan": 1,
+    "retrieval_exhausted": 3
+   },
+   "0168 served": {
+    "plan_does_not_cover_question": 4,
+    "no_plan": 1
+   },
+   "0168 stage": {
+    "ambiguous_hop": 1,
+    "no_plan": 1,
+    "answered": 3
+   },
+   "0168 served_time": {
+    "plan_does_not_cover_question": 4,
+    "no_plan": 1
+   },
+   "0168 served_subject": {
+    "plan_does_not_cover_question": 4,
+    "no_plan": 1
+   },
+   "0168 served_relation": {
+    "answered": 4,
+    "no_plan": 1
+   },
+   "0168 plain_place": {
+    "ambiguous_hop": 1,
+    "no_plan": 1,
+    "answered": 3
+   },
+   "counts0169 served": {
+    "plan_does_not_cover_question": 2,
+    "plan_wants_a_number_not_in_the_question": 1,
+    "no_plan": 1
+   },
+   "counts0169 served_off": {
+    "plan_does_not_cover_question": 2,
+    "plan_wants_a_number_not_in_the_question": 1,
+    "no_plan": 1
+   },
+   "counts0169 stage_agree": {
+    "answered": 2,
+    "plan_wants_a_number_not_in_the_question": 1,
+    "no_plan": 1
+   },
+   "counts0169 stage_agree_off": {
+    "answered": 2,
+    "plan_wants_a_number_not_in_the_question": 1,
+    "no_plan": 1
+   },
+   "counts0169 plain": {
+    "retrieval_exhausted": 1,
+    "plan_wants_a_number_not_in_the_question": 1,
+    "plan_does_not_cover_question": 1,
+    "no_plan": 1
+   },
+   "counts0169 plain_off": {
+    "retrieval_exhausted": 1,
+    "plan_wants_a_number_not_in_the_question": 1,
+    "plan_does_not_cover_question": 1,
+    "no_plan": 1
+   },
+   "acc0169 served": {
+    "no_plan": 3,
+    "plan_wants_a_number_not_in_the_question": 3
+   },
+   "acc0169 served_off": {
+    "no_plan": 3,
+    "plan_wants_a_number_not_in_the_question": 3
+   },
+   "acc0169 stage_agree": {
+    "no_plan": 3,
+    "plan_wants_a_number_not_in_the_question": 3
+   },
+   "acc0169 stage_agree_off": {
+    "no_plan": 3,
+    "plan_wants_a_number_not_in_the_question": 3
+   },
+   "acc0169 plain": {
+    "no_plan": 2,
+    "plan_does_not_cover_question": 1,
+    "plan_wants_a_number_not_in_the_question": 2,
+    "retrieval_exhausted": 1
+   }
+  },
+  "fr_quand_decede": {
+   "0168 plain": {
+    "no_plan": 5
+   },
+   "0168 served": {
+    "no_plan": 5
+   },
+   "0168 stage": {
+    "no_plan": 5
+   },
+   "0168 served_time": {
+    "no_plan": 5
+   },
+   "0168 served_subject": {
+    "no_plan": 5
+   },
+   "0168 served_relation": {
+    "no_plan": 5
+   },
+   "0168 plain_place": {
+    "no_plan": 5
+   }
+  },
+  "fr_dod_est": {
+   "0168 plain": {
+    "no_plan": 3,
+    "retrieval_exhausted": 2
+   },
+   "0168 served": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 2
+   },
+   "0168 stage": {
+    "no_plan": 3,
+    "answered": 2
+   },
+   "0168 served_time": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 2
+   },
+   "0168 served_subject": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 2
+   },
+   "0168 served_relation": {
+    "no_plan": 3,
+    "answered": 2
+   },
+   "0168 plain_place": {
+    "no_plan": 3,
+    "answered": 2
+   },
+   "counts0169 served": {
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "counts0169 served_off": {
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "counts0169 stage_agree": {
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "counts0169 stage_agree_off": {
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "counts0169 plain": {
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "counts0169 plain_off": {
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "acc0169 served": {
+    "plan_wants_a_number_not_in_the_question": 2,
+    "plan_does_not_cover_question": 3,
+    "no_plan": 1
+   },
+   "acc0169 served_off": {
+    "plan_wants_a_number_not_in_the_question": 2,
+    "plan_does_not_cover_question": 3,
+    "no_plan": 1
+   },
+   "acc0169 stage_agree": {
+    "plan_wants_a_number_not_in_the_question": 2,
+    "answered": 2,
+    "plan_does_not_cover_question": 1,
+    "no_plan": 1
+   },
+   "acc0169 stage_agree_off": {
+    "plan_wants_a_number_not_in_the_question": 2,
+    "answered": 2,
+    "plan_does_not_cover_question": 1,
+    "no_plan": 1
+   },
+   "acc0169 plain": {
+    "plan_wants_a_number_not_in_the_question": 2,
+    "retrieval_exhausted": 1,
+    "plan_does_not_cover_question": 2,
+    "no_plan": 1
+   }
+  },
+  "fr_dob_donnes": {
+   "0168 plain": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 1,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "0168 served": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 1,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "0168 stage": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 1,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "0168 served_time": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 1,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "0168 served_subject": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 1,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "0168 served_relation": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 1,
+    "plan_wants_a_number_not_in_the_question": 1
+   },
+   "0168 plain_place": {
+    "no_plan": 3,
+    "plan_does_not_cover_question": 1,
+    "plan_wants_a_number_not_in_the_question": 1
+   }
+  }
+ },
+ "where lost, by wording": {
+  "en_dob_know": {
+   "parse": 20,
+   "plan": 15
+  },
+  "fr_dob_etait": {
+   "relation": 78,
+   "plan": 103,
+   "answered": 29
+  },
+  "fr_dod_etait": {
+   "relation": 20,
+   "plan": 47,
+   "walk": 8,
+   "answered": 14
+  },
+  "fr_quand_decede": {
+   "plan": 35
+  },
+  "fr_dod_est": {
+   "plan": 42,
+   "walk": 3,
+   "relation": 16,
+   "answered": 10
+  },
+  "fr_dob_donnes": {
+   "plan": 28,
+   "relation": 7
+  }
+ },
+ "wordings in no read": [
+  "fr_dob_est"
+ ],
+ "rows": [
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain",
+   "id": "en_dob_know_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "date of birth"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain",
+   "id": "en_dob_know_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain",
+   "id": "en_dob_know_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "date of birth"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain",
+   "id": "en_dob_know_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain",
+   "id": "en_dob_know_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_etait_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jessica tandy",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_etait_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "yoshiharu habu",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_etait_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "joe rogan",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_etait_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_etait_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "shinsui ito",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_etait_002",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "thorstein veblen",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_etait_003",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "paula modersohn becker",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_etait_004",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "walter burkert",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_quand_decede_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_quand_decede_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_quand_decede_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_quand_decede_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_quand_decede_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_est_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_est_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_est_002",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "michael ventris",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_est_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dod_est_004",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "robert rayford",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_donnes_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_donnes_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jacob roggeveen",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_donnes_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_donnes_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain",
+   "id": "fr_dob_donnes_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served",
+   "id": "en_dob_know_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "date of birth"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served",
+   "id": "en_dob_know_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "date of birth"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served",
+   "id": "en_dob_know_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served",
+   "id": "en_dob_know_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served",
+   "id": "en_dob_know_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_etait_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jessica tandy",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_etait_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "yoshiharu habu",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_etait_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "joe rogan",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_etait_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_etait_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "shinsui ito",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_etait_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "thorstein veblen",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_etait_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "paula modersohn becker",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_etait_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "walter burkert",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_quand_decede_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_quand_decede_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_quand_decede_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_quand_decede_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_quand_decede_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_est_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_est_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_est_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "michael ventris",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_est_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dod_est_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "robert rayford",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_donnes_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_donnes_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jacob roggeveen",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_donnes_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_donnes_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served",
+   "id": "fr_dob_donnes_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "stage",
+   "id": "en_dob_know_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "stage",
+   "id": "en_dob_know_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "stage",
+   "id": "en_dob_know_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "stage",
+   "id": "en_dob_know_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "stage",
+   "id": "en_dob_know_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_etait_000",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jessica tandy",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_etait_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "yoshiharu habu",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_etait_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "joe rogan",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_etait_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_etait_000",
+   "outcome": "ambiguous_hop",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "shinsui ito",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_etait_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "thorstein veblen",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_etait_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "paula modersohn becker",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_etait_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "walter burkert",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_quand_decede_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_quand_decede_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_quand_decede_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_quand_decede_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_quand_decede_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_est_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_est_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_est_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "michael ventris",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_est_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dod_est_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "robert rayford",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_donnes_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_donnes_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jacob roggeveen",
+   "placed_relation": "form",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_donnes_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_donnes_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "stage",
+   "id": "fr_dob_donnes_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "en_dob_know_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "date of birth"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "en_dob_know_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "date of birth"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "en_dob_know_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "en_dob_know_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "en_dob_know_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": null,
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_etait_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jessica tandy",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_etait_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "yoshiharu habu",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_etait_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "joe rogan",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_etait_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_etait_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "shinsui ito",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_etait_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "thorstein veblen",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_etait_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "paula modersohn becker",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_etait_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "walter burkert",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_quand_decede_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_quand_decede_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_quand_decede_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_quand_decede_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_quand_decede_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_est_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_est_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_est_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "michael ventris",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_est_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dod_est_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "robert rayford",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_donnes_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_donnes_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jacob roggeveen",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_donnes_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_donnes_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_time",
+   "id": "fr_dob_donnes_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "en_dob_know_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "en_dob_know_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "en_dob_know_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "en_dob_know_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "en_dob_know_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_etait_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jessica tandy",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_etait_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "yoshiharu habu",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_etait_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "joe rogan",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_etait_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_etait_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "shinsui ito",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_etait_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "thorstein veblen",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_etait_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "paula modersohn becker",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_etait_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "walter burkert",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_quand_decede_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_quand_decede_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_quand_decede_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_quand_decede_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_quand_decede_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_est_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_est_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_est_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "michael ventris",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_est_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dod_est_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "robert rayford",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_donnes_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_donnes_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jacob roggeveen",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_donnes_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_donnes_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_subject",
+   "id": "fr_dob_donnes_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "en_dob_know_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "date of birth"
+   ],
+   "seed": "date of birth",
+   "placed_relation": "hops",
+   "unknown_relations": [
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "en_dob_know_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "date of birth"
+   ],
+   "seed": "date of birth",
+   "placed_relation": "hops",
+   "unknown_relations": [
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "en_dob_know_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": "hops",
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "en_dob_know_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": "hops",
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "en_dob_know_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "parse",
+   "plan": [
+    "you",
+    "your"
+   ],
+   "seed": "date of birth",
+   "placed_relation": "hops",
+   "unknown_relations": [
+    "your",
+    "you"
+   ]
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_etait_000",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jessica tandy",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_etait_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "yoshiharu habu",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_etait_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "joe rogan",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_etait_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_etait_000",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "shinsui ito",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_etait_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "thorstein veblen",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_etait_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "paula modersohn becker",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_etait_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "walter burkert",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_quand_decede_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_quand_decede_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_quand_decede_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_quand_decede_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_quand_decede_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_est_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_est_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_est_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "michael ventris",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_est_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dod_est_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "robert rayford",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_donnes_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_donnes_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jacob roggeveen",
+   "placed_relation": "form",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_donnes_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_donnes_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "served_relation",
+   "id": "fr_dob_donnes_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "en_dob_know_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "en_dob_know_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "en_dob_know_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "en_dob_know_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "en_dob_know",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "en_dob_know_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_etait_000",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jessica tandy",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_etait_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "yoshiharu habu",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_etait_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "joe rogan",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_etait_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_etait_000",
+   "outcome": "ambiguous_hop",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "shinsui ito",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_etait_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_etait_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "thorstein veblen",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_etait_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "paula modersohn becker",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_etait_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "walter burkert",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_quand_decede_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_quand_decede_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_quand_decede_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_quand_decede_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_quand_decede",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_quand_decede_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_est_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_est_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_est_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "michael ventris",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_est_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dod_est_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "robert rayford",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_donnes_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_donnes_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jacob roggeveen",
+   "placed_relation": "form",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_donnes_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_donnes_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_donnes",
+   "read": "0168",
+   "arm": "plain_place",
+   "id": "fr_dob_donnes_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "century_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "luc tchoula",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "century_fr_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "andreotto saracino",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "century_fr_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "decade_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "year_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "imogen binnie",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "zen en",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "month_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "month_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "month_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "day_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "millennium_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "carpocrate",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served",
+   "id": "millennium_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "sidoine",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "century_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "luc tchoula",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "century_fr_001",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "andreotto saracino",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "century_fr_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "decade_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "year_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "imogen binnie",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "zen en",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "month_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "month_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "month_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "day_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "millennium_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "carpocrate",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "served_off",
+   "id": "millennium_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "sidoine",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "century_fr_000",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "luc tchoula",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "century_fr_001",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "andreotto saracino",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "century_fr_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "decade_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "year_fr_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "imogen binnie",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "year_fr_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "zen en",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "month_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "month_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "month_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "day_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "millennium_fr_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "carpocrate",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree",
+   "id": "millennium_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "sidoine",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_000",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "luc tchoula",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_001",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "andreotto saracino",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "decade_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "imogen binnie",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "zen en",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "day_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "millennium_fr_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "carpocrate",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "stage_agree_off",
+   "id": "millennium_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "sidoine",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "century_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "luc tchoula",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "century_fr_001",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "andreotto saracino",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "century_fr_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "decade_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "mai",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "year_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "imogen binnie",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "zen en",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "month_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "month_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "desmoulins",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "month_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "day_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "millennium_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "carpocrate",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain",
+   "id": "millennium_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "sidoine",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "century_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "luc tchoula",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "century_fr_001",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "andreotto saracino",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "century_fr_002",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "decade_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "mai",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "year_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "imogen binnie",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "zen en",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "month_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "month_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "desmoulins",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "month_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "day_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "millennium_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "carpocrate",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "counts0169",
+   "arm": "plain_off",
+   "id": "millennium_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "sidoine",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "century_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "century_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "century_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "century_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "ani",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "century_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "charidème",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "century_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "decade_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "aldfrith",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "decade_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "decade_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "karnou",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "decade_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "egidio di anagnia",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "decade_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "gozewijn comhaer",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "decade_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "decade_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "liz mcdaid",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "odo ii",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "year_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "year_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "year_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "archiprêtre de hita",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "year_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "month_fr_000",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "month_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jean",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "month_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "month_fr_006",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "month_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "dáithí",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "month_fr_009",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "louis henri de bourbon",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "day_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "day_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "day_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "de paul",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "day_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "day_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "friedrich lenthe",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "day_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "millennium_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "byrhthelm",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served",
+   "id": "millennium_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "century_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "century_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "century_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "century_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "ani",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "century_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "charidème",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "century_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "decade_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "aldfrith",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "decade_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "decade_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "karnou",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "decade_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "egidio di anagnia",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "decade_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "gozewijn comhaer",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "decade_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "decade_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "liz mcdaid",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "odo ii",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "year_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "year_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "year_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "archiprêtre de hita",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "year_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "month_fr_000",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "month_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jean",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "month_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "month_fr_006",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "month_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "dáithí",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "month_fr_009",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "louis henri de bourbon",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "day_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "day_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "day_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "de paul",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "day_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "day_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "friedrich lenthe",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "day_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "millennium_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "byrhthelm",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "served_off",
+   "id": "millennium_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "century_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "century_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "century_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "century_fr_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "mkhitar d ani",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "century_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "charidème",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "century_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "decade_fr_000",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "aldfrith",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "decade_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "decade_fr_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "karnou",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "decade_fr_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "egidio di anagnia",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "decade_fr_005",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "gozewijn comhaer",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "decade_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "decade_fr_008",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "liz mcdaid",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "odo ii",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "year_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "year_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "year_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "archiprêtre de hita",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "year_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "month_fr_000",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "month_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "month_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "month_fr_006",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "month_fr_008",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "dáithí ó conaill",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "month_fr_009",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "louis henri de bourbon",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "day_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "day_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "day_fr_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "paul fussell",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "day_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "day_fr_005",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "friedrich lenthe",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "day_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "millennium_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "byrhthelm",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree",
+   "id": "millennium_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "mkhitar d ani",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "charidème",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "century_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "decade_fr_000",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "aldfrith",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "decade_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "decade_fr_002",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "karnou",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "decade_fr_004",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "egidio di anagnia",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "decade_fr_005",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "gozewijn comhaer",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "decade_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "decade_fr_008",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "liz mcdaid",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "odo ii",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "archiprêtre de hita",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "year_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_000",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_006",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_008",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "dáithí ó conaill",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "month_fr_009",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "louis henri de bourbon",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "day_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "day_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "day_fr_003",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "paul fussell",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "day_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "day_fr_005",
+   "outcome": "answered",
+   "where": "answered",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "friedrich lenthe",
+   "placed_relation": "placed",
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "day_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "millennium_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "byrhthelm",
+   "placed_relation": "no_item",
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "stage_agree_off",
+   "id": "millennium_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "century_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "century_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "century_fr_003",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "century_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "ani",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "century_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "charidème",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "century_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "decade_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "aldfrith",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "decade_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "decade_fr_002",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "karnou",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "decade_fr_004",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "egidio di anagnia",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "decade_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "gozewijn comhaer",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "decade_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "decade_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "liz mcdaid",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "year_fr_001",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "year_fr_003",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "year_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "ii",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "year_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "year_fr_007",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "year_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "archiprêtre de hita",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "year_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "month_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "renoir",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "month_fr_002",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "month_fr_004",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "jean",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "month_fr_005",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "month_fr_006",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "month_fr_008",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "dáithí",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "month_fr_009",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "louis",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "day_fr_000",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "day_fr_001",
+   "outcome": "plan_wants_a_number_not_in_the_question",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "day_fr_003",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "de paul",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "day_fr_004",
+   "outcome": "retrieval_exhausted",
+   "where": "walk",
+   "plan": [
+    "date de décès"
+   ],
+   "seed": "louis",
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "day_fr_005",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of death"
+   ],
+   "seed": "lenthe",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dod_est",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "day_fr_009",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "millennium_fr_000",
+   "outcome": "plan_does_not_cover_question",
+   "where": "relation",
+   "plan": [
+    "date of birth"
+   ],
+   "seed": "byrhthelm",
+   "placed_relation": null,
+   "unknown_relations": []
+  },
+  {
+   "wording": "fr_dob_etait",
+   "read": "acc0169",
+   "arm": "plain",
+   "id": "millennium_fr_004",
+   "outcome": "no_plan",
+   "where": "plan",
+   "plan": null,
+   "seed": null,
+   "placed_relation": null,
+   "unknown_relations": null
+  }
+ ],
+ "known date forms": {
+  "every flag off": {
+   "forms": {
+    "date of birth": {
+     "past": [
+      "When was {S} born?",
+      "In what year was {S} born?",
+      "What year was {S} born in?",
+      "Quand est né {S} ?",
+      "Quand est née {S} ?"
+     ],
+     "present": [
+      "When is {S} born?",
+      "What is {S}'s birthday?",
+      "When is {S}'s birthday?"
+     ],
+     "future": [
+      "When will {S} be born?"
+     ]
+    },
+    "date of death": {
+     "past": [
+      "When did {S} die?",
+      "In what year did {S} die?",
+      "When did {S} pass away?",
+      "What year did {S} die?",
+      "What year did {S} die in?",
+      "Quand est mort {S} ?",
+      "Quand est morte {S} ?"
+     ],
+     "present": [
+      "When does {S} die?"
+     ],
+     "future": [
+      "When will {S} die?"
+     ]
+    }
+   },
+   "the seven parse": {
+    "fr_dob_etait": null,
+    "fr_dob_est": null,
+    "fr_dod_etait": null,
+    "fr_dod_est": null,
+    "fr_quand_decede": null,
+    "fr_quand_decedee": null,
+    "fr_dob_donnes": null,
+    "en_dob_know": null
+   }
+  },
+  "CB_EVENT_WORDINGS": {
+   "adds": {
+    "date of birth": {
+     "past": [
+      "En quelle année est né {S} ?",
+      "En quelle année est née {S} ?"
+     ],
+     "noun": [
+      "What is {S}'s date of birth?",
+      "What is {S}'s birthday?",
+      "When is {S}'s birthday?"
+     ]
+    }
+   },
+   "takes out": {
+    "date of birth": {
+     "present": [
+      "What is {S}'s birthday?",
+      "When is {S}'s birthday?"
+     ]
+    }
+   },
+   "the seven parse": {
+    "fr_dob_etait": null,
+    "fr_dob_est": null,
+    "fr_dod_etait": null,
+    "fr_dod_est": null,
+    "fr_quand_decede": null,
+    "fr_quand_decedee": null,
+    "fr_dob_donnes": null,
+    "en_dob_know": null
+   }
+  },
+  "CB_STATEMENT_TIME": {
+   "adds": {
+    "date of birth": {
+     "past": [
+      "Quand {S} est-il né ?",
+      "Quand {S} est-elle née ?"
+     ]
+    },
+    "date of death": {
+     "past": [
+      "Quand {S} est-il mort ?",
+      "Quand {S} est-elle morte ?"
+     ]
+    }
+   },
+   "takes out": {},
+   "the seven parse": {
+    "fr_dob_etait": null,
+    "fr_dob_est": null,
+    "fr_dod_etait": null,
+    "fr_dod_est": null,
+    "fr_quand_decede": null,
+    "fr_quand_decedee": null,
+    "fr_dob_donnes": null,
+    "en_dob_know": null
+   }
+  }
+ }
+}
