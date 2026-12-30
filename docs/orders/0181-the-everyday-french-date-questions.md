@@ -99,6 +99,11 @@ refused when they are asked in the most ordinary ways:
      wrong. A thin wrapper for that one wording, with made cases at its edges, committed before any row is scored.
   3. **A date question answered with only part of the date** (the year, or the month and year, matching the store):
      listed apart by wording and arm as "partial". Not right, not a kill; Cowork reads those rows by eye.
+  4. **A part that isn't the store's is a wrong value; certified, a kill** (Code C's reading, Cowork confirmed 16:24).
+     `score_0165` read an ISO month by its year alone ("1909-07" for 1909-06-07 was right there); that reading does
+     not apply here.
+  5. **On `ctl_fr_annee`, a month or a day said with the year must be the store's too** (Code C's reading, Cowork
+     confirmed 16:24): a certified day the store doesn't hold is a wrong answer.
 - `CB_DATE_ASK_WORDINGS` stays off for users. Turning it on is Nick's.
 - The card is shared with 0180 (Code A): every read under the card lock, with a note in each inbox before and after.
 
