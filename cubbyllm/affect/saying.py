@@ -178,14 +178,14 @@ def novelty_against(text: str, history) -> float:
     return _clip(1.0 - best)
 
 
-def social_reach(text: str) -> float:
+def social_reach(text: str, *, suppress_q_bonus: bool = False) -> float:
     """How much the utterance is ADDRESSED to someone rather than narrated.
     Second person, and a question, which hands the turn back."""
     t = text or ""
     if not t.strip():
         return 0.0
     reach = _clip(len(_SECOND_PERSON.findall(t)) / 3.0)
-    if "?" in t:
+    if "?" in t and not suppress_q_bonus:
         reach = _clip(reach + 0.25)
     return reach
 
@@ -198,7 +198,7 @@ def effort(text: str) -> float:
 
 
 def score(text: str, *, safe: bool = False, history=(), grounded: set[str] | None = None,
-          key: str | None = None) -> choosing.Option:
+          key: str | None = None, suppress_q_bonus: bool = False) -> choosing.Option:
     """One candidate reply as a `choosing.Option`.
 
     `safe=True` marks the sanctioned fallback (the don't-know line): its value
@@ -209,13 +209,13 @@ def score(text: str, *, safe: bool = False, history=(), grounded: set[str] | Non
         return choosing.Option(
             key=key if key is not None else text,
             value=SAFE_VALUE, risk=0.0, novelty=SAFE_NOVELTY,
-            cost=effort(text), social=social_reach(text),
+            cost=effort(text), social=social_reach(text, suppress_q_bonus=suppress_q_bonus),
             meta={"safe": True})
     risk = claim_surface(text, grounded)
     return choosing.Option(
         key=key if key is not None else text,
         value=ANSWER_VALUE, risk=risk, novelty=novelty_against(text, history),
-        cost=effort(text), social=social_reach(text),
+        cost=effort(text), social=social_reach(text, suppress_q_bonus=suppress_q_bonus),
         meta={"safe": False})
 
 
@@ -248,8 +248,10 @@ def rank(candidates, mod: dict, *, safe: str | None = None, history=(),
         texts.append(safe)
     if not texts:
         return [], {}
+    from ..reasoning import core_facts
+    suppress_q = bool(core_facts.no_question_bias_on() and history and str(list(history)[-1]).rstrip().endswith("?"))
     opts = [score(t, safe=(safe is not None and t == safe), history=history,
-                  grounded=grounded, key=f"c{i}") for i, t in enumerate(texts)]
+                  grounded=grounded, key=f"c{i}", suppress_q_bonus=suppress_q) for i, t in enumerate(texts)]
     ranked = choosing.weigh(opts, mod)
     from ..speech import answering                   # order 0106 (CB_TALK_PICK=1): does it answer the turn; off, as before
     if user_text is not None and answering.on():

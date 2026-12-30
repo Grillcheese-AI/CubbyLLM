@@ -258,10 +258,11 @@ class CubbyBrain(BrainRoute):
         return rec
 
     def _opinion_facts(self, user_text: str) -> None:
-        """Order 0079 (``CB_OPINION_FACTS=1``, with ``CB_TALK_FORMAT=2``, whose prompt has Facts lines; Nick,
-        2026-12-03): an opinion asked about a named subject also asks the brain's ask loop about the subject, never the
-        web (its fallbacks are set aside for the call), and the talk turn gets what it walked as its Facts lines
-        (`ask_opinion`; `ChatState.talk_context`, `CubbyChat._guard`). Off, or no loop: none, as before."""
+        """Order 0079 (``CB_OPINION_FACTS=1``) and order 0141 (``CB_CORE_FACTS=1``), under ``CB_TALK_FORMAT=2``:
+        pre-fetch local facts (never the web) as this turn's Facts lines. Off, or no loop: none, as before."""
+        from .reasoning import core_facts
+        if core_facts.populate(self, user_text):
+            return
         from .emit import talk_format
         from .reasoning import ask_opinion
         self.chat.turn_facts = None

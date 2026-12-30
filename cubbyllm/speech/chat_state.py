@@ -159,13 +159,16 @@ class ChatState:
         formats): an identity question comes with who Cubby is as a facts block; any other turn as the
         conversation's turns, the last spoken exchange included when history is on. The stand-in ignores
         both keys and reads the prompt."""
-        from .cubby_record import block, on as record_on            # 0010 change d: Cubby's record as the block of a
+        from .cubby_record import block, full_block, on as record_on  # 0010 change d: Cubby's record as the block of a
         from .identity import asks_about_cubby
         from . import sheet_checks                                   # 0079 item 5 (CB_TALK_CHECKED=1): "how are you?" is a
+        from ..emit import talk_format
+        from ..reasoning import core_facts
         mood_only = sheet_checks.on() and sheet_checks.HOW_ARE_YOU.search(user_text or "")   # chat turn, not the record
-        if record_on() and asks_about_cubby(user_text) and not mood_only:   # turn that asks about Cubby; a hello, a thanks or a
-            return {"facts": block(lang), "question": user_text}     # goodbye alone goes as a chat turn (Cowork, 2026-11-11)
-        elif asks_about_cubby(user_text) and not mood_only:
+        about = asks_about_cubby(user_text) and not mood_only
+        if record_on() and about and not (core_facts.full_record_on() and talk_format.on()):
+            return {"facts": block(lang), "question": user_text}     # turn that asks about Cubby; a hello, a thanks or a
+        elif about and not record_on():                              # goodbye alone goes as a chat turn (Cowork, 2026-11-11)
             name = T(self.facts, "name", lang)
             facts = [(name, k.replace("_", " "), T(self.facts, k, lang)) for k in ("name", "builder", "tagline", "how_it_answers", "when_unsure")
                      if k in self.facts and isinstance(T(self.facts, k, lang), str)]
@@ -177,13 +180,15 @@ class ChatState:
                 if u1 and a1:
                     turns += [("user", u1), ("assistant", a1)]
         out = {"turns": turns + [("user", user_text)]}
-        from ..emit import talk_format                   # 0079 (test40): under the second shape, the facts earlier turns
         kept = getattr(self, "facts_kept", None)         # spoke stay for the conversation (`CubbyBrain.turn` keeps them)
         if talk_format.on() and kept:
             out["facts_before"] = list(kept)
-        opinion = getattr(self, "turn_facts", None)      # 0079 (CB_OPINION_FACTS=1): an opinion's subject, looked up
-        if talk_format.on() and opinion:                 # (`CubbyBrain._opinion_facts`), as this turn's Facts lines
-            out["facts"] = list(opinion)
+        if record_on() and about and core_facts.full_record_on() and talk_format.on():
+            out["facts"] = full_block(lang)
+        else:
+            opinion = getattr(self, "turn_facts", None)  # 0079 (CB_OPINION_FACTS=1): an opinion's subject, looked up
+            if talk_format.on() and opinion:             # (`CubbyBrain._opinion_facts`), as this turn's Facts lines
+                out["facts"] = list(opinion)
         watch = getattr(self, "watch_lines", None)       # 0096 (CB_EYE=1): the video watched (`cubby_serve.watch`)
         if talk_format.on() and watch:
             out["watch"] = list(watch)

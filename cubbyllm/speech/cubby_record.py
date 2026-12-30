@@ -124,10 +124,49 @@ def load() -> dict:
     return json.loads(PATH.read_text(encoding="utf-8"))
 
 
+_FULL_ABOUT = re.compile(
+    r"\b(?:what(?:'s| is) your mood|who are your (?:makers|creators|builders)|"
+    r"what(?:'s| are) your limits|what can(?:'t|not) you do(?: yet)?|"
+    r"how were you (?:built|made|trained)|what do you run on|"
+    r"quelle est ton humeur|c'est quoi ton humeur|qui sont tes cr[ée]ateurs|"
+    r"quelles sont tes limites|qu'?est[- ]ce que tu ne (?:peux|sais) pas (?:encore )?faire|"
+    r"sur quoi (?:tournes|fonctionnes)[- ]tu)\b",
+    re.I,
+)
+FULL_LABEL = {
+    "en": {
+        "mission": "mission",
+        "architecture": "architecture",
+        "runs_on": "runs on",
+        "mood": "mood",
+        "feelings": "feelings",
+        "can_do": "can do",
+        "not_yet": "not yet",
+        "boundary": "boundary",
+        "visual_brain": "visual brain",
+    },
+    "fr": {
+        "mission": "mission",
+        "architecture": "architecture",
+        "runs_on": "tourne sur",
+        "mood": "humeur",
+        "feelings": "sentiments",
+        "can_do": "peut faire",
+        "not_yet": "pas encore",
+        "boundary": "limite",
+        "visual_brain": "cerveau visuel",
+    },
+}
+
+
 def is_about_cubby(text: str) -> bool:
     """A question of what Cubby is (a person, a program, ...) or of what it does, speaks or shows ("what languages
     do you speak?", "how can you help me?"), beyond `identity._IDENTITY_Q`'s."""
-    return bool(_ABOUT.search(text or "") or _DOES.search((text or "").strip()))
+    t = text or ""
+    if _ABOUT.search(t) or _DOES.search(t.strip()):
+        return True
+    from ..reasoning import core_facts
+    return core_facts.full_record_on() and bool(_FULL_ABOUT.search(t))
 
 
 def block(lang: str = "en") -> list[tuple[str, str, str]]:
@@ -138,6 +177,27 @@ def block(lang: str = "en") -> list[tuple[str, str, str]]:
            (n, L["not"], r["not_kind"][lang])]
     out += [(n, L["lang"], names[x]) for x in r["languages"]] + [(n, L["next"], names[x]) for x in r["languages_next"]]
     return out + [(n, L["can"], x) for x in r["abilities"][lang]]
+
+
+def full_block(lang: str = "en") -> list[tuple[str, str, str]]:
+    """The full approved record as a facts block (order 0141, ``CB_FULL_RECORD_CTX=1`` / ``CB_CORE_FACTS=1``)."""
+    r, lang = load(), ("fr" if lang == "fr" else "en")
+    FL, n = FULL_LABEL[lang], r["name"]
+    out = block(lang)
+    for key, label in (("mission", "mission"), ("architecture", "architecture"), ("runs_on", "runs_on"),
+                       ("mood", "mood"), ("feelings_answer", "feelings"), ("can_do_answer", "can_do"),
+                       ("visual_brain", "visual_brain")):
+        entry = r.get(key)
+        if isinstance(entry, dict):
+            val = entry.get(lang) or entry.get("en")
+            if val:
+                out.append((n, FL[label], val))
+    for key, label in (("not_yet", "not_yet"), ("boundaries", "boundary")):
+        entry = r.get(key)
+        if isinstance(entry, dict):
+            items = entry.get(lang) or entry.get("en") or ()
+            out.extend((n, FL[label], x) for x in items if x)
+    return out
 
 
 def lines() -> list[str]:
@@ -222,4 +282,4 @@ def chat_check(reply: str, user_text: str, context: list[str] | None = None,
     return (True, "ok") if not names else (False, "ungrounded: " + ", ".join(names[:4]))
 
 
-__all__ = ["block", "chat_check", "is_about_cubby", "lines", "load", "on", "self_claims"]
+__all__ = ["block", "chat_check", "full_block", "is_about_cubby", "lines", "load", "on", "self_claims"]

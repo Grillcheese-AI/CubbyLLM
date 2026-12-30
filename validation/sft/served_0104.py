@@ -181,6 +181,9 @@ def main(argv=None) -> int:
         rec = play(emitter, conv, lambda text, kept: S.resolve(text, host, kept), a.seed)
         rec.update(adapter=os.path.basename(os.path.normpath(a.adapter)), set=a.set, prompt=a.prompt, mode="served",
                    pick=os.environ.get("CB_TALK_PICK") == "1", denial=os.environ.get("CB_TALK_DENIAL") == "1",
+                   core_facts=os.environ.get("CB_CORE_FACTS") == "1",
+                   full_record_ctx=os.environ.get("CB_FULL_RECORD_CTX") == "1",
+                   no_question_bias=os.environ.get("CB_NO_QUESTION_BIAS") == "1",
                    date=datetime.date.today().isoformat())
         with open(out, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
