@@ -14,3 +14,7 @@ validation/retrieval_sets/r2_fresh_el_seed2.json -text
 validation/firm_0139/** -text
 # order 0178's held set, frozen by its SHA-256 before the read: no end-of-line conversion
 validation/data/held_0178.jsonl -text
+
+# order 0173's held set, frozen by its SHA-256 before the read: no end-of-line conversion
+validation/data/held_0173.jsonl -text
+validation/data/held_0177.jsonl -text

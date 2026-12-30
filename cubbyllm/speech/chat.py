@@ -32,6 +32,7 @@ import time
 # split out in order 0031 (tools/split_module.py); re-exported so importers do not change
 from .chat_talk import RESTING, _NOT_GROUND, _THINK_RE, _escape, _self_grounding, render_talk_program  # noqa: F401
 from .chat_state import ChatState
+from . import turn_lang  # noqa: E402  (order 0173: the turn's language under CB_TALK_ROUTE)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -108,12 +109,19 @@ class CubbyChat(ChatState):
         from .identity import has_non_latin
         if has_non_latin(reply):                         # EN/FR only: a base that drifts into another script is not spoken
             return "non-latin script"
+        from . import talk_echo, talk_whole              # 0171 (CB_TALK_WHOLE=1): no slot, no question said back; 0177
+        if (talk_whole.on() and (w := talk_whole.why(self, reply, user_text))) or \
+                (talk_echo.on() and (w := talk_echo.why(self, reply, user_text))):   # (CB_TALK_NO_ECHO=1): no echo
+            return w
         if is_model_guard(reply):
             # the base model's own guard (refusal / "as an AI" / its maker):
             # not Cubby's rule, never spoken — only OUR guards are enforced
             return "base-model guard leaked"
         if not voice_ok(reply, self.facts):
             return "voice rule"
+        from ..reasoning import fact_route               # order 0170 (CB_FACT_ROUTE=1): a draft that only echoes the names
+        if fact_route.on() and fact_route.echo(reply, user_text):   # of a question asking a named subject's property
+            return fact_route.ECHO
         if is_identity_reply(reply, self.facts) and not is_identity_question(user_text):
             # the identity SFT is the model's only chat training: it answers
             # who-it-is to anything. Off topic -> not offered; the don't-know
@@ -161,7 +169,7 @@ class CubbyChat(ChatState):
         specific counts, which is the correct reading of an unverified turn.
         """
         system = identity_system(self.facts, self.state)
-        lang = guess_lang(user_text)
+        lang = turn_lang.of(user_text)                   # order 0173 (CB_TALK_ROUTE=1): by its characters; off, guess_lang
         dont_know = T(self.facts, "dont_know_line", lang)
         prompt = self.with_history(user_text)
         mod = self._modulation()
@@ -284,7 +292,7 @@ class CubbyChat(ChatState):
         # body is only worth having if you can see it move — `spoke_safe` is
         # the one bit that matters and the gains say why.
         rec["choice"] = dict(self.last_choice)
-        rec["spoke_safe"] = bool(rec["reply"] == T(self.facts, "dont_know_line", guess_lang(user_text)))
+        rec["spoke_safe"] = bool(rec["reply"] == T(self.facts, "dont_know_line", turn_lang.of(user_text)))
         if getattr(self, "turn_rules", None) is not None:   # order 0067: how each rule acted, and its outcome
             rec["rules"] = self.turn_rules.record(rec["reply"])
             rec["said_back"] = getattr(self, "_said_back", None)   # the rules set this turn, said back once

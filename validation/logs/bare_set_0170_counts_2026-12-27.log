@@ -1,0 +1,6 @@
+{'en': 1367652, 'fr': 1174387} people; 4603 spent pairs
+bare_pob_en: 10 of 10
+bare_dob_en: 10 of 10
+bare_pob_fr: 10 of 10
+bare_dob_fr: 10 of 10
+40 questions {'bare_pob_en': 10, 'bare_dob_en': 10, 'bare_pob_fr': 10, 'bare_dob_fr': 10} $CUBBY_DATASETS\benches\bare_0170\counts\set.jsonl sha256 62ad56d5f306aea25c0bdabe5b7f45454de5b70733b64c52309401052d7942ef

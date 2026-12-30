@@ -1,0 +1,82 @@
+{
+ "row": "served",
+ "preset": {
+  "preset": "cubby",
+  "label": "Cubby (base450m_cont, the voice talk adapter)",
+  "args": [
+   "--cubby450m",
+   "{models}/base450m_entity_0109",
+   "--emitter-adapter",
+   "{models}/emitter/cubby450m_s0_entity",
+   "--talk-adapter",
+   "{models}/emitter/cubby450m_s0_entity",
+   "--ask"
+  ],
+  "env": {
+   "CB_OPENER_VIEW": "1",
+   "CB_TALK_LINES": "1",
+   "CB_CUBBY_RECORD": "1",
+   "CB_CHAT_NO_LOOP": "1",
+   "CB_CHAT_ABILITIES": "1",
+   "CB_TALK_CHECKED": "1",
+   "CB_TALK_CAP": "1",
+   "CB_PREMISE_CHECK": "1",
+   "CB_NAP_WARMUP": "1"
+  },
+  "sha": "26af9d60415946ab6fb6171fd528be9c53180520a7436109775bf0c594d2447c"
+ },
+ "python": "venv-brain",
+ "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "set_sha256": "d537ac5c28ec4046ada4ab31f4da5e1b64103d0a7d38628cb29eab6f7cbc07fb",
+ "commit": "69cfd44d915b18f34d05ab8c4a048b8d55d1bdef",
+ "dirty": true,
+ "dirty_files": [
+  "?? validation/logs/pre0173b_acc_served_2026-12-28.log"
+ ],
+ "flags": {
+  "CB_CACHE_KEYED": "1",
+  "CB_CACHE_PIN": "cache_pins/m0175_2026-12-28.json",
+  "CB_CACHE_SCRATCH": "validation\\logs\\_pre0173b_acc_served_2026-12-28.scratch",
+  "CB_EVENT_WORDINGS": "1",
+  "CB_FACT_ROUTE": "1",
+  "CB_FIRST_ASK": "1",
+  "CB_REPLY_LANG": "1",
+  "CB_TALK_ROUTE": "1"
+ },
+ "started": "2026-12-28 10:30:41",
+ "flags_0171": [
+  "CB_TALK_WHOLE",
+  "CB_TALK_SEED"
+ ],
+ "flag_on": false,
+ "like": "acc0171_served_off_2026-12-27.jsonl",
+ "arm": null,
+ "env": {
+  "CB_EVENT_WORDINGS": "1",
+  "CB_FIRST_ASK": "1",
+  "CB_REPLY_LANG": "1",
+  "CB_FACT_ROUTE": "1",
+  "CB_TALK_ROUTE": "1",
+  "CB_CACHE_KEYED": "1",
+  "CB_CACHE_PIN": "cache_pins/m0175_2026-12-28.json",
+  "CB_CACHE_SCRATCH": "validation\\logs\\_pre0173b_acc_served_2026-12-28.scratch"
+ },
+ "fresh": false,
+ "order_salt": null,
+ "set_sha256_pinned": "d537ac5c28ec4046ada4ab31f4da5e1b64103d0a7d38628cb29eab6f7cbc07fb",
+ "read_sha256": "d537ac5c28ec4046ada4ab31f4da5e1b64103d0a7d38628cb29eab6f7cbc07fb",
+ "cache_pin": {
+  "manifest": "m0175_2026-12-28.json",
+  "manifest_sha256": "05971d1b63cd425e3c322bde34eb81beac099050b4134f3af98e24bf2270dae5",
+  "files": 157323,
+  "unlisted": 0,
+  "changed": 0
+ },
+ "cache_pin_end": {
+  "manifest": "m0175_2026-12-28.json",
+  "manifest_sha256": "05971d1b63cd425e3c322bde34eb81beac099050b4134f3af98e24bf2270dae5",
+  "files": 157323,
+  "unlisted": 0,
+  "changed": 0
+ }
+}

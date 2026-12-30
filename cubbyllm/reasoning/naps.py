@@ -72,8 +72,11 @@ def _decodes_stop():
 
 class Napper:
     def __init__(self, work=None, night=None, *, idle: float | None = None, at: tuple[int, int] | None = None,
-                 lock=None, clock=time.monotonic, wall=datetime.now, poll_s: float = POLL_S) -> None:
+                 lock=None, clock=time.monotonic, wall=datetime.now, poll_s: float = POLL_S, guard=None) -> None:
         self.work, self.night = work, night
+        # guard() -> a context held around each step and each advance of the work (order 0172: the server's turn
+        # lock with sessions, so a practice step's per-call records never reach a session's turn); none: nothing held
+        self.guard = guard or contextlib.nullcontext
         self.idle = idle_s() if idle is None else float(idle)
         self.at = night_at() if at is None else at
         self.lock, self.clock, self.wall, self.poll_s = lock, clock, wall, poll_s
@@ -144,15 +147,21 @@ class Napper:
         _STOPPING.event = self._stop
         try:
             with _decodes_stop():
-                for step in self.work() or ():
-                    if self._stop.is_set() or self._halt.is_set():
-                        ended = "stopped by a turn" if self._stop.is_set() else "halted"
-                        break
-                    try:
-                        step()
-                    except Exception as e:           # one failed attempt ends the nap, never the server
-                        ended = "stopped by a turn" if self._stop.is_set() else f"failed: {type(e).__name__}"
-                        break
+                it = iter(self.work() or ())
+                while True:
+                    with self.guard():
+                        try:
+                            step = next(it)
+                        except StopIteration:
+                            break
+                        if self._stop.is_set() or self._halt.is_set():
+                            ended = "stopped by a turn" if self._stop.is_set() else "halted"
+                            break
+                        try:
+                            step()
+                        except Exception as e:       # one failed attempt ends the nap, never the server
+                            ended = "stopped by a turn" if self._stop.is_set() else f"failed: {type(e).__name__}"
+                            break
                     steps += 1
         finally:
             _STOPPING.event = None

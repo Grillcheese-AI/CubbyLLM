@@ -65,7 +65,7 @@ def certified(question: str, rec: dict, proposal: list | None = None) -> dict:
     """What the thought may draw on: ``route`` (the way's words), ``said`` (the certified answer; ``""`` when no check
     ran, None when the check certified none), ``grounds`` (every string a name or number in the thought must occur in:
     the question, the certified answer, the offered store facts, Cubby)."""
-    from .identity import guess_lang
+    from .turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
     lang = "fr" if guess_lang(question) == "fr" else "en"
     words = WAYS[lang]
     items = [i for i in (proposal or []) if i]

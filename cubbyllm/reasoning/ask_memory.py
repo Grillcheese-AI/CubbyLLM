@@ -46,6 +46,8 @@ class AskMemory:
         ts = time.strftime("%Y-%m-%dT%H:%M:%S")
         rec.setdefault("ts", ts)
         rec.setdefault("id", f"{ts}-{len(self.history) + 1}")   # the handle an asker's feedback names
+        if getattr(self, "turn_session", None) is not None:      # order 0172: an API session's turn (the server sets
+            rec.setdefault("session", self.turn_session)         # it for the turn): its feedback finds it, no other's
         rec["hash"] = record_hash(rec)                   # the audit chain's seal (audience.audit_chain)
         self.history.append(rec)
         if self.history_path is None:

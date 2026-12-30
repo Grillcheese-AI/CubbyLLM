@@ -15,8 +15,19 @@ __wiring__ = "WIRED"
 
 
 def handle_post(h, brain) -> None:
-    from cubby_serve.naps_mount import touch                          # order 0132: a request stops a nap (none: nothing)
-    touch(brain)
+    """With sessions (``CB_API_ROLES=1``), every POST runs under the one turn lock (order 0172, reopened): a shared
+    object's per-call record (a source's ``last``, a seat's) is written and read inside one request, and never reaches
+    another session's record, whatever the door. Without sessions, as before: nothing is locked."""
+    from cubby_serve import rule_api
+    from cubby_serve.naps_mount import touch      # order 0132: a request stops a nap (none: nothing); before the lock,
+    touch(brain)                                  # so a nap step in flight ends at its next token while this one waits
+    if not rule_api.on():
+        return _handle(h, brain)
+    with rule_api.store_of(brain).turn_lock:
+        return _handle(h, brain)
+
+
+def _handle(h, brain) -> None:
     if h.path.startswith("/lab") and _lab(h, brain):                  # order 0133 (CB_LAB=1): the Lab, owner only
         return
     if h.path.split("?", 1)[0] == "/board/chat/clear" and getattr(brain, "board", False):
@@ -43,6 +54,10 @@ def handle_post(h, brain) -> None:
         try:
             n = int(h.headers.get("Content-Length", 0))
             req = json.loads(h.rfile.read(n) or b"{}")
+            from cubby_serve import rule_api              # order 0172 (CB_API_ROLES=1): the caller's session's records only
+            if rule_api.on():
+                h._send(*rule_api.feedback(h, brain, loop, req))
+                return
             h._send(200, loop.feedback(str(req.get("id") or ""), verdict=req.get("verdict") or None,
                                           relation=req.get("relation") or None,
                                           asker=(str(req.get("asker")) if req.get("asker") else None)))

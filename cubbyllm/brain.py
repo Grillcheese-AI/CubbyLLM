@@ -157,7 +157,8 @@ class CubbyBrain(BrainRoute):
     def _turn(self, user_text: str, feedback: str | None, route: dict | None, sensed: bool) -> dict:
         if not sensed:
             self.sense(user_text)
-        lang = guess_lang(user_text)
+        from .speech import turn_lang                    # order 0173 (CB_TALK_ROUTE=1): read by its characters; off,
+        lang = turn_lang.of(user_text)                   # guess_lang
         dont_know = T(self.facts, "dont_know_line", lang)
         route = route or self.route(user_text)           # the harness senses and routes once, outside the frame, then hands the route in
         self.trace("route", **route)
@@ -192,13 +193,16 @@ class CubbyBrain(BrainRoute):
             rec = self.chat.turn(user_text, feedback, mediate=self.mediate_chat)
             self.chat.turn_facts = None
             rec["kind"] = "chat"
+        elif cortex == "own":                            # order 0173: about the person, never the world store; no
+            rec = self.chat.mediate(user_text, [dont_know], rejected=[], feedback=feedback)   # facts of their own
+            rec["kind"] = "own"                          # are kept apart from the world's: refused, in their language
         elif cortex == "help":
             line = self.help_line("fr" if re.search(r"\b(aide|que sais)", user_text, re.I) else lang)
             rec = self.chat.mediate(user_text, [line, dont_know] if voice_ok(line, self.facts) else [dont_know],
                                     rejected=[], feedback=feedback)
             rec["kind"] = "help"
         elif cortex == "memory":
-            world = self.worlds[route.get("world", "facts")]
+            world = self.learn_world(route.get("world", "facts"))
             learn = self.memory.learn(user_text, route["fact"], world)
             self.trace("learn", fact=learn["fact"], accepted=learn["accepted"],
                        reason=learn["reason"], vm_written=learn["vm_written"])

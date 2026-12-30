@@ -1,0 +1,113 @@
+{
+ "total": {
+  "rows": 1091,
+  "right lost": 0,
+  "new wrong": 0,
+  "changed words": 0,
+  "held only whole tokens (the kill)": 0
+ },
+ "reg0179_0171_2026-12-28.jsonl vs reg0177_0171_2026-12-28.jsonl": {
+  "rows": 120,
+  "the same": 120,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "changed words": [],
+  "changed words by class": {}
+ },
+ "reg0179_0170_2026-12-28.jsonl vs reg0177_0170_2026-12-28.jsonl": {
+  "rows": 80,
+  "the same": 80,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "changed words": [],
+  "changed words by class": {}
+ },
+ "reg0179_0166_2026-12-28.jsonl vs reg0177_0166_2026-12-28.jsonl": {
+  "rows": 100,
+  "the same": 100,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "changed words": [],
+  "changed words by class": {}
+ },
+ "reg0179_0167_2026-12-28.jsonl vs reg0177_0167_2026-12-28.jsonl": {
+  "rows": 36,
+  "the same": 36,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "changed words": [],
+  "changed words by class": {}
+ },
+ "reg0179_0164_2026-12-28.jsonl vs reg0177_0164_2026-12-28.jsonl": {
+  "rows": 68,
+  "the same": 68,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "changed words": [],
+  "changed words by class": {}
+ },
+ "reg0179_0165_2026-12-28.jsonl vs reg0177_0165_2026-12-28.jsonl": {
+  "rows": 70,
+  "the same": 70,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "changed words": [],
+  "changed words by class": {}
+ },
+ "reg0179_0163_2026-12-28.jsonl vs reg0177_0163_2026-12-28.jsonl": {
+  "rows": 142,
+  "the same": 142,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "changed words": [],
+  "changed words by class": {}
+ },
+ "reg0179_0162_2026-12-28.jsonl vs reg0177_0162_2026-12-28.jsonl": {
+  "rows": 475,
+  "the same": 475,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "changed words": [],
+  "changed words by class": {}
+ }
+}

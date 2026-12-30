@@ -49,7 +49,7 @@ def turn(loop, text: str, fetch=None) -> dict:
     from cubby_serve.sources import safe_fetch
     from cubbyllm.reasoning import user_link_answer as A
     from cubbyllm.sources import user_link
-    from cubbyllm.speech.identity import guess_lang
+    from cubbyllm.speech.turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
     t0, url = time.perf_counter(), URL.search(text).group(0).rstrip(".,;:!?")
     lang = "fr" if guess_lang(URL.sub(" ", text)) == "fr" else "en"
     subject = subject_for(text, loop)

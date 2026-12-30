@@ -205,7 +205,7 @@ def say(world, h, rec: dict, lang: str | None, question: str | None = None) -> b
     if not e.get("mark"):
         return False
     if lang is None:
-        from ..speech.identity import guess_lang
+        from ..speech.turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
         lang = guess_lang(question or "")
     rec.update(tier="loose_date", reply=sentence(e, lang))
     return True

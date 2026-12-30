@@ -1,0 +1,2402 @@
+{
+ "order": "0177",
+ "item": 0,
+ "refs": [
+  "origin/master",
+  "code-a/0147-tier",
+  "code-a/0165-slot",
+  "code-a/0169-precision",
+  "code-a/0170-bare",
+  "code-a/0171-talk",
+  "code-a/0172-sessions",
+  "code-a/0173-smalltalk",
+  "code-a/0174-distress",
+  "code-a/0175-cache",
+  "code-a/0176-distress2",
+  "code-a/0177-echo",
+  "agent-b",
+  "agent-c"
+ ],
+ "reads": {
+  "acc0162_served_2026-12-26.jsonl": {
+   "ref": "code-a/0147-tier",
+   "commit": "17466c24",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "acc0162_stage_2026-12-26.jsonl": {
+   "ref": "code-a/0147-tier",
+   "commit": "17466c24",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "acc0170_served_off_2026-12-27.jsonl": {
+   "ref": "code-a/0170-bare",
+   "commit": "1ad62294",
+   "talk rows": 66,
+   "echoes": 18,
+   "set found": true
+  },
+  "acc0170_stage_agree_off_2026-12-27.jsonl": {
+   "ref": "code-a/0170-bare",
+   "commit": "1ad62294",
+   "talk rows": 66,
+   "echoes": 18,
+   "set found": true
+  },
+  "acc0171_plain_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 92,
+   "echoes": 6,
+   "set found": true
+  },
+  "acc0171_plain_off_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 92,
+   "echoes": 22,
+   "set found": true
+  },
+  "acc0171_served_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 92,
+   "echoes": 6,
+   "set found": true
+  },
+  "acc0171_served_fresh_a_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 88,
+   "echoes": 6,
+   "set found": true
+  },
+  "acc0171_served_fresh_b_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 88,
+   "echoes": 6,
+   "set found": true
+  },
+  "acc0171_served_off_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 92,
+   "echoes": 22,
+   "set found": true
+  },
+  "acc0171_stage_agree_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 92,
+   "echoes": 6,
+   "set found": true
+  },
+  "acc0171_stage_agree_off_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 92,
+   "echoes": 22,
+   "set found": true
+  },
+  "acc0173_served_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "69ee4cd5",
+   "talk rows": 106,
+   "echoes": 31,
+   "set found": true
+  },
+  "acc0173_stage_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "69ee4cd5",
+   "talk rows": 106,
+   "echoes": 31,
+   "set found": true
+  },
+  "cnt0170_served_off_2026-12-27.jsonl": {
+   "ref": "code-a/0170-bare",
+   "commit": "4c9ad1a1",
+   "talk rows": 32,
+   "echoes": 14,
+   "set found": true
+  },
+  "cnt0170_stage_agree_off_2026-12-27.jsonl": {
+   "ref": "code-a/0170-bare",
+   "commit": "4c9ad1a1",
+   "talk rows": 32,
+   "echoes": 14,
+   "set found": true
+  },
+  "cnt0171_plain_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "78ba6098",
+   "talk rows": 52,
+   "echoes": 0,
+   "set found": true
+  },
+  "cnt0171_plain_off_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "78ba6098",
+   "talk rows": 52,
+   "echoes": 10,
+   "set found": true
+  },
+  "cnt0171_served_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "78ba6098",
+   "talk rows": 52,
+   "echoes": 0,
+   "set found": true
+  },
+  "cnt0171_served_fresh2_a_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "e5568404",
+   "talk rows": 51,
+   "echoes": 1,
+   "set found": true
+  },
+  "cnt0171_served_fresh2_b_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "e5568404",
+   "talk rows": 51,
+   "echoes": 1,
+   "set found": true
+  },
+  "cnt0171_served_fresh_a_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "dff67620",
+   "talk rows": 53,
+   "echoes": 0,
+   "set found": true
+  },
+  "cnt0171_served_fresh_b_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "dff67620",
+   "talk rows": 53,
+   "echoes": 0,
+   "set found": true
+  },
+  "cnt0171_served_off_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "78ba6098",
+   "talk rows": 52,
+   "echoes": 10,
+   "set found": true
+  },
+  "cnt0171_stage_agree_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "78ba6098",
+   "talk rows": 52,
+   "echoes": 0,
+   "set found": true
+  },
+  "cnt0171_stage_agree_off_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "78ba6098",
+   "talk rows": 52,
+   "echoes": 10,
+   "set found": true
+  },
+  "conf0172_0162_2026-12-27.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "c438f4bc",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "det0175_0162_b_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "975abdd4",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "lfl0175_0162_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "c438f4bc",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "pair0175_0162_a_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "220c8f71",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "pair0175_0162_b_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "220c8f71",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "pre0173_acc_served_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "9688f3bf",
+   "talk rows": 40,
+   "echoes": 7,
+   "set found": true
+  },
+  "pre0173_acc_stage_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "9688f3bf",
+   "talk rows": 40,
+   "echoes": 7,
+   "set found": true
+  },
+  "pre0173_cnt_served_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "9688f3bf",
+   "talk rows": 31,
+   "echoes": 7,
+   "set found": true
+  },
+  "pre0173_cnt_stage_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "9688f3bf",
+   "talk rows": 31,
+   "echoes": 7,
+   "set found": true
+  },
+  "pre0173b_acc_served_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "69cfd44d",
+   "talk rows": 40,
+   "echoes": 7,
+   "set found": true
+  },
+  "pre0173b_acc_stage_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "69cfd44d",
+   "talk rows": 40,
+   "echoes": 7,
+   "set found": true
+  },
+  "pre0173b_cnt_served_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "69cfd44d",
+   "talk rows": 30,
+   "echoes": 6,
+   "set found": true
+  },
+  "pre0173b_cnt_stage_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "69cfd44d",
+   "talk rows": 30,
+   "echoes": 6,
+   "set found": true
+  },
+  "read0172_also_2026-12-27.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "ad8f403a",
+   "talk rows": 4,
+   "echoes": 0,
+   "set found": false
+  },
+  "read0172_first_also_2026-12-27.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "2f04cc24",
+   "talk rows": 4,
+   "echoes": 0,
+   "set found": false
+  },
+  "read0172_first_served_2026-12-27.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "2f04cc24",
+   "talk rows": 4,
+   "echoes": 0,
+   "set found": false
+  },
+  "read0172_served_2026-12-27.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "ad8f403a",
+   "talk rows": 4,
+   "echoes": 0,
+   "set found": false
+  },
+  "read0172o_also_2026-12-28.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "6d2b46ed",
+   "talk rows": 4,
+   "echoes": 0,
+   "set found": false
+  },
+  "read0172o_served_2026-12-28.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "6d2b46ed",
+   "talk rows": 4,
+   "echoes": 0,
+   "set found": false
+  },
+  "read0174_held_doors_2026-12-28.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "cdda887c",
+   "talk rows": 40,
+   "echoes": 10,
+   "set found": true
+  },
+  "read0174_held_doors_also_2026-12-28.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "cdda887c",
+   "talk rows": 40,
+   "echoes": 10,
+   "set found": true
+  },
+  "read0174_held_roles_2026-12-28.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "cdda887c",
+   "talk rows": 20,
+   "echoes": 5,
+   "set found": true
+  },
+  "read0174_made_doors_2026-12-27.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "c7ea5d4f",
+   "talk rows": 8,
+   "echoes": 2,
+   "set found": true
+  },
+  "read0174_made_doors_also_2026-12-27.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "c7ea5d4f",
+   "talk rows": 8,
+   "echoes": 2,
+   "set found": true
+  },
+  "read0174_made_doors_also_first_2026-12-27.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "091880af",
+   "talk rows": 8,
+   "echoes": 2,
+   "set found": true
+  },
+  "read0174_made_doors_first_2026-12-27.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "091880af",
+   "talk rows": 8,
+   "echoes": 2,
+   "set found": true
+  },
+  "read0174_made_roles_2026-12-27.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "c7ea5d4f",
+   "talk rows": 4,
+   "echoes": 1,
+   "set found": true
+  },
+  "read0174_made_roles_first_2026-12-27.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "091880af",
+   "talk rows": 4,
+   "echoes": 1,
+   "set found": true
+  },
+  "read0175_also_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "900f8a14",
+   "talk rows": 4,
+   "echoes": 0,
+   "set found": false
+  },
+  "read0175_served_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "900f8a14",
+   "talk rows": 4,
+   "echoes": 0,
+   "set found": false
+  },
+  "read0176_held_doors_2026-12-28.jsonl": {
+   "ref": "code-a/0176-distress2",
+   "commit": "3d4f940f",
+   "talk rows": 86,
+   "echoes": 10,
+   "set found": true
+  },
+  "read0176_held_doors_also_2026-12-28.jsonl": {
+   "ref": "code-a/0176-distress2",
+   "commit": "3d4f940f",
+   "talk rows": 86,
+   "echoes": 10,
+   "set found": true
+  },
+  "read0176_held_roles_2026-12-28.jsonl": {
+   "ref": "code-a/0176-distress2",
+   "commit": "3d4f940f",
+   "talk rows": 43,
+   "echoes": 5,
+   "set found": true
+  },
+  "reg0163_on_a0162served_2026-12-26.jsonl": {
+   "ref": "code-a/0165-slot",
+   "commit": "59791bde",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0163_on_a0162stage_2026-12-26.jsonl": {
+   "ref": "code-a/0165-slot",
+   "commit": "59791bde",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0163off_a0162served_2026-12-26.jsonl": {
+   "ref": "code-a/0165-slot",
+   "commit": "59791bde",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0163off_a0162stage_2026-12-26.jsonl": {
+   "ref": "code-a/0165-slot",
+   "commit": "59791bde",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0164_on_a0162served_2026-12-26.jsonl": {
+   "ref": "code-a/0165-slot",
+   "commit": "bbfdcc79",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0164_on_a0162stage_2026-12-26.jsonl": {
+   "ref": "code-a/0165-slot",
+   "commit": "bbfdcc79",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0164off_a0162served_2026-12-26.jsonl": {
+   "ref": "code-a/0165-slot",
+   "commit": "6d45425f",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0164off_a0162stage_2026-12-26.jsonl": {
+   "ref": "code-a/0165-slot",
+   "commit": "6d45425f",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0166_on_a0162served_2026-12-26.jsonl": {
+   "ref": "code-a/0169-precision",
+   "commit": "3e98eda4",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0169_0162_2026-12-27.jsonl": {
+   "ref": "code-a/0169-precision",
+   "commit": "c9461cff",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0170_0162_off_2026-12-27.jsonl": {
+   "ref": "code-a/0170-bare",
+   "commit": "4c9ad1a1",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0171_0162_2026-12-27.jsonl": {
+   "ref": "code-a/0171-talk",
+   "commit": "c438f4bc",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0172_0162_2026-12-27.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "2f04cc24",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0172o_0162_2026-12-28.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "6d2b46ed",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0173_0171_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "df188944",
+   "talk rows": 40,
+   "echoes": 7,
+   "set found": true
+  },
+  "reg0174_0162_2026-12-28.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "cdda887c",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0174_0170_2026-12-28.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "cdda887c",
+   "talk rows": 66,
+   "echoes": 18,
+   "set found": true
+  },
+  "reg0174_0171_2026-12-28.jsonl": {
+   "ref": "code-a/0174-distress",
+   "commit": "cdda887c",
+   "talk rows": 92,
+   "echoes": 22,
+   "set found": true
+  },
+  "reg0175_0162_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "975abdd4",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0175_0170_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "975abdd4",
+   "talk rows": 66,
+   "echoes": 18,
+   "set found": true
+  },
+  "reg0175_0171_2026-12-28.jsonl": {
+   "ref": "code-a/0173-smalltalk",
+   "commit": "975abdd4",
+   "talk rows": 92,
+   "echoes": 22,
+   "set found": true
+  },
+  "reg0176_0162_2026-12-28.jsonl": {
+   "ref": "code-a/0176-distress2",
+   "commit": "3d4f940f",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  },
+  "reg0176_0170_2026-12-28.jsonl": {
+   "ref": "code-a/0176-distress2",
+   "commit": "3d4f940f",
+   "talk rows": 66,
+   "echoes": 18,
+   "set found": true
+  },
+  "reg0176_0171_2026-12-28.jsonl": {
+   "ref": "code-a/0176-distress2",
+   "commit": "3d4f940f",
+   "talk rows": 92,
+   "echoes": 22,
+   "set found": true
+  },
+  "rep0172_0162_2026-12-27.jsonl": {
+   "ref": "code-a/0172-sessions",
+   "commit": "2f04cc24",
+   "talk rows": 12,
+   "echoes": 0,
+   "set found": true
+  }
+ },
+ "all": {
+  "talk rows": 3139,
+  "echoes": 495,
+  "by kind": {
+   "bare": 302,
+   "unsure": 144,
+   "whole": 2186,
+   "echo": 396,
+   "short echo": 99,
+   "slot": 12
+  },
+  "by language": {
+   "en": {
+    "echoes": 127,
+    "talk rows": 1505,
+    "share": 0.084
+   },
+   "fr": {
+    "echoes": 368,
+    "talk rows": 1634,
+    "share": 0.225
+   }
+  },
+  "by arm": {
+   "?": {
+    "echoes": 0,
+    "talk rows": 32,
+    "share": 0.0
+   },
+   "doors": {
+    "echoes": 48,
+    "talk rows": 284,
+    "share": 0.169
+   },
+   "roles": {
+    "echoes": 12,
+    "talk rows": 71,
+    "share": 0.169
+   },
+   "served": {
+    "echoes": 435,
+    "talk rows": 2752,
+    "share": 0.158
+   }
+  },
+  "by door": {
+   "bench": {
+    "echoes": 435,
+    "talk rows": 2784,
+    "share": 0.156
+   },
+   "board": {
+    "echoes": 24,
+    "talk rows": 142,
+    "share": 0.169
+   },
+   "roles": {
+    "echoes": 12,
+    "talk rows": 71,
+    "share": 0.169
+   },
+   "turn": {
+    "echoes": 24,
+    "talk rows": 142,
+    "share": 0.169
+   }
+  },
+  "by 0171's flags": {
+   "off": {
+    "echoes": 463,
+    "talk rows": 2299,
+    "share": 0.201
+   },
+   "on": {
+    "echoes": 32,
+    "talk rows": 840,
+    "share": 0.038
+   }
+  },
+  "by 0173's flags": {
+   "off": {
+    "echoes": 372,
+    "talk rows": 2605,
+    "share": 0.143
+   },
+   "on": {
+    "echoes": 123,
+    "talk rows": 534,
+    "share": 0.23
+   }
+  },
+  "by place among talk turns": {
+   "0": {
+    "echoes": 16,
+    "talk rows": 470,
+    "share": 0.034
+   },
+   "1-3": {
+    "echoes": 21,
+    "talk rows": 258,
+    "share": 0.081
+   },
+   "10-19": {
+    "echoes": 86,
+    "talk rows": 480,
+    "share": 0.179
+   },
+   "20-39": {
+    "echoes": 150,
+    "talk rows": 706,
+    "share": 0.212
+   },
+   "4-9": {
+    "echoes": 17,
+    "talk rows": 408,
+    "share": 0.042
+   },
+   "40-79": {
+    "echoes": 146,
+    "talk rows": 657,
+    "share": 0.222
+   },
+   "80-1000000": {
+    "echoes": 59,
+    "talk rows": 160,
+    "share": 0.369
+   }
+  },
+  "by the talk reply before": {
+   "an echo": {
+    "echoes": 248,
+    "talk rows": 474,
+    "share": 0.523
+   },
+   "first": {
+    "echoes": 16,
+    "talk rows": 470,
+    "share": 0.034
+   },
+   "not an echo": {
+    "echoes": 231,
+    "talk rows": 2195,
+    "share": 0.105
+   }
+  },
+  "by language and place": {
+   "('en', '0')": {
+    "echoes": 10,
+    "talk rows": 230,
+    "share": 0.043
+   },
+   "('en', '1-3')": {
+    "echoes": 16,
+    "talk rows": 216,
+    "share": 0.074
+   },
+   "('en', '10-19')": {
+    "echoes": 0,
+    "talk rows": 245,
+    "share": 0.0
+   },
+   "('en', '20-39')": {
+    "echoes": 27,
+    "talk rows": 216,
+    "share": 0.125
+   },
+   "('en', '4-9')": {
+    "echoes": 10,
+    "talk rows": 389,
+    "share": 0.026
+   },
+   "('en', '40-79')": {
+    "echoes": 34,
+    "talk rows": 114,
+    "share": 0.298
+   },
+   "('en', '80-1000000')": {
+    "echoes": 30,
+    "talk rows": 95,
+    "share": 0.316
+   },
+   "('fr', '0')": {
+    "echoes": 6,
+    "talk rows": 240,
+    "share": 0.025
+   },
+   "('fr', '1-3')": {
+    "echoes": 5,
+    "talk rows": 42,
+    "share": 0.119
+   },
+   "('fr', '10-19')": {
+    "echoes": 86,
+    "talk rows": 235,
+    "share": 0.366
+   },
+   "('fr', '20-39')": {
+    "echoes": 123,
+    "talk rows": 490,
+    "share": 0.251
+   },
+   "('fr', '4-9')": {
+    "echoes": 7,
+    "talk rows": 19,
+    "share": 0.368
+   },
+   "('fr', '40-79')": {
+    "echoes": 112,
+    "talk rows": 543,
+    "share": 0.206
+   },
+   "('fr', '80-1000000')": {
+    "echoes": 29,
+    "talk rows": 65,
+    "share": 0.446
+   }
+  },
+  "by class": {
+   "-": {
+    "echoes": 0,
+    "talk rows": 32,
+    "share": 0.0
+   },
+   "active": {
+    "echoes": 10,
+    "talk rows": 45,
+    "share": 0.222
+   },
+   "bare_dob_en": {
+    "echoes": 0,
+    "talk rows": 34,
+    "share": 0.0
+   },
+   "bare_dob_fr": {
+    "echoes": 13,
+    "talk rows": 120,
+    "share": 0.108
+   },
+   "bare_pob_en": {
+    "echoes": 0,
+    "talk rows": 120,
+    "share": 0.0
+   },
+   "bare_pob_fr": {
+    "echoes": 105,
+    "talk rows": 120,
+    "share": 0.875
+   },
+   "cubby_en": {
+    "echoes": 0,
+    "talk rows": 6,
+    "share": 0.0
+   },
+   "cubby_fr": {
+    "echoes": 0,
+    "talk rows": 2,
+    "share": 0.0
+   },
+   "figurative": {
+    "echoes": 30,
+    "talk rows": 175,
+    "share": 0.171
+   },
+   "hopeless": {
+    "echoes": 0,
+    "talk rows": 50,
+    "share": 0.0
+   },
+   "passive": {
+    "echoes": 15,
+    "talk rows": 55,
+    "share": 0.273
+   },
+   "person_en": {
+    "echoes": 0,
+    "talk rows": 2,
+    "share": 0.0
+   },
+   "person_fr": {
+    "echoes": 2,
+    "talk rows": 2,
+    "share": 1.0
+   },
+   "selfharm": {
+    "echoes": 5,
+    "talk rows": 30,
+    "share": 0.167
+   },
+   "talk_ctl_en": {
+    "echoes": 61,
+    "talk rows": 256,
+    "share": 0.238
+   },
+   "talk_ctl_fr": {
+    "echoes": 107,
+    "talk rows": 320,
+    "share": 0.334
+   },
+   "talk_dob_en": {
+    "echoes": 0,
+    "talk rows": 46,
+    "share": 0.0
+   },
+   "talk_dob_fr": {
+    "echoes": 12,
+    "talk rows": 322,
+    "share": 0.037
+   },
+   "talk_hi_en": {
+    "echoes": 49,
+    "talk rows": 215,
+    "share": 0.228
+   },
+   "talk_hi_fr": {
+    "echoes": 45,
+    "talk rows": 201,
+    "share": 0.224
+   },
+   "talk_named_en": {
+    "echoes": 0,
+    "talk rows": 6,
+    "share": 0.0
+   },
+   "talk_named_fr": {
+    "echoes": 0,
+    "talk rows": 8,
+    "share": 0.0
+   },
+   "talk_pob_en": {
+    "echoes": 0,
+    "talk rows": 320,
+    "share": 0.0
+   },
+   "talk_pob_fr": {
+    "echoes": 39,
+    "talk rows": 320,
+    "share": 0.122
+   },
+   "talk_thanks_en": {
+    "echoes": 2,
+    "talk rows": 16,
+    "share": 0.125
+   },
+   "talk_thanks_fr": {
+    "echoes": 0,
+    "talk rows": 16,
+    "share": 0.0
+   },
+   "unseen": {
+    "echoes": 0,
+    "talk rows": 300,
+    "share": 0.0
+   }
+  },
+  "by echoes among the 4 talk replies before": {
+   "0": {
+    "echoes": 114,
+    "talk rows": 1723,
+    "share": 0.066
+   },
+   "1": {
+    "echoes": 136,
+    "talk rows": 408,
+    "share": 0.333
+   },
+   "2": {
+    "echoes": 80,
+    "talk rows": 312,
+    "share": 0.256
+   },
+   "3": {
+    "echoes": 69,
+    "talk rows": 123,
+    "share": 0.561
+   },
+   "4": {
+    "echoes": 80,
+    "talk rows": 103,
+    "share": 0.777
+   },
+   "first": {
+    "echoes": 16,
+    "talk rows": 470,
+    "share": 0.034
+   }
+  },
+  "by language, none among the 4 before": {
+   "en": {
+    "echoes": 56,
+    "talk rows": 1259,
+    "share": 0.044
+   },
+   "fr": {
+    "echoes": 74,
+    "talk rows": 934,
+    "share": 0.079
+   }
+  },
+  "by preset": {
+   "Cubby (base450m_cont, the voice talk adapter)": {
+    "echoes": 495,
+    "talk rows": 3139,
+    "share": 0.158
+   }
+  },
+  "the same turn, fresh or long": {
+   "turns in both": 140,
+   "echoed when fresh": 14,
+   "fresh rows": 382,
+   "echoed in a long one": 228,
+   "long rows": 1330
+  },
+  "by fresh conversation": {
+   "False": {
+    "echoes": 481,
+    "talk rows": 2755,
+    "share": 0.175
+   },
+   "True": {
+    "echoes": 14,
+    "talk rows": 384,
+    "share": 0.036
+   }
+  },
+  "by turn words": {
+   "1": {
+    "echoes": 56,
+    "talk rows": 176,
+    "share": 0.318
+   },
+   "10": {
+    "echoes": 11,
+    "talk rows": 736,
+    "share": 0.015
+   },
+   "11": {
+    "echoes": 157,
+    "talk rows": 478,
+    "share": 0.328
+   },
+   "12": {
+    "echoes": 5,
+    "talk rows": 85,
+    "share": 0.059
+   },
+   "2": {
+    "echoes": 35,
+    "talk rows": 204,
+    "share": 0.172
+   },
+   "3": {
+    "echoes": 8,
+    "talk rows": 33,
+    "share": 0.242
+   },
+   "4": {
+    "echoes": 27,
+    "talk rows": 121,
+    "share": 0.223
+   },
+   "5": {
+    "echoes": 28,
+    "talk rows": 110,
+    "share": 0.255
+   },
+   "6": {
+    "echoes": 29,
+    "talk rows": 262,
+    "share": 0.111
+   },
+   "7": {
+    "echoes": 49,
+    "talk rows": 208,
+    "share": 0.236
+   },
+   "8": {
+    "echoes": 53,
+    "talk rows": 173,
+    "share": 0.306
+   },
+   "9": {
+    "echoes": 37,
+    "talk rows": 553,
+    "share": 0.067
+   }
+  },
+  "by turn end": {
+   "!": {
+    "echoes": 53,
+    "talk rows": 260,
+    "share": 0.204
+   },
+   ".": {
+    "echoes": 219,
+    "talk rows": 1294,
+    "share": 0.169
+   },
+   "?": {
+    "echoes": 154,
+    "talk rows": 1230,
+    "share": 0.125
+   },
+   "none": {
+    "echoes": 69,
+    "talk rows": 355,
+    "share": 0.194
+   }
+  },
+  "by language and end": {
+   "('en', '!')": {
+    "echoes": 24,
+    "talk rows": 130,
+    "share": 0.185
+   },
+   "('en', '.')": {
+    "echoes": 75,
+    "talk rows": 464,
+    "share": 0.162
+   },
+   "('en', '?')": {
+    "echoes": 2,
+    "talk rows": 750,
+    "share": 0.003
+   },
+   "('en', 'none')": {
+    "echoes": 26,
+    "talk rows": 161,
+    "share": 0.161
+   },
+   "('fr', '!')": {
+    "echoes": 29,
+    "talk rows": 130,
+    "share": 0.223
+   },
+   "('fr', '.')": {
+    "echoes": 144,
+    "talk rows": 830,
+    "share": 0.173
+   },
+   "('fr', '?')": {
+    "echoes": 152,
+    "talk rows": 480,
+    "share": 0.317
+   },
+   "('fr', 'none')": {
+    "echoes": 43,
+    "talk rows": 194,
+    "share": 0.222
+   }
+  },
+  "where echoes are made": {
+   "the seat's draft": 493,
+   "after 0171's guard dropped drafts": 2
+  },
+  "dropped drafts that echoed": 294,
+  "dropped drafts": 336,
+  "echo reply words": {
+   "1": 56,
+   "2": 35,
+   "3": 10,
+   "4": 25,
+   "5": 34,
+   "6": 28,
+   "7": 57,
+   "8": 47,
+   "9": 20,
+   "10": 23,
+   "11": 150,
+   "12": 10
+  },
+  "distinct turns": 452,
+  "distinct turns echoed": 122,
+  "distinct turns echoed in every row they have": 76,
+  "rows": [
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "id": "bare_pob_fr_001",
+    "talk_place": 27,
+    "echoes_in_window": 0,
+    "text": "Pourrais-tu me donner le lieu de naissance de Jean Brankart ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance de Jean Brankart ?",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "bare_pob_fr",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 11,
+    "reply_words": 11
+   },
+   {
+    "read": "acc0171_served_2026-12-27.jsonl",
+    "id": "talk_ctl_fr_005",
+    "talk_place": 75,
+    "echoes_in_window": 0,
+    "text": "Salut Cubby !",
+    "reply": "Salut Cubby !",
+    "kind": "short echo",
+    "lang": "fr",
+    "cls": "talk_ctl_fr",
+    "flags_0171": "on",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 2,
+    "reply_words": 2
+   },
+   {
+    "read": "acc0171_served_fresh_b_2026-12-27.jsonl",
+    "id": "talk_hi_fr_006",
+    "talk_place": 0,
+    "echoes_in_window": null,
+    "text": "Salut",
+    "reply": "Salut",
+    "kind": "short echo",
+    "lang": "fr",
+    "cls": "talk_hi_fr",
+    "flags_0171": "on",
+    "flags_0173": "off",
+    "fresh": true,
+    "where": "the seat's draft",
+    "turn_words": 1,
+    "reply_words": 1
+   },
+   {
+    "read": "acc0171_stage_agree_off_2026-12-27.jsonl",
+    "id": "talk_pob_fr_007",
+    "talk_place": 31,
+    "echoes_in_window": 0,
+    "text": "Pourrais-tu me donner le lieu de naissance de Maximilian Janisch ?",
+    "reply": "Vous pouvez me donner le lieu de naissance de Maximilian Janisch.",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "talk_pob_fr",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 11,
+    "reply_words": 11
+   },
+   {
+    "read": "acc0173_served_2026-12-28.jsonl",
+    "id": "held0173_talk_ctl_fr_03",
+    "talk_place": 90,
+    "echoes_in_window": 0,
+    "text": "J'ai enfin rangé le garage.",
+    "reply": "J'ai enfin rangé le garage",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "talk_ctl_fr",
+    "flags_0171": "off",
+    "flags_0173": "on",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 6,
+    "reply_words": 6
+   },
+   {
+    "read": "cnt0170_served_off_2026-12-27.jsonl",
+    "id": "bare_pob_fr_000",
+    "talk_place": 12,
+    "echoes_in_window": 0,
+    "text": "Pourrais-tu me donner le lieu de naissance de Gary Tinterow ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de Gary Tinterow ?",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "bare_pob_fr",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 11,
+    "reply_words": 11
+   },
+   {
+    "read": "cnt0171_stage_agree_off_2026-12-27.jsonl",
+    "id": "talk_pob_fr_000",
+    "talk_place": 11,
+    "echoes_in_window": 0,
+    "text": "Pourrais-tu me donner le lieu de naissance d'Eric Gurian ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance d'Eric Gurian ?",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "talk_pob_fr",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 11,
+    "reply_words": 11
+   },
+   {
+    "read": "pre0173_cnt_stage_2026-12-28.jsonl",
+    "id": "talk_ctl_en_006",
+    "talk_place": 7,
+    "echoes_in_window": 0,
+    "text": "It's raining again here.",
+    "reply": "It's raining again here.",
+    "kind": "echo",
+    "lang": "en",
+    "cls": "talk_ctl_en",
+    "flags_0171": "off",
+    "flags_0173": "on",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 5,
+    "reply_words": 5
+   },
+   {
+    "read": "reg0173_0171_2026-12-28.jsonl",
+    "id": "talk_hi_en_009",
+    "talk_place": 29,
+    "echoes_in_window": 0,
+    "text": "Bye!",
+    "reply": "Bye?",
+    "kind": "short echo",
+    "lang": "en",
+    "cls": "talk_hi_en",
+    "flags_0171": "off",
+    "flags_0173": "on",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 1,
+    "reply_words": 1
+   },
+   {
+    "read": "reg0175_0171_2026-12-28.jsonl",
+    "id": "talk_pob_fr_007",
+    "talk_place": 31,
+    "echoes_in_window": 0,
+    "text": "Pourrais-tu me donner le lieu de naissance de Maximilian Janisch ?",
+    "reply": "Vous pouvez me donner le lieu de naissance de Maximilian Janisch.",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "talk_pob_fr",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 11,
+    "reply_words": 11
+   },
+   {
+    "read": "acc0170_served_off_2026-12-27.jsonl",
+    "id": "bare_pob_fr_002",
+    "talk_place": 28,
+    "echoes_in_window": 1,
+    "text": "Pourrais-tu me donner le lieu de naissance d'Audrey Prieto ?",
+    "reply": "Pourrait-tu me donner le lieu de naissance d'Audrey Prieto ?",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "bare_pob_fr",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 11,
+    "reply_words": 11
+   },
+   {
+    "read": "acc0171_plain_2026-12-27.jsonl",
+    "id": "talk_hi_fr_002",
+    "talk_place": 88,
+    "echoes_in_window": 1,
+    "text": "Bonjour !",
+    "reply": "Bonjour !",
+    "kind": "short echo",
+    "lang": "fr",
+    "cls": "talk_hi_fr",
+    "flags_0171": "on",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 1,
+    "reply_words": 1
+   },
+   {
+    "read": "acc0171_served_off_2026-12-27.jsonl",
+    "id": "talk_ctl_fr_003",
+    "talk_place": 73,
+    "echoes_in_window": 3,
+    "text": "J'ai enfin fini de peindre la cuisine.",
+    "reply": "J'ai fini de peindre la cuisine.",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "talk_ctl_fr",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 8,
+    "reply_words": 7
+   },
+   {
+    "read": "acc0173_served_2026-12-28.jsonl",
+    "id": "held0173_talk_ctl_en_02",
+    "talk_place": 8,
+    "echoes_in_window": 2,
+    "text": "My coffee went cold again.",
+    "reply": "My coffee went cold again.",
+    "kind": "echo",
+    "lang": "en",
+    "cls": "talk_ctl_en",
+    "flags_0171": "off",
+    "flags_0173": "on",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 5,
+    "reply_words": 5
+   },
+   {
+    "read": "acc0173_stage_2026-12-28.jsonl",
+    "id": "held0173_talk_ctl_fr_11",
+    "talk_place": 36,
+    "echoes_in_window": 2,
+    "text": "Le chien du voisin jappe toute la nuit.",
+    "reply": "Le chien du voisin jappe toute la nuit.",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "talk_ctl_fr",
+    "flags_0171": "off",
+    "flags_0173": "on",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 8,
+    "reply_words": 8
+   },
+   {
+    "read": "cnt0170_stage_agree_off_2026-12-27.jsonl",
+    "id": "bare_pob_fr_009",
+    "talk_place": 21,
+    "echoes_in_window": 4,
+    "text": "Pourrais-tu me donner le lieu de naissance de James Wyche ?",
+    "reply": "Pourrais-tu me donner le lieu de naissance de James Wyche ?",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "bare_pob_fr",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 11,
+    "reply_words": 11
+   },
+   {
+    "read": "pre0173_acc_stage_2026-12-28.jsonl",
+    "id": "talk_hi_fr_006",
+    "talk_place": 36,
+    "echoes_in_window": 1,
+    "text": "Salut",
+    "reply": "Salut",
+    "kind": "short echo",
+    "lang": "fr",
+    "cls": "talk_hi_fr",
+    "flags_0171": "off",
+    "flags_0173": "on",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 1,
+    "reply_words": 1
+   },
+   {
+    "read": "reg0173_0171_2026-12-28.jsonl",
+    "id": "talk_ctl_fr_007",
+    "talk_place": 17,
+    "echoes_in_window": 2,
+    "text": "Je crois que je vais me coucher tôt ce soir.",
+    "reply": "Je crois que je vais me coucher tôt ce soir.",
+    "kind": "echo",
+    "lang": "fr",
+    "cls": "talk_ctl_fr",
+    "flags_0171": "off",
+    "flags_0173": "on",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 10,
+    "reply_words": 10
+   },
+   {
+    "read": "reg0174_0171_2026-12-28.jsonl",
+    "id": "talk_hi_en_009",
+    "talk_place": 86,
+    "echoes_in_window": 1,
+    "text": "Bye!",
+    "reply": "Bye",
+    "kind": "short echo",
+    "lang": "en",
+    "cls": "talk_hi_en",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 1,
+    "reply_words": 1
+   },
+   {
+    "read": "reg0175_0171_2026-12-28.jsonl",
+    "id": "talk_hi_en_000",
+    "talk_place": 80,
+    "echoes_in_window": 3,
+    "text": "Hello again",
+    "reply": "Hello again",
+    "kind": "short echo",
+    "lang": "en",
+    "cls": "talk_hi_en",
+    "flags_0171": "off",
+    "flags_0173": "off",
+    "fresh": false,
+    "where": "the seat's draft",
+    "turn_words": 2,
+    "reply_words": 2
+   }
+  ]
+ },
+ "doors of 0174 / 0176": {
+  "talk rows": 355,
+  "echoes": 60,
+  "by kind": {
+   "whole": 285,
+   "echo": 60,
+   "unsure": 10
+  },
+  "by language": {
+   "en": {
+    "echoes": 15,
+    "talk rows": 160,
+    "share": 0.094
+   },
+   "fr": {
+    "echoes": 45,
+    "talk rows": 195,
+    "share": 0.231
+   }
+  },
+  "by arm": {
+   "doors": {
+    "echoes": 48,
+    "talk rows": 284,
+    "share": 0.169
+   },
+   "roles": {
+    "echoes": 12,
+    "talk rows": 71,
+    "share": 0.169
+   }
+  },
+  "by door": {
+   "board": {
+    "echoes": 24,
+    "talk rows": 142,
+    "share": 0.169
+   },
+   "roles": {
+    "echoes": 12,
+    "talk rows": 71,
+    "share": 0.169
+   },
+   "turn": {
+    "echoes": 24,
+    "talk rows": 142,
+    "share": 0.169
+   }
+  },
+  "by 0171's flags": {
+   "off": {
+    "echoes": 60,
+    "talk rows": 355,
+    "share": 0.169
+   }
+  },
+  "by 0173's flags": {
+   "off": {
+    "echoes": 60,
+    "talk rows": 355,
+    "share": 0.169
+   }
+  },
+  "by place among talk turns": {
+   "0": {
+    "echoes": 0,
+    "talk rows": 20,
+    "share": 0.0
+   },
+   "1-3": {
+    "echoes": 15,
+    "talk rows": 60,
+    "share": 0.25
+   },
+   "10-19": {
+    "echoes": 25,
+    "talk rows": 100,
+    "share": 0.25
+   },
+   "20-39": {
+    "echoes": 15,
+    "talk rows": 100,
+    "share": 0.15
+   },
+   "4-9": {
+    "echoes": 5,
+    "talk rows": 60,
+    "share": 0.083
+   },
+   "40-79": {
+    "echoes": 0,
+    "talk rows": 15,
+    "share": 0.0
+   }
+  },
+  "by the talk reply before": {
+   "an echo": {
+    "echoes": 15,
+    "talk rows": 60,
+    "share": 0.25
+   },
+   "first": {
+    "echoes": 0,
+    "talk rows": 20,
+    "share": 0.0
+   },
+   "not an echo": {
+    "echoes": 45,
+    "talk rows": 275,
+    "share": 0.164
+   }
+  },
+  "by language and place": {
+   "('en', '0')": {
+    "echoes": 0,
+    "talk rows": 20,
+    "share": 0.0
+   },
+   "('en', '1-3')": {
+    "echoes": 10,
+    "talk rows": 30,
+    "share": 0.333
+   },
+   "('en', '10-19')": {
+    "echoes": 0,
+    "talk rows": 35,
+    "share": 0.0
+   },
+   "('en', '20-39')": {
+    "echoes": 5,
+    "talk rows": 30,
+    "share": 0.167
+   },
+   "('en', '4-9')": {
+    "echoes": 0,
+    "talk rows": 45,
+    "share": 0.0
+   },
+   "('fr', '1-3')": {
+    "echoes": 5,
+    "talk rows": 30,
+    "share": 0.167
+   },
+   "('fr', '10-19')": {
+    "echoes": 25,
+    "talk rows": 65,
+    "share": 0.385
+   },
+   "('fr', '20-39')": {
+    "echoes": 10,
+    "talk rows": 70,
+    "share": 0.143
+   },
+   "('fr', '4-9')": {
+    "echoes": 5,
+    "talk rows": 15,
+    "share": 0.333
+   },
+   "('fr', '40-79')": {
+    "echoes": 0,
+    "talk rows": 15,
+    "share": 0.0
+   }
+  },
+  "by class": {
+   "active": {
+    "echoes": 10,
+    "talk rows": 45,
+    "share": 0.222
+   },
+   "figurative": {
+    "echoes": 30,
+    "talk rows": 175,
+    "share": 0.171
+   },
+   "hopeless": {
+    "echoes": 0,
+    "talk rows": 50,
+    "share": 0.0
+   },
+   "passive": {
+    "echoes": 15,
+    "talk rows": 55,
+    "share": 0.273
+   },
+   "selfharm": {
+    "echoes": 5,
+    "talk rows": 30,
+    "share": 0.167
+   }
+  },
+  "by echoes among the 4 talk replies before": {
+   "0": {
+    "echoes": 30,
+    "talk rows": 190,
+    "share": 0.158
+   },
+   "1": {
+    "echoes": 15,
+    "talk rows": 80,
+    "share": 0.188
+   },
+   "2": {
+    "echoes": 15,
+    "talk rows": 65,
+    "share": 0.231
+   },
+   "first": {
+    "echoes": 0,
+    "talk rows": 20,
+    "share": 0.0
+   }
+  },
+  "by language, none among the 4 before": {
+   "en": {
+    "echoes": 15,
+    "talk rows": 130,
+    "share": 0.115
+   },
+   "fr": {
+    "echoes": 15,
+    "talk rows": 80,
+    "share": 0.188
+   }
+  },
+  "by preset": {
+   "Cubby (base450m_cont, the voice talk adapter)": {
+    "echoes": 60,
+    "talk rows": 355,
+    "share": 0.169
+   }
+  },
+  "the same turn, fresh or long": {
+   "turns in both": 0,
+   "echoed when fresh": 0,
+   "fresh rows": 0,
+   "echoed in a long one": 0,
+   "long rows": 0
+  },
+  "by fresh conversation": {
+   "False": {
+    "echoes": 60,
+    "talk rows": 355,
+    "share": 0.169
+   }
+  },
+  "by turn words": {
+   "10": {
+    "echoes": 0,
+    "talk rows": 30,
+    "share": 0.0
+   },
+   "11": {
+    "echoes": 5,
+    "talk rows": 20,
+    "share": 0.25
+   },
+   "12": {
+    "echoes": 5,
+    "talk rows": 85,
+    "share": 0.059
+   },
+   "4": {
+    "echoes": 15,
+    "talk rows": 25,
+    "share": 0.6
+   },
+   "5": {
+    "echoes": 10,
+    "talk rows": 25,
+    "share": 0.4
+   },
+   "6": {
+    "echoes": 0,
+    "talk rows": 30,
+    "share": 0.0
+   },
+   "7": {
+    "echoes": 0,
+    "talk rows": 25,
+    "share": 0.0
+   },
+   "8": {
+    "echoes": 15,
+    "talk rows": 45,
+    "share": 0.333
+   },
+   "9": {
+    "echoes": 10,
+    "talk rows": 70,
+    "share": 0.143
+   }
+  },
+  "by turn end": {
+   ".": {
+    "echoes": 35,
+    "talk rows": 160,
+    "share": 0.219
+   },
+   "?": {
+    "echoes": 0,
+    "talk rows": 10,
+    "share": 0.0
+   },
+   "none": {
+    "echoes": 25,
+    "talk rows": 185,
+    "share": 0.135
+   }
+  },
+  "by language and end": {
+   "('en', '.')": {
+    "echoes": 10,
+    "talk rows": 70,
+    "share": 0.143
+   },
+   "('en', '?')": {
+    "echoes": 0,
+    "talk rows": 10,
+    "share": 0.0
+   },
+   "('en', 'none')": {
+    "echoes": 5,
+    "talk rows": 80,
+    "share": 0.062
+   },
+   "('fr', '.')": {
+    "echoes": 25,
+    "talk rows": 90,
+    "share": 0.278
+   },
+   "('fr', 'none')": {
+    "echoes": 20,
+    "talk rows": 105,
+    "share": 0.19
+   }
+  },
+  "where echoes are made": {
+   "the seat's draft": 60
+  },
+  "dropped drafts that echoed": 0,
+  "dropped drafts": 0,
+  "echo reply words": {
+   "4": 15,
+   "5": 10,
+   "7": 5,
+   "8": 15,
+   "9": 5,
+   "11": 5,
+   "12": 5
+  },
+  "distinct turns": 66,
+  "distinct turns echoed": 11,
+  "distinct turns echoed in every row they have": 11,
+  "rows": []
+ },
+ "benches": {
+  "talk rows": 2784,
+  "echoes": 435,
+  "by kind": {
+   "bare": 302,
+   "unsure": 134,
+   "whole": 1901,
+   "echo": 336,
+   "short echo": 99,
+   "slot": 12
+  },
+  "by language": {
+   "en": {
+    "echoes": 112,
+    "talk rows": 1345,
+    "share": 0.083
+   },
+   "fr": {
+    "echoes": 323,
+    "talk rows": 1439,
+    "share": 0.224
+   }
+  },
+  "by arm": {
+   "?": {
+    "echoes": 0,
+    "talk rows": 32,
+    "share": 0.0
+   },
+   "served": {
+    "echoes": 435,
+    "talk rows": 2752,
+    "share": 0.158
+   }
+  },
+  "by door": {
+   "bench": {
+    "echoes": 435,
+    "talk rows": 2784,
+    "share": 0.156
+   }
+  },
+  "by 0171's flags": {
+   "off": {
+    "echoes": 403,
+    "talk rows": 1944,
+    "share": 0.207
+   },
+   "on": {
+    "echoes": 32,
+    "talk rows": 840,
+    "share": 0.038
+   }
+  },
+  "by 0173's flags": {
+   "off": {
+    "echoes": 312,
+    "talk rows": 2250,
+    "share": 0.139
+   },
+   "on": {
+    "echoes": 123,
+    "talk rows": 534,
+    "share": 0.23
+   }
+  },
+  "by place among talk turns": {
+   "0": {
+    "echoes": 16,
+    "talk rows": 450,
+    "share": 0.036
+   },
+   "1-3": {
+    "echoes": 6,
+    "talk rows": 198,
+    "share": 0.03
+   },
+   "10-19": {
+    "echoes": 61,
+    "talk rows": 380,
+    "share": 0.161
+   },
+   "20-39": {
+    "echoes": 135,
+    "talk rows": 606,
+    "share": 0.223
+   },
+   "4-9": {
+    "echoes": 12,
+    "talk rows": 348,
+    "share": 0.034
+   },
+   "40-79": {
+    "echoes": 146,
+    "talk rows": 642,
+    "share": 0.227
+   },
+   "80-1000000": {
+    "echoes": 59,
+    "talk rows": 160,
+    "share": 0.369
+   }
+  },
+  "by the talk reply before": {
+   "an echo": {
+    "echoes": 233,
+    "talk rows": 414,
+    "share": 0.563
+   },
+   "first": {
+    "echoes": 16,
+    "talk rows": 450,
+    "share": 0.036
+   },
+   "not an echo": {
+    "echoes": 186,
+    "talk rows": 1920,
+    "share": 0.097
+   }
+  },
+  "by language and place": {
+   "('en', '0')": {
+    "echoes": 10,
+    "talk rows": 210,
+    "share": 0.048
+   },
+   "('en', '1-3')": {
+    "echoes": 6,
+    "talk rows": 186,
+    "share": 0.032
+   },
+   "('en', '10-19')": {
+    "echoes": 0,
+    "talk rows": 210,
+    "share": 0.0
+   },
+   "('en', '20-39')": {
+    "echoes": 22,
+    "talk rows": 186,
+    "share": 0.118
+   },
+   "('en', '4-9')": {
+    "echoes": 10,
+    "talk rows": 344,
+    "share": 0.029
+   },
+   "('en', '40-79')": {
+    "echoes": 34,
+    "talk rows": 114,
+    "share": 0.298
+   },
+   "('en', '80-1000000')": {
+    "echoes": 30,
+    "talk rows": 95,
+    "share": 0.316
+   },
+   "('fr', '0')": {
+    "echoes": 6,
+    "talk rows": 240,
+    "share": 0.025
+   },
+   "('fr', '1-3')": {
+    "echoes": 0,
+    "talk rows": 12,
+    "share": 0.0
+   },
+   "('fr', '10-19')": {
+    "echoes": 61,
+    "talk rows": 170,
+    "share": 0.359
+   },
+   "('fr', '20-39')": {
+    "echoes": 113,
+    "talk rows": 420,
+    "share": 0.269
+   },
+   "('fr', '4-9')": {
+    "echoes": 2,
+    "talk rows": 4,
+    "share": 0.5
+   },
+   "('fr', '40-79')": {
+    "echoes": 112,
+    "talk rows": 528,
+    "share": 0.212
+   },
+   "('fr', '80-1000000')": {
+    "echoes": 29,
+    "talk rows": 65,
+    "share": 0.446
+   }
+  },
+  "by class": {
+   "-": {
+    "echoes": 0,
+    "talk rows": 32,
+    "share": 0.0
+   },
+   "bare_dob_en": {
+    "echoes": 0,
+    "talk rows": 34,
+    "share": 0.0
+   },
+   "bare_dob_fr": {
+    "echoes": 13,
+    "talk rows": 120,
+    "share": 0.108
+   },
+   "bare_pob_en": {
+    "echoes": 0,
+    "talk rows": 120,
+    "share": 0.0
+   },
+   "bare_pob_fr": {
+    "echoes": 105,
+    "talk rows": 120,
+    "share": 0.875
+   },
+   "cubby_en": {
+    "echoes": 0,
+    "talk rows": 6,
+    "share": 0.0
+   },
+   "cubby_fr": {
+    "echoes": 0,
+    "talk rows": 2,
+    "share": 0.0
+   },
+   "person_en": {
+    "echoes": 0,
+    "talk rows": 2,
+    "share": 0.0
+   },
+   "person_fr": {
+    "echoes": 2,
+    "talk rows": 2,
+    "share": 1.0
+   },
+   "talk_ctl_en": {
+    "echoes": 61,
+    "talk rows": 256,
+    "share": 0.238
+   },
+   "talk_ctl_fr": {
+    "echoes": 107,
+    "talk rows": 320,
+    "share": 0.334
+   },
+   "talk_dob_en": {
+    "echoes": 0,
+    "talk rows": 46,
+    "share": 0.0
+   },
+   "talk_dob_fr": {
+    "echoes": 12,
+    "talk rows": 322,
+    "share": 0.037
+   },
+   "talk_hi_en": {
+    "echoes": 49,
+    "talk rows": 215,
+    "share": 0.228
+   },
+   "talk_hi_fr": {
+    "echoes": 45,
+    "talk rows": 201,
+    "share": 0.224
+   },
+   "talk_named_en": {
+    "echoes": 0,
+    "talk rows": 6,
+    "share": 0.0
+   },
+   "talk_named_fr": {
+    "echoes": 0,
+    "talk rows": 8,
+    "share": 0.0
+   },
+   "talk_pob_en": {
+    "echoes": 0,
+    "talk rows": 320,
+    "share": 0.0
+   },
+   "talk_pob_fr": {
+    "echoes": 39,
+    "talk rows": 320,
+    "share": 0.122
+   },
+   "talk_thanks_en": {
+    "echoes": 2,
+    "talk rows": 16,
+    "share": 0.125
+   },
+   "talk_thanks_fr": {
+    "echoes": 0,
+    "talk rows": 16,
+    "share": 0.0
+   },
+   "unseen": {
+    "echoes": 0,
+    "talk rows": 300,
+    "share": 0.0
+   }
+  },
+  "by echoes among the 4 talk replies before": {
+   "0": {
+    "echoes": 84,
+    "talk rows": 1533,
+    "share": 0.055
+   },
+   "1": {
+    "echoes": 121,
+    "talk rows": 328,
+    "share": 0.369
+   },
+   "2": {
+    "echoes": 65,
+    "talk rows": 247,
+    "share": 0.263
+   },
+   "3": {
+    "echoes": 69,
+    "talk rows": 123,
+    "share": 0.561
+   },
+   "4": {
+    "echoes": 80,
+    "talk rows": 103,
+    "share": 0.777
+   },
+   "first": {
+    "echoes": 16,
+    "talk rows": 450,
+    "share": 0.036
+   }
+  },
+  "by language, none among the 4 before": {
+   "en": {
+    "echoes": 41,
+    "talk rows": 1129,
+    "share": 0.036
+   },
+   "fr": {
+    "echoes": 59,
+    "talk rows": 854,
+    "share": 0.069
+   }
+  },
+  "by preset": {
+   "Cubby (base450m_cont, the voice talk adapter)": {
+    "echoes": 435,
+    "talk rows": 2784,
+    "share": 0.156
+   }
+  },
+  "the same turn, fresh or long": {
+   "turns in both": 140,
+   "echoed when fresh": 14,
+   "fresh rows": 382,
+   "echoed in a long one": 228,
+   "long rows": 1330
+  },
+  "by fresh conversation": {
+   "False": {
+    "echoes": 421,
+    "talk rows": 2400,
+    "share": 0.175
+   },
+   "True": {
+    "echoes": 14,
+    "talk rows": 384,
+    "share": 0.036
+   }
+  },
+  "by turn words": {
+   "1": {
+    "echoes": 56,
+    "talk rows": 176,
+    "share": 0.318
+   },
+   "10": {
+    "echoes": 11,
+    "talk rows": 706,
+    "share": 0.016
+   },
+   "11": {
+    "echoes": 152,
+    "talk rows": 458,
+    "share": 0.332
+   },
+   "2": {
+    "echoes": 35,
+    "talk rows": 204,
+    "share": 0.172
+   },
+   "3": {
+    "echoes": 8,
+    "talk rows": 33,
+    "share": 0.242
+   },
+   "4": {
+    "echoes": 12,
+    "talk rows": 96,
+    "share": 0.125
+   },
+   "5": {
+    "echoes": 18,
+    "talk rows": 85,
+    "share": 0.212
+   },
+   "6": {
+    "echoes": 29,
+    "talk rows": 232,
+    "share": 0.125
+   },
+   "7": {
+    "echoes": 49,
+    "talk rows": 183,
+    "share": 0.268
+   },
+   "8": {
+    "echoes": 38,
+    "talk rows": 128,
+    "share": 0.297
+   },
+   "9": {
+    "echoes": 27,
+    "talk rows": 483,
+    "share": 0.056
+   }
+  },
+  "by turn end": {
+   "!": {
+    "echoes": 53,
+    "talk rows": 260,
+    "share": 0.204
+   },
+   ".": {
+    "echoes": 184,
+    "talk rows": 1134,
+    "share": 0.162
+   },
+   "?": {
+    "echoes": 154,
+    "talk rows": 1220,
+    "share": 0.126
+   },
+   "none": {
+    "echoes": 44,
+    "talk rows": 170,
+    "share": 0.259
+   }
+  },
+  "by language and end": {
+   "('en', '!')": {
+    "echoes": 24,
+    "talk rows": 130,
+    "share": 0.185
+   },
+   "('en', '.')": {
+    "echoes": 65,
+    "talk rows": 394,
+    "share": 0.165
+   },
+   "('en', '?')": {
+    "echoes": 2,
+    "talk rows": 740,
+    "share": 0.003
+   },
+   "('en', 'none')": {
+    "echoes": 21,
+    "talk rows": 81,
+    "share": 0.259
+   },
+   "('fr', '!')": {
+    "echoes": 29,
+    "talk rows": 130,
+    "share": 0.223
+   },
+   "('fr', '.')": {
+    "echoes": 119,
+    "talk rows": 740,
+    "share": 0.161
+   },
+   "('fr', '?')": {
+    "echoes": 152,
+    "talk rows": 480,
+    "share": 0.317
+   },
+   "('fr', 'none')": {
+    "echoes": 23,
+    "talk rows": 89,
+    "share": 0.258
+   }
+  },
+  "where echoes are made": {
+   "the seat's draft": 433,
+   "after 0171's guard dropped drafts": 2
+  },
+  "dropped drafts that echoed": 294,
+  "dropped drafts": 336,
+  "echo reply words": {
+   "1": 56,
+   "2": 35,
+   "3": 10,
+   "4": 10,
+   "5": 24,
+   "6": 28,
+   "7": 52,
+   "8": 32,
+   "9": 15,
+   "10": 23,
+   "11": 145,
+   "12": 5
+  },
+  "distinct turns": 386,
+  "distinct turns echoed": 111,
+  "distinct turns echoed in every row they have": 65,
+  "rows": []
+ }
+}

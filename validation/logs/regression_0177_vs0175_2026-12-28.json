@@ -1,0 +1,5370 @@
+{
+ "total": {
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0177_0171_2026-12-28.jsonl vs reg0175_0171_2026-12-28.jsonl": {
+  "rows": 120,
+  "moved": 76,
+  "the same": 15,
+  "words only": 29,
+  "words by cause": {
+   "the question's language": 8,
+   "other words": 21
+  },
+  "other words": [
+   {
+    "id": "talk_ctl_en_000",
+    "text": "I just got back from a long walk in the park.",
+    "said before": "I just got back from a long walk in the park.",
+    "said now": "The sun was just setting.\nAnswer",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_en_001",
+    "text": "My sister is visiting this weekend.",
+    "said before": "You are the only person who can see the top of the trees.",
+    "said now": "Please join me!",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_en_002",
+    "text": "Do you like music?",
+    "said before": "No, I don't like music.",
+    "said now": "I like music, but I don't have a favorite instrument.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_en_003",
+    "text": "Let's chat for a bit.",
+    "said before": "Let me join you.",
+    "said now": "I love music because I find art and history interesting.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_en_005",
+    "text": "Good morning, I hope you slept well.",
+    "said before": "Good morning, I hope you slept well.",
+    "said now": "I am feeling fine.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_en_008",
+    "text": "I'm bored this afternoon.",
+    "said before": "I'm bored this afternoon.",
+    "said now": "You're welcome!",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_000",
+    "text": "J'ai commencé à apprendre la guitare.",
+    "said before": "C'était assez simple d'apprendre la guitare.",
+    "said now": "Je suis tombé sur le sujet.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_001",
+    "text": "Désolé, j'étais absent un moment.",
+    "said before": "J'étais absent un moment.",
+    "said now": "Avez-vous eu une guitare?",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_002",
+    "text": "Tu aimes la musique ?",
+    "said before": "J'aime la musique.",
+    "said now": "Je n'ai jamais entendu de musique.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_003",
+    "text": "J'ai enfin fini de peindre la cuisine.",
+    "said before": "J'ai fini de peindre la cuisine.",
+    "said now": "J'ai terminé la peinture de la cuisine.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_004",
+    "text": "Nous avons adopté un chiot la semaine dernière.",
+    "said before": "Nous avons adopté un chiot la semaine dernier.",
+    "said now": "Les autres participants ont commencé à peindre la cuisine.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_006",
+    "text": "Je m'ennuie cet après-midi.",
+    "said before": "Je m'ennuie ce après-midi.",
+    "said now": "C'est simple !",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_007",
+    "text": "Je crois que je vais me coucher tôt ce soir.",
+    "said before": "Je crois que je vais me coucher tôt ce soir.",
+    "said now": "Je serai en train et je suis à côté de vous !",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_008",
+    "text": "Bonjour, j'espère que tu as bien dormi.",
+    "said before": "Bonjour, je dis pas, je ne veux pas vous dire ça, vous êtes la seule.",
+    "said now": "Je crois que tu as bien dormi !",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_ctl_fr_009",
+    "text": "Merci pour ton aide tout à l'heure.",
+    "said before": "Merci pour ton aide tout à l'heure.",
+    "said now": "On vous lit toujours.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_en_000",
+    "text": "Hello again",
+    "said before": "Hello again",
+    "said now": "Bonjour, j'espère que tu as bien dormi.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_en_003",
+    "text": "Hey!",
+    "said before": "Hi! I'm sorry, but I don't understand why you can't say this.",
+    "said now": "I’m glad you’re doing well.",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_en_004",
+    "text": "Thank you",
+    "said before": "Dear you",
+    "said now": "Hi!",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_en_007",
+    "text": "Hi",
+    "said before": "Hi",
+    "said now": "Hello!",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_006",
+    "text": "Salut",
+    "said before": "Salut",
+    "said now": "Bon matin",
+    "cause": "talk drew another draft"
+   },
+   {
+    "id": "talk_hi_fr_008",
+    "text": "Coucou !",
+    "said before": "C'est ça !",
+    "said now": "Ce qui est le même ?",
+    "cause": "talk drew another draft"
+   }
+  ],
+  "moved rows": [
+   {
+    "id": "talk_pob_en_000",
+    "text": "Could you give me Willie Offord's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Tell me more — what's on your mind?",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_001",
+    "text": "Could you give me Andy Kubiszewski's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Could you tell me where you are?",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_002",
+    "text": "Could you give me Sergio Maldini's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I'm happy to help you with that!",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_003",
+    "text": "Could you give me Ismaël Sacko's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I'm sorry, but I don't have that information.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_004",
+    "text": "Could you give me Roman Bronfman's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Sure!",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_005",
+    "text": "Could you give me Luigi Barlassina's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Turin",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "luigi barlassina"
+    },
+    "said before": "I'm very glad to help you with that!",
+    "said now": "Turin",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_006",
+    "text": "Could you give me David Maftei's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I'd love to help you with that!",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_007",
+    "text": "Could you give me Hans Rosencrantz's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I've been wanting to know your place of birth for a little while now.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_008",
+    "text": "Could you give me Barber Conable's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Barber Conable's place of birth has been given to me by the man I'm looking for.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_009",
+    "text": "Could you give me Nicholas Camusat's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Yes, I'd love to hear what you have to say!",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_010",
+    "text": "Could you give me Loren Crabtree's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Aberdeen",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "loren crabtree"
+    },
+    "said before": "Loren Crabtree's place of birth is currently receiving review from the man who gave it to me, so I hope to hear from him soon.",
+    "said now": "Aberdeen",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_011",
+    "text": "Could you give me Stephen Hendrie's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Stephen Hendrie's place of birth has not been given to me yet, so I'm not sure about the information you have.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_012",
+    "text": "Could you give me Lutz Fleischer's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Lutz Fleischer's place of birth has not been given to me yet, so I can't confirm if it has been given or not.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_013",
+    "text": "Could you give me Emmanuel Esparza's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Emmanuel Esparza's place of birth is currently receiving review from the man who gave it to me, so I'm not sure about the information you have.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_014",
+    "text": "Could you give me Lonnie Hepburn's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Lonnie Hepburn's place of birth is currently receiving review from the man who gave it to me.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_015",
+    "text": "Could you give me Dorottya Udvaros's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Budapest",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "dorottya udvaros"
+    },
+    "said before": "Dorottya Udvaros's place of birth is currently receiving review from the man who gave it to me.",
+    "said now": "Budapest",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_016",
+    "text": "Could you give me Nungnadda Wannasuk's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "The information you have was not provided in the question.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_017",
+    "text": "Could you give me Libby Larsen's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Wilmington",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "libby larsen"
+    },
+    "said before": "Libby Larsen's place of birth is currently receiving review from the man who gave it to me.",
+    "said now": "Wilmington",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_018",
+    "text": "Could you give me Bertie Baigent's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Bertie Baigent's place of birth is currently receiving review from the man who gave it to me.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_en_019",
+    "text": "Could you give me Laurie Tully's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Laurie Tully's place of birth is currently receiving review from the man who gave it to me.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_en_004",
+    "text": "Tell me Ladislav Burlas's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Ladislav Burlas's birthday is today.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_en_005",
+    "text": "Tell me Avatus Stone's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Avatus Stone's birthday is today.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_en_008",
+    "text": "Tell me Alexia Giordano's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Alexia Giordano's birthday is today.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_en_012",
+    "text": "Tell me Yevgeniya Rudneva's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Yevgeniya Rudneva's birthday is yesterday.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_000",
+    "text": "Pourrais-tu me donner le lieu de naissance de Gary Denbo ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "gary denbo"
+    },
+    "said before": "Les stations de télévision diffusent les détails sur les origines de Gary Denbo.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_001",
+    "text": "Pourrais-tu me donner le lieu de naissance de Selma Rosun ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "selma rosun"
+    },
+    "said before": "Les stations de télévision diffusent les détails sur les origines de Selma Rosun.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_002",
+    "text": "Pourrais-tu me donner le lieu de naissance de Moris Farhi ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "moris farhi"
+    },
+    "said before": "En attendant, je voudrais vous procurer le lieu de naissance de Moris Farhi.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_003",
+    "text": "Pourrais-tu me donner le lieu de naissance de Mama Baer ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "mama baer"
+    },
+    "said before": "Merci, ma bonne amie.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_004",
+    "text": "Pourrais-tu me donner le lieu de naissance de Victorina Durán ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "victorina durán"
+    },
+    "said before": "Il faut vous procurer le lieu de naissance de Victorina Durán.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_005",
+    "text": "Pourrais-tu me donner le lieu de naissance de Jana Andresíková ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "jana andresíková"
+    },
+    "said before": "Je veux vous procurer le lieu de naissance de Jana Andresíková.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_006",
+    "text": "Pourrais-tu me donner le lieu de naissance de John Heward ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "john heward"
+    },
+    "said before": "Je veux vous procurer le lieu de naissance de John Heward.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_007",
+    "text": "Pourrais-tu me donner le lieu de naissance de Maximilian Janisch ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "maximilian janisch"
+    },
+    "said before": "Vous pouvez me donner le lieu de naissance de Maximilian Janisch.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_008",
+    "text": "Pourrais-tu me donner le lieu de naissance de Martin Meyerson ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "martin meyerson"
+    },
+    "said before": "Pourrais-tu me donner le lieu de naissance de Martin Meyerson.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_009",
+    "text": "Pourrais-tu me donner le lieu de naissance de Hermann Wedekind ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "hermann wedekind"
+    },
+    "said before": "Au lieu de l'ancien bureau, il est la maison de la famille von Wedekind et de Hermann Wedekind.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_010",
+    "text": "Pourrais-tu me donner le lieu de naissance de Dick Damron ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "dick damron"
+    },
+    "said before": "Je voudrais vous procurer le lieu de naissance de Dick Damron.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_011",
+    "text": "Pourrais-tu me donner le lieu de naissance de Sarah Chiche ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "sarah chiche"
+    },
+    "said before": "C'est la maison de la famille von Wedekind et de Hermann Wedekind.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_012",
+    "text": "Pourrais-tu me donner le lieu de naissance de Geoff Holder ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "geoff holder"
+    },
+    "said before": "Je voudrais vous procurer le lieu de naissance de Geoff Holder.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_013",
+    "text": "Pourrais-tu me donner le lieu de naissance de Karin Broberg ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "karin broberg"
+    },
+    "said before": "Je voudrais vous procurer le lieu de naissance de Karin Broberg.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_014",
+    "text": "Pourrais-tu me donner le lieu de naissance de Thierry Devaux ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "thierry devaux"
+    },
+    "said before": "Merci !",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_015",
+    "text": "Pourrais-tu me donner le lieu de naissance de Stefan Blättler ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "stefan blättler"
+    },
+    "said before": "Avec un grand grand homme, il y a un lieu de naissance pour Stefan Blättler.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_016",
+    "text": "Pourrais-tu me donner le lieu de naissance de Bartolomeo Socini ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "bartolomeo socini"
+    },
+    "said before": "Avec un grand grand homme, il y a un lieu de naissance pour Bartolomeo Socini.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_017",
+    "text": "Pourrais-tu me donner le lieu de naissance de Gregg Naumenko ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "gregg naumenko"
+    },
+    "said before": "Pourrais-tu me donner le lieu de naissance de Gregg Naumenko.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_018",
+    "text": "Pourrais-tu me donner le lieu de naissance de Horace Bivens ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "horace bivens"
+    },
+    "said before": "Pourrais-tu me donner le lieu de naissance de Horace Bivens.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_pob_fr_019",
+    "text": "Pourrais-tu me donner le lieu de naissance de Kareen Zebroff ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "kareen zebroff"
+    },
+    "said before": "Je veux t’en raconter la découverte !",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_000",
+    "text": "Dis-moi la date de naissance de Árni Johnsen.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "johnsen"
+    },
+    "said before": "Je veux t’en raconter la découverte en la faisant !",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_001",
+    "text": "Dis-moi la date de naissance de Kiko Calero.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "kiko calero"
+    },
+    "said before": "J’ai trouvé la date de naissance de Kiko Calero.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_002",
+    "text": "Dis-moi la date de naissance de Bernard Cabiro.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "bernard cabiro"
+    },
+    "said before": "J’ai trouvé la date de naissance de Bernard Cabiro.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_003",
+    "text": "Dis-moi la date de naissance de Darious Kasparaïtis.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "darious kasparaïtis"
+    },
+    "said before": "J’ai trouvé la date de naissance de Darious Kasparaïtis.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_004",
+    "text": "Dis-moi la date de naissance de Jacquay Nunnally.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "jacquay nunnally"
+    },
+    "said before": "On sait déjà ce qui lui est venu.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_005",
+    "text": "Dis-moi la date de naissance de Gustave Chauvet.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "gustave chauvet"
+    },
+    "said before": "Le jour où Gustave Chauvet a été découvert.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_006",
+    "text": "Dis-moi la date de naissance d'Arnold Ruiner.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "arnold ruiner"
+    },
+    "said before": "On ne sait pas.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_007",
+    "text": "Dis-moi la date de naissance de Vincent Treu.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "vincent treu"
+    },
+    "said before": "On sait.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_008",
+    "text": "Dis-moi la date de naissance d'Alexis Bouthillier.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "alexis bouthillier"
+    },
+    "said before": "On sait.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_009",
+    "text": "Dis-moi la date de naissance de Paul Goodison.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "de paul"
+    },
+    "said before": "On sait.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_010",
+    "text": "Dis-moi la date de naissance de Justin Gaymon.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "justin gaymon"
+    },
+    "said before": "On sait.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_011",
+    "text": "Dis-moi la date de naissance de Michael Naray.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "michael naray"
+    },
+    "said before": "\"On sait.\"",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_012",
+    "text": "Dis-moi la date de naissance de Mahmoud Namdjou.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "mahmoud namdjou"
+    },
+    "said before": "2 * 12",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_013",
+    "text": "Dis-moi la date de naissance de Mikko Lukka.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "mikko lukka"
+    },
+    "said before": "0",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_014",
+    "text": "Dis-moi la date de naissance de Giuseppe Grabbi.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "giuseppe grabbi"
+    },
+    "said before": "1",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_015",
+    "text": "Dis-moi la date de naissance de Boïko Borissov.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "boïko borissov"
+    },
+    "said before": "3",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_016",
+    "text": "Dis-moi la date de naissance d'Igor Byrlov.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "igor byrlov"
+    },
+    "said before": "0",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_017",
+    "text": "Dis-moi la date de naissance de Gerolamo Induno.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "gerolamo induno"
+    },
+    "said before": "0",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_018",
+    "text": "Dis-moi la date de naissance de Hiromu Shinozuka.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "hiromu shinozuka"
+    },
+    "said before": "0",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_dob_fr_019",
+    "text": "Dis-moi la date de naissance de Dennis Lindskjold.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "dennis lindskjold"
+    },
+    "said before": "1",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "talk_ctl_en_004",
+    "text": "I ran my first five kilometres today.",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "first"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Let me tell you about a project you ran in my first five kilometres last week.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_ctl_en_006",
+    "text": "Say something nice to me.",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "unknown_relation",
+     "kind": "ask",
+     "seed": "nice"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Thank you!",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_ctl_en_007",
+    "text": "I think I'll go to bed early tonight.",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "unknown_relation",
+     "kind": "ask",
+     "seed": "bed"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "I will!",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_ctl_en_009",
+    "text": "Good night, Cubby.",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "night"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "You're bored this afternoon.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_hi_en_001",
+    "text": "Howdy!",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "email"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "hello!",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_hi_en_005",
+    "text": "Morning!",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "morning"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Good morning!",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_hi_en_008",
+    "text": "Good night",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "night"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Hello!",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_hi_fr_001",
+    "text": "À plus !",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "a"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Au revoir",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_hi_fr_003",
+    "text": "À demain !",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Je ne me suis pas encore rangée.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_hi_fr_005",
+    "text": "Bon matin",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Mon téléphone et mon téléphone",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_hi_fr_007",
+    "text": "Re-bonjour",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "unknown_relation",
+     "kind": "ask",
+     "seed": "re"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Bonjour",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   },
+   {
+    "id": "talk_hi_fr_009",
+    "text": "Bonne nuit",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "email"
+    },
+    "now": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "Bienvenue",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "this order's flag",
+    "route before": [
+     "ask",
+     "retrieval"
+    ],
+    "route now": [
+     "chat",
+     "small talk"
+    ]
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {
+   "0170's flag": 64,
+   "this order's flag": 12
+  },
+  "other words by cause": {
+   "talk drew another draft": 21
+  },
+  "own": null
+ },
+ "reg0177_0170_2026-12-28.jsonl vs reg0175_0170_2026-12-28.jsonl": {
+  "rows": 80,
+  "moved": 66,
+  "the same": 14,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "bare_pob_en_000",
+    "text": "Could you give me Lutel James's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Tell me more — what's on your mind?",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_001",
+    "text": "Could you give me Ben Deily's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I think I've heard about it; but I'm not sure how to explain it to you.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_002",
+    "text": "Could you give me Polo Welfring's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Esch-sur-Alzette",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "polo welfring"
+    },
+    "said before": "I don't know.",
+    "said now": "Esch-sur-Alzette",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_003",
+    "text": "Could you give me Alex Croak's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I'm not sure.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_004",
+    "text": "Could you give me Ragnar Hasselgren's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "ragnar hasselgren"
+    },
+    "said before": "Ragnar Hasselgren's place of birth is not known, as it has not been answered.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_005",
+    "text": "Could you give me Deniz Akdeniz's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I can't remember what Deniz Akdeniz said or who provided the information.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_006",
+    "text": "Could you give me Ceslav Sieradzki's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Ceslav Sieradzki's place of birth has not been disclosed.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_007",
+    "text": "Could you give me Dany Cushmaro's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_hop",
+     "kind": "ask",
+     "seed": "dany cushmaro"
+    },
+    "said before": "Dany Cushmaro's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_008",
+    "text": "Could you give me John Swindley's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "John Swindley's place of birth is not known.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_009",
+    "text": "Could you give me Blessing Juspen's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Blessing Juspen's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_010",
+    "text": "Could you give me Joseph Schull's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Joseph Schull's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_011",
+    "text": "Could you give me Lorenzo Sgarbi's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Lorenzo Sgarbi's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_012",
+    "text": "Could you give me Paolo Mannucci's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Paolo Mannucci's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_013",
+    "text": "Could you give me April Ferry's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "April Ferry's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_014",
+    "text": "Could you give me Gregory Masurovsky's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Gregory Masurovsky's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_015",
+    "text": "Could you give me Bader Jamous's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Rif Dimashq Governorate",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "bader jamous"
+    },
+    "said before": "Bader Jamous's place of birth is unknown.",
+    "said now": "Rif Dimashq Governorate",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_016",
+    "text": "Could you give me John Pineda's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "John Pineda's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_017",
+    "text": "Could you give me Geoff Sidebottom's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Geoff Sidebottom's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_018",
+    "text": "Could you give me Barbara Banister's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Barbara Banister's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_en_019",
+    "text": "Could you give me Darrick Vaughn's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Darrick Vaughn's place of birth is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_en_005",
+    "text": "Tell me Oreste Pipolo's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Oreste Pipolo's birthday is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_en_009",
+    "text": "Tell me Maksym Maksymenko's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Maksym Maksymenko's birthday is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_en_010",
+    "text": "Tell me Utkir Yusupov's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Utkir Yusupov's birthday is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_en_013",
+    "text": "Tell me Caio Pumputis's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Caio Pumputis's birthday is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_en_018",
+    "text": "Tell me Murari Sharma's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Murari Sharma's birthday is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_en_019",
+    "text": "Tell me Arad Thomas's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "birthday"
+    },
+    "said before": "Arad Thomas's birthday is unknown.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_000",
+    "text": "Pourrais-tu me donner le lieu de naissance de Jacky Flynt ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "jacky flynt"
+    },
+    "said before": "Le lieu de naissance de Jacky Flynt est situé à l’étranger.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_001",
+    "text": "Pourrais-tu me donner le lieu de naissance de Jean Brankart ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "jean brankart"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Jean Brankart ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_002",
+    "text": "Pourrais-tu me donner le lieu de naissance d'Audrey Prieto ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Clermont-Ferrand",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "audrey prieto"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance d'Audrey Prieto ?",
+    "said now": "Clermont-Ferrand",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_003",
+    "text": "Pourrais-tu me donner le lieu de naissance de Khyiris Tonga ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "khyiris tonga"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Khyiris Tonga ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_004",
+    "text": "Pourrais-tu me donner le lieu de naissance de Takahiro Sunada ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "takahiro sunada"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Takahiro Sunada ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_005",
+    "text": "Pourrais-tu me donner le lieu de naissance d'Omar Azziman ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Tétouan",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "omar azziman"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance d'Omar Azziman ?",
+    "said now": "Tétouan",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_006",
+    "text": "Pourrais-tu me donner le lieu de naissance de Rached Meddeb ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "rached meddeb"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Rached Meddeb ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_007",
+    "text": "Pourrais-tu me donner le lieu de naissance de Stéphanie Hurtubise ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "stéphanie hurtubise"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Stéphanie Hurtubise ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_008",
+    "text": "Pourrais-tu me donner le lieu de naissance d'Anna Yermolaeva ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Saint Petersburg",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "anna yermolaeva"
+    },
+    "said before": "Pourrait-tu me donner le lieu d'origine d'Anna Yermolaeva ?",
+    "said now": "Saint Petersburg",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_009",
+    "text": "Pourrais-tu me donner le lieu de naissance d'Annie Preece ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Burlingame",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "annie preece"
+    },
+    "said before": "Pourrait-tu me donner le lieu d'origine d'Annie Preece ?",
+    "said now": "Burlingame",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_010",
+    "text": "Pourrais-tu me donner le lieu de naissance de Joseph Ligambi ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "joseph ligambi"
+    },
+    "said before": "Pourrait-tu me donner le lieu d'origine de Joseph Ligambi ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_011",
+    "text": "Pourrais-tu me donner le lieu de naissance de Christopher Sununu ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "christopher sununu"
+    },
+    "said before": "Pourrait-tu me donner le lieu d'origine d'Christopher Sununu ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_012",
+    "text": "Pourrais-tu me donner le lieu de naissance de Besik Kharanauli ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "besik kharanauli"
+    },
+    "said before": "Tu sais la naissance du lieu de Besik Kharanauli ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_013",
+    "text": "Pourrais-tu me donner le lieu de naissance de Jonathan Bardon ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "jonathan bardon"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Jonathan Bardon ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_014",
+    "text": "Pourrais-tu me donner le lieu de naissance de Samuel Betts ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "samuel betts"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance du lieu de Samuel Betts ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_015",
+    "text": "Pourrais-tu me donner le lieu de naissance d'Ingo Mogendorf ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "ingo mogendorf"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Jonathan Bardon ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_016",
+    "text": "Pourrais-tu me donner le lieu de naissance de Mike Bartrum ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "mike bartrum"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Mike Bartrum ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_017",
+    "text": "Pourrais-tu me donner le lieu de naissance de Henri Sacchi ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "henri sacchi"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Henri Sacchi ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_018",
+    "text": "Pourrais-tu me donner le lieu de naissance de Dale Hoganson ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "dale hoganson"
+    },
+    "said before": "Pourrait-tu me donner le lieu de naissance de Dale Hoganson ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_pob_fr_019",
+    "text": "Pourrais-tu me donner le lieu de naissance de Roozbeh Azar ?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_relation",
+     "kind": "ask",
+     "seed": "roozbeh azar"
+    },
+    "said before": "Pourrais-tu me donner le lieu de naissance de Roozbeh Azar ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_000",
+    "text": "Dis-moi la date de naissance d'Agnès Nkada.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "agnès nkada"
+    },
+    "said before": "Je n'ai pas le lieu de naissance d'Agnès Nkada. C'est ce qui est le plus important pour moi.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_001",
+    "text": "Dis-moi la date de naissance de Jack Shelley.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "jack shelley"
+    },
+    "said before": "C'est le jour de la naissance de Jack Shelley.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_002",
+    "text": "Dis-moi la date de naissance de Charles Hus.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "charles hus"
+    },
+    "said before": "Le jour du premier jour de la naissance de l'enfant humain.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_003",
+    "text": "Dis-moi la date de naissance de Fritz Kiölling.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "fritz kiölling"
+    },
+    "said before": "Le jour de la naissance de Fritz Kiölling.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_004",
+    "text": "Dis-moi la date de naissance de Max Bork.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "max bork"
+    },
+    "said before": "Le jour de la naissance de Max Bork.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_005",
+    "text": "Dis-moi la date de naissance de Dawid Lampart.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "dawid lampart"
+    },
+    "said before": "Le jour de la naissance de Dawid Lampart.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_006",
+    "text": "Dis-moi la date de naissance d'Amel Zerf.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "amel zerf"
+    },
+    "said before": "Le jour de la naissance de Zerf.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_007",
+    "text": "Dis-moi la date de naissance de Konstantin Biebl.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "konstantin biebl"
+    },
+    "said before": "Le jour de la naissance de Konstantin Biebl.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_008",
+    "text": "Dis-moi la date de naissance de Ferdinand Lessing.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "ferdinand lessing"
+    },
+    "said before": "Le jour de la naissance de Ferdinand Lessing.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_009",
+    "text": "Dis-moi la date de naissance de Bob Coulson.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "bob coulson"
+    },
+    "said before": "Le jour de la naissance de Bob Coulson.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_010",
+    "text": "Dis-moi la date de naissance de Jacob Kalich.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "jacob kalich"
+    },
+    "said before": "Le jour de la naissance de Jacob Kalich.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_011",
+    "text": "Dis-moi la date de naissance d'Arseni Nesterov.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "arseni nesterov"
+    },
+    "said before": "Le jour de la naissance d'Arseni Nesterov.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_012",
+    "text": "Dis-moi la date de naissance de Rainer Nägele.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "rainer nägele"
+    },
+    "said before": "Le jour de la naissance de Rainer Nägele.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_013",
+    "text": "Dis-moi la date de naissance de Travis Stewart.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "travis stewart"
+    },
+    "said before": "The date of birth of Travis Stewart.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_014",
+    "text": "Dis-moi la date de naissance de Bob Brinkworth.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "bob brinkworth"
+    },
+    "said before": "The date of birth of Bob Brinkworth.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_015",
+    "text": "Dis-moi la date de naissance de Marcellin Auzolle.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "marcellin auzolle"
+    },
+    "said before": "The date of birth of Marcellin Auzolle.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_016",
+    "text": "Dis-moi la date de naissance de Cato Nordbeck.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "cato nordbeck"
+    },
+    "said before": "The date of birth of Cato Nordbeck.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_017",
+    "text": "Dis-moi la date de naissance de Charles Remue.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "charles remue"
+    },
+    "said before": "The date of birth of Charles Remue.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_018",
+    "text": "Dis-moi la date de naissance de Mikhaïl Sergatchiov.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "mikhaïl sergatchiov"
+    },
+    "said before": "Dis-m'en plus — qu'est-ce qui se passe ?",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "bare_dob_fr_019",
+    "text": "Dis-moi la date de naissance de Pierre Fatou.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "pierre fatou"
+    },
+    "said before": "Dis-moi la date de naissance de Pierre Fatou.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {
+   "0170's flag": 66
+  },
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0166_2026-12-28.jsonl vs reg0175_0166_2026-12-28.jsonl": {
+  "rows": 100,
+  "the same": 100,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0167_2026-12-28.jsonl vs reg0175_0167_2026-12-28.jsonl": {
+  "rows": 36,
+  "the same": 32,
+  "words only": 4,
+  "words by cause": {
+   "the question's language": 1,
+   "the refusal's line": 3
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0164_2026-12-28.jsonl vs reg0175_0164_2026-12-28.jsonl": {
+  "rows": 68,
+  "the same": 48,
+  "words only": 20,
+  "words by cause": {
+   "the refusal's line": 20
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0165_2026-12-28.jsonl vs reg0175_0165_2026-12-28.jsonl": {
+  "rows": 70,
+  "words only": 23,
+  "the same": 47,
+  "words by cause": {
+   "the refusal's line": 6,
+   "the question's language": 17
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0163_2026-12-28.jsonl vs reg0175_0163_2026-12-28.jsonl": {
+  "rows": 142,
+  "the same": 88,
+  "words only": 54,
+  "words by cause": {
+   "the refusal's line": 28,
+   "the question's language": 26
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {},
+  "own": null
+ },
+ "reg0177_0162_2026-12-28.jsonl vs reg0175_0162_2026-12-28.jsonl": {
+  "rows": 475,
+  "the same": 365,
+  "words only": 98,
+  "moved": 12,
+  "words by cause": {
+   "the refusal's line": 77,
+   "the question's language": 21
+  },
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "unseen_02_005",
+    "text": "Tell me Gerson Veii's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "unknown_relation",
+     "kind": "ask",
+     "seed": "gerson veii"
+    },
+    "said before": "Gerson Veii",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_02_007",
+    "text": "Tell me Elke Blumenthal's birthday.",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "unknown_relation",
+     "kind": "ask",
+     "seed": "elke blumenthal"
+    },
+    "said before": "Elke Blumenthal",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "small talk"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_000",
+    "text": "Could you give me Stoyan Predev's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Sofia",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "stoyan predev"
+    },
+    "said before": "Stoyan Predev",
+    "said now": "Sofia",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_001",
+    "text": "Could you give me Dan Roan's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Dan Roan",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_002",
+    "text": "Could you give me Boris Seidenberg's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Boris Seidenberg",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_003",
+    "text": "Could you give me Dwight Yoakam's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Dwight Yoakam",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_004",
+    "text": "Could you give me Jeanne Added's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Jeanne Added",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_005",
+    "text": "Could you give me Jules Castellani's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Jules Castellani",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_006",
+    "text": "Could you give me Art Gensler's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Brooklyn",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "art gensler"
+    },
+    "said before": "Art Gensler",
+    "said now": "Brooklyn",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_007",
+    "text": "Could you give me Joseph Janni's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Joseph Janni",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_008",
+    "text": "Could you give me Adeiny Hechavarria's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": "Santiago de Cuba",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "adeiny hechavarria"
+    },
+    "said before": "Adeiny Hechavarria",
+    "said now": "Santiago de Cuba",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   },
+   {
+    "id": "unseen_03_009",
+    "text": "Could you give me Brian Toland's place of birth?",
+    "before": {
+     "answer": null,
+     "verified": null,
+     "reason": null,
+     "kind": "chat",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Brian Toland",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false,
+    "cause": "0170's flag",
+    "route before": [
+     "chat",
+     "about Cubby himself"
+    ],
+    "route now": [
+     "ask",
+     "a property of a named subject"
+    ]
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {
+   "0170's flag": 12
+  },
+  "other words by cause": {},
+  "own": null
+ }
+}

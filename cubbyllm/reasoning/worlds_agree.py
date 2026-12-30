@@ -158,7 +158,7 @@ def check(loop, question: str, lr, rec: dict) -> bool:
     hop, values = len(trace) - 1, [v for v, _w, _k in shown]
     why = "the worlds disagree on it" if one_item else "the name may not place the subject"
     refused = {"answer": lr.result.answer, "pid": pid, "verified_answers": values, "why": why}
-    from cubbyllm.speech.identity import guess_lang
+    from cubbyllm.speech.turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
     from cubbyllm.speech.reply_lang import of                # order 0166 (CB_REPLY_LANG=1): the record's one `lang`
     from .worlds_agree_say import line                       # item 1b: the person sees it
     lang = of(rec, question) or guess_lang(question or "")

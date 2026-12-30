@@ -75,7 +75,9 @@ def claims_of(src, qids: list[str]) -> dict:
     as itself (a redirect, a missing item) is read alone, as before."""
     qids = list(dict.fromkeys(qids))
     if on() and src.cache and not src.offline and src.fetch is not None:
-        need = [q for q in qids if not _key_path(src, _one(q)).exists()]
+        keyed = getattr(src, "keyed", None)              # 0175 (CB_CACHE_KEYED): the new folder, the old one read-only
+        need = [q for q in qids if not (keyed.has(dict(_one(q), format="json")) if keyed is not None
+                                        else _key_path(src, _one(q)).exists())]
         for i in range(0, len(need), BATCH) if len(need) > 1 else ():
             chunk = need[i:i + BATCH]
             data = src._get({"action": "wbgetentities", "ids": "|".join(chunk), "props": "claims", "languages": "en"})
@@ -83,6 +85,9 @@ def claims_of(src, qids: list[str]) -> dict:
             for q in chunk:
                 ent = ents.get(q)
                 if not ent or ent.get("id") != q or "missing" in ent:
+                    continue
+                if keyed is not None:
+                    keyed.write(dict(_one(q), format="json"), {"entities": {q: ent}, "success": 1})
                     continue
                 path = _key_path(src, _one(q))
                 tmp = path.with_suffix(".part")

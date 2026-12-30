@@ -23,7 +23,8 @@ from .harness_rules import GRANTS, Exhausted, Refused
 
 __wiring__ = "WIRED"
 
-KINDS = {"talk": "chat", "reasoning": "task", "memory": "learn", "help": "help"}
+KINDS = {"talk": "chat", "reasoning": "task", "memory": "learn", "help": "help",
+         "own": "chat"}                                 # order 0173: about the person, refused; no store, no fetch
 
 
 def on() -> bool:
