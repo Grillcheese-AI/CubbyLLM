@@ -1,5 +1,5 @@
 # 0180 — A question addressed to Cubby about itself is answered from its record alone, and talk says nothing of itself the record doesn't hold
-status: in progress (Code A, 2026-12-30 15:19: item 0, the routes, before any code; the branch `code-a/0180-addressed` from `eac15ff7`, Cowork 15:05); taker: Code A
+status: in progress (Code A, 2026-12-30 15:33: item 0 ruled (Cowork 15:32); the build on `code-a/0180-addressed`); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's proposal, with Cowork's changes) and 0179 (whole tokens) · hypothesis: none (the count first, from Cowork's wordings)
 
 ## Why
@@ -34,6 +34,27 @@ written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's
      identity lines, anything else.
    - For each, give its trigger and the committed turns since 0158 that took it.
    - **Cowork rules the order of the routes** from that list before the build.
+   - **Item 0's list** (`a120d9c5` on the branch: `validation/routes_0180.py`, `routes_0180_2026-12-30.json`; 4,419
+     committed rows, 438 turns). **Ruled (Cowork, 2026-12-30 15:32):**
+     1. **0173's rule first, as it runs today.** The router never takes a turn that names a subject other than
+        Cubby; such a turn goes where it goes with `CB_SELF_ROUTE` off. `CB_FACT_ROUTE` is off in these arms, so
+        "Could you give me X's place of birth?" still goes through `_CAPABILITY` to talk (moving it is 0170's
+        flag, Nick's).
+     2. **Ahead of the router, exactly as with the flag off (2a):** the link, memory and help; the lookup asked
+        (`ask_commands`); `_DOES`'s steps ("show me how you got / found", "what happens if you don't know") and
+        "how can you help me"; a `_CAPABILITY` request within the record's abilities (2c's second half). These are
+        the `route_*` class (kill 3). 2d's `steps` field answers only a turn about Cubby's steps none of these takes.
+     3. **The router takes every other turn addressed to Cubby, whichever trigger fired** (`_IDENTITY_Q`, `_ABOUT`,
+        `_DOES`'s languages, `_CAPABILITY` outside the abilities, `_CASUAL_Q`, `_NO_FACTS`, 0173's whose = cubby
+        and whose = talk, the fact grammar's "building you", `sheet_checks`' "how are you"), and places it by the
+        order's own lists, not by the trigger: 2b's attitudes, then 2c's `not_yet`, then 2d, the record alone.
+        - **One closed list more, in 2b: a request for something in the conversation itself** ("cheer me up",
+          "tell me a joke", "talk with me"; « remonte-moi le moral », « raconte-moi une blague », « jase avec
+          moi »). It goes to talk under the guard, where the care line runs; written in the code, listed in the
+          Report.
+     4. **Off, and listed only:** `CB_ASK_SELF`, `CB_FULL_RECORD_CTX` and every flag the order doesn't name.
+     5. **0178's record answers come in as code** (`self_record.answer`, the lines, `turn_candidates`); not 0178's
+        branch, its routing or its guard.
 1. **A turn addressed to Cubby:** a question (it ends in "?" or opens on a question form) that has the second
    person as subject, object or possessor, or names Cubby.
    - The second person, as a closed list: you, your, yours, yourself; tu, te, t', toi, ton, ta, tes, vous, votre,
