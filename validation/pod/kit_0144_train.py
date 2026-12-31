@@ -24,6 +24,7 @@ import subprocess
 import sys
 import time
 
+import kit_0144_stop as KS
 import pod_phases as P
 from pod_remote import STATE_LOCK, sha256, write_state
 from pod_train import Watcher, checked
@@ -227,7 +228,7 @@ def pair(ctx):
         raise SystemExit(f"the pair's arms differ on {differ}: they would not read the same batches")
     order = list(envs)
     for i, (arm, env) in enumerate(envs.items()):
-        if arm in pr.get("done", []):
+        if arm in pr.get("done", []) or KS.pair_ended(ctx, pr, arm):
             continue
         # the wall: what the clock has left, less the hours the arms after this one need (each keeps its share)
         later = sum(1 for a in order[i + 1:] if a not in pr.get("done", []))

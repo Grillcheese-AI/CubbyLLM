@@ -194,6 +194,11 @@ STOP_MARGIN = _env("CB_STOP_MARGIN", 0.05, float)
 # The schedule still comes from CB_STEPS. A rerun that finds the file does nothing. 0 (the default): never.
 HALT_AT = _env("CB_HALT_AT", 0)
 HALT_GN_FROM = _env("CB_HALT_GN_FROM", 300)
+# order 0144's trunk (Cowork 2026-12-31 11:46): CB_COPY_GATE, a JSON object {"bar", "by_step", "every", "rise_evals"},
+# read at each evaluation by validation/copy_gate.py; a gate that fails breaks the run at that evaluation (its slot is
+# saved there) and says why in <name>_gate.json; a passed gate is not read again; a stopped one does not resume.
+# Empty (the default): never.
+COPY_GATE = _env("CB_COPY_GATE", "", str)
 STABLE_END = bool(_env("CB_STABLE_END", 1))  # also keep the pre-decay state (+7 GB on Drive)
 # ── bench / probe ──────────────────────────────────────────────────────────
 BENCH_MICRO = _env("CB_BENCH_MICRO", "8,16,24,32", str)
@@ -1095,6 +1100,13 @@ def train(dev):
             raise SystemExit(f"the stop rule stopped this run ({stopped}); it does not resume")
         print(f"compared with {COMPARE} ({len(ref.steps)} evaluations)"
               + (f"; stop rule at step {STOP_AT}: more than +{STOP_MARGIN} stops" if STOP_AT else ""), flush=True)
+    gate = None
+    if COPY_GATE:
+        from copy_gate import CopyGate
+        gate = CopyGate.from_env(COPY_GATE, os.path.join(DRIVE_DIR or LOCAL_DIR, f"{NAME}_gate.json"))
+        if gate.stopped:                             # a new line decides; the run does not train on past its gate
+            raise SystemExit(f"the copy gate stopped this run at step {gate.stopped['step']}: {gate.stopped['why']}")
+        print(f"the copy gate: {gate.spec()}" + (f"; passed at step {gate.passed['step']}" if gate.passed else ""), flush=True)
     stop_rule, halt = None, None
     loss_fn, tok_loss_fn = make_fns(model, vp, dev)
     metrics_path = os.path.join(DRIVE_DIR or LOCAL_DIR, f"{NAME}_metrics.jsonl")
@@ -1206,6 +1218,15 @@ def train(dev):
                         log({"event": "stop_rule", "step": step, **c})
                         _write_json(stopped, {"step": step, "reason": stop_rule, **c})
                         break
+                if gate is not None:
+                    why = gate.see(step, ev["_copy"], ev["_mix"])
+                    if why:
+                        print(f"  the copy gate: {why}; saving the slot and stopping", flush=True)
+                        log({"event": "copy_gate", "step": step, "why": why})
+                        break
+                    if gate.passed and gate.passed["step"] == step:
+                        print(f"  the copy gate is passed: copy {ev['_copy']:.3f} under {gate.bar:g} at step {step}", flush=True)
+                        log({"event": "copy_gate_passed", "step": step, "copy": ev["_copy"]})
                 if step == HALT_AT:
                     from base_compare import halt_record
                     halt = halt_record(metrics_path, step, ev, c if ref is not None else None, HALT_GN_FROM)

@@ -19,9 +19,17 @@ box's fetch) with the clock's hours as its wall. A trainer that stops early is r
 the clock allows and each run moved the step on (``RETRIES``); a non-finite loss is not retried (the trainer saves
 nothing then, and the same slot would fail again). The phase ends at the wall: ``False`` (not finished), so the kit
 says so and the clock ends the session.
+
+The copy gate (Cowork 2026-12-31 11:46, ``copy_gate`` in ``trunk_0144.json``, ``validation/copy_gate.py``): the trainer
+reads the copy probe at each evaluation and stops at the one that fails the gate, saving its slot there (no copy under
+11.5 by step 1,000; the mix not finite; the copy rising across three evaluations at 250-step marks while the mix
+falls). A trunk the gate stopped is not run again: its gate file and metrics go to the remote, the state says why
+(``trunk.gate``, ``trunk.stopped``), and the phase ends unfinished, so a held box waits for a line. A passed gate is
+recorded in ``trunk.gate`` and not read again.
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 import time
@@ -82,6 +90,24 @@ def fetch_corpus(ctx, cfg: dict) -> str:
     return local
 
 
+def gate_env(cfg: dict) -> dict:
+    """``CB_COPY_GATE`` from the config's ``copy_gate`` (its numbers only), or nothing."""
+    g = cfg.get("copy_gate")
+    return {"CB_COPY_GATE": json.dumps({k: g[k] for k in ("bar", "by_step", "every", "rise_evals")})} if g else {}
+
+
+def gate_seen(ctx, arm: str, rec: dict) -> dict:
+    """The trainer's gate file, into ``rec['gate']`` and to the remote with the metrics; {} when there is none."""
+    path = os.path.join(ctx.run_dir(arm), f"k0144_{arm}_gate.json")
+    if not os.path.exists(path):
+        return {}
+    g = json.load(open(path, encoding="utf-8"))
+    rec["gate"] = {k: g.get(k) for k in ("gate", "passed", "stopped")}
+    for f in [path, *glob.glob(os.path.join(ctx.run_dir(arm), "*_metrics.jsonl"))]:
+        ctx.remote.put(f, f"runs/{arm}/{os.path.basename(f)}")
+    return g
+
+
 def trunk(ctx):
     cfg = json.load(open(CONFIG, encoding="utf-8"))
     rec = ctx.state.setdefault("trunk", {})
@@ -109,15 +135,23 @@ def trunk(ctx):
     for attempt in range(1, RETRIES + 1):
         env = env_for(ctx, arm, shape, {**cfg["env"], "CB_CORPUS": corpus, "CB_MIX": "pinned",
                                         "CB_SOURCES": os.path.join(ctx.run_dir(arm), "trunk_sources.json"),
-                                        "CB_STEPS": str(cfg["steps"]), "CB_MICRO": str(rate["micro"]),
+                                        **gate_env(cfg), "CB_STEPS": str(cfg["steps"]), "CB_MICRO": str(rate["micro"]),
                                         "CB_WALL_H": f"{max(ctx.clock.left_h(), 0.01):.4f}"})
         before = ((ctx.state.get("last_step_uploaded") or {}).get(arm) or {}).get("step", -1)
         rec.update(started=rec.get("started") or time.strftime("%F %T"), attempts=attempt, leg=src["leg"],
                    steps=cfg["steps"], micro=rate["micro"], shape=cfg["shape"])
         ctx.state["arm"] = arm
         write_state(ctx.remote, ctx.work, ctx.state)
-        if train_one(ctx, arm, env):
+        done = train_one(ctx, arm, env)
+        g = gate_seen(ctx, arm, rec)
+        if done:
+            write_state(ctx.remote, ctx.work, ctx.state)
             return True
+        if (g.get("stopped") or {}).get("why"):
+            rec["stopped"] = (f"the copy gate at step {g['stopped']['step']}: {g['stopped']['why']}; its slot is saved "
+                              f"and up; not run again (a new line decides)")
+            P.say(ctx, f"trunk: {rec['stopped']}")
+            break
         log = os.path.join(ctx.logs, f"train_{arm}.log")
         text = open(log, encoding="utf-8", errors="replace").read()[-20000:] if os.path.exists(log) else ""
         after = ((ctx.state.get("last_step_uploaded") or {}).get(arm) or {}).get("step", -1)
