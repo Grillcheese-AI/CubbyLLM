@@ -1,5 +1,5 @@
 # 0161 — Test boxes that start and stop themselves: the AWS side of the run kit, set up and tested
-status: open; taker: Code A, after 0180 (Nick, 2026-12-30: Code M had not started it), then 0182's queue on top; one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
+status: open; taker: Code A, after 0180, on Code M's recovered files (ruling 4: Code M did start); one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
 written: 2026-12-25 by Cowork, on Nick's word ("lets give it instruction to setup the server and tests") · follows: 0144 (the run kit), 0045 (the pod runner)
 
 ## Why
@@ -108,6 +108,51 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
    - Nick signs in on the PC himself (`aws login`, a named profile). Item 0's first note still comes first: what Code
      M set up in the account, names only.
    - Everything else here stands: the template, the launcher, the narrow identity, the tests in order, the $40 go.
+
+4. **Code M did start, and its work is found (2026-12-30, 22:52).** Ruling 3's "has not started" was wrong. Cowork read
+   the account and the bucket tonight, on Nick's word ("I would like to focus on setting up aws for the next stage
+   now").
+   - **What Code M did on 2026-12-25,** from this order's first version (it never pulled ruling 1):
+     - the launcher and its files, and 5a: 62 passed on the Mac, with the two package tests;
+     - the account side, all but the budget;
+     - 5b: 49 cases in IAM's simulator, 49 as wanted;
+     - two t3.large boxes, the first version's 5c and 5d, inside that version's go and its $1. The first passed the
+       self-check and ended itself. The second reached its wait; CloudTrail then shows one TerminateInstances, which
+       fits `sweep` ending it. Code M's notes stop at note 4, before 5d's own note.
+     - No GPU box has run.
+   - **Nothing was pushed** (the Mac had no credential for GitHub), and the Mac is gone (Nick, 2026-12-30). The work
+     is in the code archive Code M staged for its test boxes: commit `d78d339773d4` of `agent-m`, on `a09a2f92`.
+     Cowork unpacked it beside the checkouts on Nick's yes; Code A's inbox says where. The two templates' start-up
+     script is that archive's `user_data.sh` with its three placeholders filled, and the same otherwise.
+   - **In the account, names only:**
+     - from Code M: the bucket (every public access blocked); the role and profile `cubby-box-0161`; the group
+       `cubby-box-0161` with no inbound rule; the templates `cubby-0161-gpu` and `cubby-0161-cpu`; the user
+       `cubby-launcher` holding the policy `cubby-launcher-0161`;
+     - from Cowork tonight, on Nick's yes, from Code M's own policy files and under its names: the policy
+       `cubby-budget-deny-0161` and the role `cubby-budget-action-0161`. The role may attach or detach that one
+       policy on that one user and nothing else (IAM's simulator, 5 cases).
+   - **Nick's, at the console (his answers of 2026-12-30):** two IAM sign-ins with MFA, his own for the setup and
+     `cubby-launcher` for the launcher, so that nothing on the PC signs in as root; the budget `cubby-0144` at $40 a
+     month with credits and refunds left out, its alarms at 50, 80 and 100%, and the action at 100%.
+   - **The budget's action is a backstop, not the stop.** AWS updates a budget up to three times a day, 8 to 12 hours
+     apart (its own documentation). The stops that count are the box's own (the start-up script's, then the
+     ceiling's) and `sweep`.
+   - **Code A builds on Code M's files, not from nothing.** Bring them to a branch from master in one commit that
+     names their source (Code M, `d78d339773d4`): the launcher's three modules, `launch_0161/`, its test file,
+     `docs/notes_code_m.md` and the `.gitignore` rule. Master's own copies of the kit, the plan, RUNKIT and this order
+     stay as master has them.
+     - **5a again on master, now:** offline, no card. One of its tests pins the repo's plan at a null ceiling, which
+       master no longer has ($40, ruling 2). Pin that refusal on a made plan, and say so.
+     - **5b again once Nick's own sign-in is on the PC:** the simulator, read-only. Not as root.
+     - **Ruling 1 stands.** The CPU blocks and the CPU template stay as they are and nothing starts them. Code M's
+       two CPU boxes are recorded as found, not as this order's 5c: the first session is on the g7e, as 5c lists.
+     - **The account side is not run again.** `account`, `templates`, `identity` and `budget` wait for Cowork's word:
+       what they would make is there, and a second run of `templates` would make a new version.
+     - **Still to do:** the launch signed in as `cubby-launcher` (the simulator doesn't show how EC2 authorises a
+       launch from a template); the torch install on the Base image (`gpu_pip`, run on no box yet); the NVMe branch;
+       item 6.
+   - **Ruling 2's price check is done.** AWS's own price list gives g7e.2xlarge at $3.36312 an hour, on demand, in
+     us-east-1 (Cowork, 2026-12-30; Code M read the same on 12-25). The plan's 3.3631 stands.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
