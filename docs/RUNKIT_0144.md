@@ -210,3 +210,11 @@ go;** Cowork's word comes first.
    `python validation/pod/launch_0161.py up --block rate_g6e --until rate --commit <the staged commit> --zone <zone> --watch`,
    afterwards `sweep`. The page: `python validation/pod/dash_view.py --s3 0144-g6e-s2 --profile cubby-launcher
    --aws <aws.exe> --open`.
+7. **A held box's next line** (`kit_0144_next`, `launch_0161_next.py`; Cowork, 2026-12-31 05:21): after `--until`
+   or an end, a held box reads `<prefix>/next/line.json` every minute until its ceiling. A line names a commit and
+   `["--until", <phase>]`, nothing else; the box takes only `code/code-<commit>.tar.gz` of its own session whose
+   `.sha256` and `git archive` commit match, installs a changed `gpu_pip` only if every line is pinned, and runs the
+   kit again from that code. A bad line is refused in the state (`next.last`). At home, the code staged first:
+   `python validation/pod/launch_0161_next.py next --block <block> --commit <12 hex> --until <phase> [--dry]`. The
+   write needs the launcher's `WriteTheNextLine` and the box role's `NoLineNoCode` in the account: `identity` and
+   `account`, on Nick's go, then 5b (its `next` group).

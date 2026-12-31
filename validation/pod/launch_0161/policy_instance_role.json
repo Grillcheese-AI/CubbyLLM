@@ -2,4 +2,6 @@
  {"Sid": "SessionObjects", "Effect": "Allow", "Action": ["s3:GetObject", "s3:PutObject"],
   "Resource": ["arn:aws:s3:::<bucket>/0144-*", "arn:aws:s3:::<bucket>/0161-*"]},
  {"Sid": "SessionListing", "Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::<bucket>",
-  "Condition": {"StringLike": {"s3:prefix": ["0144-*", "0161-*"]}}}]}
+  "Condition": {"StringLike": {"s3:prefix": ["0144-*", "0161-*"]}}},
+ {"Sid": "NoLineNoCode", "Effect": "Deny", "Action": ["s3:PutObject", "s3:DeleteObject"],
+  "Resource": ["arn:aws:s3:::<bucket>/*/next/line.json", "arn:aws:s3:::<bucket>/*/code/code-*"]}]}

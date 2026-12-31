@@ -55,5 +55,7 @@
   "Resource": ["arn:aws:s3:::<bucket>/0144-*", "arn:aws:s3:::<bucket>/0161-*"]},
  {"Sid": "ListTheSessionPrefixes", "Effect": "Allow", "Action": "s3:ListBucket", "Resource": "arn:aws:s3:::<bucket>",
   "Condition": {"StringLike": {"s3:prefix": ["0144-*", "0161-*"]}}},
+ {"Sid": "WriteTheNextLine", "Effect": "Allow", "Action": "s3:PutObject",
+  "Resource": ["arn:aws:s3:::<bucket>/0144-*/next/line.json", "arn:aws:s3:::<bucket>/0161-*/next/line.json"]},
  {"Sid": "ReadTheBudget", "Effect": "Allow", "Action": "budgets:ViewBudget",
   "Resource": "arn:aws:budgets::<account>:budget/<budget>"}]}

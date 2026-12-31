@@ -33,7 +33,8 @@ writes why in ``state['ended']`` (and ``state['ends']``, the last 20), sends the
 box ``FAIL_STOP_MIN`` minutes later (``sudo shutdown -c`` keeps it, for someone at the box); Ctrl-C only records.
 One that can't start (no plan, no remote) stops the box too. The next box says the last end before its first phase.
 ``--until`` is a wait, capped at the plan's ``until_wait_min`` (30): then the box stops, and the next box records
-"no next line" as an end (``kit_0144_stop.wait_after``).
+"no next line" as an end (``kit_0144_stop.wait_after``). A held session (the plan's ``hold``) waits instead, after its
+``--until`` or an end, for its next line on S3 (``kit_0144_next``), to its ceiling.
 
 Wired: STANDALONE (the rented box's entry point).
 """
@@ -55,6 +56,7 @@ for p in (HERE, os.path.dirname(HERE), os.path.dirname(os.path.dirname(HERE))):
 import kit_0144_checks as K  # noqa: E402
 import kit_0144_train as KT  # noqa: E402
 import kit_0146_facts as KF  # noqa: E402
+import kit_0144_next as NX  # noqa: E402
 import kit_0144_stop as S  # noqa: E402
 import kit_0146_qfhrr as KQ  # noqa: E402
 import dash_box as DB  # noqa: E402
@@ -185,7 +187,7 @@ def main(argv=None) -> int:
     ctx = None
     try:
         ctx = start(a)
-        return phases(ctx, a)
+        rc = phases(ctx, a)
     except S.Refused:                                # it said why itself; no stop can be scheduled
         raise
     except KeyboardInterrupt:
@@ -200,7 +202,12 @@ def main(argv=None) -> int:
             print(f"{redact(why)}\nthe kit could not start; the box stops in {FAIL_STOP_MIN} minutes "
                   "(`sudo shutdown -c` keeps it)", flush=True)
             K.schedule_os_stop(FAIL_STOP_MIN, dry=S.dry(a.smoke))
+        if ctx is not None and NX.waits(ctx, a, 3):
+            NX.wait(ctx, a)                          # a held box: its next line, read from S3, or its ceiling
         raise
+    if NX.waits(ctx, a, rc):
+        NX.wait(ctx, a)
+    return rc
 
 
 def args(argv):

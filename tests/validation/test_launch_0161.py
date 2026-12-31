@@ -313,7 +313,9 @@ def test_the_committed_files_hold_placeholders_and_no_account():
         if s["Resource"] == "*":
             assert all(a.startswith("ec2:Describe") for a in actions), s["Sid"]      # only reads are unbounded
         else:
-            assert "Condition" in s or all(a in ("s3:GetObject", "budgets:ViewBudget") for a in actions), s["Sid"]
+            line = actions == ["s3:PutObject"] and all(r.endswith("/next/line.json") for r in s["Resource"])
+            assert "Condition" in s or line or all(a in ("s3:GetObject", "budgets:ViewBudget") for a in actions), s["Sid"]
+            # the one write: a held box's next line, one key name under the session prefixes (Cowork, 2026-12-31 05:21)
 
 
 def test_the_start_up_scripts_first_act_is_the_boxs_own_stop():
