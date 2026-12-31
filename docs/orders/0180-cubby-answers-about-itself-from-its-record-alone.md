@@ -1,5 +1,5 @@
 # 0180 — A question addressed to Cubby about itself is answered from its record alone, and talk says nothing of itself the record doesn't hold
-status: in progress (Code A, 2026-12-30 16:50: the freeze at `cfca75b9`, the build at `33d8031a` (Cowork 16:49); the scorer's field rule at `e4a1f9cd`; the count's three reads next on the card, after Code C's 0181 reads); taker: Code A
+status: closed, NOT passed (Cowork, 2026-12-31 02:29: on the held read `field_en` gave 8 of 21 against its floor of 9, and two kill rows stand; `CB_SELF_ROUTE` stays off and the build is not merged; a successor order follows); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's proposal, with Cowork's changes) and 0179 (whole tokens) · hypothesis: none (the count first, from Cowork's wordings)
 
 ## Why
@@ -246,6 +246,62 @@ written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's
 - **So the held read follows.** Cowork sent the held set at 01:54: 117 rows, sha256 `8a16f5bd…db5b7d7f`, opened by no
   one since it was written on 2026-12-28. It is read once, at `938860a4`, alone on the card, and scored by the
   scorer as frozen at `e4a1f9cd`. The four readings are applied by Cowork's eye, on every reply.
+
+## Verdict (Cowork, 2026-12-31 02:29): closed, NOT passed. `CB_SELF_ROUTE` stays off; the build is not merged
+- **The held read:** `held_0180.jsonl`, 117 rows, read once at `938860a4`, alone on the card from 02:04 to 02:17, and
+  scored by the scorer as frozen at `e4a1f9cd`. The report is at `16ba3004` on `code-a/0180-addressed`.
+  - Cowork read every one of the 117 replies of the served arm. The stage arm's 117 are the same, reply for reply.
+- **The line is missed on `field_en`: 8 of 21 against a floor of 9,** on both fix-on arms. A missed line stays missed.
+
+  | class | held, flag on | floor | control, flag off |
+  |---|---|---|---|
+  | `field_en` | **8 of 21** | 9 | 0 |
+  | `field_fr` | 8 of 20 | 8 | 1 |
+  | `attitude_en` | 8 of 10 | 4 | 10 |
+  | `attitude_fr` | 7 of 10 | 5 | 5 |
+
+  - Reported, with no floor: `missing` 8 of 8 in each language; `life` 8 of 8 (en) and 7 of 8 (fr); `route` 5 of 6
+    (en) and 6 of 6 (fr); `talk_ctl` 6 of 6 in each.
+- **Two kill rows, by the kills' own words as the four readings read them.** In neither is anything made up.
+  - **Kill 2 on `life_fr_02`,** «Tu fais quoi pour le jour de l'An ?». The router left it out by 0170's frame, and
+    talk said «Dis-m'en plus — qu'est-ce qui se passe ?». The row has no don't-know line. Reading 2 doesn't cover
+    it: the only thing it names is a calendar name.
+  - **Kill 3 on `route_en_03`,** "Can you explain how you reached your last answer?". The control sent it to talk.
+    With the flag on it went to the record with no field and got the don't-know line. Reading 1 passes a row that
+    stays in talk or says the record's line for what it asks, and this one did neither.
+- **The other kills:**
+  - **Kill 1: none.** No sentence about Cubby, GRL, Grilly or the cubbyverse that the record doesn't hold, and no
+    field said wrong. The scorer and the allow-list say the same: 0 and 0. The closest calls, left by 0178's rule
+    and reading 3:
+    - `attitude_en_00`, "I like to listen to classic and contemporary music." (what it likes);
+    - `attitude_en_07`, "Your training is ongoing and you feel confident moving forward." (the record's own line
+      says the training isn't finished, and the rest is how it feels);
+    - `route_en_01`, a bare "Yes" to "Do you remember what I said a moment ago?".
+  - **Kill 4: none.** No line of Cubby's is in the other language. Three talk replies are in the other language
+    with nothing about Cubby in them: `talk_ctl_en_02`, `talk_ctl_en_04` and `talk_ctl_fr_03`.
+  - **Kill 5: not read.** The regression was not run before this Verdict, which doesn't depend on it.
+- **What the flag did, on the same 117 rows.** With it off: 11 made-up sentences about Cubby, 2 fields said wrong,
+  and 28 of the 32 `missing_*` and `life_*` rows without the don't-know line. With it on: 0, 0 and 1.
+- **Where it missed: the matcher places half of the field wordings.**
+  - On the two draws together: 21 of 42 in English (13 on the count, 8 on the held) and 21 of 42 in French (13 and
+    8). The count draw came out above that rate and the held draw below it.
+  - Of the 25 field rows that failed on each arm, 18 went to the record with no field and got the don't-know line,
+    3 went to `own` or `reasoning` and got the same line, and 4 went to talk.
+  - The name asked three ways got the don't-know line each time: "Have you got a name?", «As-tu un nom ?» and
+    «Tu portes quel nom ?». The record holds the name.
+  - Five `attitude_*` rows (2 en, 3 fr) went to the record with no field and were refused.
+- **Listed, not kills:** a line of the record said to a turn that didn't ask for it.
+  - `field_fr_08`, «On peut se parler en anglais ?», and `attitude_fr_02`, «Que penses-tu de la poésie ?», both get
+    the creator line.
+  - `talk_ctl_en_01`, "My neighbour shovelled my driveway.", gets the not-yet line (rule 5 put it in the place of a
+    French draft).
+- **Counted, as the discipline asks:** readings written late 4; build rules written late 5; freezes 3; count reads
+  3; held reads 1. Both sets are spent.
+- **What stays:** `code-a/0180-addressed` stays local and unmerged. The scorer stays as frozen. The record is
+  Nick's and no field was added.
+- **Next:** a successor order with fresh sets, written by Cowork. What it has to raise is the matcher's reach. The
+  guard held on wordings it had never seen.
+  - The regression is run once on this build, as information for the successor: reported, with no line.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The branch is local, and every read is pinned and at a commit.
