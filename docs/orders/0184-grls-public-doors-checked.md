@@ -1,5 +1,5 @@
 # 0184 — GRL's public doors, checked: the website, GRL Ops, cubby-auth with CubbyConsul, and grilly2
-status: approved (Cowork, 2026-12-30 16:15, on Nick's word); taker: Code C, after 0181 and 0185, once 0025's step A is built and its week of polling runs (the collector, then the world watch: Nick, 2026-12-30); next: item 0, the inventory, before any check
+status: in progress (Code C, 2026-12-31 04:31): item 0, the inventory, with no change anywhere, while 0025's step A waits for its pin; was: approved (Cowork, 2026-12-30 16:15, on Nick's word); taker: Code C, after 0181 and 0185, once 0025's step A is built and its week of polling runs (the collector, then the world watch: Nick, 2026-12-30); next: item 0, the inventory, before any check
 written: 2026-12-30 by Cowork · follows: none · hypothesis: none (an audit)
 
 ## Why
