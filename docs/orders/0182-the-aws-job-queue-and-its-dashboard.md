@@ -36,19 +36,22 @@ us-east-1, read by Cowork the same day: the hours are the dollars over the price
 | the 1B trunk | 800 | 238 | 0144's trunk run (Nick, 2026-12-24: $800, on demand) |
 | the first session | 40 | 11.9 | 0161's 5c: the self-check, the kill, then 0144's rate, the pair and 0146's arms |
 | other jobs | 110 | 32.7 | each with its own go and ceiling from Nick: 0146's arm B, 0142's shard, the hearing research order once written |
+| tests and inference | 140 | 41.6 | test boxes, short test jobs, and running a trained model on a box, each with its own go and ceiling from Nick (Nick, 2026-12-31: "we will keep it for tests", "or for inference"); the Free Tier and "Explore AWS" credits, which AWS spends first |
 | the reserve | 50 | | storage, transfer, and what the credits don't cover; never given to a job |
 
-- The four add up to $1,000. No job is given more than its envelope holds. The reserve is never spent on a box.
+- The five add up to $1,140. No job is given more than its envelope holds. The reserve is never spent on a box.
 - The first bill shows what the credits don't cover.
 
 **The credits as the account shows them** (Nick's Credits page and the account's own list, read 2026-12-30 23:58):
 - $1,140.00 in four credits, $0.01 of it used so far by the account's estimate.
-  - AWS Activate, Founders: $1,000.00, to 2028-12-31. The split above is this credit.
+  - AWS Activate, Founders: $1,000.00, to 2028-12-31. The first three envelopes and the reserve are this credit.
   - AWS Free Tier: $100.00, to 2027-12-19.
   - Two "Explore AWS" credits of $20.00 each (an EC2 launch; a cost budget), to 2027-12-19.
 - Each of the four lists 271 products, Amazon Elastic Compute Cloud and S3 among them.
 - AWS applies the credit that expires soonest first (its Billing guide), so the $140.00 goes before the $1,000.00.
-- **The $140.00 is in no envelope.** Giving it to one is Nick's.
+- **The $140.00 is the envelope for tests and inference** (Nick, 2026-12-31 00:00: "we will keep it for tests",
+  "or for inference"). AWS spends these credits first whatever the job, so the envelopes are the ledger's
+  count, not the credits' own.
 - No date presses: the nearest expiry is nearly a year away.
 
 ## Build (Code A)
@@ -86,7 +89,7 @@ us-east-1, read by Cowork the same day: the hours are the dollars over the price
      - Whether the image runs the Session Manager agent is checked on no box yet. The first box's boot log says
        (`68ea8d16`).
    - **What it shows:** the job and its block, the step, train and validation loss, tokens a second, the card's use and
-     memory, the box's age, the job's spend against its ceiling and the program's against $1,000, the time left, and
+     memory, the box's age, the job's spend against its ceiling and the program's against $1,140, the time left, and
      the latest generations.
    - **Generations every 500 steps** (Nick, 2026-12-30; it was 100) on a small probe set, **in styles** (his list):
      - chat turns, one at a time;
