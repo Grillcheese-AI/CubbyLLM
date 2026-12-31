@@ -1,5 +1,5 @@
 # 0182 — The AWS job queue: approved jobs run one after another on the g7e, inside the credits, with a dashboard on the box
-status: approved (Cowork, 2026-12-30 15:29, on Nick's word); taker: Code A, after 0180, with 0161 first (now Code A's too); next: 0161's build, then this order's
+status: in progress (Code A, 2026-12-30 23:31: the offline parts in the gaps, the dashboard's page first, on a made sample (Cowork 23:29); 0180's reads and 0161 keep the first claim); approved (Cowork, 2026-12-30 15:29, on Nick's word)
 written: 2026-12-30 by Cowork · follows: 0161 (the launcher), 0144 (the run kit) · hypothesis: none
 
 ## Why
