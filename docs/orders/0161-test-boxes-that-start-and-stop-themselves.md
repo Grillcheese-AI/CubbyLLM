@@ -239,6 +239,14 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
    - **For the trunk, proposed by Cowork and not yet Nick's:** stage everything first, get the box by the same
      patient tries, and keep it until the trunk is done, in one sitting.
 
+9. **The night's loop is the g6e's, as Nick said to Code A** (recorded by Cowork, 2026-12-31 03:45, as Code A reports
+   it; Cowork did not hear it). At about 03:32 Nick said "start g6e" in Code A's session. Code A stopped the g7e's
+   loop first, and the g6e was refused for capacity in us-east-1a, 1b, 1c and 1d between 03:34 and 03:38. Asked what
+   runs next, Nick chose "g6e loop".
+   - **So ruling 8's loop stands replaced:** the g6e.2xlarge, `rate_g6e` alone, the $10 ceiling, a round of the
+     four zones every 15 minutes from 03:45 until a box starts or 08:00, with ruling 8's four ends.
+   - The g7e isn't tried while it runs. Every g7e try of that night before it was refused for capacity.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
