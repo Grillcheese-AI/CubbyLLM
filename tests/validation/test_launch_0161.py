@@ -168,8 +168,8 @@ class FakeAws:
     def state(self, bucket, prefix):
         return self.states.get(prefix)
 
-    def launch(self, tpl, tags, token):
-        self.calls.append(("launch", tpl, tags))
+    def launch(self, tpl, tags, token, zone=None):
+        self.calls.append(("launch", tpl, tags, zone))
         return {"id": "i-new", "type": "t3.large", "state": "pending", "launched": time.time(), "az": "us-east-1b"}
 
     def terminate(self, ids):
@@ -186,10 +186,37 @@ class FakeAws:
 CFG = {"profile": "p", "region": "us-east-1", "bucket": "b"}
 
 
-def up(aws, **kw):
-    a = types.SimpleNamespace(**dict(dict(block="selfcheck", until="self", type=None, commit=None, dry=False, watch=False), **kw))
+def up(aws, blocks=None, **kw):
+    a = types.SimpleNamespace(**dict(dict(block="selfcheck", until="self", type=None, commit=None, zone=None, dry=False,
+                                          watch=False), **kw))
     said = []
-    return L.cmd_up(a, aws, CFG, BLOCKS, say=said.append), "\n".join(said)
+    return L.cmd_up(a, aws, CFG, blocks or BLOCKS, say=said.append), "\n".join(said)
+
+
+def test_ec2_s_refusal_is_a_line_and_nothing_is_started():
+    class NoCapacity(FakeAws):                                   # 2026-12-31's g7e: InsufficientInstanceCapacity
+        def launch(self, tpl, tags, token, zone=None):
+            raise L.AwsError("aws ec2 run-instances failed: An error occurred (InsufficientInstanceCapacity)")
+    code, said = up(NoCapacity())
+    assert code == 3 and "up: EC2 refused, nothing is started: " in said and "InsufficientInstanceCapacity" in said
+
+
+def test_a_zone_is_one_of_the_template_s_zones_and_goes_to_ec2_as_the_placement():
+    zoned = dict(BLOCKS, templates={**BLOCKS["templates"], "cpu": dict(BLOCKS["templates"]["cpu"], zones=["us-east-1b"])})
+    for zone, want in (("us-east-1d", 2), ("us-east-1b", 0), (None, 0)):
+        aws = FakeAws()
+        code, said = up(aws, blocks=zoned, zone=zone)
+        launches = [c for c in aws.calls if c[0] == "launch"]
+        assert code == want and len(launches) == (want == 0), said
+        assert "is not offered in us-east-1d (the template's zones: us-east-1b)" in said if want else launches[0][3] == zone
+    code, said = up(FakeAws(), zone="us-east-1b")                 # a template that lists no zones takes none
+    assert code == 2 and "is not offered in us-east-1b" in said
+    cmd = []
+    L.Aws("p", "r", run=lambda c, **k: cmd.append(c) or types.SimpleNamespace(
+        returncode=0, stdout='{"Instances": [{"InstanceId": "i-1", "InstanceType": "g", "State": {"Name": "pending"}, '
+                             '"LaunchTime": "2026-12-31T07:00:00+00:00"}]}', stderr="")).launch(
+        "t", {"project": "cubby"}, "tok", zone="us-east-1c", dry_run=True)
+    assert cmd[0][-3:] == ["--placement", "AvailabilityZone=us-east-1c", "--dry-run"]
 
 
 def test_up_starts_one_box_from_the_template_with_the_tags():
