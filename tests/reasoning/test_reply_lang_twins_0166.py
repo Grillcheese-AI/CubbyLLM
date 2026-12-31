@@ -154,7 +154,8 @@ def test_a_refusal_so_lined_is_not_counted_spoken(monkeypatch):
 
 WORDS_ONLY = {"reply", "clarify", "lang", "dont_know", "wall_s", "also", "said",   # the reply's words; never its outcome
               "hash",                                    # (the audit's seal: over the whole record, its words too)
-              "id", "fetched_at"}                        # (stamps: the record's time and counter; a fetch's time)
+              "id", "fetched_at", "ts"}                  # (stamps: the record's time and counter; a fetch's time; the
+                                                         # turn's clock second, which two arms can straddle)
 
 
 def _outcome(x):
