@@ -49,18 +49,21 @@ def core(encode) -> list[int]:
 def hits(path: str, seq: list[int]) -> tuple[int, int]:
     """(tokens scanned, occurrences of ``seq``) in a ``.u32`` file."""
     import numpy as np
-    a = np.memmap(path, dtype=np.uint32, mode="r")
-    n, L, count = len(a), len(seq), 0
-    for start in range(0, n, CHUNK):
-        c = np.asarray(a[start:min(n, start + CHUNK + L - 1)])
-        if len(c) < L:
-            break
-        idx = np.flatnonzero(c[: len(c) - L + 1] == seq[0])
-        for k in range(1, L):
-            if not len(idx):
+    n, L, count, tail = os.path.getsize(path) // 4, len(seq), 0, np.zeros(0, dtype=np.uint32)
+    with open(path, "rb") as f:                      # plain reads: a 9 GB memmap on the Drive's disk died (exit 127)
+        while True:
+            got = np.fromfile(f, dtype=np.uint32, count=CHUNK)
+            if not len(got):
                 break
-            idx = idx[c[idx + k] == seq[k]]
-        count += len(idx)
+            c = np.concatenate([tail, got])          # the last L-1 tokens carried over: a hit across the edge counts once
+            if len(c) >= L:
+                idx = np.flatnonzero(c[: len(c) - L + 1] == seq[0])
+                for k in range(1, L):
+                    if not len(idx):
+                        break
+                    idx = idx[c[idx + k] == seq[k]]
+                count += len(idx)
+            tail = c[len(c) - (L - 1):] if L > 1 else c[:0]
     return n, count
 
 
@@ -80,7 +83,13 @@ def main(argv=None) -> int:
     plan = TI.plan(a.cache, a.shards, a.leg)
     out = {"canary": "WorldReasoner's GUID (memory: token-cache-canary-filter)", "core_tokens": len(seq),
            "leg": a.leg, "started": time.strftime("%F %T"), "shards": {}}
+    if os.path.exists(a.out):                        # a scan that stopped: the shards it counted stand
+        old = json.load(open(a.out, encoding="utf-8"))
+        if old.get("core_tokens") == len(seq) and old.get("leg") == a.leg:
+            out["shards"], out["resumed"] = old.get("shards", {}), time.strftime("%F %T")
     for name, (path, _h, _t) in sorted(plan.items()):
+        if name in out["shards"]:
+            continue
         t0 = time.time()
         n, c = hits(path, seq)
         out["shards"][name] = {"from": "token_cache_c3" if os.path.dirname(path) == os.path.normpath(a.cache) or
