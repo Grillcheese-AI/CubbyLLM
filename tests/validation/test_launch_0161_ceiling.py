@@ -1,5 +1,5 @@
 """Order 0161's kill line, offline: no GPU box while the plan has no ceiling. Code M pinned it on the repo's plan,
-whose ceiling was null on 2026-12-25; the repo's plan holds the first session's $40 since ruling 2, so the refusal
+whose ceiling was null on 2026-12-25; the repo's plan holds a ceiling since ruling 2 ($10 tonight), so the refusal
 is pinned here on a made plan, the repo's own with its ceiling taken out (Cowork, 2026-12-30 22:53)."""
 from __future__ import annotations
 
@@ -33,9 +33,9 @@ def test_up_starts_no_gpu_box_while_its_plan_has_no_ceiling(monkeypatch):
 
 
 def test_the_repo_s_plan_holds_the_first_session_s_ceiling():
-    """Ruling 2: $40, about 11.9 hours at the plan's price; the ceiling is then no refusal. The go itself is
-    Cowork's, once 5a and 5b are read."""
+    """Ruling 6 (Nick, 2026-12-31): $10 for tonight's g7e box, the rate alone, 2.97 hours at the plan's price (it
+    was ruling 2's $40); the ceiling is then no refusal. The go itself is Cowork's, once the CPU boxes are read."""
     block = BLOCKS["blocks"]["rate"]
     plan = L.load_plan(block)
-    assert plan["session_ceiling_usd"] == 40 and round(L.ceiling_hours(plan), 1) == 11.9
+    assert plan["session_ceiling_usd"] == 10 and round(L.ceiling_hours(plan), 2) == 2.97
     assert L.refusals("rate", "rate", None, BLOCKS, plan, T.template(InstanceType="g7e.2xlarge"), [], "abcdef012345") == []

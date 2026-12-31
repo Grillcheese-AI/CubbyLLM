@@ -264,6 +264,14 @@ def test_the_code_commit_needs_the_archive_and_its_sha256():
     assert L.code_commit([f"{p}/code/code-abcdef012345.tar.gz", f"{p}/code/code-abcdef012345.tar.gz.sha256"], p) == "abcdef012345"
 
 
+def test_two_archives_and_no_commit_named_start_nothing_and_a_name_picks_one():
+    p, two = "0161-selfcheck", []
+    for c in ("bed4b2c1f664", "cab4a371757b"):                   # the night of 2026-12-31: the staged one sorts first
+        two += [f"{p}/code/code-{c}.tar.gz", f"{p}/code/code-{c}.tar.gz.sha256"]
+    assert L.code_commit(two, p) is None and L.code_commits(two, p) == ["bed4b2c1f664", "cab4a371757b"]
+    assert L.code_commit(two, p, "bed4b2c1f664") == "bed4b2c1f664" and L.code_commit(two, p, "0123456789ab") is None
+
+
 # -- the committed files ----------------------------------------------------------------------------------------------
 def test_the_committed_files_hold_placeholders_and_no_account():
     for f in sorted((POD / "launch_0161").iterdir()) + [POD / "launch_0161.py", POD / "launch_0161_aws.py", POD / "launch_0161_setup.py"]:

@@ -194,11 +194,15 @@ def do_sweep(aws, cfg: dict, blocks: dict, dry: bool = False, say=print) -> list
     return choices
 
 
-def code_commit(keys: list[str], prefix: str) -> str | None:
-    """The 12-digit commit of the prefix's newest-named code archive that has its .sha256 beside it."""
+def code_commits(keys: list[str], prefix: str) -> list[str]:                # each archive with its .sha256, sorted
     names = {k[len(prefix) + 6:] for k in keys if k.startswith(f"{prefix}/code/")}
-    found = sorted(n[5:17] for n in names if n.startswith("code-") and n.endswith(".tar.gz") and n + ".sha256" in names)
-    return found[-1] if found else None
+    return sorted(n[5:17] for n in names if n.startswith("code-") and n.endswith(".tar.gz") and n + ".sha256" in names)
+
+
+def code_commit(keys: list[str], prefix: str, wanted: str | None = None) -> str | None:
+    """``wanted`` if its archive is in the prefix, else the prefix's only one, else ``None`` (a name says no age)."""
+    found = code_commits(keys, prefix)
+    return (wanted[:12] if wanted[:12] in found else None) if wanted else (found[0] if len(found) == 1 else None)
 
 
 def cmd_up(a, aws, cfg, blocks, say=print) -> int:
@@ -211,9 +215,13 @@ def cmd_up(a, aws, cfg, blocks, say=print) -> int:
         except (OSError, ValueError):
             plan = None
         template = aws.template(blocks["templates"][block["template"]]["name"])
-        commit = a.commit or code_commit(aws.keys(cfg["bucket"], f"{block['prefix']}/code/"), block["prefix"])
+        keys = aws.keys(cfg["bucket"], f"{block['prefix']}/code/")
+        commit, archives = code_commit(keys, block["prefix"], a.commit), code_commits(keys, block["prefix"])
     up_boxes = [b for b in aws.instances(blocks["tag"]) if b["state"] in UP_STATES]
     bad = refusals(a.block, a.until, a.type, blocks, plan, template or {}, up_boxes, commit)
+    if block and not commit and archives:                        # several archives, or a --commit not among them
+        bad = [b for b in bad if not b.startswith("no code archive")]
+        bad.append(f"{block['prefix']}/code/ holds {', '.join(archives)}: --commit names the one to run")
     if bad:
         say("up: refused, nothing is started:\n  - " + "\n  - ".join(bad))
         return 2
@@ -269,7 +277,7 @@ def main(argv=None) -> int:
     up.add_argument("--block", required=True)
     up.add_argument("--until", required=True)
     up.add_argument("--type", default=None, help="refused unless it is the template's own type")
-    up.add_argument("--commit", default=None, help="12 hex digits; default: the prefix's code archive")
+    up.add_argument("--commit", default=None, help="12 hex digits, an archive in the prefix; needed if it has several")
     up.add_argument("--dry", action="store_true")
     up.add_argument("--watch", action="store_true")
     w = sub.add_parser("watch")

@@ -151,14 +151,19 @@ the AWS CLI's folder must be on the PATH. Before and after each box, a note in a
      --report validation/logs/screen_0144_2026-12-25.json --fracs validation/logs/stage_sizes_0144_2026-12-25.json
      --cache the13=<the 13's cache>@<a _holdout.json for them> --cache c3=<c3's cache>`.
      Then `aws s3 cp <folder> s3://<bucket>/0144-s1/inputs/ --recursive --only-show-errors --profile <admin_profile>`.
-2. **The self-check (5c):** `python validation/pod/launch_0161.py up --block selfcheck --until self --watch`. The
-   self-check's line, how it saw the stop, the box ending itself, its state on S3; then `sweep --dry` finds nothing
-   tagged.
-3. **The kill (5d):** `python validation/pod/launch_0161.py up --block selfcheck_hold --until self`; `watch` until
-   the state says `waiting`; then `sweep`, which ends it; then `sweep --dry` finds nothing tagged.
+2. **The self-check (5c):**
+   `python validation/pod/launch_0161.py up --block selfcheck --until self --commit <the staged commit> --watch`.
+   The self-check's line, how it saw the stop, the box ending itself, its state on S3; then `sweep --dry` finds
+   nothing tagged.
+3. **The kill (5d):** `python validation/pod/launch_0161.py up --block selfcheck_hold --until self --commit <the staged commit>`;
+   `watch` until the state says `waiting`; then `sweep`, which ends it; then `sweep --dry` finds nothing tagged.
 4. **Stop. Cowork reads 2 and 3 and gives the word for the g7e.**
-5. **The rate:** `python validation/pod/launch_0161.py up --block rate --until rate --watch`; afterwards `sweep`.
+5. **The rate:** `python validation/pod/launch_0161.py up --block rate --until rate --commit <the staged commit> --watch`;
+   afterwards `sweep`.
    The box's ceiling is $10 (2.97 h) and it waits 2 minutes after `rate`.
+
+`up` needs `--commit` when a prefix holds more than one archive: a commit's name says nothing of its age (on
+2026-12-31 the first box took `cab4a371757b`, the older archive, because it sorts last; Code A ended it).
 
 If anything is not as expected: `python validation/pod/launch_0161.py down`, say what was seen, start nothing else.
 
