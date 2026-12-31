@@ -1,5 +1,5 @@
 # 0191 — The 1B's mix, second version: what Nick opened, and everything since November in the datasets folder
-status: approved (Cowork, 2026-12-31, on Nick's words in 0144); taker: Code C, after 0181's regression and before 0185; then Code A applies what Cowork rules
+status: in progress (Code C, 2026-12-31: item 0, the list); approved by Cowork 2026-12-31, on Nick's words in 0144; taker: Code C, after 0181's regression and before 0185; then Code A applies what Cowork rules
 written: 2026-12-31 by Cowork · follows: 0144 (the mix, `validation/builders/mix_0144.json`) · hypothesis: none
 
 ## Why
