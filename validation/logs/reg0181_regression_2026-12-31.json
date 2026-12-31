@@ -1,0 +1,992 @@
+{
+ "reg0181_on_k0166agree_2026-12-30.jsonl vs reg0181_off_k0166agree_2026-12-30.jsonl": {
+  "rows": 7,
+  "the same": 7,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0181_on_c0164agree_2026-12-30.jsonl vs reg0181_off_c0164agree_2026-12-30.jsonl": {
+  "rows": 35,
+  "the same": 35,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0181_on_c0164off_2026-12-30.jsonl vs reg0181_off_c0164off_2026-12-30.jsonl": {
+  "rows": 35,
+  "the same": 35,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0181_on_d0164agree_2026-12-30.jsonl vs reg0181_off_d0164agree_2026-12-30.jsonl": {
+  "rows": 68,
+  "the same": 68,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0181_on_d0164off_2026-12-30.jsonl vs reg0181_off_d0164off_2026-12-30.jsonl": {
+  "rows": 68,
+  "the same": 68,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0181_on_a0166agree_2026-12-30.jsonl vs reg0181_off_a0166agree_2026-12-30.jsonl": {
+  "rows": 100,
+  "the same": 84,
+  "moved": 16,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "answer_fr_003",
+    "text": "Quelle était la date de naissance de Bill Talbert ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1918-09-04",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "bill talbert"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1918-09-04",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_005",
+    "text": "Quelle était la date de naissance de Glenn Milnes ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1974-10-15",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "glenn milnes"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1974-10-15",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_009",
+    "text": "Quelle était la date de naissance de Hachiro Kasuga ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_hop",
+     "kind": "ask",
+     "seed": "hachiro kasuga"
+    },
+    "now": {
+     "answer": "1924-10-09",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "hachiro kasuga"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1924-10-09",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_011",
+    "text": "Quelle était la date de naissance de Fleur Saville ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1984-07-14",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "fleur saville"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1984-07-14",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_013",
+    "text": "Quelle était la date de naissance de Sophie Pantel ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1971-07-27",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "sophie pantel"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1971-07-27",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_015",
+    "text": "Quelle était la date de naissance de Imre Menyhay ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1931-05-12",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "imre menyhay"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1931-05-12",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_001",
+    "text": "Quelle était la date de naissance de Sergey Savelyev ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "sergey savelyev"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Sergey Savelyev"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_003",
+    "text": "Quelle était la date de naissance de Steve Walsh ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "steve walsh"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Steve Walsh"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_005",
+    "text": "Quelle était la date de naissance de John Bethune ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "John Bethune"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_007",
+    "text": "Quelle était la date de naissance de Thomas Richards ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Thomas Richards"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_009",
+    "text": "Quelle était la date de naissance de Simon Preston ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "simon preston"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Simon Preston"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_011",
+    "text": "Quelle était la date de naissance de Ferenc Horváth ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "ferenc horváth"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Ferenc Horváth"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_013",
+    "text": "Quelle était la date de naissance de Lan Yu ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "lan yu"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Lan Yu"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_015",
+    "text": "Quelle était la date de naissance de Richard Willis ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Richard Willis"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_017",
+    "text": "Quelle était la date de naissance de Tom Hayes ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Tom Hayes"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_019",
+    "text": "Quelle était la date de naissance de Peter Hancock ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "peter hancock"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Peter Hancock"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0181_on_c0166agree_2026-12-30.jsonl vs reg0181_off_c0166agree_2026-12-30.jsonl": {
+  "rows": 104,
+  "the same": 88,
+  "moved": 16,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "answer_fr_003",
+    "text": "Quelle était la date de naissance de Bernhard Hassenstein ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1922-05-31",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "bernhard hassenstein"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1922-05-31",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_007",
+    "text": "Quelle était la date de naissance de Jana Gogolová ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1984-01-27",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "jana gogolová"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1984-01-27",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_009",
+    "text": "Quelle était la date de naissance de Osiris Mora ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_hop",
+     "kind": "ask",
+     "seed": "osiris mora"
+    },
+    "now": {
+     "answer": "1973-10-03",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "osiris mora"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1973-10-03",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_011",
+    "text": "Quelle était la date de naissance de Speedy Haworth ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1922-05-16",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "speedy haworth"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1922-05-16",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_013",
+    "text": "Quelle était la date de naissance de Andy Frampton ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1979-09-03",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "andy frampton"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1979-09-03",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "answer_fr_019",
+    "text": "Quelle était la date de naissance de Patsy Gallacher ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1891-03-16",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "patsy gallacher"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1891-03-16",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_001",
+    "text": "Quelle était la date de naissance de David Ludwig ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "David Ludwig"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_003",
+    "text": "Quelle était la date de naissance de Emil Voigt ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "emil voigt"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Emil Voigt"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_005",
+    "text": "Quelle était la date de naissance de Arthur Butler ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "arthur butler"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Arthur Butler"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_007",
+    "text": "Quelle était la date de naissance de Kevin Kerr ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Kevin Kerr"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_009",
+    "text": "Quelle était la date de naissance de Richard Hill ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Richard Hill"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_011",
+    "text": "Quelle était la date de naissance de Dawa Tsering ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Dawa Tsering"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_013",
+    "text": "Quelle était la date de naissance de John Sydenham ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "John Sydenham"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_015",
+    "text": "Quelle était la date de naissance de Geoff Williams ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Geoff Williams"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_017",
+    "text": "Quelle était la date de naissance de Billy Parker ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Billy Parker"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "askback_fr_019",
+    "text": "Quelle était la date de naissance de Taylor Smith ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Taylor Smith"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0181_on_w0163stage_2026-12-30.jsonl vs reg0181_off_w0163stage_2026-12-30.jsonl": {
+  "rows": 142,
+  "the same": 136,
+  "moved": 6,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "unseen_06_000",
+    "text": "Quelle date de naissance donnes-tu pour Zellig Harris ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "no_plan",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1909-10-23",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "zellig harris"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1909-10-23",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "unseen_06_001",
+    "text": "Quelle date de naissance donnes-tu pour Alicia De Larrocha ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "alicia de larrocha"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_hop",
+     "kind": "ask",
+     "seed": "alicia de larrocha"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "unseen_06_002",
+    "text": "Quelle date de naissance donnes-tu pour Jose Eduardo Dos Santos ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": "1942-08-28",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "jose eduardo dos santos"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1942-08-28",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "unseen_06_003",
+    "text": "Quelle date de naissance donnes-tu pour Abrar Ul Haq ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "worlds_disagree",
+     "kind": "ask",
+     "seed": "abrar ul haq"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Mes sources ne concordent pas : 21 juillet 1969 selon mon encyclopédie, 21 juillet 1968 selon ma base de référence.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "unseen_06_004",
+    "text": "Quelle date de naissance donnes-tu pour Adam Riess ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_does_not_cover_question",
+     "kind": "ask",
+     "seed": "adam riess"
+    },
+    "now": {
+     "answer": "1969-12-16",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "adam riess"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "1969-12-16",
+    "judged before": "none",
+    "judged now": "right",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "unseen_06_005",
+    "text": "Quelle date de naissance donnes-tu pour Cao Xueqin ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "ambiguous_hop",
+     "kind": "ask",
+     "seed": "cao xueqin"
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0
+ }
+}
