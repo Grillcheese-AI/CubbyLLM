@@ -1,0 +1,19 @@
+{
+ "order": "0161",
+ "ruling": 7,
+ "what": "plan B's preparation, the g6e.2xlarge: the template copy, the policy file alone in the simulator, the code and the rate slice under its own prefix",
+ "image": {"in_both_templates": "Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 24.04) 20261222", "latest": "20261229",
+           "its_description": "Supported EC2 instances: G4dn, G5, G6, Gr6, Gr6f, G6e, G6f, G7, G7e, P4d, P4de, P5, P5e, P5en, P6-B200, P6-B300, P7-Rubin."},
+ "offered_in": ["us-east-1a", "us-east-1b", "us-east-1c", "us-east-1d"],
+ "template": {"name": "cubby-0161-gpu-g6e", "made": "2026-12-31 02:40 (local)", "how": "launch_0161_setup.py templates --only gpu_g6e --like gpu, as Nick's own IAM sign-in",
+              "keys_differing_from_the_g7e_template": ["InstanceType"], "launcher_check": "passes",
+              "first_try": "02:39, refused by EC2's parameter check (the reader's own _version key was sent; fixed in 247286f7, nothing made)"},
+ "policy_file_alone": {"log": "validation/logs/launch_0161_policy_sim_g6e_file_2026-12-31.json", "cases": 61, "as_wanted": 61,
+                       "new": {"start_gpu_g6e_template": "allowed", "start_gpu_g6e_template_gpu_type": "denied", "start_gpu_template_gpu_g6e_type": "denied"},
+                       "in_the_account": "not yet: identity waits for Cowork's word"},
+ "staged": {"prefix": "0144-g6e-s1", "code": {"commit": "247286f7e905", "mb": 38.4, "seconds_with_archive": 7},
+            "rate_slice": {"from": "0144-s1/inputs/", "how": "copied inside S3", "objects": 36, "bytes": 280588923, "seconds": 3.1,
+                           "same_keys_sizes_etags": true, "manifest_commit": "bed4b2c1f664 (the slice's own; the box runs the archive its tag names)"},
+            "as": "Nick's own IAM sign-in", "date": "2026-12-31"},
+ "launched": "nothing"
+}
