@@ -25,6 +25,8 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
      its format, and its terms of use, read and recorded. A source whose terms forbid this use is left out and listed
      for Nick;
    - what 0024's archive and GDELT already hold about companies and their actions;
+   - which history we may keep carries headlines back to 2015, for the words that look ahead: the New York Times
+     data Nick already has, GDELT's own files, others. Each one's size, its terms, and how many outlets it covers;
    - the candidate signals, as a list: what is measured, for which place or theme, and why it could move before an
      event. No history is read to write this list;
    - the size of each download. Up to 10 GB with a note; more is Cowork's go; anything paid is Nick's;
@@ -36,6 +38,24 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
    counts is an action with a date and a place: a route or an operation suspended, staff withdrawn, a force majeure
    declared, cover repriced or refused, a filing that says so. Each kept with its source and its date. A report
    about a company is a reported claim, as in 0025.
+   - **Words that look ahead** (Nick, 2026-12-30 22:23: "we need to check for words like: possibility of, in prevention
+     of, whats next for... so we can be preventive"). In the headlines and descriptions about a place, the share
+     that speak of what may come, by class, each day, against the place's own normal:
+     - possibility: "possibility of", "risk of", "threat of", "fears of", "could", "on the brink of", "looms";
+       « possibilité de », « risque de », « menace de », « craintes de », « pourrait », « au bord de »;
+     - precaution: "as a precaution", "precautionary", "in prevention of", "to prevent", "contingency plan";
+       « par précaution », « à titre préventif », « en prévention de », « pour prévenir », « plan d'urgence »;
+     - preparation: "braces for", "prepares for", "on high alert", "on standby", "evacuation";
+       « se prépare à », « en état d'alerte », « en alerte maximale », « évacuation »;
+     - warning: "warns", "warning of", "threatens to", "ultimatum", "deadline";
+       « met en garde », « avertit », « menace de », « ultimatum », « date butoir »;
+     - what next: "what's next for", "what comes next", "what happens next", "what to expect";
+       « quelle suite pour », « et maintenant », « que va-t-il se passer », « à quoi s'attendre ».
+     - The lists are closed. Code C may propose more in item 0; none is added after the candidates are frozen.
+     - Each class is its own candidate, with its own record. These words are common on any day, so only a rise
+       against the place's baseline counts; and "what next" may well follow an event more than it comes before
+       one. The test says which.
+     - From a Brave result only the count by class is taken. The words themselves are not kept.
    - **Brave's search APIs, for two uses.** A live reading by place and by language (the news search's country,
      language and last-day filters; the web search where the news index is thin). And dated lookups to find a
      company's action and date it. Nothing Brave returns is kept. What was seen goes into the ledger below as our own
