@@ -39,7 +39,17 @@ us-east-1, read by Cowork the same day: the hours are the dollars over the price
 | the reserve | 50 | | storage, transfer, and what the credits don't cover; never given to a job |
 
 - The four add up to $1,000. No job is given more than its envelope holds. The reserve is never spent on a box.
-- The credits' expiry date is in the Billing console (Nick reads it). The first bill shows what they don't cover.
+- The first bill shows what the credits don't cover.
+
+**The credits as the account shows them** (Nick's Credits page and the account's own list, read 2026-12-30 23:58):
+- $1,140.00 in four credits, $0.01 of it used so far by the account's estimate.
+  - AWS Activate, Founders: $1,000.00, to 2028-12-31. The split above is this credit.
+  - AWS Free Tier: $100.00, to 2027-12-19.
+  - Two "Explore AWS" credits of $20.00 each (an EC2 launch; a cost budget), to 2027-12-19.
+- Each of the four lists 271 products, Amazon Elastic Compute Cloud and S3 among them.
+- AWS applies the credit that expires soonest first (its Billing guide), so the $140.00 goes before the $1,000.00.
+- **The $140.00 is in no envelope.** Giving it to one is Nick's.
+- No date presses: the nearest expiry is nearly a year away.
 
 ## Build (Code A)
 0. **Order of work:** 0180 first. Then 0161, offline (5a, 5b) and the account side. Then this order, offline. The
