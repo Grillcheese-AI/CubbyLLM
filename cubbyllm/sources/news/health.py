@@ -83,6 +83,8 @@ def health(root, rows: list[dict], now: dt.datetime | None = None, note: str | N
     blocked = [r["feed"] for r in feeds if str(r.get("skipped", "")).startswith("new_ai_block")]
     failed = [{"feed": r["feed"], "error": r["error"]} for r in feeds if "error" in r]
     gd = [r for r in rows if r.get("feed") == "gdelt"]
+    warn = {r["feed"].split(":", 1)[1]: {k: v for k, v in r.items() if k != "feed"}
+            for r in rows if str(r.get("feed", "")).startswith("warnings:")}   # order 0025: absent when off
     n1, n24 = _new_since(root, now) if root.exists() else (0, 0)
     return {"at": now.isoformat(timespec="seconds"), "paused": is_paused, "stopped": stopped, "note": note,
             "feeds": {"answered": sum("items" in r for r in feeds), "refused": len(refused),
@@ -90,7 +92,8 @@ def health(root, rows: list[dict], now: dt.datetime | None = None, note: str | N
             "refused": refused, "held_new_block": blocked, "failed": failed,
             "new_1h": n1, "new_24h": n24, "gdelt_new": sum(r.get("new", 0) for r in gd),
             "gdelt_errors": [r["error"] for r in gd if "error" in r], "gdelt_last": _gdelt_last(root),
-            "bytes": _size(root) if root.exists() else 0, "free_gb": free_gb(root)}
+            "bytes": _size(root) if root.exists() else 0, "free_gb": free_gb(root),
+            **({"warnings": warn} if warn else {})}
 
 
 def write(root, h: dict) -> None:

@@ -8,6 +8,7 @@ archive itself (its day files, robots and crawl delay over the fetch it is hande
     python -m cubby_serve.sources.news --root <dir> --every 3600 the loop
     python -m cubby_serve.sources.news --root <dir> --stats      items per feed per day, duplicates, size
     python -m cubby_serve.sources.news --once --health --stop-under-gb 5     the hourly task's run (order 0185)
+    python -m cubby_serve.sources.news --gdelt-range FROM TO --stop-under-gb 5   GDELT's gap, by hand (0185, item 4)
 (``python standin/news_archive.py ...`` runs this too, for one cycle.) The root defaults to ``CUBBY_NEWS_ARCHIVE`` (the
 environment, then ``paths.local.json``). Every runner skips a poll while ``<root>/PAUSE-NEWS`` exists (absent, nothing
 changes); ``--health`` (off by default) writes ``<root>/_health.json`` after the run and, with ``--stop-under-gb``,
@@ -25,6 +26,7 @@ import urllib.error
 import urllib.request
 
 from cubbyllm.local_paths import value
+from cubbyllm.sources.news import gdelt_range as gr
 from cubbyllm.sources.news import health as nh
 from cubbyllm.sources.news.archive import MANIFEST, Archive, stats
 
@@ -87,6 +89,15 @@ def run_once(root, manifest=MANIFEST, fetch=get, stop_under_gb: float = 0.0) -> 
     return h
 
 
+def run_range(root, frm: str, to: str, manifest=MANIFEST, limit: int = gr.LIMIT, fetch=get,
+              stop_under_gb: float = 0.0) -> dict:
+    """GDELT's gap by a range (order 0185, item 4), by hand between the hourly polls: under the archive's lock, no
+    feed and no change scan; stopped before the next set by the pause or the disk line."""
+    def stop() -> bool:
+        return nh.paused(root) or bool(stop_under_gb and nh.free_gb(root) < stop_under_gb)
+    return gr.run(Archive(root, fetch=fetch), frm, to, manifest, limit, stop)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="the news archive's poller (order 0024)")
     ap.add_argument("--root", default=value("CUBBY_NEWS_ARCHIVE"), help="the archive folder (CUBBY_NEWS_ARCHIVE)")
@@ -95,12 +106,18 @@ def main() -> None:
     ap.add_argument("--every", type=int, default=0, help="poll every N seconds until stopped")
     ap.add_argument("--stats", action="store_true")
     ap.add_argument("--health", action="store_true", help="write <root>/_health.json after the run (order 0185)")
-    ap.add_argument("--stop-under-gb", type=float, default=0.0, help="with --health: fetch nothing under this line")
+    ap.add_argument("--stop-under-gb", type=float, default=0.0, help="with --health or a range: fetch nothing under it")
+    ap.add_argument("--gdelt-range", nargs=2, metavar=("FROM", "TO"), help="GDELT's sets in [FROM, TO] not yet taken")
+    ap.add_argument("--gdelt-limit", type=int, default=gr.LIMIT, help="with --gdelt-range: at most this many sets")
     a = ap.parse_args()
     if not a.root:
         ap.error("give --root or set CUBBY_NEWS_ARCHIVE")
     if a.stats:
         print(json.dumps(stats(a.root, a.manifest), indent=1))
+        return
+    if a.gdelt_range:
+        row = run_range(a.root, *a.gdelt_range, a.manifest, a.gdelt_limit, stop_under_gb=a.stop_under_gb)
+        print(json.dumps(row, ensure_ascii=False), flush=True)
         return
     if a.health and (a.once or not a.every):
         print(json.dumps(run_once(a.root, a.manifest, stop_under_gb=a.stop_under_gb), ensure_ascii=False), flush=True)

@@ -66,7 +66,7 @@ not:
   - quel temps faisait-il à Québec en 1900 ?
 kinds: [source, panel]
 audience: public
-licence: OGL-Canada
+licence: ECCC-Data-Services-End-use-Licence-2.1
 requires: {plugins: [], base: null}
 permissions: {network: [dd.weather.gc.ca], write: true, gpu: false}
 entry: {source: "source.py:Alerts", panel: panel.json}
@@ -75,7 +75,8 @@ entry: {source: "source.py:Alerts", panel: panel.json}
 # envcanada-alerts
 
 The weather warnings, watches and statements in effect in Canada, from the national weather service's Datamart (its
-CAP alerts, under the Open Government Licence - Canada). It reads only `dd.weather.gc.ca`, through `ctx.fetch` (robots
+CAP alerts, under Environment and Climate Change Canada's Data Services End-use Licence v2.1, which asks that a warning be
+reproduced with no alteration of its content or intent). It reads only `dd.weather.gc.ca`, through `ctx.fetch` (robots
 read, `CubbyLLM/0.1`), at most every half hour over the last twelve hours of files, and keeps each alert file once in
 its own folder.
 
