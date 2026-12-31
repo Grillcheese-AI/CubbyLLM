@@ -181,9 +181,10 @@ def managed(aws, v: dict, name: str, file: str, say) -> str:
         aws.call("iam", "create-policy", "--policy-name", name, "--policy-document", doc, "--tags", "Key=project,Value=cubby")
         say(f"the policy {name}: created")
     else:
-        for old in aws.call("iam", "list-policy-versions", "--policy-arn", arn)["Versions"]:
-            if not old["IsDefaultVersion"]:
-                aws.call("iam", "delete-policy-version", "--policy-arn", arn, "--version-id", old["VersionId"], parse=False)
+        kept = aws.call("iam", "list-policy-versions", "--policy-arn", arn)["Versions"]
+        if len(kept) >= 5:                               # IAM's cap: only then the oldest non-default one goes
+            old = min((x for x in kept if not x["IsDefaultVersion"]), key=lambda x: int(x["VersionId"].lstrip("v")))
+            aws.call("iam", "delete-policy-version", "--policy-arn", arn, "--version-id", old["VersionId"], parse=False)
         aws.call("iam", "create-policy-version", "--policy-arn", arn, "--policy-document", doc, "--set-as-default")
         say(f"the policy {name}: a new default version from {file}")
     return arn

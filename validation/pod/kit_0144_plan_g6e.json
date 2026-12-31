@@ -5,6 +5,7 @@
  "usd_per_hour": 2.24208,
  "_usd_per_hour": "g6e.2xlarge on demand, Linux, us-east-1: AWS's price list, read by Cowork as nick-admin on 2026-12-31 (0161's ruling 7).",
  "card": "l40s",
+ "peak": {"tflops": 362, "checked": false, "source": "from memory (the trainer's PEAK_TFLOPS): not checked against NVIDIA's page, so no MFU on this card is quoted as measured against a checked peak (Cowork, 2026-12-31 02:49)"},
  "_card": "The build check's lines for this card (kit_0144_checks.CARDS): compute capability 8.9, a torch that runs sm_80 to sm_89 code, at least 44 GiB as torch reads it. Without the key the kit holds the g7e's lines (12.0, sm_120, 90 GiB), unchanged.",
  "reserve_h": 0.5,
  "stop_command": "sudo shutdown -h now",

@@ -37,7 +37,8 @@ def test_plan_b_has_its_own_template_block_prefix_and_plan_and_the_g7e_s_are_as_
     g6e, g7e = L.load_plan(block), L.load_plan(BLOCKS["blocks"]["rate"])
     assert (g6e["usd_per_hour"], g6e["session_ceiling_usd"], g6e["until_wait_min"], g6e["card"]) == (2.24208, 10, 2, "l40s")
     assert {k for k in set(g6e) | set(g7e) if g6e.get(k) != g7e.get(k)} == {
-        "_about", "_card", "_session_ceiling_usd", "_usd_per_hour", "card", "usd_per_hour"}
+        "_about", "_card", "_session_ceiling_usd", "_usd_per_hour", "card", "peak", "usd_per_hour"}
+    assert g6e["peak"]["tflops"] == 362 and g6e["peak"]["checked"] is False and "peak" not in g7e   # from memory
     assert "card" not in g7e and g6e["dash"] == g7e["dash"] and g6e["base"]["CB_GEN_SET"] == g7e["base"]["CB_GEN_SET"]
     assert L.ceiling_hours(g6e) == pytest.approx(10 / 2.24208)
 
@@ -168,7 +169,7 @@ def test_a_made_out_of_memory_is_kept_with_the_largest_micro_that_ran(monkeypatc
 SHAPES = {"approved": {"CB_D": "1536"}, "fallback": {"CB_D": "1280"}, "approved_flex": {"CB_NO_FLEX": "0"}}
 
 
-def _rate(monkeypatch, tmp, fits, until="rate"):
+def _rate(monkeypatch, tmp, fits, until="rate", peak=None):
     benches = {"approved": 8, "fallback": 16, "approved_flex": 8}
     def bench(ctx, arm, env):
         name = arm[len("rate_"):]
@@ -181,25 +182,28 @@ def _rate(monkeypatch, tmp, fits, until="rate"):
     monkeypatch.setattr(KT, "env_for", lambda ctx, name, shape: {})
     monkeypatch.setattr(KT, "write_state", lambda *a: None)
     monkeypatch.setattr(KT, "resume_check", lambda ctx, n, s, m: resumed.append((n, m)) or {"passed": False})
-    ctx = Ctx(tmp, plan={"rate": {"shapes": SHAPES}}, until=until)
+    ctx = Ctx(tmp, plan={"rate": {"shapes": SHAPES}, **({"peak": peak} if peak else {})}, until=until)
     ctx.put = lambda *a: None
     return ctx, resumed
 
 
 def test_a_shape_that_does_not_fit_is_a_result_and_the_resume_runs_at_the_first_that_does(monkeypatch, tmp_path):
-    ctx, resumed = _rate(monkeypatch, tmp_path, fits={"fallback"})
+    ctx, resumed = _rate(monkeypatch, tmp_path, fits={"fallback"}, peak={"tflops": 362, "checked": False})
     with pytest.raises(SystemExit, match="guard 3 failed at the fallback shape"):
         KT.rate(ctx)
     r = json.load(open(tmp_path / "rate.json", encoding="utf-8"))
     assert r["approved"] == {"fits": False, "oom": [4, 8, 16, 32], "largest_fit": None, "card": "NVIDIA L40S"}
     assert r["fallback"]["micro"] == 16 and resumed == [("fallback", 16)]
-    assert r["card"] == "NVIDIA L40S" and all(v["card"] == "NVIDIA L40S" for v in r.values() if isinstance(v, dict))
+    assert r["card"] == "NVIDIA L40S" and all(v["card"] == "NVIDIA L40S" for k, v in r.items() if isinstance(v, dict)
+                                              and k != "peak")
+    assert r["peak"] == {"tflops": 362, "checked": False}             # the plan's peak and its source, beside the MFU
 
 
 def test_no_shape_that_fits_ends_the_rate_block_with_rate_json_and_stops_a_longer_plan(monkeypatch, tmp_path):
     ctx, resumed = _rate(monkeypatch, tmp_path, fits=set())
     assert KT.rate(ctx) is None and resumed == []
     r = json.load(open(tmp_path / "rate.json", encoding="utf-8"))
+    assert "peak" not in r                                             # a plan with no peak key (the g7e's) adds none
     assert r["resume"] == {"passed": None, "skipped": "no shape fits on the NVIDIA L40S", "card": "NVIDIA L40S"}
     ctx, _ = _rate(monkeypatch, tmp_path, fits=set(), until="")
     with pytest.raises(SystemExit, match="no shape fits"):
@@ -211,3 +215,35 @@ def test_on_the_g7e_the_resume_stays_at_the_first_shape(monkeypatch, tmp_path):
     with pytest.raises(SystemExit, match="guard 3 failed at the approved shape"):
         KT.rate(ctx)
     assert resumed == [("approved", 8)]
+
+
+class VersionsAws:
+    """IAM's policy versions, for `managed`: the calls it makes, in order."""
+
+    def __init__(self, n):
+        self.calls, self.versions = [], [{"VersionId": f"v{i}", "IsDefaultVersion": i == n} for i in range(1, n + 1)]
+
+    def call(self, *args, parse=True):
+        self.calls.append(args[:2])
+        return {"Versions": self.versions} if args[1] == "list-policy-versions" else {}
+
+
+@pytest.mark.parametrize("n", [2, 4])
+def test_a_new_policy_version_keeps_every_old_one_under_iams_cap(n, monkeypatch):
+    aws = VersionsAws(n)
+    monkeypatch.setattr(SETUP, "has", lambda *a, **k: {"Policy": {}})
+    monkeypatch.setattr(SETUP, "filled", lambda f, v: "{}")
+    SETUP.managed(aws, {"account": "000000000000"}, "p", "policy_launcher.json", say=lambda *_: None)
+    assert ("iam", "delete-policy-version") not in aws.calls and aws.calls[-1] == ("iam", "create-policy-version")
+
+
+def test_at_iams_cap_only_the_oldest_non_default_version_goes(monkeypatch):
+    aws, deleted = VersionsAws(5), []
+    aws.versions[0]["IsDefaultVersion"], aws.versions[-1]["IsDefaultVersion"] = True, False   # v1 is the default
+    real = aws.call
+    aws.call = lambda *a, parse=True: deleted.append(a[a.index("--version-id") + 1]) if "delete-policy-version" in a \
+        else real(*a, parse=parse)
+    monkeypatch.setattr(SETUP, "has", lambda *a, **k: {"Policy": {}})
+    monkeypatch.setattr(SETUP, "filled", lambda f, v: "{}")
+    SETUP.managed(aws, {"account": "000000000000"}, "p", "policy_launcher.json", say=lambda *_: None)
+    assert deleted == ["v2"]

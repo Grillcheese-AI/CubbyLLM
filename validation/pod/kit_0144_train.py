@@ -106,7 +106,7 @@ def rate(ctx) -> None:
     r = ctx.state.setdefault("rate", {})
     shapes, card = ctx.plan["rate"]["shapes"], card_of(ctx)
     first = next(iter(shapes))
-    r.setdefault("card", card)
+    r.update({"card": r.get("card", card), **({"peak": ctx.plan["peak"]} if "peak" in ctx.plan else {})})  # its source
     for name, shape in shapes.items():
         if name in r:
             continue
