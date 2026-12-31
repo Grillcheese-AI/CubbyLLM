@@ -228,14 +228,15 @@ def stage(aws, cfg, blocks, a, say=print) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    common = argparse.ArgumentParser(add_help=False)      # after the command, as the commands are written
+    common.add_argument("--aws", default="aws", help="the aws command, where it is not on the PATH")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("account", "templates", "identity"):
-        sub.add_parser(name)
-    sub.add_parser("budget").add_argument("--amount", type=float, required=True)
-    st = sub.add_parser("stage")
+        sub.add_parser(name, parents=[common])
+    sub.add_parser("budget", parents=[common]).add_argument("--amount", type=float, required=True)
+    st = sub.add_parser("stage", parents=[common])
     st.add_argument("--block", required=True)
     st.add_argument("--commit", default="HEAD")
-    ap.add_argument("--aws", default="aws", help="the aws command, where it is not on the PATH")
     a = ap.parse_args(argv)
     if not os.path.exists(L.LOCAL):                      # the first run: a private bucket name, kept at home only
         json.dump({"admin_profile": "", "region": "us-east-1",           # Nick's own IAM sign-in, never root
