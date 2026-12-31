@@ -86,14 +86,11 @@ us-east-1, read by Cowork the same day: the hours are the dollars over the price
      - historical questions: a year, an era or a place in the past;
      - fact questions;
      - instructions;
-     - maths: sums, and word problems in GSM8K's form ("gsm8k examples").
-       - GSM8K's own items come only from a split screened against the corpus with its matches dropped (0144's
-         Report: test and dev were screened; train was not, and the mix's `plans` are generated in GSM8K's form).
-         Never from train.
-       - At most 8 of them, their ids listed in the probe file. Any later scored read on GSM8K leaves those ids
-         out.
-       - Each sits beside a fresh problem Cowork writes in the same form.
-       - (Corrected 2026-12-30, 23:20, on Code A's facts: Cowork had first written "train only".)
+     - maths: sums, and word problems in GSM8K's form ("gsm8k examples"). **Every one is fresh, written by Cowork
+       in that form; none is GSM8K's own.** The two screened splits both belong to order 0078, which is open: dev
+       is its deciding set and test its final read. Train was never screened, and the mix's `plans` are generated
+       in GSM8K's form. (Code A's facts, 2026-12-30 23:30. Cowork had written "train only", then "a screened
+       split".) Nick may ask for GSM8K's own items; 0078's reads would then leave them out.
      - programs: a short program asked for in words, in Python, JavaScript, SQL and Bash. The mix's one code source
        holds each at 6% or more of its documents (Code A's count over 5,000 of them). It holds no CubeLang as
        code, so none is asked for unless Nick wants it.
