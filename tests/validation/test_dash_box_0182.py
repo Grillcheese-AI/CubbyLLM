@@ -133,3 +133,40 @@ def test_the_kit_s_hook_mirrors_the_last_state_when_the_session_ends(tmp_path):
     assert mirrored.exists(), (p.stdout + p.stderr)[-3000:]          # (once, 2026-12-31, not seen again: say why)
     st = json.loads(mirrored.read_text(encoding="utf-8"))
     assert S.check(st) == [] and st["spend"]["ceiling_usd"] == 1.0 and st["sample"] is False
+
+
+def test_the_page_at_home_reads_the_mirror_from_s3_at_most_once_a_minute(tmp_path):
+    import dash_sample
+    import dash_view as V
+    local = tmp_path / "launch.local.json"
+    local.write_text(json.dumps({"bucket": "made-bucket"}), encoding="utf-8")
+    assert V.s3_url("0144-s1", str(local)) == "s3://made-bucket/0144-s1/dash/state.json"
+    assert V.s3_url("s3://other/0161-x/") == "s3://other/0161-x/dash/state.json"
+    calls, t = [], [100.0]
+
+    def run(cmd, **k):
+        calls.append(cmd)
+        with open(cmd[4], "w", encoding="utf-8") as f:
+            json.dump(dict(dash_sample.sample_state(), step=len(calls)), f)
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+    get = V.from_s3("s3://made-bucket/0144-s1/dash/state.json", "cubby-launcher", "aws", 60, run, lambda: t[0])
+    assert get()["step"] == 1 and get()["step"] == 1                # within the minute: no second fetch
+    t[0] += 61
+    assert get()["step"] == 2 and calls[0][:4] == ["aws", "s3", "cp", "s3://made-bucket/0144-s1/dash/state.json"]
+    assert calls[0][5:7] == ["--profile", "cubby-launcher"]
+
+
+def test_a_mirror_that_can_t_be_read_is_an_error_the_page_keeps_its_frame_on(tmp_path):
+    import dash_view as V
+    get = V.from_s3("s3://b/p/dash/state.json", "x", run=lambda cmd, **k: subprocess.CompletedProcess(
+        cmd, 1, "", "An error occurred (AccessDenied)"))
+    try:
+        get()
+        raise AssertionError("no error")
+    except OSError as e:
+        assert "AccessDenied" in str(e)
+    try:
+        V.main(["--s3", "0144-s1"])
+        raise AssertionError("no refusal")
+    except SystemExit as e:
+        assert e.code == 2                                          # --s3 needs --profile

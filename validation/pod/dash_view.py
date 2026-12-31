@@ -3,11 +3,14 @@
     python validation/pod/dash_view.py --sample [--open] [--port 8790]     the made sample, at home, before any box
     python validation/pod/dash_view.py --state <dash_state.json> [...]    a state file (the box's, or one copied home)
     python validation/pod/dash_view.py --sample --out <page.html>         the page written to a file, nothing served
+    python validation/pod/dash_view.py --s3 <prefix> --profile <sign-in> [--aws <aws.exe>]   the box's mirror, at home
 
 It listens on 127.0.0.1 only: on the box the page is reached through Session Manager's port forwarding, never an
 inbound rule. Each request reads the state again; the page fetches /parts.json every 20 seconds and swaps in
-what changed, with no reload, so it follows the file. Reading the state from S3
-(the box's mirror, when no box is up) is 0182's step 2. Ctrl+C stops it. Standard library only.
+what changed, with no reload, so it follows the file. ``--s3`` reads the box's mirror (``dash_box``: the session's
+``dash/state.json``, put every 5 minutes and at the end) through the ``aws`` command and a named sign-in, at most once
+a minute: the page then outlives the box. A bare prefix takes the bucket from the git-ignored
+``launch_0161.local.json``; no bucket is written here. Ctrl+C stops it. Standard library only.
 
 Wired: STANDALONE (run by hand at home; on the box by the kit, 0182's step 2).
 """
@@ -17,8 +20,11 @@ import argparse
 import http.server
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import threading
+import time
 import webbrowser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,10 +40,40 @@ __wiring__ = "STANDALONE"
 HOST = "127.0.0.1"                       # never 0.0.0.0: 0182, no inbound rule, the tunnel only
 
 
+LOCAL = os.path.join(HERE, "launch_0161.local.json")
+
+
+def s3_url(spec: str, local: str = LOCAL) -> str:
+    """The mirror's address: ``s3://<bucket>/<prefix>`` as given, or a bare prefix with the local file's bucket."""
+    if spec.startswith("s3://"):
+        return spec.rstrip("/") + "/dash/state.json"
+    with open(local, encoding="utf-8") as f:
+        bucket = json.load(f)["bucket"]
+    return f"s3://{bucket}/{spec.strip('/')}/dash/state.json"
+
+
+def from_s3(url: str, profile: str, aws: str = "aws", every_s: float = 60, run=subprocess.run, clock=time.time):
+    """A function giving the mirror's state, fetched again at most every ``every_s``; a failed fetch is an OSError
+    (the page keeps its last frame and says since when it can't reach it)."""
+    tmp, last = os.path.join(tempfile.mkdtemp(prefix="dash_s3_"), "state.json"), [None]
+
+    def get() -> dict:
+        if last[0] is None or clock() - last[0] >= every_s:
+            p = run([aws, "s3", "cp", url, tmp, "--profile", profile, "--only-show-errors"],
+                    capture_output=True, text=True, timeout=120)
+            if p.returncode != 0:
+                raise OSError(f"the mirror could not be read ({(p.stderr or p.stdout).strip()[-200:]})")
+            last[0] = clock()
+        return dash_state.load(tmp)
+    return get
+
+
 def source(args) -> callable:
-    """A function giving the current state: the sample's, or the file's read again."""
+    """A function giving the current state: the sample's, the file's read again, or the S3 mirror's."""
     if args.sample:
         return dash_sample.sample_state
+    if args.s3:
+        return from_s3(s3_url(args.s3), args.profile, args.aws)
     return lambda: dash_state.load(args.state)
 
 
@@ -79,10 +115,15 @@ def main(argv=None) -> int:
     which = ap.add_mutually_exclusive_group(required=True)
     which.add_argument("--sample", action="store_true", help="the made sample (says 'sample' in every view)")
     which.add_argument("--state", help="a state file")
+    which.add_argument("--s3", help="the box's mirror: s3://<bucket>/<prefix>, or a prefix (the local file's bucket)")
+    ap.add_argument("--profile", help="(--s3) the sign-in that reads it, e.g. the launcher's")
+    ap.add_argument("--aws", default="aws", help="(--s3) the aws command, where it is not on the PATH")
     ap.add_argument("--port", type=int, default=8790)
     ap.add_argument("--open", action="store_true", help="open the page in the browser")
     ap.add_argument("--out", help="write the page to this file and serve nothing")
     a = ap.parse_args(argv)
+    if a.s3 and not a.profile:
+        ap.error("--s3 needs --profile (a named sign-in; never root)")
     get = source(a)
     if a.out:
         with open(a.out, "w", encoding="utf-8", newline="\n") as f:
