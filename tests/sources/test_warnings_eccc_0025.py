@@ -7,7 +7,8 @@ CAP = """<?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <sent>2026-12-31T08:24:00-00:00</sent><status>Actual</status><msgType>{mt}</msgType>
 {infos}
 </alert>"""
-INFO = """<info><language>{lang}</language><event>rainfall</event><urgency>{urg}</urgency><severity>Moderate</severity>
+INFO = """<info><language>{lang}</language><event>{event}</event>
+<eventCode><valueName>profile:CAP-CP:Event:0.4</valueName><value>rainfall</value></eventCode><urgency>{urg}</urgency><severity>Moderate</severity>
 <effective>2026-12-31T08:24:00-00:00</effective><expires>2026-12-31T20:00:00-00:00</expires>
 <senderName>Environment Canada</senderName><headline>{head}</headline><web>{web}</web>
 <parameter><valueName>layer:EC-MSC-SMC:1.0:Alert_Type</valueName><value>warning</value></parameter>
@@ -18,22 +19,27 @@ INFO = """<info><language>{lang}</language><event>rainfall</event><urgency>{urg}
 <geocode><valueName>layer:EC-MSC-SMC:1.0:CLC</valueName><value>{clc}</value></geocode></area></info>"""
 
 
+FR = {"yellow": "jaune", "orange": "orange", "red": "rouge", "": ""}     # each language's info names its own colour
+
+
 def cap(mt="Update", status="active", colour="yellow", prev="yellow", urg="Future", areas=(("Lévis", "024100"),)):
     infos = []
     for area, clc in areas:
-        for lang, head, web in (("en-CA", f"{colour} warning - rainfall - in effect", "https://weather.gc.ca/"),
-                                ("fr-CA", f"avertissement {colour} - pluie - en vigueur", "https://meteo.gc.ca/")):
-            infos.append(INFO.format(lang=lang, urg=urg, head=head, web=web, status=status, colour=colour, prev=prev,
-                                     area=area, clc=clc))
+        for lang, event, head, web, c, p in (
+                ("en-CA", "rainfall", f"{colour} warning - rainfall - in effect", "https://weather.gc.ca/", colour, prev),
+                ("fr-CA", "pluie", f"avertissement {FR[colour]} - pluie - en vigueur", "https://meteo.gc.ca/", FR[colour],
+                 FR[prev])):
+            infos.append(INFO.format(lang=lang, event=event, urg=urg, head=head, web=web, status=status, colour=c,
+                                     prev=p, area=area, clc=clc))
     return CAP.format(mt=mt, infos="\n".join(infos)).encode("utf-8")
 
 
 def test_one_statement_an_area_with_both_languages_as_issued():
     st = eccc.parse(cap(areas=(("Lévis", "024100"), ("Québec", "024200"))))
-    assert [s["area"]["codes"] for s in st] == [["024100"], ["024200"]]
+    assert [s["area"]["codes"] for s in st] == [["024100"], ["024200"]]    # the event's name differs by language
     s = st[0]
     assert s["issuer"] == "eccc" and s["kind"] == "weather_alert" and s["hazard"] == "rainfall"
-    assert s["headline"] == {"en": "yellow warning - rainfall - in effect", "fr": "avertissement yellow - pluie - en vigueur"}
+    assert s["headline"] == {"en": "yellow warning - rainfall - in effect", "fr": "avertissement jaune - pluie - en vigueur"}
     assert s["area"]["names"] == {"en": "Lévis", "fr": "Lévis"}
     assert s["area"]["polygons"] == [[[46.0, -71.0], [46.0, -70.0], [47.0, -70.0], [46.0, -71.0]]]
     assert s["version"] == "2026-12-31T08:24:00+00:00" and s["expires"] == "2026-12-31T20:00:00+00:00"

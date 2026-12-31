@@ -71,18 +71,28 @@ def _get(arc, url: str) -> bytes | None:
     return body if code == 200 else None
 
 
+def _folder(arc, url: str, row: dict) -> str:
+    """A folder's listing; a 404 is a folder not there (a day with no alert yet), any other failure an error."""
+    code, body = arc.polite(url)
+    if code == 200:
+        return body.decode()
+    if code != 404:
+        row["errors"] = row.get("errors", 0) + 1
+    return ""
+
+
 def _eccc(store: Store, arc, now: dt.datetime, st: dict, row: dict) -> list[dict]:
     """Yesterday's and today's hour folders not yet closed (UTC days); each file fetched once."""
     closed, out = set(st.get("eccc_closed", [])), []
     days = sorted((now - dt.timedelta(days=d)).strftime("%Y%m%d") for d in (0, 1))
     for day in days:
         base = eccc_day(day)
-        for off in eccc.folders((_get(arc, base) or b"").decode(), r"[A-Z]{4}"):
-            for hh in eccc.folders((_get(arc, f"{base}{off}/") or b"").decode(), r"\d\d"):
+        for off in eccc.folders(_folder(arc, base, row), r"[A-Z]{4}"):
+            for hh in eccc.folders(_folder(arc, f"{base}{off}/", row), r"\d\d"):
                 key = f"{day}/{off}/{hh}"
                 if key in closed:
                     continue
-                listing = _get(arc, f"{base}{off}/{hh}/")
+                listing, missed = _get(arc, f"{base}{off}/{hh}/"), row.get("errors", 0)
                 if listing is None:
                     row["errors"] = row.get("errors", 0) + 1
                     continue
@@ -102,8 +112,8 @@ def _eccc(store: Store, arc, now: dt.datetime, st: dict, row: dict) -> list[dict
                     row["raw_kept"] += store.keep_raw("eccc", name, body, now.isoformat(timespec="seconds"))
                     out += got
                 end = dt.datetime.strptime(f"{day}{hh}", "%Y%m%d%H").replace(tzinfo=dt.timezone.utc)
-                if now - end > dt.timedelta(hours=1, minutes=10):
-                    closed.add(key)                            # the hour is over and was read after it: done
+                if now - end > dt.timedelta(hours=1, minutes=10) and row.get("errors", 0) == missed:
+                    closed.add(key)                            # over, read after it, every file got: done
     st["eccc_closed"] = sorted(k for k in closed if k[:8] in days)
     return out
 
@@ -173,6 +183,8 @@ def poll_source(name: str, root, arc, now: dt.datetime | None = None, sleep=time
     row["new_versions"] = store.n_versions - before
     if src.get("daily"):
         st[f"{name}_day"] = now.strftime("%Y-%m-%d")
+    if not any(k in row for k in ("error", "errors", "parse_errors")):
+        st.setdefault("last_poll", {})[name] = now.isoformat(timespec="seconds")   # a whole read: what a reply trusts
     _save(root, st)
     return [{k: row[k] for k in ("feed", "fetched", "raw_kept", "new_versions", "changes")} |
             {k: v for k, v in row.items() if k in ("error", "errors", "parse_errors", "no_country")}]

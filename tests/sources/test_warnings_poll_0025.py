@@ -25,7 +25,8 @@ class Fake:
 
     def polite(self, url):
         self.got.append(url)
-        return (200, self.pages[url]) if url in self.pages else (404, b"")
+        v = self.pages.get(url, 404)
+        return (v, b"") if isinstance(v, int) else (200, v)
 
 
 def eccc_pages():
@@ -97,3 +98,31 @@ def test_a_file_that_does_not_parse_is_not_kept_so_the_next_poll_reads_it_again(
     pages[f"{poll.eccc_day('20261231')}CWUL/09/T_1.cap"] = good
     (row,) = poll.poll_source("eccc", tmp_path, Fake(pages), NOW)
     assert row["raw_kept"] == 1 and row["changes"] == 1
+
+
+def state(root):
+    return json.loads((root / "_state.json").read_text(encoding="utf-8"))
+
+
+def test_a_clean_read_is_recorded_as_the_sources_last_poll(tmp_path):
+    poll.poll_source("eccc", tmp_path, Fake(eccc_pages()), NOW)
+    assert state(tmp_path)["last_poll"] == {"eccc": "2026-12-31T10:05:00+00:00"}
+
+
+def test_a_listing_that_fails_is_an_error_never_an_empty_read(tmp_path):
+    pages = eccc_pages()
+    pages[poll.eccc_day("20261231")] = 503                         # a 404 is a day with no folder; a 503 is not
+    (row,) = poll.poll_source("eccc", tmp_path, Fake(pages), NOW)
+    assert row["errors"] == 1 and "eccc" not in state(tmp_path).get("last_poll", {})
+
+
+def test_an_hour_with_a_file_not_read_is_not_closed(tmp_path):
+    later = dt.datetime(2026, 12, 31, 11, 30, tzinfo=dt.timezone.utc)   # hour 09 is over and read after it
+    pages = eccc_pages()
+    cap = pages[f"{poll.eccc_day('20261231')}CWUL/09/T_1.cap"]
+    pages[f"{poll.eccc_day('20261231')}CWUL/09/T_1.cap"] = 503
+    (row,) = poll.poll_source("eccc", tmp_path, Fake(pages), later)
+    assert row["errors"] == 1 and state(tmp_path)["eccc_closed"] == []
+    pages[f"{poll.eccc_day('20261231')}CWUL/09/T_1.cap"] = cap
+    (row,) = poll.poll_source("eccc", tmp_path, Fake(pages), later)
+    assert row["raw_kept"] == 1 and state(tmp_path)["eccc_closed"] == ["20261231/CWUL/09"]

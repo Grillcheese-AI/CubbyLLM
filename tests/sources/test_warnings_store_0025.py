@@ -60,3 +60,15 @@ def test_a_raw_file_is_kept_once_and_a_day_file_only_grows(tmp_path):
     size = day.stat().st_size
     st.add([advice(3, "2026-12-31T09:00:00+00:00")], SEEN)
     assert day.stat().st_size > size and day.read_bytes().startswith(b'{"kind": "version"')
+
+
+def test_a_version_read_late_is_kept_but_never_replaces_a_newer_one(tmp_path):
+    st = Store(tmp_path)
+    new = dict(advice(3, "2026-12-31T09:00:00+00:00"), change="ended", ended=True)
+    old = dict(advice(3, "2026-12-30T09:00:00+00:00"), change="issued")
+    st.add([new], SEEN)
+    (ch,) = st.add([old], SEEN)                                    # the issuer did publish it: its change is kept
+    assert ch["change"] == "issued" and ch["published"] == "2026-12-30T09:00:00+00:00"
+    assert st.current()[("canada_travel", "AF")]["ended"] is True  # the later version stays the current one
+    assert Store(tmp_path).current()[("canada_travel", "AF")]["ended"] is True
+    assert st.add([advice(3, "2026-12-29T09:00:00+00:00")], SEEN) == []   # nothing classified against a newer one

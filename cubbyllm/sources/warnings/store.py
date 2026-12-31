@@ -24,6 +24,11 @@ __wiring__ = "WIRED"
 SKIP = {"change"}                                             # what the issuer says about a version is not the version
 
 
+def _older(s: dict, held: dict | None) -> bool:
+    """A version the issuer published before the one held (read late): kept, never made current."""
+    return held is not None and (s.get("version") or "") < (held.get("version") or "")
+
+
 def _body(s: dict) -> str:
     return json.dumps({k: v for k, v in s.items() if k not in SKIP}, sort_keys=True, ensure_ascii=False)
 
@@ -42,7 +47,8 @@ class Store:
                     continue
                 r = json.loads(line)
                 if r["kind"] == "version":
-                    self.last[(r["issuer"], r["sid"])] = r["statement"]
+                    if not _older(r["statement"], self.last.get((r["issuer"], r["sid"]))):
+                        self.last[(r["issuer"], r["sid"])] = r["statement"]
                 else:
                     self._changes.append(r)
                     if r.get("declared"):
@@ -62,16 +68,18 @@ class Store:
         for s in statements:
             key = (s["issuer"], s["sid"])
             prev = self.last.get(key)
+            late = _older(s, prev)
             if s.get("change"):
                 if (s["issuer"], s["sid"], s["version"]) in self.declared:
                     continue
                 change = s["change"]
             else:
-                change = classify(prev, s)
+                change = None if late else classify(prev, s)
             if prev is None or _body(prev) != _body(s):
                 body = {k: v for k, v in s.items() if k not in SKIP}
                 lines.append({"kind": "version", "issuer": s["issuer"], "sid": s["sid"], "seen": seen, "statement": body})
-                self.last[key] = body
+                if not late:
+                    self.last[key] = body
                 self.n_versions += 1
             if change:
                 c = {"kind": "change", "issuer": s["issuer"], "sid": s["sid"], "change": change,
