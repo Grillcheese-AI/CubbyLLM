@@ -45,6 +45,26 @@ def test_free_it_takes_the_lock_and_finish_releases_it(monkeypatch):
     assert card_lock.held_by() is None
 
 
+def test_finish_releases_the_lock_start_took_wherever_the_path_points_then(monkeypatch, tmp_path):
+    """Code C's two full suites on 2026-12-31 (10:23 and 11:53) left the lock behind: ``finish`` resolved the lock's
+    path again at the session's end, and released nothing. The path taken is the path released."""
+    monkeypatch.delenv("CB_SUITE_LOCK", raising=False)
+    taken = card_lock.path()
+    assert suite_lock.start(["tests"], TESTS, ROOT) is None
+    monkeypatch.setenv("CUBBY_CARD_LOCK", str(tmp_path / "elsewhere" / "card.lock"))
+    suite_lock.finish()
+    assert card_lock.held_by(taken) is None and taken.with_name(taken.name + ".released").is_file()
+
+
+def test_a_lock_finish_cannot_release_is_said(monkeypatch, capsys):
+    monkeypatch.delenv("CB_SUITE_LOCK", raising=False)
+    assert suite_lock.start(["tests"], TESTS, ROOT) is None
+    p = card_lock.path()
+    p.write_text(json.dumps({"holder": "a read of Code B's", "pid": os.getpid(), "since": time.time()}), encoding="utf-8")
+    suite_lock.finish()
+    assert "not released" in capsys.readouterr().err and card_lock.held_by(p)["holder"] == "a read of Code B's"
+
+
 def test_the_tools_folder_is_never_on_the_path_so_queue_stays_the_standard_librarys():
     """``tools/queue.py`` (now ``order_queue.py``) shadowed the standard library's ``queue`` in every spawned worker (a
     process pool inherits the path): the 8 fact-store tests broke on it at 18e296b6. The conftest loads the lock's module
