@@ -1,0 +1,44 @@
+{
+ "ckpt": "k0144_tied_final.pt",
+ "step": 1526,
+ "meta": {
+  "D": 768,
+  "L": 12,
+  "heads": 12,
+  "kv_heads": 3,
+  "window": 512,
+  "attn_every": 3,
+  "anchor_every": 3,
+  "anchor_window": 2048,
+  "tie_embed": true,
+  "conv": 4,
+  "ffn_mult": 3,
+  "out_gate": "silu"
+ },
+ "ln_vocab": 11.759785542901755,
+ "ln_probe_ids": 10.275051108968611,
+ "windows": 8,
+ "rows": [
+  {
+   "S": 512,
+   "distance": 255,
+   "copy": 13.942139625549316,
+   "first_half": 13.940498352050781,
+   "seconds": 6.3
+  },
+  {
+   "S": 1024,
+   "distance": 511,
+   "copy": 13.988004684448242,
+   "first_half": 13.936152458190918,
+   "seconds": 12.4
+  },
+  {
+   "S": 2048,
+   "distance": 1023,
+   "copy": 14.046704292297363,
+   "first_half": 14.000173568725586,
+   "seconds": 23.1
+  }
+ ]
+}
