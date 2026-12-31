@@ -1,5 +1,5 @@
 # 0161 — Test boxes that start and stop themselves: the AWS side of the run kit, set up and tested
-status: open; taker: Code A, after 0180, on Code M's recovered files (ruling 4: Code M did start); one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
+status: in progress (Code A, 2026-12-30: the offline parts, 5a, while 0180 waits for the card; Cowork 22:53); taker: Code A, after 0180, on Code M's recovered files (ruling 4: Code M did start); one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
 written: 2026-12-25 by Cowork, on Nick's word ("lets give it instruction to setup the server and tests") · follows: 0144 (the run kit), 0045 (the pod runner)
 
 ## Why
