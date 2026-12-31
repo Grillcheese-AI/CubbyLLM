@@ -218,6 +218,27 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
      would cost there. It is not the g7e's rate and doesn't stand in for it.
    - **Never two boxes.** A g6e is not started while a g7e try is under way, and the reverse.
 
+8. **The g7e is tried every 15 minutes through the night (Nick, 2026-12-31 02:48: "yes").** Nick: "how about an A100
+   ?", and of a higher limit, "yea but still would not guarantee availability". Cowork answered that nothing on AWS
+   reserves the g7e ahead of time, that a box once started is kept until it is stopped, and asked: "Do you want
+   the launcher to keep retrying for the g7e every 15 minutes through the night?" Nick: "yes".
+   - **What his yes covers:** ruling 6's launch and nothing wider. One g7e.2xlarge, the `rate` block alone, the $10
+     ceiling, the 2-minute wait, the same plan and the same staged archive and slice.
+   - **A round:** `sweep --dry` at 0, then us-east-1b, 1c and 1d in turn, stopping at the first that starts. A
+     round every 15 minutes. "Six tries at most" (Cowork's own cap) is lifted for this night only.
+   - **It ends, whichever comes first:** a box starts; 08:00 Eastern on 2026-12-31; a file named `PAUSE-AWS` at
+     master's root (Nick's hand or Cowork's), read before each round; or any answer from EC2 other than
+     insufficient capacity, which is written to Cowork as it came and not retried.
+   - **Never two boxes.** No g6e is started while this runs. The g6e stays prepared, as ruling 7 says.
+   - **When a box starts:** the kit runs and stops itself as built. Code A writes the start, then `rate.json`, the
+     probes' seconds and each unproven point, in its inbox. Cowork reads them at its checks.
+   - **What AWS showed that night, read by Cowork as `nick-admin`:** Capacity Blocks refuse the g7e.2xlarge and the
+     g6e.2xlarge in us-east-1 ("not supported"). For the P types the account's Capacity Block limits are all 0.
+     The A100 comes only as 8 to a box (p4d.24xlarge at $21.957642 an hour, p4de.24xlarge at $27.44705), 96
+     vCPUs each, against a P limit of 8. The one-H100 box (p5.4xlarge, $6.88 an hour) needs 16.
+   - **For the trunk, proposed by Cowork and not yet Nick's:** stage everything first, get the box by the same
+     patient tries, and keep it until the trunk is done, in one sitting.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
