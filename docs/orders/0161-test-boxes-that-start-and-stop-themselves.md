@@ -268,6 +268,24 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
     - **Cowork's condition before flex is anyone's attention for the trunk:** flex's values are compared with the
       reference attention's on that card. `rate` times flex; it does not check it.
 
+12. **The 1B trunk's first leg runs on the held g6e until Monday, as Nick said to Code A** (recorded by Cowork,
+    2026-12-31 07:30, as Code A reports it). Nick, in Code A's session: "I am leaving from home tonight and coming
+    back on monday so I will need to do it from where I will be", then "continue running on the box until I ocme
+    back and make the dashboard live on the box". His answers there: the ceiling "$230 (to Monday noon)"; what it
+    runs, "Start the 1B trunk"; about 20 GB of the token cache uploaded, "Yes, ~20 GB"; the dashboard, "Both".
+    - **Cowork's three answers, the same morning** (0144 and 0191 hold the detail):
+      - **The mix of this leg:** the sources that are built, in the second mix's shares, scaled to sum to one: the
+        13 pinned shards, 0109's and 0115's, and 0191's new ones less EM-DAT (not uploaded until Nick says). The
+        sources 0144 has not built yet (facts, creative, commonsense, the new conversations, the schema plans,
+        request reading, routes) are not in this leg. They come in later legs.
+      - **Flex:** the trunk runs on flex only if the gradient check holds: every layer's largest difference at or
+        under 5% of that layer's largest reference gradient, and the two norms within 1%. If it does not hold, no
+        trunk starts on that box, and it runs the ready steps.
+      - **The settings:** the plan's fixed keys, and the steps sized to the full run, so Monday's checkpoint is a
+        slot a later leg resumes.
+    - **Each slot is uploaded as it is saved,** before the trunk starts. No weight, checkpoint or log is deleted by
+      automation.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
