@@ -11,6 +11,10 @@
   by default), and ``state['waiting']`` says so on the remote before the stop. The next line on this box schedules
   the ceiling's stop again (replacing the wait's) and clears it; a box after the cap turns it into an end, "no next line".
 
+- ``pair_ended``: an arm of ``pair`` a ruling ended short of its steps (``PAIR_END``: Cowork 2026-12-31 10:20, "the
+  separate arm: to 1,000", stopped on the box after its step-1,000 evaluation) is done once its newest slot on the
+  remote is at that step: it is not resumed, and the pair goes on.
+
 The smoke and the tests (``dry``) only say the sudo and shutdown commands; the put, the get and the state run.
 
 Wired: WIRED (``kit_0144.py``).
@@ -160,3 +164,22 @@ def waited(state: dict, now: float | None = None) -> str | None:
            "stop": w["stop"]}
     state["ends"] = (state.get("ends") or [])[-19:] + [rec]
     return f"the last box waited after {w['after']} and stopped: no next line within {w['minutes']} minutes"
+
+
+#: the pair's arms a ruling ended short of their steps, by the step their run reaches (Cowork 2026-12-31 10:20)
+PAIR_END = {"separate": 1000}
+
+
+def pair_ended(ctx, pr: dict, arm: str) -> bool:
+    """Whether ``arm`` is done by ``PAIR_END``: its newest slot on the remote at that step (recorded in the pair)."""
+    end = PAIR_END.get(arm)
+    up = ((ctx.state.get("last_step_uploaded") or {}).get(arm) or {}).get("step", -1)
+    if end is None or up < end:
+        return False
+    with STATE_LOCK:
+        pr.setdefault("ended", {})[arm] = {"step": up, "end": end, "why": "Cowork 2026-12-31 10:20: the separate arm to 1,000",
+                                           "at": time.strftime("%F %T")}
+        pr.setdefault("done", []).append(arm)
+    write_state(ctx.remote, ctx.work, ctx.state)
+    P.say(ctx, f"pair: {arm} ended at its slot of step {up} (the ruling's {end}); not resumed")
+    return True
