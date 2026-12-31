@@ -1,0 +1,197 @@
+{
+ "canary": "WorldReasoner's GUID (memory: token-cache-canary-filter)",
+ "core_tokens": 20,
+ "leg": "leg_1",
+ "started": "2026-12-31 08:17:44",
+ "shards": {
+  "arxiv": {
+   "from": "token_cache_c3",
+   "tokens": 12253094,
+   "hits": 0,
+   "s": 2.8
+  },
+  "books": {
+   "from": "token_cache_c3",
+   "tokens": 360612992,
+   "hits": 0,
+   "s": 74.8
+  },
+  "chat": {
+   "from": "token_cache_c3",
+   "tokens": 304190452,
+   "hits": 0,
+   "s": 66.9
+  },
+  "chatbot_arena_users": {
+   "from": "shards_0191",
+   "tokens": 1834357,
+   "hits": 0,
+   "s": 0.0
+  },
+  "conversations_svc": {
+   "from": "shards_0191",
+   "tokens": 1351977,
+   "hits": 0,
+   "s": 0.0
+  },
+  "convs": {
+   "from": "token_cache_c3",
+   "tokens": 700026,
+   "hits": 0,
+   "s": 0.4
+  },
+  "cubelang_0067": {
+   "from": "shards_0191",
+   "tokens": 1409937,
+   "hits": 0,
+   "s": 0.0
+  },
+  "dolly15k": {
+   "from": "shards_0191",
+   "tokens": 2522972,
+   "hits": 0,
+   "s": 0.0
+  },
+  "entities": {
+   "from": "token_cache_c3",
+   "tokens": 1229972192,
+   "hits": 0,
+   "s": 286.5
+  },
+  "fineweb_edu": {
+   "from": "token_cache_c3",
+   "tokens": 719225984,
+   "hits": 0,
+   "s": 164.7
+  },
+  "gsm8k": {
+   "from": "shards_0191",
+   "tokens": 1066510,
+   "hits": 0,
+   "s": 0.0
+  },
+  "helpsteer3": {
+   "from": "shards_0191",
+   "tokens": 35020028,
+   "hits": 0,
+   "s": 0.3
+  },
+  "history_events": {
+   "from": "shards_0191",
+   "tokens": 21552382,
+   "hits": 0,
+   "s": 0.2
+  },
+  "kbtxt": {
+   "from": "token_cache_c3",
+   "tokens": 127829120,
+   "hits": 0,
+   "s": 24.5
+  },
+  "long_rows_0074": {
+   "from": "shards_0191",
+   "tokens": 5367361,
+   "hits": 0,
+   "s": 0.1
+  },
+  "meld": {
+   "from": "shards_0191",
+   "tokens": 148045,
+   "hits": 0,
+   "s": 0.0
+  },
+  "nemotron_code": {
+   "from": "token_cache_c3",
+   "tokens": 471762048,
+   "hits": 0,
+   "s": 107.6
+  },
+  "nemotron_legal": {
+   "from": "token_cache_c3",
+   "tokens": 270435456,
+   "hits": 0,
+   "s": 58.2
+  },
+  "nemotron_qa": {
+   "from": "token_cache_c3",
+   "tokens": 607028352,
+   "hits": 0,
+   "s": 142.1
+  },
+  "nyt_headlines": {
+   "from": "shards_0191",
+   "tokens": 120896814,
+   "hits": 0,
+   "s": 1.1
+  },
+  "personas_fr": {
+   "from": "shards_0191",
+   "tokens": 97403636,
+   "hits": 0,
+   "s": 0.9
+  },
+  "plans": {
+   "from": "token_cache_c3",
+   "tokens": 154654811,
+   "hits": 0,
+   "s": 34.2
+  },
+  "pretrain_ext": {
+   "from": "token_cache_c3",
+   "tokens": 890721,
+   "hits": 0,
+   "s": 0.5
+  },
+  "rule_rows_v4": {
+   "from": "shards_0191",
+   "tokens": 414209,
+   "hits": 0,
+   "s": 0.0
+  },
+  "unified": {
+   "from": "token_cache_c3",
+   "tokens": 2324526761,
+   "hits": 0,
+   "s": 354.6
+  },
+  "unimorph_fra": {
+   "from": "shards_0191",
+   "tokens": 6947059,
+   "hits": 0,
+   "s": 0.2
+  },
+  "verified_facts": {
+   "from": "token_cache_c3",
+   "tokens": 307135616,
+   "hits": 0,
+   "s": 48.3
+  },
+  "view_programs_0067": {
+   "from": "shards_0191",
+   "tokens": 1416942,
+   "hits": 0,
+   "s": 0.1
+  },
+  "wiki_full": {
+   "from": "token_cache_c3",
+   "tokens": 1128170624,
+   "hits": 0,
+   "s": 167.9
+  },
+  "wikibooks": {
+   "from": "token_cache_c3",
+   "tokens": 160334976,
+   "hits": 0,
+   "s": 27.5
+  },
+  "wikipedia": {
+   "from": "token_cache_c3",
+   "tokens": 125395015,
+   "hits": 0,
+   "s": 21.9
+  }
+ },
+ "resumed": "2026-12-31 08:17:44",
+ "total_hits": 0,
+ "ended": "2026-12-31 08:28:04"
+}
