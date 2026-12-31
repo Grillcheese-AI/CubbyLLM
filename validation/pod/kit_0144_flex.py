@@ -14,10 +14,14 @@ the line after ``pair``; a new phase because ``flex`` is done in a session that 
 approved shape with flex on, at the plan's tokens a step and rate's micro for the flex shape (so its accumulation),
 long enough to time the steps, two validations and the slot checkpoints. Its seconds go in the state
 (``trunk_step``) so the trunk's estimate counts them instead of guessing. With too little left on the clock, the
-gradient check alone; it never stops the session.
+gradient check alone; it never stops the session. Its record also holds item 4 (Cowork 2026-12-31 10:10): the copy
+probe and the mix at each of the run's evaluations (``evals``), and how many attending layers' windows reach the probe's
+repeat at the run's S (``reach``: 7 local at 512 and 3 anchors at 2,048 at the approved shape, the repeat 1,023 back),
+with the run's metrics on the remote.
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 import sys
@@ -78,6 +82,21 @@ def timings(rows: list[dict]) -> dict:
             "loss": [round(r["loss"], 4) for r in steps]}
 
 
+def reach(env: dict) -> dict:
+    """The copy probe's repeat (``S // 2 - 1`` back) against the attending layers' windows: the layers ``i %
+    CB_ATTN_EVERY == 0``; an anchor (every ``CB_ANCHOR_EVERY``-th of them, ``gqa_attn.is_anchor``) sees
+    ``CB_ANCHOR_WINDOW`` back, the others ``CB_WINDOW``; a key ``d`` back is seen when ``d < window``. The trainer's
+    defaults where the env has none."""
+    S, L, every = int(env.get("CB_S") or 1024), int(env.get("CB_L") or 32), int(env.get("CB_ATTN_EVERY") or 3)
+    win, a_every, a_win = (int(env.get("CB_WINDOW") or 512), int(env.get("CB_ANCHOR_EVERY") or 0),
+                           int(env.get("CB_ANCHOR_WINDOW") or 2048))
+    d = S // 2 - 1
+    wins = [a_win if a_every > 0 and (r + 1) % a_every == 0 else win for r in range(len(range(0, L, every)))]
+    anchors = sum(1 for r in range(len(wins)) if a_every > 0 and (r + 1) % a_every == 0)
+    return {"S": S, "distance": d, "attending": len(wins), "anchors": anchors, "local": len(wins) - anchors,
+            "window": win, "anchor_window": a_win, "reach": sum(1 for w in wins if d < w)}
+
+
 def trunk_step(ctx) -> None:
     name, shape, micro = _flex_shape(ctx)
     if name is None:
@@ -111,6 +130,12 @@ def trunk_step(ctx) -> None:
         tps = int(env.get("CB_TOKENS_PER_STEP") or 0)
         rec["step"] = dict(t, exit=code, wall_s=round(time.time() - t0, 1), micro=micro,
                            accumulation=tps // (micro * int(env.get("CB_S") or 1)) if tps else None)
+        rows = _metrics(ctx.run_dir(run))
+        rec["step"]["evals"] = [{"step": r["step"], "copy": r["val"].get("_copy"), "mix": r["val"].get("_mix")}
+                                for r in rows if isinstance(r.get("val"), dict)]
+        rec["reach"] = reach(env)
+        for f in glob.glob(os.path.join(ctx.run_dir(run), "*_metrics.jsonl")):
+            ctx.remote.put(f, f"runs/{run}/{os.path.basename(f)}")
     ctx.state["trunk_step"] = rec
     P.say(ctx, f"trunk_step: {json.dumps(rec)[:500]}")
     write_state(ctx.remote, ctx.work, ctx.state)

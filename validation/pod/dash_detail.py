@@ -29,7 +29,13 @@ def detail(st: dict) -> str:
     if not (run or last or val):
         return ""
     out = ['<div class="detail">']
-    if run:
+    box_step = st.get("step")
+    if run and last and isinstance(box_step, int) and last.get("step", 0) > box_step:
+        out.append(f'<div class="sub">The box has moved on to its next run (step {box_step} above); the lines below '
+                   f"are the run <b>{e(run)}</b>'s last record, put with its last slot at "
+                   f"{e(st.get('latest_from') or '?')}. The new run's line comes with its first slot (every 30 minutes)."
+                   "</div>")
+    elif run:
         out.append(f'<div class="sub">The numbers above are from the run <b>{e(run)}</b>, the newest on the box that has '
                    "logged a step (a bench logs none)" + (
                        f"; the step line is the trainer's record put with its last slot, at {e(st['latest_from'])} "

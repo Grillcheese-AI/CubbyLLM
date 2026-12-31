@@ -8,6 +8,13 @@
   "layer_rel": 0.05,
   "gnorm_rel": 0.01
  },
+ "_copy_gate": "Cowork 2026-12-31 11:46, written before the trunk's line and not moved after: the copy probe at the trunk's S at every evaluation; no copy under bar by by_step (131M tokens), the mix not finite, or the copy rising across rise_evals evaluations at multiples of every while the mix falls, stops the trunk at that evaluation, its slot saved and up, and the box waits for a line. A passed gate is reported, not re-tested (validation/copy_gate.py).",
+ "copy_gate": {
+  "bar": 11.5,
+  "by_step": 1000,
+  "every": 250,
+  "rise_evals": 3
+ },
  "env": {
   "CB_NO_FLEX": "0"
  }
