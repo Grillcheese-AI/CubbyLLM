@@ -8,20 +8,28 @@ credits and one g7e.2xlarge's quota (8 vCPUs in us-east-1). The trunk alone is a
 - **The gap:** a session ends and the next one waits for a person, or a box costs money while nobody looks. Nick
   also has no view of a run while it trains.
 - **What it brings:** each job Nick approves runs in its turn, one box at a time, and stops at its ceiling. Nick
-  opens a page on the box and sees the loss, the cost so far and what the model writes, every 100 steps.
+  opens a page on the box and sees the loss, the cost so far and what the model writes, every 500 steps.
 - **In plain words:** a to-do list for the rented GPU that runs itself, can't overspend, and shows its progress.
 
 ## Nick's words (2026-12-30, to Cowork)
-- **Builder:** "Code A, after 0180". Code M has not started 0161, so 0161 goes to Code A as well.
+- **Builder:** "Code A, after 0180". Code M has not started 0161, so 0161 goes to Code A as well. (It had started:
+  0161's ruling 4.)
 - **The credits:** the split proposed as A (below), "with frequent logs so I can follow, per example generations
   every 100", and "generate chats, instructions, etc... so we can evaluate more". Also: "We need a dashboard on the
   aws machine we can check to see the progress".
+- **The dashboard and the generations, again (about 23:08):**
+  - "do not forget the dashboard page to check the status on the server";
+  - "with generation every 500 (multiple generation styles: chats, bilingual, historical, fact based, instruction,
+    etc)";
+  - "maths (gsm8k examples), programs";
+  - "multi-turn chats".
+  - So the interval is 500 steps, not 100, and the styles are his list.
 - **Autonomy:** "Run the approved queue". Each job still needs his go and its ceiling first. After that the queue
   runs in order, one box at a time.
 
 ## The budget (Nick's, 2026-12-30)
-At $3.3631 an hour on demand (one tracker, Vantage, read 2026-12-30; confirm on AWS's own page for us-east-1
-before the first launch: the hours are the dollars over the price):
+At $3.3631 an hour on demand (one tracker, Vantage, read 2026-12-30; AWS's own price list gives $3.36312 for
+us-east-1, read by Cowork the same day: the hours are the dollars over the price):
 
 | envelope | dollars | about, box-hours | what |
 |---|---:|---:|---|
@@ -60,12 +68,31 @@ before the first launch: the hours are the dollars over the price):
      Manager's port forwarding. No inbound rule, no SSH key, no public address. The instance role gets Session
      Manager's managed-instance policy. Nick's sign-in may open a session only on boxes with the tag. RUNKIT gives
      Nick the one command.
+   - **As the account and the PC stand (Cowork, 2026-12-30):** three things the tunnel needs are not there yet.
+     - The box's role holds no Session Manager policy. It is attached with Nick's own sign-in, not as root.
+     - The PC has no Session Manager plugin for the AWS CLI. Installing it is Nick's.
+     - Whether the image runs the Session Manager agent is checked on no box yet. The first box's boot log says.
    - **What it shows:** the job and its block, the step, train and validation loss, tokens a second, the card's use and
      memory, the box's age, the job's spend against its ceiling and the program's against $1,000, the time left, and
      the latest generations.
-   - **Generations every 100 steps** on a small probe set: chat turns, instructions, facts, sums and French. **At each
-     checkpoint,** the full probe set, saved to S3 with the step. If every 100 steps would take more than 3% of the
-     wall time, the kit widens the interval to keep 3% and says so on the page.
+   - **Generations every 500 steps** (Nick, 2026-12-30; it was 100) on a small probe set, **in styles** (his list):
+     - chat turns, one at a time;
+     - multi-turn chats: the probe gives the earlier turns of a conversation and the model writes the next one, at
+       two, four and eight turns in, so the page shows whether it holds the thread;
+     - bilingual turns: English, French, and a turn that changes language;
+     - historical questions: a year, an era or a place in the past;
+     - fact questions;
+     - instructions;
+     - maths: sums, and word problems in GSM8K's form ("gsm8k examples"). GSM8K's own items come from its train
+       split only, each beside a fresh one Cowork writes in the same form, so a remembered answer can be told
+       from a worked one. Its test split is never shown: it stays clean for a scored read. Code A says whether
+       the mix holds GSM8K, and Cowork reads its licence before copying an item.
+     - programs: a short program asked for in words. Cowork's assumption until Nick says otherwise: in the
+       languages the mix holds, CubeLang and Python where it has them.
+     The page groups them by style, the newest step first, and keeps earlier steps to compare. Cowork may add a
+     style before the sets are frozen, never after the first job starts.
+   - **At each checkpoint,** the full probe set, saved to S3 with the step. If every 500 steps would take more than
+     3% of the wall time, the kit widens the interval to keep 3% and says so on the page.
    - **The probe sets are Cowork's,** written fresh for this order. They are never a held set of any order, never in
      the mix, and never used later as a test.
    - **The generations are for watching and reading.** No line is scored on them. The trunk's scored evaluation is
