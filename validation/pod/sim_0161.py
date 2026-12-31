@@ -1,0 +1,161 @@
+"""sim_0161 -- order 0161's test 5b: the launcher's permissions in IAM's policy simulator, no real attempt.
+
+Code M's 49 cases of 2026-12-25 (its note 3) were kept in ``validation/logs/``, which its code archive leaves out;
+they are written again in ``launch_0161/sim_cases.json`` from that note and ``policy_launcher.json`` (Code A,
+2026-12-30, on Cowork's 23:04).
+
+    python validation/pod/sim_0161.py --profile <Nick's own sign-in> --bucket <the bucket> [--region us-east-1]
+        [--aws <the aws command>] [--out validation/logs/launch_0161_policy_sim_<date>.json]
+
+Every call is a read: ``sts get-caller-identity`` (the account id, held in memory and written nowhere; a root sign-in
+is refused), ``ec2 describe-launch-templates`` (the two templates' ids), then ``iam simulate-principal-policy`` on
+the user ``cubby-launcher`` for each case, or ``iam simulate-custom-policy`` on the policy files filled in (the
+budget's cases). The results are written with the account id, the bucket and the templates' ids put back to their
+placeholders. Exit 0 when every case is as wanted, 1 when one is not, 2 when refused.
+
+Wired: STANDALONE (run by hand with Nick's own sign-in: never the launcher's, never root).
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import launch_0161 as L  # noqa: E402
+import launch_0161_setup as SETUP  # noqa: E402
+from launch_0161_aws import Aws  # noqa: E402
+
+__wiring__ = "STANDALONE"
+
+CASES = os.path.join(HERE, "launch_0161", "sim_cases.json")
+MASKED = ("account", "bucket", "lt_cpu", "lt_gpu")
+
+
+def load_cases(path: str = CASES) -> dict:
+    return json.load(open(path, encoding="utf-8"))
+
+
+def fill(x, v: dict, arns: dict):
+    """A case's strings with '@name' read from the ARNs and every '<name>' filled; a placeholder left is an error."""
+    if isinstance(x, dict):
+        return {k: fill(y, v, arns) for k, y in x.items()}
+    if isinstance(x, list):
+        return [fill(y, v, arns) for y in x]
+    if not isinstance(x, str):
+        return x
+    s = arns[x[1:]] if x.startswith("@") else x
+    for k, val in v.items():
+        s = s.replace(f"<{k}>", str(val))
+    if re.search(r"<[a-z_]+>", s):
+        raise SystemExit(f"a placeholder is left unfilled: {s}")
+    return s
+
+
+def case_of(spec: dict, case: dict) -> dict:
+    """The case with its base under it: the base's action, resources and context, the case's own over them."""
+    out = copy.deepcopy(spec["bases"].get(case.get("base"), {}))
+    ctx = dict(out.get("context") or {}, **(case.get("context") or {}))
+    for k in case.get("drop") or []:
+        ctx.pop(k, None)
+    out.update({k: case[k] for k in ("action", "resources") if k in case}, context=ctx)
+    return out
+
+
+def request(spec: dict, case: dict, v: dict) -> dict:
+    c = fill(case_of(spec, case), v, spec["arns"])
+    entries = [{"ContextKeyName": k, "ContextKeyValues": [val], "ContextKeyType": t}
+               for k, (t, val) in sorted(c["context"].items())]
+    return {"ActionNames": [c["action"]], "ResourceArns": c["resources"], "ContextEntries": entries}
+
+
+def decision(out: dict) -> tuple[str, list]:
+    """allowed only when every resource is allowed; else denied. The decisions by resource."""
+    got = []
+    for r in out.get("EvaluationResults") or []:
+        per = r.get("ResourceSpecificResults") or []
+        got += [[x.get("EvalResourceName"), x.get("EvalResourceDecision")] for x in per] or \
+               [[r.get("EvalResourceName"), r.get("EvalDecision")]]
+    return ("allowed" if got and all(d == "allowed" for _, d in got) else "denied"), got
+
+
+def simulate(aws, spec: dict, case: dict, v: dict, user_arn: str) -> dict:
+    body = request(spec, case, v)
+    if case.get("custom"):
+        body["PolicyInputList"] = [SETUP.filled(name, v) for name in case["custom"]]
+        args = ["iam", "simulate-custom-policy"]
+    else:
+        body["PolicySourceArn"] = user_arn
+        args = ["iam", "simulate-principal-policy"]
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "case.json")
+        json.dump(body, open(path, "w", encoding="utf-8"))
+        return aws.call(*args, "--cli-input-json", "file://" + path)
+
+
+def masked(x, v: dict):
+    """The results with the account id, the bucket and the templates' ids back to their placeholders."""
+    s = json.dumps(x)
+    for k in MASKED:
+        if v.get(k):
+            s = s.replace(str(v[k]), f"<{k}>")
+    if re.search(r"(?<!\d)\d{12}(?!\d)", s):
+        raise SystemExit("a 12-digit number is left in the results: nothing is written")
+    return json.loads(s)
+
+
+def run(aws, spec: dict, v: dict, user_arn: str) -> list[dict]:
+    out = []
+    for case in spec["cases"]:
+        got, by = decision(simulate(aws, spec, case, v, user_arn))
+        out.append({"id": case["id"], "group": case["group"], "want": case["want"], "got": got,
+                    "as_wanted": got == case["want"], "why": case["why"], "by_resource": by})
+    return out
+
+
+def main(argv=None, aws=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--profile", required=True, help="Nick's own sign-in: not the launcher's, not root")
+    ap.add_argument("--bucket", required=True)
+    ap.add_argument("--region", default="us-east-1")
+    ap.add_argument("--aws", default="aws", help="the aws command, where it is not on the PATH")
+    ap.add_argument("--out", default=os.path.join(L.REPO, "validation", "logs",
+                                                  f"launch_0161_policy_sim_{datetime.date.today()}.json"))
+    a = ap.parse_args(argv)
+    if aws is None:
+        aws = Aws(a.profile, a.region, run=lambda cmd, **k: subprocess.run([a.aws, *cmd[1:]], **k))
+    who = aws.call("sts", "get-caller-identity")
+    if str(who.get("Arn", "")).endswith(":root"):
+        print("refused: the profile signs in as the account's root; 5b runs with Nick's own IAM sign-in")
+        return 2
+    spec, blocks = load_cases(), L.load_blocks()
+    v = SETUP.values(aws, {"region": a.region, "bucket": a.bucket}, blocks)
+    if not (v["lt_cpu"] and v["lt_gpu"]):
+        print("refused: a template is not there (describe-launch-templates found none by its name)")
+        return 2
+    results = run(aws, spec, v, f"arn:aws:iam::{v['account']}:user/{v['launcher']}")
+    groups = {}
+    for r in results:
+        g = groups.setdefault(r["group"], [0, 0])
+        g[0], g[1] = g[0] + r["as_wanted"], g[1] + 1
+    report = masked({"order": "0161", "test": "5b", "cases": len(results),
+                     "as_wanted": sum(r["as_wanted"] for r in results), "by_group": groups,
+                     "not_as_wanted": [r["id"] for r in results if not r["as_wanted"]], "results": results}, v)
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(report, f, indent=1)
+        f.write("\n")
+    print(json.dumps({k: report[k] for k in ("cases", "as_wanted", "by_group", "not_as_wanted")}))
+    return 0 if report["as_wanted"] == report["cases"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
