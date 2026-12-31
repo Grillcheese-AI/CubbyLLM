@@ -43,6 +43,12 @@ COMMIT=$(meta tags/instance/commit) || fail "no commit tag"
 [[ "$UNTIL" =~ ^[a-z]{1,12}$ ]] || fail "the until tag is not a phase"
 [[ "$COMMIT" =~ ^[0-9a-f]{12}$ ]] || fail "the commit tag is not 12 hex digits"
 echo "box $IID: block $BLOCK, until $UNTIL, prefix $PREFIX, commit $COMMIT, type $(meta instance-type)"
+# order 0182's tunnel needs the image to run the Session Manager agent: the log says whether it does (nothing is started)
+SSM='no unit on this image'
+for unit in amazon-ssm-agent snap.amazon-ssm-agent.amazon-ssm-agent; do
+  systemctl cat "$unit.service" >/dev/null 2>&1 && { SSM="$unit, $(systemctl is-active "$unit.service" 2>/dev/null)"; break; }
+done
+echo "session manager agent: $SSM"
 
 RUNAS=root
 for u in ubuntu ec2-user; do id "$u" >/dev/null 2>&1 && { RUNAS=$u; break; }; done

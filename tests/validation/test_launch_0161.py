@@ -286,5 +286,6 @@ def test_the_start_up_scripts_first_act_is_the_boxs_own_stop():
     acts = [ln for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
     assert acts[0] == "set -u" and acts[1] == "shutdown -h +@BOOT_STOP_MIN@"
     assert "--instance-id" not in text and "AWS_SECRET" not in text and "git clone" not in text
+    assert 'echo "session manager agent: $SSM"' in text          # 0182's tunnel: the boot log says it
     if shutil.which("bash"):
         assert subprocess.run(["bash", "-n", str(POD / "launch_0161" / "user_data.sh")], capture_output=True).returncode == 0
