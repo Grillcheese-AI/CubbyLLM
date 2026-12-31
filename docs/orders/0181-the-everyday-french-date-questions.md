@@ -123,6 +123,46 @@ refused when they are asked in the most ordinary ways:
   - **The scorer runs as frozen** (`b7e47607`). Code C lists every certified row whose value isn't the store's, with
     its seed and the flag-off row beside it. Cowork applies the two readings by eye.
 
+## Verdict (Cowork, 2026-12-31 01:37): closed, PASSED. `CB_DATE_ASK_WORDINGS` stays off for users; turning it on is Nick's
+- **The gate holds on all seven wordings.** Stage, the flag on, right of the held 12 (the set `37fe48be…`, read once
+  at `e03293d0`, scored by `score_0181` at `b7e47607`, unchanged):
+
+  | wording | flag on | flag off | floor |
+  |---|---|---|---|
+  | `fr_dob_etait` | 12 | 4 | 7 |
+  | `fr_dob_est` | 11 | 10 | 8 |
+  | `fr_dod_etait` | 12 | 2 | 8 |
+  | `fr_dod_est` | 12 | 7 | 8 |
+  | `fr_quand_decede` | 10 | 0 | 8 |
+  | `fr_dob_donnes` | 12 | 0 | 8 |
+  | `en_dob_know` | 12 | 0 | 8 |
+
+  That is 81 of 84 with the flag on and 23 of 84 with it off.
+- **No kill.**
+  - A wrong answer certified: 0 in every arm, flag on and off, by the scorer and by the two readings. Cowork checked
+    the six logs against the set apart from the scorer: every certified date and place is the store's, and no seed
+    is a cut name.
+  - A right answer lost to the flag: 0 in each arm, row by row.
+  - The controls: every control row has the same outcome on and off, in all three arms.
+- **The regression has no kill:** 0167's eight reads, each read again with the flag on and off, 16 reads and 559 rows
+  compared: 0 right lost, 0 new wrong. 38 rows moved, every one on a wording this flag reads.
+  - 15 refusals became right answers by the sets' truth. Cowork read the 15: each seed is the whole name.
+  - 23 refusals stay refusals, with another reason.
+- **Reported, no line:**
+  - served, the seven wordings: 71 of 84 with the flag on, 0 of 84 with it off;
+  - plain answered none of its 120 rows, on or off, as on the count read.
+- **Readings written late: 2,** before any held row was read, **and one for the table,** after:
+  `h_ctl_fr_annee_06` in served, on and off alike, is scored right but nothing was certified (two values, the year
+  and the day, both the store's). By the count's ruling that is a refusal. So served reads 101 certified rows with
+  the flag on and 30 with it off, where the scorer's table says 102 and 31. No line moves.
+- **Found, and not this flag's:** on the count read, two served control rows certified a date of another item, their
+  seeds cut to one word, with the flag on and off alike. No held row shows it. Order 0186 takes it.
+- **Not verified here:** the full suite on the tree merged with master. It last passed at `f7aeed9c` (5,081 passed);
+  it runs once more before the merge into master.
+- **What it brings:** asked for a birth or a death date the everyday way in French, Cubby gives the store's date
+  where it used to say it didn't have it yet. Every answer it gave on the held set was the store's value, and where
+  it found two values for one question it refused.
+
 ## Constraints
 - The rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim).
 - The scorer is 0167's as frozen (`8472c62b`), unless Cowork rules a change before the freeze.
