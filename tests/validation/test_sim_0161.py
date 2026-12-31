@@ -57,8 +57,8 @@ def test_the_cases_cover_note_3_s_four_groups_and_the_budget():
     for c in SPEC["cases"]:
         by[c["group"]] = by.get(c["group"], 0) + 1
         assert c["want"] in ("allowed", "denied") and c["why"]
-    assert by == {"start": 15, "end": 11, "read": 12, "other": 19, "budget": 4}
-    assert len({c["id"] for c in SPEC["cases"]}) == len(SPEC["cases"]) == 61
+    assert by == {"start": 15, "end": 11, "read": 12, "other": 19, "budget": 4, "next": 8}   # next: Cowork 05:21
+    assert len({c["id"] for c in SPEC["cases"]}) == len(SPEC["cases"]) == 69
 
 
 def test_every_placeholder_is_filled_from_what_the_run_reads():
@@ -98,7 +98,7 @@ def test_every_case_as_wanted_exits_0_and_the_results_are_masked(tmp_path):
     code, out = _main(tmp_path, aws)
     text = out.read_text(encoding="utf-8")
     got = json.loads(text)
-    assert code == 0 and got["cases"] == got["as_wanted"] == 61 and got["not_as_wanted"] == []
+    assert code == 0 and got["cases"] == got["as_wanted"] == 69 and got["not_as_wanted"] == []
     for secret in (ACCOUNT, V["bucket"], V["lt_cpu"], V["lt_gpu"], V["lt_gpu_g6e"]):
         assert secret not in text
     assert "<account>" in text and "<bucket>" in text
@@ -108,10 +108,11 @@ def test_the_budget_s_cases_simulate_the_policy_files_with_and_without_the_deny(
     aws = FakeAws(_decisions())
     _main(tmp_path, aws)
     custom = [b for kind, b in aws.bodies if kind == "simulate-custom-policy"]
-    assert len(custom) == 4 and all("<" not in p for b in custom for p in b["PolicyInputList"])
+    assert len(custom) == 8 and all("<" not in p for b in custom for p in b["PolicyInputList"])
     assert sum("TheBudgetIsSpentNoBoxStarts" in "".join(b["PolicyInputList"]) for b in custom) == 3
+    assert sum("NoLineNoCode" in "".join(b["PolicyInputList"]) for b in custom) == 4     # the box role's, Cowork 05:21
     principal = [b for kind, b in aws.bodies if kind == "simulate-principal-policy"]
-    assert len(principal) == 57 and {b["PolicySourceArn"] for b in principal} == {f"arn:aws:iam::{ACCOUNT}:user/cubby-launcher"}
+    assert len(principal) == 61 and {b["PolicySourceArn"] for b in principal} == {f"arn:aws:iam::{ACCOUNT}:user/cubby-launcher"}
 
 
 def test_a_case_not_as_wanted_exits_1_and_is_named(tmp_path):

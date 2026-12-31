@@ -11,7 +11,10 @@ Item 5's fields, each a key of the state (the kit writes them; 0182's step 2):
 - ``generations``: ``{"step", "style", "id", "lang", "prompt", "output"}``, with ``turns`` (the earlier turns, for a
   multi-turn probe, and ``at_turn``), ``source_id`` (a listed item's id), ``ref`` (an answer for the reader's eye,
   compared with nothing) and ``expect_lang`` where they apply (``gen_probe_0182``);
-- ``written`` (ISO, UTC) and ``sample`` (true on a made state: the page then says "sample" in every view).
+- ``written`` (ISO, UTC) and ``sample`` (true on a made state: the page then says "sample" in every view);
+- optional (Nick, 2026-12-31): ``run``, the run the training fields come from; ``latest``, its last step record
+  (``step``, ``phase``, ``loss``, ``lr``, ``gnorm``, ``tok_s``, ``tokens``, ``hours``, ``mfu``, ``eta_h``); ``val_latest``,
+  its last validation (``step``, ``mix``, ``copy``, ``domains``). Absent, the page is as before (``dash_detail``).
 
 Wired: STANDALONE (read by dash_page.py and dash_view.py; the kit's writer is 0182's step 2).
 """
@@ -56,6 +59,11 @@ def check(state: dict) -> list[str]:
         if not (isinstance(p, dict) and _kind(p.get("step"), int) and _kind(p.get("train"), NUM)
                 and (p.get("val") is None or _kind(p.get("val"), NUM))):
             bad.append(f"loss[{i}]: a point is step, train and val (or null)")
+    if "run" in state and not _kind(state["run"], str):
+        bad.append("run: not str")
+    for k in ("latest", "val_latest"):
+        if k in state and not (isinstance(state[k], dict) and _kind(state[k].get("step"), int)):
+            bad.append(f"{k}: a record with its step")
     styles = {s for s, _ in STYLES}
     for i, g in enumerate(state.get("generations") or []):
         bad += [f"generations[{i}].{k}: missing or wrong" for k, t in GEN.items() if not _kind(g.get(k), t)]

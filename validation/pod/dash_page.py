@@ -18,6 +18,7 @@ import html
 import os
 
 import dash_chart
+import dash_detail  # noqa: E402
 import dash_state as S
 
 __wiring__ = "STANDALONE"
@@ -70,7 +71,8 @@ def tiles(st: dict, d: dict) -> str:
         k = pr["full_every"]
         probe_note += "; the full set at every checkpoint" if k == 1 else f"; the full set every {k} checkpoints"
     return '<div class="tiles">' + "".join([
-        _tile("Step", f"{st['step']:,}", f"of {st['steps_total']:,} ({share * 100:.1f}%)"),
+        _tile("Step", f"{st['step']:,}", f"of {st['steps_total']:,} ({share * 100:.1f}%)" if st["steps_total"]
+              else "the total is not known: a bench, or a run not sized yet"),     # never "of 0 (0.0%)"
         _tile("Train loss", "—" if d["train"] is None else f"{d['train']:.3f}", f"at step {st['step']:,}"),
         _tile("Validation loss", "—" if d["val"] is None else f"{d['val']:.3f}",
               "" if d["val_step"] is None else f"at step {d['val_step']:,}"),
@@ -132,7 +134,7 @@ def parts(st: dict) -> dict:
             "title": f"{'SAMPLE · ' if st.get('sample') else ''}Cubby run · {job['id']} · step {st['step']:,}",
             "sub": f"order {e(job['order'])} · block {e(job['block'])} · until {e(job['until'])} · state written "
                    f"{e(_utc(st['written']))} · read-only",
-            "now": tiles(st, d), "loss": dash_chart.chart(st["loss"]), "gens": generations(st)}
+            "now": tiles(st, d) + dash_detail.detail(st), "loss": dash_chart.chart(st["loss"]), "gens": generations(st)}
 
 
 def render(st: dict, live: bool = False) -> str:

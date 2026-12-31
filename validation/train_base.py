@@ -1184,8 +1184,8 @@ def train(dev):
                 qs = _qfhrr().stats() if getattr(corpus, "qfhrr", None) is not None else None
                 if qs:
                     print("    qfhrr " + "  ".join(f"{k} {v:.4f}" for k, v in qs.items()), flush=True)
-                log({"step": step, "loss": tot, "lr": lr, "gnorm": gn, "tok_s": tps,
-                     "tokens": tokens_seen, "hours": hours_before + el, "phase": phase, **({"qfhrr": qs} if qs else {})})
+                log({"step": step, "loss": tot, "lr": lr, "gnorm": gn, "tok_s": tps, "tokens": tokens_seen, "hours": hours_before + el,
+                     "phase": phase, **{k: v for k, v in (("mfu", tps * fpt / pk), ("eta_h", eta)) if math.isfinite(v)}, **({"qfhrr": qs} if qs else {})})
                 win_t, win_steps = now, 0
             if step % EVAL_EVERY == 0 or step == sched["steps"] or step == HALT_AT:
                 ev = evaluate(corpus, tok_loss_fn, dev, corpus.probs["stable"])

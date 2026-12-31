@@ -62,6 +62,13 @@ def test_every_field_of_item_5_and_every_style_is_on_the_page():
         assert f">{name} <span" in page, name
 
 
+def test_a_run_with_no_known_total_says_so_and_never_of_0():
+    st = dict(copy.deepcopy(ST), steps_total=0, step=10)      # the box's rate: a bench, no sized record
+    page = P.render(st)
+    assert "the total is not known" in page and "of 0 (" not in page
+    assert "of 0 (" not in P.render(ST) and "the total is not known" not in P.render(ST)
+
+
 def test_a_made_state_says_sample_in_every_view_and_a_real_one_never():
     page = P.render(ST)
     assert page.count('<span class="tag">sample</span>') == 4      # the heading and the three sections

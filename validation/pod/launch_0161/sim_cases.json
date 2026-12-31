@@ -21,7 +21,10 @@
   "obj_selfcheck": "arn:aws:s3:::<bucket>/0161-selfcheck/pod_state.json",
   "obj_session": "arn:aws:s3:::<bucket>/0144-s1/pod_state.json",
   "obj_outside": "arn:aws:s3:::<bucket>/elsewhere/pod_state.json",
-  "obj_other_bucket": "arn:aws:s3:::another-bucket/0144-s1/pod_state.json"
+  "obj_other_bucket": "arn:aws:s3:::another-bucket/0144-s1/pod_state.json",
+  "obj_next": "arn:aws:s3:::<bucket>/0144-g6e-s2/next/line.json",
+  "obj_next_outside": "arn:aws:s3:::<bucket>/elsewhere/next/line.json",
+  "obj_code": "arn:aws:s3:::<bucket>/0144-g6e-s2/code/code-aaaaaaaaaaaa.tar.gz"
  },
  "bases": {
   "launch_cpu": {"action": "ec2:RunInstances",
@@ -101,6 +104,14 @@
   {"id": "budget_file_starts_gpu", "group": "budget", "custom": ["policy_launcher.json"], "base": "launch_gpu", "want": "allowed", "why": "not in note 3: the launcher's policy file, filled in, alone: a GPU launch from its template"},
   {"id": "budget_spent_no_gpu_start", "group": "budget", "custom": ["policy_launcher.json", "policy_budget_deny.json"], "base": "launch_gpu", "want": "denied", "why": "not in note 3: with the budget's deny attached, no box starts"},
   {"id": "budget_spent_no_restart", "group": "budget", "custom": ["policy_launcher.json", "policy_budget_deny.json"], "action": "ec2:StartInstances", "resources": ["@instance"], "context": {"aws:ResourceTag/project": ["string", "cubby"]}, "want": "denied", "why": "not in note 3: with the deny, no stopped box starts again"},
-  {"id": "budget_spent_sweep_still_ends", "group": "budget", "custom": ["policy_launcher.json", "policy_budget_deny.json"], "action": "ec2:TerminateInstances", "resources": ["@instance"], "context": {"aws:ResourceTag/project": ["string", "cubby"]}, "want": "allowed", "why": "not in note 3: with the deny, sweep still ends a tagged box"}
+  {"id": "budget_spent_sweep_still_ends", "group": "budget", "custom": ["policy_launcher.json", "policy_budget_deny.json"], "action": "ec2:TerminateInstances", "resources": ["@instance"], "context": {"aws:ResourceTag/project": ["string", "cubby"]}, "want": "allowed", "why": "not in note 3: with the deny, sweep still ends a tagged box"},
+  {"id": "next_launcher_writes_the_line", "group": "next", "action": "s3:PutObject", "resources": ["@obj_next"], "want": "allowed", "why": "the held box's next line, under a session prefix (Cowork 05:21)"},
+  {"id": "next_launcher_no_line_outside", "group": "next", "action": "s3:PutObject", "resources": ["@obj_next_outside"], "want": "denied", "why": "a line outside the session prefixes"},
+  {"id": "next_launcher_no_code", "group": "next", "action": "s3:PutObject", "resources": ["@obj_code"], "want": "denied", "why": "the launcher writes no code: nick-admin stages it"},
+  {"id": "next_launcher_no_delete", "group": "next", "action": "s3:DeleteObject", "resources": ["@obj_next"], "want": "denied", "why": "a line is replaced, never deleted"},
+  {"id": "next_box_no_line", "group": "next", "custom": ["policy_instance_role.json"], "action": "s3:PutObject", "resources": ["@obj_next"], "want": "denied", "why": "the box writes no line for itself or another session"},
+  {"id": "next_box_no_code", "group": "next", "custom": ["policy_instance_role.json"], "action": "s3:PutObject", "resources": ["@obj_code"], "want": "denied", "why": "the box stages no code"},
+  {"id": "next_box_writes_its_state", "group": "next", "custom": ["policy_instance_role.json"], "action": "s3:PutObject", "resources": ["@obj_session"], "want": "allowed", "why": "the box still writes its state"},
+  {"id": "next_box_reads_the_line", "group": "next", "custom": ["policy_instance_role.json"], "action": "s3:GetObject", "resources": ["@obj_next"], "want": "allowed", "why": "the box reads its line"}
  ]
 }

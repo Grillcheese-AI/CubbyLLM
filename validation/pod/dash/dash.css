@@ -74,3 +74,9 @@ details.table th, details.table td { text-align: right; padding: 3px 14px 3px 0;
 .earlier div { white-space: pre-wrap; margin: 4px 0; }
 .empty { color: var(--cb-ink-3); }
 footer { color: var(--cb-ink-3); font-size: 12px; margin-top: 18px; }
+.detail { margin-top: 12px; }
+.detail pre.line { background: var(--cb-well); border: 1px solid var(--cb-line); border-radius: var(--cb-radius-sm); padding: 8px 10px; margin: 8px 0 0; overflow-x: auto; font-size: 12.5px; color: var(--cb-ink); }
+.detail table.domains { border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.detail table.domains th, .detail table.domains td { text-align: left; padding: 3px 14px 3px 0; border-bottom: 1px solid var(--cb-line); }
+.detail table.domains th { color: var(--cb-ink-2); font-weight: 500; }
+.detail table.domains td + td { font-variant-numeric: tabular-nums; }
