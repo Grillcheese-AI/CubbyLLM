@@ -1,5 +1,6 @@
 """envcanada-alerts -- a plugin source (order 0028): the weather warnings in effect in Canada, from the national
-weather service's Datamart (CAP alerts, Open Government Licence - Canada), read through ``ctx.fetch`` only.
+weather service's Datamart (CAP alerts, Environment and Climate Change Canada's Data Services End-use Licence
+v2.1), read through ``ctx.fetch`` only.
 
 ``covers`` (order 0028 review 3) claims a question only when it asks all three of:
 - about a warning, watch, advisory or statement (an alert; their French);
