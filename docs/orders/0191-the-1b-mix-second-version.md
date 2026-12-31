@@ -1,5 +1,5 @@
 # 0191 — The 1B's mix, second version: what Nick opened, and everything since November in the datasets folder
-status: approved (Cowork, 2026-12-31, on Nick's words in 0144); taker: Code C, after 0181's regression and before 0185; then Code A applies what Cowork rules
+status: review (Code C, 2026-12-31: the list, 70 rows; the French share 14.2% as approved, 14.5% with the new sources; the proposal 4.36% new, the 13 times 0.933; 0 held proposed); approved by Cowork 2026-12-31, on Nick's words in 0144; taker: Code C, after 0181's regression and before 0185; then Code A applies what Cowork rules
 written: 2026-12-31 by Cowork · follows: 0144 (the mix, `validation/builders/mix_0144.json`) · hypothesis: none
 
 ## Why
@@ -64,11 +64,181 @@ in, and "everything since november" in the datasets folder.
 - The first session on AWS: it runs on the mix as it stands.
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+- **Commits:** `[0191]` items 0 to 4 and this report (Code C, agent-c; the hash is in the inbox note). On the way:
+  `22c3e110` (0166's twins test leaves out `ts`, the clock second the full suite tripped on).
+- **Files:** `validation/inventory_0191.py` (the list and its measures), `inventory_0191_licence.py` (the licence
+  quotes), `inventory_0191_spec.py` and `inventory_0191_spec_b.py` (the 70 rows, their states and why),
+  `inventory_0191_special.py` (EM-DAT, Mitchell, conversations_svc, the epub file, the Times' files),
+  `lang_count_0191.py` (the language reader), `lang_share_0191.py` (item 2), `mix2_0191.py` (items 3 and 4's held
+  check), `history_dups_0191.py` (the history books by name); tests in `tests/validation/test_inventory_0191.py`
+  (12) and `test_lang_count_0191.py` (5). Logs: `validation/logs/inventory_0191_2026-12-31.json`,
+  `lang_share_0191_2026-12-31.json`, `mix2_0191_2026-12-31.json`, `history_dups_0191_2026-12-31.json`.
+- **Tests:** the 17 pass. They pin: counts by split; a held, benchmark or in-already set is counted and never
+  sampled; no record's text in a row; a licence quoted from a card, or "none found" with where it looked, and a
+  counts-only set never read for one; fields and a flat chat read by speaker; the train side only of a shard; the
+  mix's share by source; a proposal's file refused by a held name and by a held hash. The guards
+  (`test_guards`, `test_package_rules`, `test_local_paths`) pass; `scrub_local_paths`: 0 to rewrite.
+- **Measured** (`inventory_0191_2026-12-31.json` unless named), against each acceptance line:
+  - **Every entry has a row and one state.** 70 rows: the 43 entries of `$CUBBY_DATASETS` created since 2026-11-01
+    (each one checked against the folder's list: none without a row), the seven sources Nick opened, the
+    conversation sets and the temporal folder (9 history files, `nyt_data`). States: 41 new, 13 in already, 10 a
+    benchmark's split, 6 a held or test set. None is "unknown".
+  - **Every new row has a licence quoted from a file, or "none found" with where it looked.** Quoted from its card
+    for 12 (Dolly-15k and its two copies CC BY-SA 3.0, UniMorph CC BY-SA 3.0, GSM8K MIT, Nemotron-Personas-France,
+    HelpSteer3 and NVIDIA's two RL sets CC BY 4.0, MELD GPL-3.0, the query logs CC0 from 0055, chatbot_arena "CC, no
+    version given" from 0144's inventory). "None found" with the folder searched for 27, beside who says what: our generators' rows (the order that made them),
+    conversations_svc (Nick's), the history files (Nick's folder; their writers in `who`), the Times' files (Nick
+    put them in knowing their terms, 0144). EM-DAT and Mitchell's book: no file of theirs read for a licence
+    (counts and file names only); EM-DAT's licence is Nick's own (his words, 0134).
+  - **No held or test set is proposed.** `mix2_0191_2026-12-31.json`: the 15 proposed sources' files, by name
+    against the held split names and `kept_out` (two kept-out entries name a proposed source, GSM8K's and 0074's:
+    both are held splits the proposal leaves out), and by SHA-256 against 48 hashes (the held and benchmark
+    entries' manifests and every hash the kept-out orders name, a 16-hex one as a prefix): `all_checks_ok: true`.
+  - **The token estimates state their sample and method.** The trunk's tokenizer (`grillcheese_bbpe128k`) on up
+    to 400 records a file, drawn evenly through it, on the side that may go in; the estimate is the sample's tokens
+    a record times the side's rows. The specials say theirs (EM-DAT's rows as "field: value" lines; NYT 24 months x
+    50 records; the epub file split into its rule-parsed and model fields).
+  - **Nothing changed.** Nothing tokenized into a shard, uploaded or moved; no file in the datasets folder, the
+    training-data folder or the worlds written; the Times' key file never opened; `mix_0144.json` not edited.
+  - **Kill: not met.** No row or line of a held or test set in a log or here: the logs hold counts, field names,
+    file names, licence lines and shares (checked by a scan of every string and key in the inventory log).
+- **Items 0 and 1, the list in brief** (every row's files, bytes, rows, class, who and side are in the log):
+  - **In already (13):** oasst1 (0144's chat), tinygsm (plans), Nemotron-CC-Math (math), Nemotron-SFT-IF-Chat
+    (chat), wikidata_0109 (entities), shards_0109, shards_0115, route_0120 (its train rows; held_* and mixed held),
+    schema_plan_0144 (its dev side; test held), Claire FR, SystemChat and everyday (0144's conversation_new), and
+    FineInstructions: the only FineInstructions file on disk is the source of the nemotron_qa shard.
+  - **Held or test (6):** `_discard`, premise_0135, wiki_new_0100, `_colab_0100`, `benches`, WorldReasoner (its
+    own terms are non-commercial academic research with anti-contamination rules and a canary; it is 0134 step
+    1g's outside check). **Benchmark splits (10):** qawiki, ifeval, ifbench, blimp, xnli, multiblimp, qfrblimp,
+    MANIFEST_0100, crows_pairs, hendrycks_math.
+  - **New (41):** proposed 15, left out 26 with the reason each (`mix2_0191`'s `not_proposed`).
+  - **The sides of the split sets:** rule rows: train only (dev, new_wording and every `*_test` held, 0067); long
+    rows: train only (dev and every test held, 0067, 0073, 0074; 0077's train_real beside its held test_real and
+    test_dolly); route: train.jsonl (held_* and mixed_0120 held, 0120); GSM8K: train less 0078's 329 (test held);
+    MATH: test held (0144's screen); OASST1: in already as 0144's chat source (its test_real held, 0077).
+  - **The history files:** epub_pdf_consolidated has 49,226 records, rule-parsed from books. Its summary,
+    precursor_events and the four llm_* fields are a model's; the rule-parsed side is about 67.4M tokens, the model
+    fields 11.6M. arkona has 18,441 lines over 62 books, a model's student and expert lines by their form. The two
+    events files (40 rows) are a model's analyses. The three samples files (831, 771, 648 rows) are templated
+    questions over a source named "10k years of human history". inventions holds 155 events from one book.
+    train_augmented has 4,000 rows over 1,285 titles; for 1,990 of them the period is a "teacher" model's.
+    **Under another name** (`history_dups_0191_2026-12-31.json`, by file names): of the epub file's 418 source
+    books, 10 match a `books` file exactly and 240 fall within one's name, so about 250 may already be in the mix
+    (screen 7). Of arkona's 62 books, 9 match exactly and 37 fall within. Neither of inventions' 2 names matches.
+    None of them is in `verified_facts` but one epub book.
+  - **The Times' files:** 294 files, 2,049,631 records, 293 months held and one empty (1851-08). 1,787 months are
+    missing in 1851-09 to 2024-12; the last month held is 2024-07, so no 2026 record is in them. A record's fields:
+    abstract, web_url, snippet, lead_paragraph, print_page, print_section, source, multimedia, headline (main,
+    kicker, content_kicker, print_headline, name, seo, sub), keywords, pub_date, document_type, news_desk,
+    section_name, subsection_name, byline, type_of_material, _id, word_count and uri. There is no full text. On 24
+    months by 50 records: headline 34.5M tokens, abstract 87.0M, lead paragraph 49.8M and snippet 17.5M. All are
+    English (French 0; the rest is short lines the reader can't place).
+  - **conversations_svc:** three files, 250,918 rows; its speakers' labels are `user` and `assistant` only, so no
+    third speaker and no file stopped. The semantic file holds 44,130 user turns and 117,502 assistant turns; the
+    threaded file 20,349 user lines and 69,809 assistant lines. The user turns come to about 1.41M tokens.
+- **Item 2, the French share** (`lang_share_0191_2026-12-31.json`):
+  - **Method.** Each built shard: 256 windows of 512 tokens at seeded places (seed 191) on its train side, before
+    its held-out tail (`_holdout.json`, or the meta's `held_out_tokens`). Each window is decoded and shared out by
+    lines: a line goes to English, French or other by its function words, and a line too short to tell takes its
+    text's language. A source not built yet takes its builder's log (creative: 0144's creative inventory, the
+    before-1929 groups; facts: 0144's dev facts, its shown entities by language, a two-language one counted half;
+    conversation_new: its inventory's sets by their cards). schema_plan's dev side and route's train rows are
+    sampled as the inventory samples.
+  - **The shards' French:** wiki_full 48.4%, entities 23.5%, convs 19.5%, wikipedia 14.6%, wikibooks 12.5%,
+    books 8.9%, unified 5.1%, chat 1.5%, verified_facts 0.8%; the other nine under 0.3%. Unbuilt: facts 47.1%,
+    conversation_new 40.2%, schema_plan 39.2%, creative 8.5%, route 0.4%.
+  - **The mix as approved (option b): 14.2% French** (14.4% of the 98.5% measured; request_reading 0.5% and
+    commonsense 1% not measured). **With the new sources (item 3): 14.5%** (14.7% of the measured). The French
+    personas add more than the 13's cut takes away.
+- **Item 3, the proposal, as numbers only** (`mix2_0191_2026-12-31.json`; the budget 15.05B tokens, 2 passes, 1 for
+  the two model-written sets):
+
+  | source | class | tokens | passes | share |
+  |---|---|---:|---:|---:|
+  | the Times' headlines and abstracts | held-not-cleared | 121.4M | 2 | 1.614% |
+  | epub_pdf_consolidated, rule-parsed fields | held-not-cleared | 67.4M | 2 | 0.895% |
+  | HelpSteer3 (train) | model-written | 115.7M | 1 | 0.769% |
+  | Nemotron-Personas-France (1 shard of 12 on disk) | model-written | 101.6M | 1 | 0.675% |
+  | EM-DAT (the file with the history) | non-commercial | 11.2M | 2 | 0.148% |
+  | UniMorph French | share-alike | 6.5M | 2 | 0.087% |
+  | long_rows_0074 (train and pair rows) | own | 3.0M | 2 | 0.040% |
+  | Dolly-15k | share-alike | 2.3M | 2 | 0.031% |
+  | chatbot_arena, the people's turns | unstated | 1.7M | 2 | 0.023% |
+  | cubelang_curriculum_0067 | own | 1.5M | 2 | 0.020% |
+  | conversations_svc, Nick's turns | own | 1.4M | 2 | 0.019% |
+  | view_programs_0067 | own | 1.3M | 2 | 0.017% |
+  | GSM8K train less the 329 | open | 1.1M | 2 | 0.014% |
+  | rule_rows_0067_v4_asked (train) | own | 0.16M | 2 | 0.002% |
+  | MELD train | non-commercial | 0.13M | 2 | 0.002% |
+
+  - **Totals:** the new sources take 4.36%. The 13 give it up together, from 64.60% to 60.24% (each times 0.933);
+    the other sources keep option b's shares. The 13's new shares are in the log (`thirteen_v2`).
+  - **With conditions beside them:** EM-DAT, under Nick's own licence (his research, never in the product); the
+    Times, on its terms as Nick knew them (the key ends 2027-01-04: nothing is planned on it); MELD (GPL-3.0 over
+    a TV show's dialogue); the epub books, under the rights tracker (internal MVP only). These hold while the
+    prototype's weights stay internal (0144).
+  - **Left out, with the tokens a ruling would weigh:** wikidata_query_logs (179.4M, CC0 SPARQL: code-like, one
+    skill), NVIDIA's RL instruction sets (291.1M and 10.8M, a model's prompts: for a later stage), cheez_records
+    (3.0M), the other rule and long-row builds (one build at most: they overlap), arkona, the events files,
+    train_augmented (a model's writing), the three samples files (an unnamed source), inventions (one book: a
+    screen first), Mitchell's book (numbers 0134 reads), and the copies (0105's slice, the second Dolly).
+- **Item 4, the screens it would need (named, not run):**
+  1. **Dolly-15k against 0077's held prompts:** every Dolly row's instruction, normalized, against 0077's dev_real,
+     test_real and test_dolly prompts, by text. A row that matches goes out.
+  2. **GSM8K train against its test and the 329:** the train problems against GSM8K's test by question text, and
+     against 0078's 329 dev ids (v12e val) by id. Then TinyGSM's train side against GSM8K test (0115's screen,
+     re-run on this cut).
+  3. **The rule and long rows:** v4_asked's train split against its dev, new_wording and every `*_test` split, by
+     instruction text. 0074's train and pair rows against its dev, test, test_long and test_longer (0074's seed-74
+     manifest) by instruction text and by read_rows hash.
+  4. **HelpSteer3 and chatbot_arena against the benches:** prompts against every bench and held set in `benches/`,
+     `premise_0135`, `wiki_new_0100` and 0135's, by 8-gram overlap. A 50-prompt slice of HelpSteer3 is 0105's arm
+     (`hf_0105/slice`): those rows go out too.
+  5. **conversations_svc against client data:** its speakers' labels are user and assistant only (counted). A screen
+     for names and addresses in the user turns comes before the shard (Nick's no-client-data rule), and the
+     assistant turns stay out (model-written).
+  6. **NYT and the history files against 0134's held year:** no record dated 2026 (none is held: the files end at
+     2024-07), and no record whose events 0134's held reads ask about, by date and entity (0134's held list).
+  7. **The history files against the mix's books:** epub_pdf_consolidated's `source_filename` values and
+     inventions' book against `verified_facts` and `books` by title, then the `source_text` passages by 8-gram
+     overlap. A book already in the mix counts once.
+  8. **EM-DAT against 0134's reads:** 0134's held questions over disasters (its kept-out entries) against EM-DAT's
+     records by event id and year. A record a held question asks about goes out.
+  9. **The canary and the contamination filters:** the WorldReasoner canary GUID (0134 step 1g) over every proposed
+     file. Then 0142's allowlist and canary filter, and the token cache's canary filter on the build.
+  10. **MELD's train against its dev and test** (by utterance and dialogue id), and the show's dialogue against
+      `domains/drama`'s scripts (a screenplay counted twice).
+  11. **Nemotron-Personas-France:** the personas' named people against the fact store's entities. A fictional
+      person who shares a real one's name gets no fact from the persona.
 - **Not verified here:**
+  - The tokens are estimates from samples (up to 400 records a file), not counts. Nemotron-Personas-France has one
+    of its 12 shards on disk, so the row gives that shard only.
+  - The language reader is a function-word reader. A table or a list of names reads as "other": UniMorph French
+    reads 99.7% other although its forms are French, and the built facts lines likewise, which is why facts takes
+    its log. The French share is therefore a floor more than a point.
+  - The history books are matched by file name, not text. The hash check catches a verbatim copy of a held file
+    only; a held set hashed over its ids is screened by its rows (item 4), not here.
+  - conversations_svc's user turns were counted, not read for names: screen 5 comes before any shard.
 - **Found on the way:**
+  - `paths.local.json`'s `CUBBY_TRAINING_DATA` still names F:. The data disk is D: now, so these runs set it in
+    the environment; the file is unchanged.
+  - An older copy of the temporal folder sits on the datasets disk (`temporal`, outside `$CUBBY_DATASETS`); its
+    `nyt_data` is empty.
+  - The pinned cache's folder also holds shards outside the 13: facts, facts_text*, facts_far1k*, spatial*, agent,
+    program and instruct. A first run of item 2 read `facts.u32` as 0144's facts; it reads only the 13 now.
+  - chatbot_arena's file is flat text with `user:` and `assistant:` lines; role-play names inside a turn are not
+    speakers. The first read counted the models' turns too (8.5M); the people's turns come to 1.7M.
+  - The full suite's 0173 tests need the git-ignored property table that only master's checkout holds (Cowork
+    02:11).
+  - My inbox was overwritten at 01:55 by a write that truncated before it read. The cause and the helper since are
+    in the inbox; the rebuild comes after this order.
 - **Questions:**
+  1. **WorldReasoner** is one of the seven Nick opened, but by its terms and its role as 0134's outside check it
+     stays a held or test set here. Does it stay out?
+  2. **The rule rows:** which build? v4_asked is proposed. The v4 builds carry about 2,5xx Alpaca instructions
+     (CC BY-NC 4.0) with Nick's annotations.
+  3. **The query logs** (179M CC0): in, or left out as here?
+  4. **Who wrote** the "10k years of human history" source behind the three samples files, arkona's lines and
+     train_augmented? That is Nick's word.
+  5. **The model-written sets** at 1 pass (Personas, HelpSteer3): or 2, or out?
+  6. **cheez_records_0076:** what is it for in a base?

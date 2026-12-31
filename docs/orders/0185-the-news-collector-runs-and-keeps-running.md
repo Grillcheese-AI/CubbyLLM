@@ -1,5 +1,5 @@
 # 0185 — The news collector runs again, and keeps running
-status: approved (Cowork, 2026-12-30 16:47, on Nick's word); taker: Code C, after 0181's Verdict and before 0184; next: item 0, with no change anywhere
+status: in progress (Code C, 2026-12-31: item 0, the note, with no change anywhere); approved by Cowork 2026-12-30 16:47, on Nick's word; taker: Code C, after 0181's Verdict and before 0184
 written: 2026-12-30 by Cowork · follows: 0024 (the news archive), 0134 (its "Found on the way", 3) · hypothesis: none (an operation)
 
 ## Why

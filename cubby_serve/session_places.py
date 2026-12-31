@@ -250,7 +250,7 @@ MODULE = {
         "cubbyllm/reasoning/place_relation.py:_TABLE", "cubbyllm/reasoning/place_subject.py:_REL",
         "cubbyllm/reasoning/statement_time.py:_FR_WORDS", "cubbyllm/speech/reply_lang.py:_facts",
         "cubbyllm/worlds/firm/words.py:_OFFICE", "cubbyllm/worlds/wiki_dates.py:_PROPS",
-        "cubbyllm/worlds/book_source.py:_FORMS_ONE")},
+        "cubbyllm/worlds/book_source.py:_FORMS_ONE", "cubbyllm/reasoning/date_ask_wordings.py:_FORMS")},
     **{k: ("shared", _CACHE) for k in (
         "cubbyllm/cascades/hooks.py:_gaz", "cubbyllm/emit/plan_trie.py:_CACHE",
         "cubbyllm/reasoning/learn.py:_TAKES_RELATIONS", "cubbyllm/reasoning/plan_verify.py:_WORD_CACHE",
