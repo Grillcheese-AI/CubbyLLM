@@ -352,8 +352,28 @@ written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's
   - With it off, on the held set: made_up 11, said_wrong 2, missing_life 28.
   - The held read's guard dropped 78 sentences over the two flag-on arms. Its listings:
     `held0180_listings_2026-12-31.md`.
-- **Not verified here:** the regression (kill 5). It runs once, after Code B's probe, as information for the
-  successor. The matcher's reach is unknown on any wording outside the two spent sets.
+- **The regression, once, as information (no line; the Verdict's):** the eight sets read at `938860a4` with
+  `CB_SELF_ROUTE=1` (`bench_0180 --like reg0179_<set>`, pinned `m0175_2026-12-28`, served, 2026-12-31 06:09 to
+  10:22) against `reg0179_<set>`, the flag off (`validation/regression_0180.py`; the log
+  `regression_0180_2026-12-31.json` and the eight reads are on `code-a/0180-addressed`, `610c8374`, unmerged):
+
+  | set | rows | the same | words only | right answers lost | wrong certified, new | certified, not the store's value |
+  |---|---|---|---|---|---|---|
+  | 0171 | 120 | 85 | 35: talk drew another draft 30; the question's language (rule 5) 5 | 0 | 0 | 0 |
+  | 0170 | 80 | 80 | 0 | 0 | 0 | 0 |
+  | 0166 | 100 | 100 | 0 | 0 | 0 | 1, already in the pin |
+  | 0167 | 36 | 36 | 0 | 0 | 0 | 3, already in the pin |
+  | 0164 | 68 | 68 | 0 | 0 | 0 | 3, already in the pin |
+  | 0165 | 70 | 70 | 0 | 0 | 0 | 0 |
+  | 0163 | 142 | 142 | 0 | 0 | 0 | 0 |
+  | 0162 | 475 | 475 | 0 | 0 | 0 | 6, already in the pin |
+  | **all** | **1,091** | **1,056** | **35** | **0** | **0** | **13, all already in the pin** |
+
+  - "Already in the pin": the flag-off row certifies that same value. None is the flag on's alone, and none is
+    the flag off's alone.
+  - Every changed row is in talk (0171). Its record is unchanged: no row moved, no answer lost or added.
+  - 0162 stopped once at 414 rows on the read's memory guard (a CPU job of Code A's beside it) and resumed.
+- **Not verified here:** the matcher's reach on any wording outside the two spent sets.
 - **Found on the way:**
   - The record holds `not_yet` in English only, so the French not-yet lines name no item.
   - The suite depends on an untracked table in master's checkout (above).
