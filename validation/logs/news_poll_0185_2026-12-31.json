@@ -1,0 +1,56 @@
+{
+ "what": "order 0185 item 0: one --once poll as the reader stood (Archive.poll_all, cubby_serve get, name CubbyLLM/0.1) into an empty scratch root; the fetch wrapped only to count bytes. 2026-12-31 02:32-02:39 local.",
+ "seconds": 399.8,
+ "user_agent": "CubbyLLM/0.1",
+ "feeds": {
+  "polled": 128,
+  "answered": 122,
+  "refused": [],
+  "new_ai_block": {
+   "lapresse-manchettes": "new_ai_block: chatgpt-user,gptbot,oai-searchbot",
+   "lapresse-actualites": "new_ai_block: chatgpt-user,gptbot,oai-searchbot",
+   "lactualite": "new_ai_block: deepseekbot",
+   "dawn-pakistan": "new_ai_block: ai2bot,amazonbot,anthropic-ai,applebot-extended,bytespider,ccbot,claudebot,cohere-ai,google-extended,gptbot,meta-externalagent",
+   "cbs-news-world": "new_ai_block: applebot-extended"
+  },
+  "failed": {
+   "tass-en": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-"
+  },
+  "new_items": 2638,
+  "fetched_bytes": 9989008,
+  "robots_reads": 80
+ },
+ "gdelt": {
+  "row": {
+   "feed": "gdelt",
+   "files": 1,
+   "events": 1291,
+   "new": 18,
+   "mentions": 18,
+   "missing": []
+  },
+  "sets": 1,
+  "fetched_bytes_by_file": {
+   "lastupdate.txt": 319,
+   "lastupdate-translation.txt": 355,
+   "export": 38774,
+   "mentions": 57155,
+   "translation.export": 46068,
+   "translation.mentions": 52500
+  },
+  "fetched_bytes_per_set": 194497
+ },
+ "changes": {
+  "feed": "changes",
+  "new": 2
+ },
+ "kept_bytes": {
+  "2026-12-31.jsonl": 4892542,
+  "_changes.jsonl": 283,
+  "_polls.jsonl": 11952,
+  "gdelt/2026-12-31.events.jsonl": 13411,
+  "gdelt/2026-12-31.mentions.jsonl": 6498,
+  "gdelt/_taken.txt": 102
+ },
+ "kept_total": 4924788
+}
