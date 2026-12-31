@@ -83,12 +83,17 @@ us-east-1, read by Cowork the same day: the hours are the dollars over the price
      - historical questions: a year, an era or a place in the past;
      - fact questions;
      - instructions;
-     - maths: sums, and word problems in GSM8K's form ("gsm8k examples"). GSM8K's own items come from its train
-       split only, each beside a fresh one Cowork writes in the same form, so a remembered answer can be told
-       from a worked one. Its test split is never shown: it stays clean for a scored read. Code A says whether
-       the mix holds GSM8K, and Cowork reads its licence before copying an item.
-     - programs: a short program asked for in words. Cowork's assumption until Nick says otherwise: in the
-       languages the mix holds, CubeLang and Python where it has them.
+     - maths: sums, and word problems in GSM8K's form ("gsm8k examples").
+       - GSM8K's own items come only from a split screened against the corpus with its matches dropped (0144's
+         Report: test and dev were screened; train was not, and the mix's `plans` are generated in GSM8K's form).
+         Never from train.
+       - At most 8 of them, their ids listed in the probe file. Any later scored read on GSM8K leaves those ids
+         out.
+       - Each sits beside a fresh problem Cowork writes in the same form.
+       - (Corrected 2026-12-30, 23:20, on Code A's facts: Cowork had first written "train only".)
+     - programs: a short program asked for in words, in Python, JavaScript, SQL and Bash. The mix's one code source
+       holds each at 6% or more of its documents (Code A's count over 5,000 of them). It holds no CubeLang as
+       code, so none is asked for unless Nick wants it.
      The page groups them by style, the newest step first, and keeps earlier steps to compare. Cowork may add a
      style before the sets are frozen, never after the first job starts.
    - **At each checkpoint,** the full probe set, saved to S3 with the step. If every 500 steps would take more than
