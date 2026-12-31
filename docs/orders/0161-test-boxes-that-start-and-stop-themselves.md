@@ -247,6 +247,18 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
      four zones every 15 minutes from 03:45 until a box starts or 08:00, with ruling 8's four ends.
    - The g7e isn't tried while it runs. Every g7e try of that night before it was refused for capacity.
 
+10. **A started box is held, and its ceiling is $20, as Nick said to Code A** (recorded by Cowork, 2026-12-31 04:50,
+    as Code A reports it). The first g6e (04:16 to 04:20, about $0.16) ended on a fault of ours: `tokenizers` was
+    unpinned in the box's list and the newest has no `token_to_id`. Nick, in Code A's session: "Restage, g6e
+    loop", then "do not kill the machine hold on to it", then "make the ceiling 20$".
+    - **So, for the g6e's session `0144-g6e-s2`:** a plan key `hold`. A box that ends or fails stays up to its
+      ceiling's own stop (8.92 h at $2.24208), and neither Code A nor `sweep` ends it before. Without the key
+      nothing changes. The loop tries until 08:00.
+    - **Cowork's two conditions were met before it ran:** every line of the box's list pinned, with a test, and
+      the list proved at home up to the card (`box_list_0161_home_2026-12-31.log`).
+    - **Still open:** the Session Manager agent is unknown on these templates, so a held box is seen through the
+      mirror only. Idle hours bill at the box's rate.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
