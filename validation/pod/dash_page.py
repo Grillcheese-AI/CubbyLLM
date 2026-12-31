@@ -70,7 +70,8 @@ def tiles(st: dict, d: dict) -> str:
         k = pr["full_every"]
         probe_note += "; the full set at every checkpoint" if k == 1 else f"; the full set every {k} checkpoints"
     return '<div class="tiles">' + "".join([
-        _tile("Step", f"{st['step']:,}", f"of {st['steps_total']:,} ({share * 100:.1f}%)"),
+        _tile("Step", f"{st['step']:,}", f"of {st['steps_total']:,} ({share * 100:.1f}%)" if st["steps_total"]
+              else "the total is not known: a bench, or a run not sized yet"),     # never "of 0 (0.0%)"
         _tile("Train loss", "—" if d["train"] is None else f"{d['train']:.3f}", f"at step {st['step']:,}"),
         _tile("Validation loss", "—" if d["val"] is None else f"{d['val']:.3f}",
               "" if d["val_step"] is None else f"at step {d['val_step']:,}"),
