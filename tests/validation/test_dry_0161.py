@@ -58,9 +58,9 @@ def test_the_cases_are_the_start_cases_a_request_can_express():
     cases = {c["id"] for c in json.load(open(ROOT / "validation/pod/launch_0161/sim_cases.json"))["cases"]}
     assert all(c[1] in cases for c in D.CASES if c[1])
     assert [c[0] for c in D.CASES if c[5] == "allowed"] == ["cpu_template", "gpu_template", "gpu_no_project_tag",
-                                                                 "gpu_g6e_template"]
+                                                                 "gpu_one_other_tag", "gpu_g6e_template"]
     one = next(c for c in D.CASES if c[0] == "gpu_one_other_tag")
-    assert one[4] == {"order": "x"} and one[5] == "denied"           # Cowork, 00:14: another key alone
+    assert one[4] == {"order": "x"} and one[5] == "allowed"          # Cowork, 00:29: tagged by the template
 
 
 def test_every_request_is_a_dry_run_of_up_s_request_with_its_one_change():

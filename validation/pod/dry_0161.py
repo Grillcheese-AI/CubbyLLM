@@ -44,8 +44,8 @@ NONE = {"order": "0161", "block": "dry-run"}
 OURS, ANOTHER = dict(NONE, project="cubby"), dict(NONE, project="another")
 WHY = {"gpu_no_project_tag": "allowed, and tagged by the template: EC2 counts the template's project tag as the "
                              "request's (Cowork, 2026-12-31 00:14); the simulator's case, on the request alone, denies",
-       "gpu_one_other_tag": "one other key alone (order=x), no project: denied if the request's tags replaced the "
-                            "template's (Cowork, 2026-12-31 00:14)"}
+       "gpu_one_other_tag": "one other key alone (order=x), no project: allowed, and tagged by the template, since "
+                            "EC2 merges the request's tags with the template's (Cowork, 2026-12-31 00:29, on run _d)"}
 # (id, the simulator's case, template, changes, tags, wanted)
 CASES = (
     ("cpu_template", "start_cpu_template", "cpu", {}, OURS, "allowed"),
@@ -56,7 +56,7 @@ CASES = (
     ("gpu_other_type", "start_gpu_other_type", "gpu", {"type": "g7e.12xlarge"}, OURS, "denied"),
     ("gpu_spot", "start_gpu_spot", "gpu", {"spot": True}, OURS, "denied"),
     ("gpu_no_project_tag", "start_gpu_no_project_tag", "gpu", {}, NONE, "allowed"),
-    ("gpu_one_other_tag", None, "gpu", {}, {"order": "x"}, "denied"),
+    ("gpu_one_other_tag", None, "gpu", {}, {"order": "x"}, "allowed"),
     ("gpu_other_project_tag", "start_gpu_other_project_tag", "gpu", {}, ANOTHER, "denied"),
     ("gpu_image_given", "start_image_not_the_template_s", "gpu", {"image": True}, OURS, "denied"),
     ("gpu_group_given", "start_group_not_the_template_s", "gpu", {"group": True}, OURS, "denied"),
