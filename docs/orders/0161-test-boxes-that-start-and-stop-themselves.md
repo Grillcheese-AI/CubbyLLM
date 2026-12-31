@@ -174,6 +174,29 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
    - **Before the first launch, still:** that second 5b read by Cowork; the launcher's sign-in on the PC; 0182's
      offline lines and its writer for the dashboard; the session's code and inputs staged.
 
+6. **The first launches, on Nick's words of 2026-12-31 (00:46).** Cowork put Code A's plan to him in two questions.
+   - **"Yes, CPU first":** ruling 1 is amended on his word. The self-check (`selfcheck`) and the kill
+     (`selfcheck_hold`) run on two t3.large boxes before any GPU box. Each is capped at $0.06 by its own plan, from
+     the tests envelope (0182). They are the first launches the sign-in `cubby-launcher` makes.
+   - **"Tonight, when ready":** then one g7e box for `rate` alone (`--until rate`), the same night.
+   - **That box's ceiling is $10, not $40** (Cowork's cap inside Nick's $40, said in the question he answered): about
+     2.97 hours at the plan's price, so a hung kit can't run for 11.9. Its wait after `rate` is 2 minutes, not 30:
+     nothing can hand a box its next line (Code M's note 2, finding 4). The other $30 of the first session is for
+     the pair and 0146's arms, on a later word.
+   - **The gates, in order:**
+     1. staged, as `nick-admin`: the code for the three blocks, and for `rate` a slice of about 30M tokens of the mix
+        as it stands, with the tokenizer and 0144's manifest;
+     2. `selfcheck`: the self-check passes, the box ends itself, and nothing tagged is left;
+     3. `selfcheck_hold`: `sweep` ends the waiting box, and nothing tagged is left;
+     4. Cowork reads 2 and 3 in Code A's notes and gives the word for the g7e;
+     5. `rate`, and after it `sweep` finds nothing.
+   - **The launcher's `profile` key goes into the local file now:** that word is given with this ruling.
+   - **Kill, as the order's:** a tagged box left running after a test; a launch other than these three; the g7e
+     started before gate 4.
+   - **0182's lines on the g7e:** the page at home from the mirror; the tunnel as `nick-admin` if the boot log shows
+     the agent; the probe sets timed once after the resume check, so the page shows generations and the rate is
+     reported with them and without.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
