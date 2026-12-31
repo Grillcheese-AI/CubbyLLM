@@ -191,3 +191,65 @@ def test_a_corpus_folder_holding_a_shard_the_sources_do_not_name_or_missing_one_
     assert KR.trunk(ctx) is None and "emdat (not in the sources)" in ctx.state["trunk"]["skipped"]
     assert KR.stray_shards(str(d), {"sources": [{"name": "books"}, {"name": "wikipedia"}, {"name": "emdat"},
                                                 {"name": "chat"}]}) == ["chat (missing)"]
+
+
+def test_the_upload_reads_each_file_once_hashing_what_it_sends_retries_a_failed_read_and_a_rerun_skips_what_is_up(tmp_path, monkeypatch):
+    import hashlib
+    import io
+    cache, shards, out = tmp_path / "c3", tmp_path / "s191", tmp_path / "out"
+    cache.mkdir()
+    shards.mkdir()
+    (cache / "books.u32").write_bytes(b"\x01\x00\x00\x00" * 100)
+    json.dump({"books": 10}, open(cache / "_holdout.json", "w"))
+    json.dump({"books": 90}, open(cache / "_sizes.json", "w"))
+    (tmp_path / "mix.json").write_text(json.dumps({"leg_1": {"sources": [{"name": "books", "share": 1.0}]}}), encoding="utf-8")
+    monkeypatch.setattr(TI, "MIX", str(tmp_path / "mix.json"))
+    sent, calls = {}, []
+
+    class Proc:
+        def __init__(self, cmd, stdin=None):
+            calls.append(cmd)
+            self.cmd, self.stdin, self.returncode = cmd, io.BytesIO(), None
+            self.stdin.close = lambda: sent.__setitem__(cmd[4], self.stdin.getvalue())
+
+        def wait(self):
+            self.returncode = 0
+            return 0
+
+        def kill(self):
+            pass
+    sha = TI.stream_put(str(cache / "books.u32"), "s3://b/p/inputs/trunk_c3/books.u32", "aws", "prof", popen=Proc,
+                        block=48)                       # 400 bytes in 48-byte reopens: the same bytes, in order
+    assert sha == hashlib.sha256(sent["s3://b/p/inputs/trunk_c3/books.u32"]).hexdigest() == sha256(str(cache / "books.u32"))
+    assert calls[0][:4] == ["aws", "s3", "cp", "-"] and calls[0][-2:] == ["--profile", "prof"]
+    tries = []
+
+    def put(path, name):
+        tries.append(name)
+        if len(tries) == 1:
+            raise OSError("No space left on device")
+        return "f" * 64
+    monkeypatch.setattr(TI.time, "sleep", lambda s: None)
+    man = TI.build(str(cache), str(shards), str(out), put=put)
+    assert tries == ["books.u32", "books.u32"] and man["files"]["books.u32"]["sha256"] == "f" * 64   # tried again
+    prog = json.load(open(out / "_progress.local.json"))
+    assert prog["books.u32"] == {"bytes": 400, "sha256": "f" * 64}
+    TI.build(str(cache), str(shards), str(out), put=put)
+    assert len(tries) == 2                                      # a rerun skips what is up
+
+    def broken(path, name):
+        raise OSError("No space left on device")
+    (out / "_progress.local.json").unlink()
+    with pytest.raises(OSError):
+        TI.build(str(cache), str(shards), str(out), put=broken)    # five tries, then it says so
+
+
+def test_the_upload_waits_while_the_guarded_disk_is_low_and_says_so_if_it_stays_low(monkeypatch):
+    free, waits = iter([1e9, 2e9, 4e9]), []
+    monkeypatch.setitem(TI.GUARD, "path", "C:/")
+    TI.room(sleep=waits.append, free=lambda: next(free))
+    assert waits == [10, 10]
+    with pytest.raises(OSError, match="stayed under"):
+        TI.room(sleep=lambda s: None, free=lambda: 1e9)
+    monkeypatch.setitem(TI.GUARD, "path", None)
+    TI.room(free=lambda: 0)                               # no guard: no wait
