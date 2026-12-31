@@ -28,7 +28,7 @@ def test_the_sample_is_whole_and_holds_every_style():
     assert S.check(ST) == []
     styles = S.by_style(ST)
     assert list(styles) == [s for s, _ in S.STYLES] and all(styles.values())
-    assert sorted(p["at_turn"] for p in styles["multi_turn"]) == [2, 4, 8]
+    assert sorted(p["at_turn"] for p in styles["multi_turn"]) == [2, 8]        # Cowork's small set: mt_hike at 2 and 8
 
 
 def test_the_check_names_what_is_missing_or_of_the_wrong_kind():

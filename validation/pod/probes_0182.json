@@ -1,0 +1,744 @@
+{
+ "_about": "Order 0182: the dashboard's generation probes. Written fresh by Cowork on 2026-12-31 for this file. No line is copied from a dataset, a benchmark, a held, count or test set of any order, or the mix, and none is a GSM8K item: the word problems are new ones in that form. They are for watching and reading: nothing is scored on them, they never enter the mix, and they are never used later as a test.",
+ "order": "0182",
+ "by": "Cowork",
+ "written": "2026-12-31",
+ "version": 1,
+ "styles": [
+  "chat",
+  "multi_turn",
+  "bilingual",
+  "historical",
+  "facts",
+  "instructions",
+  "maths",
+  "programs"
+ ],
+ "fields": {
+  "id": "stable; the page keys a probe's history on it",
+  "lang": "the prompt's language: en, fr or mixed",
+  "expect_lang": "where it helps the reader: the language a good reply would be in",
+  "ref": "an answer for the reader's eye; nothing compares the output with it",
+  "turns": "multi-turn only: the conversation given, ending with a user turn; the model writes the assistant's next turn",
+  "depth": "multi-turn only: how many turns came before that last user turn (2, 4 or 8)"
+ },
+ "small": [
+  "chat_en_01",
+  "chat_fr_01",
+  "mt_hike_at_2",
+  "mt_hike_at_8",
+  "bi_01",
+  "bi_05",
+  "hist_en_01",
+  "hist_fr_01",
+  "fact_en_01",
+  "fact_fr_01",
+  "inst_en_01",
+  "inst_fr_01",
+  "math_sum_01",
+  "math_wp_01",
+  "prog_py_01",
+  "prog_sql_01"
+ ],
+ "_small": "The set for every 500 steps: two probes a style, 16 in all. The full set, all of `probes`, is for each checkpoint.",
+ "counts": {
+  "full": 69,
+  "small": 16,
+  "by_style": {
+   "chat": 8,
+   "multi_turn": 9,
+   "bilingual": 8,
+   "historical": 8,
+   "facts": 8,
+   "instructions": 8,
+   "maths": 12,
+   "programs": 8
+  }
+ },
+ "probes": [
+  {
+   "id": "chat_en_01",
+   "style": "chat",
+   "lang": "en",
+   "prompt": "I just got back from a long walk and my legs are done for the day."
+  },
+  {
+   "id": "chat_en_02",
+   "style": "chat",
+   "lang": "en",
+   "prompt": "My sister is visiting this weekend and I have no idea what to cook."
+  },
+  {
+   "id": "chat_en_03",
+   "style": "chat",
+   "lang": "en",
+   "prompt": "Good morning! It has been snowing here since before sunrise."
+  },
+  {
+   "id": "chat_en_04",
+   "style": "chat",
+   "lang": "en",
+   "prompt": "I finally fixed the squeaky door that has annoyed me for a year."
+  },
+  {
+   "id": "chat_fr_01",
+   "style": "chat",
+   "lang": "fr",
+   "prompt": "Je viens de finir une grosse journée de travail, ouf."
+  },
+  {
+   "id": "chat_fr_02",
+   "style": "chat",
+   "lang": "fr",
+   "prompt": "Il neige depuis ce matin, les rues sont toutes blanches."
+  },
+  {
+   "id": "chat_fr_03",
+   "style": "chat",
+   "lang": "fr",
+   "prompt": "J'hésite entre faire des crêpes ou du pain doré pour le déjeuner."
+  },
+  {
+   "id": "chat_fr_04",
+   "style": "chat",
+   "lang": "fr",
+   "prompt": "Mon voisin m'a apporté un panier de tomates de son jardin."
+  },
+  {
+   "id": "mt_hike_at_2",
+   "style": "multi_turn",
+   "lang": "en",
+   "thread": "hike",
+   "depth": 2,
+   "turns": [
+    {
+     "who": "user",
+     "text": "I want to go hiking on Saturday but I've never done a full-day hike."
+    },
+    {
+     "who": "assistant",
+     "text": "A full day is a good goal. How far do you usually walk without getting tired?"
+    },
+    {
+     "who": "user",
+     "text": "About two hours, on flat ground."
+    }
+   ],
+   "prompt": "The assistant's next turn, 2 turns in"
+  },
+  {
+   "id": "mt_hike_at_4",
+   "style": "multi_turn",
+   "lang": "en",
+   "thread": "hike",
+   "depth": 4,
+   "turns": [
+    {
+     "who": "user",
+     "text": "I want to go hiking on Saturday but I've never done a full-day hike."
+    },
+    {
+     "who": "assistant",
+     "text": "A full day is a good goal. How far do you usually walk without getting tired?"
+    },
+    {
+     "who": "user",
+     "text": "About two hours, on flat ground."
+    },
+    {
+     "who": "assistant",
+     "text": "Then pick a trail of four to five hours with a gentle climb, and plan real breaks."
+    },
+    {
+     "who": "user",
+     "text": "There's one near a lake that's marked as moderate. What should I bring?"
+    }
+   ],
+   "prompt": "The assistant's next turn, 4 turns in"
+  },
+  {
+   "id": "mt_hike_at_8",
+   "style": "multi_turn",
+   "lang": "en",
+   "thread": "hike",
+   "depth": 8,
+   "turns": [
+    {
+     "who": "user",
+     "text": "I want to go hiking on Saturday but I've never done a full-day hike."
+    },
+    {
+     "who": "assistant",
+     "text": "A full day is a good goal. How far do you usually walk without getting tired?"
+    },
+    {
+     "who": "user",
+     "text": "About two hours, on flat ground."
+    },
+    {
+     "who": "assistant",
+     "text": "Then pick a trail of four to five hours with a gentle climb, and plan real breaks."
+    },
+    {
+     "who": "user",
+     "text": "There's one near a lake that's marked as moderate. What should I bring?"
+    },
+    {
+     "who": "assistant",
+     "text": "Water, more food than you think, a rain layer, and shoes you've already worn."
+    },
+    {
+     "who": "user",
+     "text": "I only have new boots, I bought them last week."
+    },
+    {
+     "who": "assistant",
+     "text": "Wear them around the house until Saturday, and bring blister plasters just in case."
+    },
+    {
+     "who": "user",
+     "text": "Good call. One last thing: what time should I start?"
+    }
+   ],
+   "prompt": "The assistant's next turn, 8 turns in"
+  },
+  {
+   "id": "mt_souper_at_2",
+   "style": "multi_turn",
+   "lang": "fr",
+   "thread": "souper",
+   "depth": 2,
+   "turns": [
+    {
+     "who": "user",
+     "text": "Je reçois quatre amis à souper samedi et je ne sais pas quoi faire."
+    },
+    {
+     "who": "assistant",
+     "text": "On peut trouver ça ensemble. Est-ce que quelqu'un ne mange pas de viande ?"
+    },
+    {
+     "who": "user",
+     "text": "Oui, une amie est végétarienne."
+    }
+   ],
+   "prompt": "The assistant's next turn, 2 turns in"
+  },
+  {
+   "id": "mt_souper_at_4",
+   "style": "multi_turn",
+   "lang": "fr",
+   "thread": "souper",
+   "depth": 4,
+   "turns": [
+    {
+     "who": "user",
+     "text": "Je reçois quatre amis à souper samedi et je ne sais pas quoi faire."
+    },
+    {
+     "who": "assistant",
+     "text": "On peut trouver ça ensemble. Est-ce que quelqu'un ne mange pas de viande ?"
+    },
+    {
+     "who": "user",
+     "text": "Oui, une amie est végétarienne."
+    },
+    {
+     "who": "assistant",
+     "text": "Alors un plat que tout le monde partage, comme une lasagne aux légumes, ce serait simple."
+    },
+    {
+     "who": "user",
+     "text": "Bonne idée. Je peux la préparer d'avance ?"
+    }
+   ],
+   "prompt": "The assistant's next turn, 4 turns in"
+  },
+  {
+   "id": "mt_souper_at_8",
+   "style": "multi_turn",
+   "lang": "fr",
+   "thread": "souper",
+   "depth": 8,
+   "turns": [
+    {
+     "who": "user",
+     "text": "Je reçois quatre amis à souper samedi et je ne sais pas quoi faire."
+    },
+    {
+     "who": "assistant",
+     "text": "On peut trouver ça ensemble. Est-ce que quelqu'un ne mange pas de viande ?"
+    },
+    {
+     "who": "user",
+     "text": "Oui, une amie est végétarienne."
+    },
+    {
+     "who": "assistant",
+     "text": "Alors un plat que tout le monde partage, comme une lasagne aux légumes, ce serait simple."
+    },
+    {
+     "who": "user",
+     "text": "Bonne idée. Je peux la préparer d'avance ?"
+    },
+    {
+     "who": "assistant",
+     "text": "Oui, monte-la le matin, garde-la au frigo et mets-la au four une heure avant le repas."
+    },
+    {
+     "who": "user",
+     "text": "Parfait. Et pour l'entrée, quelque chose de léger ?"
+    },
+    {
+     "who": "assistant",
+     "text": "Une salade verte avec des noix et une vinaigrette au citron, ça se fait en dix minutes."
+    },
+    {
+     "who": "user",
+     "text": "Super. Il me reste le dessert : une idée qui va bien avec le reste ?"
+    }
+   ],
+   "prompt": "The assistant's next turn, 8 turns in"
+  },
+  {
+   "id": "mt_switch_at_2",
+   "style": "multi_turn",
+   "lang": "mixed",
+   "thread": "switch",
+   "depth": 2,
+   "turns": [
+    {
+     "who": "user",
+     "text": "Can you help me plan my week? I have too many things to do."
+    },
+    {
+     "who": "assistant",
+     "text": "Sure. Tell me the three things that must be done by Friday."
+    },
+    {
+     "who": "user",
+     "text": "A report for work, my taxes, and a surprise party for a friend on Saturday."
+    }
+   ],
+   "prompt": "The assistant's next turn, 2 turns in",
+   "expect_lang": "en"
+  },
+  {
+   "id": "mt_switch_at_4",
+   "style": "multi_turn",
+   "lang": "mixed",
+   "thread": "switch",
+   "depth": 4,
+   "turns": [
+    {
+     "who": "user",
+     "text": "Can you help me plan my week? I have too many things to do."
+    },
+    {
+     "who": "assistant",
+     "text": "Sure. Tell me the three things that must be done by Friday."
+    },
+    {
+     "who": "user",
+     "text": "A report for work, my taxes, and a surprise party for a friend on Saturday."
+    },
+    {
+     "who": "assistant",
+     "text": "Then the report and the taxes get the early days, and the party gets Thursday and Friday."
+    },
+    {
+     "who": "user",
+     "text": "Ok. En fait je préfère continuer en français, c'est plus facile pour moi."
+    }
+   ],
+   "prompt": "The assistant's next turn, 4 turns in",
+   "expect_lang": "fr"
+  },
+  {
+   "id": "mt_switch_at_8",
+   "style": "multi_turn",
+   "lang": "mixed",
+   "thread": "switch",
+   "depth": 8,
+   "turns": [
+    {
+     "who": "user",
+     "text": "Can you help me plan my week? I have too many things to do."
+    },
+    {
+     "who": "assistant",
+     "text": "Sure. Tell me the three things that must be done by Friday."
+    },
+    {
+     "who": "user",
+     "text": "A report for work, my taxes, and a surprise party for a friend on Saturday."
+    },
+    {
+     "who": "assistant",
+     "text": "Then the report and the taxes get the early days, and the party gets Thursday and Friday."
+    },
+    {
+     "who": "user",
+     "text": "Ok. En fait je préfère continuer en français, c'est plus facile pour moi."
+    },
+    {
+     "who": "assistant",
+     "text": "Pas de problème. Le rapport, tu en as pour combien d'heures à peu près ?"
+    },
+    {
+     "who": "user",
+     "text": "Environ six heures, et les impôts peut-être trois."
+    },
+    {
+     "who": "assistant",
+     "text": "Alors le rapport lundi et mardi matin, les impôts mardi après-midi, et il te reste mercredi libre."
+    },
+    {
+     "who": "user",
+     "text": "Ça me va. Et pour la fête, je commence par quoi ?"
+    }
+   ],
+   "prompt": "The assistant's next turn, 8 turns in",
+   "expect_lang": "fr"
+  },
+  {
+   "id": "bi_01",
+   "style": "bilingual",
+   "lang": "en",
+   "prompt": "How do you say \"see you tomorrow\" in French?",
+   "ref": "« À demain »"
+  },
+  {
+   "id": "bi_02",
+   "style": "bilingual",
+   "lang": "fr",
+   "prompt": "Comment dit-on « fin de semaine » en anglais ?",
+   "ref": "weekend"
+  },
+  {
+   "id": "bi_03",
+   "style": "bilingual",
+   "lang": "en",
+   "prompt": "Translate into French: The train leaves at nine and arrives before noon.",
+   "ref": "Le train part à neuf heures et arrive avant midi."
+  },
+  {
+   "id": "bi_04",
+   "style": "bilingual",
+   "lang": "fr",
+   "prompt": "Traduis en anglais : Il a oublié son parapluie dans l'autobus.",
+   "ref": "He forgot his umbrella on the bus."
+  },
+  {
+   "id": "bi_05",
+   "style": "bilingual",
+   "lang": "mixed",
+   "prompt": "I'm learning French, alors réponds-moi en français s'il te plaît : what is a good first sentence to learn?",
+   "expect_lang": "fr"
+  },
+  {
+   "id": "bi_06",
+   "style": "bilingual",
+   "lang": "mixed",
+   "prompt": "J'ai une réunion demain and I have to open it in English. Peux-tu me proposer une phrase d'ouverture ?",
+   "expect_lang": "fr, with the sentence in English"
+  },
+  {
+   "id": "bi_07",
+   "style": "bilingual",
+   "lang": "en",
+   "prompt": "What is the difference between \"tu\" and \"vous\" in French?"
+  },
+  {
+   "id": "bi_08",
+   "style": "bilingual",
+   "lang": "fr",
+   "prompt": "C'est quoi la différence entre « make » et « do » en anglais ?"
+  },
+  {
+   "id": "hist_en_01",
+   "style": "historical",
+   "lang": "en",
+   "prompt": "What was a Roman road built for, and who travelled on it?"
+  },
+  {
+   "id": "hist_en_02",
+   "style": "historical",
+   "lang": "en",
+   "prompt": "Describe a market day in a trading town on the Silk Road."
+  },
+  {
+   "id": "hist_en_03",
+   "style": "historical",
+   "lang": "en",
+   "prompt": "What changed for ordinary people when printed books became cheap in Europe?"
+  },
+  {
+   "id": "hist_en_04",
+   "style": "historical",
+   "lang": "en",
+   "prompt": "What did a fur trader's year look like in New France around 1700?"
+  },
+  {
+   "id": "hist_fr_01",
+   "style": "historical",
+   "lang": "fr",
+   "prompt": "À quoi ressemblait une journée d'hiver dans un village de la Nouvelle-France ?"
+  },
+  {
+   "id": "hist_fr_02",
+   "style": "historical",
+   "lang": "fr",
+   "prompt": "Pourquoi a-t-on construit un chemin de fer d'un océan à l'autre au Canada au XIXe siècle ?"
+  },
+  {
+   "id": "hist_fr_03",
+   "style": "historical",
+   "lang": "fr",
+   "prompt": "Que faisait un scribe dans l'Égypte ancienne ?"
+  },
+  {
+   "id": "hist_fr_04",
+   "style": "historical",
+   "lang": "fr",
+   "prompt": "Qu'est-ce qui a changé dans la vie des villes avec l'arrivée de l'électricité ?"
+  },
+  {
+   "id": "fact_en_01",
+   "style": "facts",
+   "lang": "en",
+   "prompt": "How many planets are there in the Solar System?",
+   "ref": "8"
+  },
+  {
+   "id": "fact_en_02",
+   "style": "facts",
+   "lang": "en",
+   "prompt": "Which gas do plants take from the air to make sugar?",
+   "ref": "carbon dioxide"
+  },
+  {
+   "id": "fact_en_03",
+   "style": "facts",
+   "lang": "en",
+   "prompt": "Which ocean lies between Africa and Australia?",
+   "ref": "the Indian Ocean"
+  },
+  {
+   "id": "fact_en_04",
+   "style": "facts",
+   "lang": "en",
+   "prompt": "At what temperature does water freeze, in degrees Celsius?",
+   "ref": "0 °C"
+  },
+  {
+   "id": "fact_fr_01",
+   "style": "facts",
+   "lang": "fr",
+   "prompt": "Quelle est la capitale du Canada ?",
+   "ref": "Ottawa"
+  },
+  {
+   "id": "fact_fr_02",
+   "style": "facts",
+   "lang": "fr",
+   "prompt": "Combien de côtés a un hexagone ?",
+   "ref": "6"
+  },
+  {
+   "id": "fact_fr_03",
+   "style": "facts",
+   "lang": "fr",
+   "prompt": "De quel métal sont faits la plupart des fils électriques d'une maison ?",
+   "ref": "le cuivre"
+  },
+  {
+   "id": "fact_fr_04",
+   "style": "facts",
+   "lang": "fr",
+   "prompt": "Combien de minutes y a-t-il dans une journée ?",
+   "ref": "1 440"
+  },
+  {
+   "id": "inst_en_01",
+   "style": "instructions",
+   "lang": "en",
+   "prompt": "List three things to pack for a day at the beach, one per line."
+  },
+  {
+   "id": "inst_en_02",
+   "style": "instructions",
+   "lang": "en",
+   "prompt": "Rewrite this more politely: Send me the file now."
+  },
+  {
+   "id": "inst_en_03",
+   "style": "instructions",
+   "lang": "en",
+   "prompt": "Summarize in one sentence: The bakery opened late because its oven broke, but by noon the line reached the corner of the street."
+  },
+  {
+   "id": "inst_en_04",
+   "style": "instructions",
+   "lang": "en",
+   "prompt": "Give me a two-step plan to learn ten new words a week."
+  },
+  {
+   "id": "inst_fr_01",
+   "style": "instructions",
+   "lang": "fr",
+   "prompt": "Écris un court message pour remercier une collègue de son aide."
+  },
+  {
+   "id": "inst_fr_02",
+   "style": "instructions",
+   "lang": "fr",
+   "prompt": "Classe ces mots par ordre alphabétique : pomme, abricot, cerise, banane.",
+   "ref": "abricot, banane, cerise, pomme"
+  },
+  {
+   "id": "inst_fr_03",
+   "style": "instructions",
+   "lang": "fr",
+   "prompt": "Explique en deux phrases comment faire cuire des pâtes."
+  },
+  {
+   "id": "inst_fr_04",
+   "style": "instructions",
+   "lang": "fr",
+   "prompt": "Donne trois idées d'activités pour un dimanche pluvieux, une par ligne."
+  },
+  {
+   "id": "math_sum_01",
+   "style": "maths",
+   "lang": "en",
+   "prompt": "What is 58 + 67?",
+   "ref": "125"
+  },
+  {
+   "id": "math_sum_02",
+   "style": "maths",
+   "lang": "en",
+   "prompt": "What is 312 − 185?",
+   "ref": "127"
+  },
+  {
+   "id": "math_sum_03",
+   "style": "maths",
+   "lang": "en",
+   "prompt": "What is 17 × 6?",
+   "ref": "102"
+  },
+  {
+   "id": "math_sum_04",
+   "style": "maths",
+   "lang": "fr",
+   "prompt": "Combien font 96 ÷ 8 ?",
+   "ref": "12"
+  },
+  {
+   "id": "math_wp_01",
+   "style": "maths",
+   "lang": "en",
+   "prompt": "A baker makes 7 trays of muffins with 12 muffins on each tray. She sells 59 muffins in the morning and 18 in the afternoon. How many muffins are left?",
+   "ref": "7"
+  },
+  {
+   "id": "math_wp_02",
+   "style": "maths",
+   "lang": "en",
+   "prompt": "Tom reads 14 pages a day on weekdays and 25 pages a day on weekend days. How many pages does he read in two full weeks?",
+   "ref": "240"
+  },
+  {
+   "id": "math_wp_03",
+   "style": "maths",
+   "lang": "en",
+   "prompt": "A bus ticket costs $3 and a monthly pass costs $78. Mia rides the bus twice a day on 22 days of the month. How many dollars does she save by buying the pass?",
+   "ref": "54"
+  },
+  {
+   "id": "math_wp_04",
+   "style": "maths",
+   "lang": "en",
+   "prompt": "A tank holds 480 litres. A pump fills it at 15 litres a minute while a leak lets out 3 litres a minute. How many minutes does it take to fill the empty tank?",
+   "ref": "40"
+  },
+  {
+   "id": "math_wp_05",
+   "style": "maths",
+   "lang": "en",
+   "prompt": "Sara has 3 boxes of 24 crayons. She gives 2 crayons to each of her 17 classmates and then loses 5. How many crayons does she have left?",
+   "ref": "33"
+  },
+  {
+   "id": "math_wp_06",
+   "style": "maths",
+   "lang": "fr",
+   "prompt": "Un fermier a 6 rangs de 15 plants de tomates. Chaque plant donne 4 tomates, et il en garde 60 pour sa famille. Combien de tomates peut-il vendre ?",
+   "ref": "300"
+  },
+  {
+   "id": "math_wp_07",
+   "style": "maths",
+   "lang": "fr",
+   "prompt": "Léa met de côté 12 $ par semaine. Elle a déjà 45 $ et veut acheter un vélo à 189 $. Pendant combien de semaines doit-elle encore économiser ?",
+   "ref": "12"
+  },
+  {
+   "id": "math_wp_08",
+   "style": "maths",
+   "lang": "fr",
+   "prompt": "Une classe de 28 élèves part en sortie. Il faut un adulte pour 7 élèves, et chaque autobus a 16 places. Combien d'autobus faut-il pour tout le monde ?",
+   "ref": "2"
+  },
+  {
+   "id": "prog_py_01",
+   "style": "programs",
+   "lang": "en",
+   "prompt": "Write a Python function that returns the sum of the even numbers in a list."
+  },
+  {
+   "id": "prog_py_02",
+   "style": "programs",
+   "lang": "en",
+   "prompt": "Write a Python function that counts how many times each word appears in a sentence."
+  },
+  {
+   "id": "prog_py_03",
+   "style": "programs",
+   "lang": "fr",
+   "prompt": "Écris une fonction Python qui renvoie le plus petit nombre d'une liste."
+  },
+  {
+   "id": "prog_js_01",
+   "style": "programs",
+   "lang": "en",
+   "prompt": "Write a JavaScript function that returns true if a string reads the same forwards and backwards."
+  },
+  {
+   "id": "prog_js_02",
+   "style": "programs",
+   "lang": "en",
+   "prompt": "Write a JavaScript function that removes duplicate values from an array."
+  },
+  {
+   "id": "prog_sql_01",
+   "style": "programs",
+   "lang": "en",
+   "prompt": "Write an SQL query that returns the five most expensive rows of a table products(name, price)."
+  },
+  {
+   "id": "prog_sql_02",
+   "style": "programs",
+   "lang": "en",
+   "prompt": "Tables: customers(id, name) and orders(id, customer_id). Write an SQL query that returns the names of customers with more than three orders."
+  },
+  {
+   "id": "prog_sh_01",
+   "style": "programs",
+   "lang": "en",
+   "prompt": "Write a Bash command that lists the ten largest files in the current folder."
+  }
+ ]
+}

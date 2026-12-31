@@ -94,12 +94,15 @@ def generations(st: dict) -> str:
         if not probes:
             out.append('<p class="empty">No probe of this style yet.</p>')
         for p in probes:
-            meta = " · ".join(x for x in (p["id"], p["lang"], p.get("source_id") and f"item {p['source_id']}") if x)
+            meta = " · ".join(x for x in (p["id"], p["lang"], p.get("expect_lang") and f"a reply in {p['expect_lang']}",
+                                          p.get("source_id") and f"item {p['source_id']}") if x)
             out.append(f'<div class="probe"><div class="meta">{e(meta)}</div>')
             if p.get("turns"):
                 out.append('<div class="turns">' + "".join(
                     f'<div><b>{e(t.get("who", ""))}:</b> {e(t.get("text", ""))}</div>' for t in p["turns"]) + "</div>")
             out.append(f'<div class="ask">{e(p["prompt"])}</div>')
+            if p.get("ref"):                         # for the reader's eye: nothing compares the output with it
+                out.append(f'<div class="ref"><span class="step">for the eye</span>{e(p["ref"])}</div>')
             (step, text), rest = p["runs"][0], p["runs"][1:]
             out.append(f'<div class="out"><span class="step">step {step:,}</span>{e(text)}</div>')
             if rest:

@@ -1,0 +1,10 @@
+{"_about": ["order 0182's queue and its envelopes (nothing secret). The envelopes are the order's budget table, Nick's",
+            "(2026-12-30 and 2026-12-31): the program's line on the page is their sum, read from here. Each job's go and",
+            "ceiling_usd are Nick's, written in by Cowork from his words; a job with either null never starts. The queue",
+            "never writes either field."],
+ "envelopes": [{"name": "the 1B trunk", "usd": 800},
+               {"name": "the first session", "usd": 40},
+               {"name": "other jobs", "usd": 110},
+               {"name": "tests and inference", "usd": 140},
+               {"name": "the reserve", "usd": 50, "never_a_job": true}],
+ "jobs": []}

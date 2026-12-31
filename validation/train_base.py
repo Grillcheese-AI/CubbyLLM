@@ -154,6 +154,9 @@ EVAL_EVERY = _env("CB_EVAL", 250)
 EVAL_WINDOWS = _env("CB_EVAL_WINDOWS", 8)    # windows per source per eval
 GEN_EVERY = _env("CB_GEN", 500)
 GEN_TOKENS = _env("CB_GEN_TOKENS", 48)
+# order 0182 (CB_GEN_SET=<probes_0182.json>, off by default): the dashboard's probes instead of PROMPTS, the small set
+# every CB_GEN steps and the full set at each checkpoint, logged in the metrics (gen_probe_0182); off: as before
+GEN_SET = _env("CB_GEN_SET", "", str)
 CKPT_MIN = _env("CB_CKPT_MIN", 45.0, float)
 LOCAL_DIR = _env("CB_LOCAL_DIR", "/content/ckpt_base", str)
 DRIVE_DIR = _env("CB_DRIVE_DIR", "", str)    # where checkpoints + metrics persist
@@ -852,7 +855,7 @@ def evaluate(corpus, tok_loss_fn, dev, probs) -> dict:
     return out
 
 
-def samples(model, dev, encode, decode, vocab_real, step) -> list:
+def samples(model, dev, encode, decode, vocab_real, step, prompts=None) -> list:
     rows = []
     cfg = DecodeConfig(max_new_tokens=GEN_TOKENS, temperature=0.8, top_k=40,
                        repetition_penalty=1.3, no_repeat_ngram=3, seed=int(step))
@@ -860,7 +863,7 @@ def samples(model, dev, encode, decode, vocab_real, step) -> list:
     def step_fn(tok, state):
         return model.step(tok.to(dev), state)
     with torch.no_grad():
-        for p in PROMPTS:
+        for p in (PROMPTS if prompts is None else prompts):
             ids = encode(p)
             out, _ = generate(model, ids, cfg, state=model.init_state(1, dev), step=step_fn)
             rows.append((p, decode([t for t in out if t < vocab_real])))
@@ -1107,6 +1110,13 @@ def train(dev):
         ev = evaluate(corpus, tok_loss_fn, dev, corpus.probs["stable"])
         print(f"  [val] step 0  mix {ev['_mix']:.4f}  copy {ev['_copy']:.3f}", flush=True)
         log({"step": 0, "val": ev})
+    probe = None
+    if GEN_SET and GEN_EVERY and enc is not None:
+        import gen_probe_0182
+        probe = gen_probe_0182.Probe(GEN_SET, every=GEN_EVERY)
+
+        def probe_gen(at):
+            return lambda texts: [t for _, t in samples(model, dev, enc, dec, v, at, texts)]
     t_start = time.perf_counter()
     last_ckpt = t_start
     stable_saved = start >= sched["decay_start"]
@@ -1205,7 +1215,10 @@ def train(dev):
                     import recall_split                 # fact_probe imported it (and undid its CB_NO_FLEX default)
                     print(f"  [probe] step {step}  {recall_split.line(pr)}", flush=True)
                     log({"step": step, "probe": pr})
-            if GEN_EVERY and enc is not None and (step % GEN_EVERY == 0 or step == sched["steps"]):
+            if probe is not None:                   # order 0182: the probe set, logged for the page
+                if probe.due(step, sched["steps"]):
+                    probe.run(step, probe_gen(step), log)
+            elif GEN_EVERY and enc is not None and (step % GEN_EVERY == 0 or step == sched["steps"]):
                 for p, text in samples(model, dev, enc, dec, v, step):
                     print(f"  [gen {step}] {p!r} -> {text!r}", flush=True)
             now = time.perf_counter()
@@ -1218,6 +1231,8 @@ def train(dev):
             elif (now - last_ckpt) / 60 >= CKPT_MIN:
                 ck.save(payload(model, opt, step, meta, sched, extra | _q_extra(corpus)))
                 last_ckpt, last_saved = now, step
+                if probe is not None:               # order 0182: the full set at each checkpoint
+                    probe.run(step, probe_gen(step), log, "full")
             if (now - t_start) / 3600 >= WALL_H:
                 print(f"  wall limit {WALL_H} h reached at step {step}; saving and stopping."
                       f" Rerun to resume.", flush=True)
@@ -1240,6 +1255,8 @@ def train(dev):
         final.pop("opt")
         ck.save(final, tag="final")
         print(f"finished: {step:,} steps, {tokens_seen/1e9:.2f}B tokens -> {NAME}_final.pt")
+        if probe is not None:                       # order 0182: the full set at the last checkpoint too
+            probe.run(step, probe_gen(step), log, "full")
     ck.wait()
     mlog.close()
     if halt is not None:                             # after the slot is saved: the file means the slot exists
