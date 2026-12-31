@@ -97,37 +97,54 @@ def resume_check(ctx, shape_name: str, shape: dict, micro: int) -> dict:
     return out
 
 
+def card_of(ctx) -> str:
+    """The card rate.json's numbers are for (0161's ruling 7): the build check's reading, else the card's own."""
+    return ((ctx.state.get("build") or {}).get("info") or {}).get("name") or (ctx.card or P.card_info())["name"]
+
+
 def rate(ctx) -> None:
     r = ctx.state.setdefault("rate", {})
-    shapes = ctx.plan["rate"]["shapes"]
+    shapes, card = ctx.plan["rate"]["shapes"], card_of(ctx)
     first = next(iter(shapes))
+    r.update({"card": r.get("card", card), **({"peak": ctx.plan["peak"]} if "peak" in ctx.plan else {})})  # its source
     for name, shape in shapes.items():
         if name in r:
             continue
         try:
-            r[name] = P.bench_arm(ctx, f"rate_{name}", env_for(ctx, f"rate_{name}", shape))
+            r[name] = dict(P.bench_arm(ctx, f"rate_{name}", env_for(ctx, f"rate_{name}", shape)), card=card)
+        except P.NoFit as e:                         # a shape the card can't hold is a result, any shape (ruling 7)
+            r[name] = {"fits": False, "oom": e.oom, "largest_fit": None, "card": card}
+            P.say(ctx, f"rate {name}: does not fit on the {card} at any micro tried {e.oom}; recorded, the session goes on")
         except SystemExit as e:                      # the first shape must bench; a later one (flex on, say) may fail
             if name == first:
                 raise
-            r[name] = {"failed": str(e)}
+            r[name] = {"failed": str(e), "card": card}
             P.say(ctx, f"rate {name}: did not bench ({e}); recorded, the session goes on")
-        else:
+        else:                                        # "does not fit" at r[name]["oom"], with the largest that did
             P.say(ctx, f"rate {name}: micro {r[name]['micro']}, {r[name]['tok_s']:,.0f} tok/s, MFU "
-                       f"{100 * r[name]['mfu']:.1f}%, peak {r[name]['peak_gb']} GB")
+                       f"{100 * r[name]['mfu']:.1f}%, peak {r[name]['peak_gb']} GB" + (
+                           f"; does not fit at micro {r[name]['oom']}, {r[name]['largest_fit']} did" if r[name].get("oom") else ""))
         write_state(ctx.remote, ctx.work, ctx.state)
-    if "resume" not in r:
-        r["resume"] = resume_check(ctx, first, shapes[first], r[first]["micro"])
-        P.say(ctx, f"rate: the resume at the {first} shape: {r['resume']}")
-    if "probe" not in r and r["resume"].get("passed"):              # order 0182's ruling A: the probes timed once
+    at = next((n for n in shapes if "micro" in r[n]), None)          # the first shape that fits: the resume's
+    if at is None:
+        r.setdefault("resume", {"passed": None, "skipped": f"no shape fits on the {card}", "card": card})
+    elif "resume" not in r:
+        r["resume"] = dict(resume_check(ctx, at, shapes[at], r[at]["micro"]), card=card)
+        P.say(ctx, f"rate: the resume at the {at} shape: {r['resume']}")
+    if at and "probe" not in r and r["resume"].get("passed"):       # order 0182's ruling A: the probes timed once
         import kit_0182_probe as KP
-        r["probe"] = KP.timed(ctx, first, shapes[first], r)
+        r["probe"] = dict(KP.timed(ctx, at, shapes[at], r), card=card)
         P.say(ctx, f"rate: the probes: {r['probe']}")
     out = os.path.join(ctx.runs, "rate.json")
     json.dump(r, open(out, "w", encoding="utf-8"), indent=1)
     ctx.remote.put(out, "runs/rate.json")
     write_state(ctx.remote, ctx.work, ctx.state)
+    if at is None and getattr(ctx, "until", "") == "rate":
+        return P.say(ctx, f"rate: no shape fits on the {card}; rate.json says so for each, and the block ends here")
+    if at is None:
+        raise SystemExit(f"no shape fits on the {card} (rate.json says so for each); nothing more trains on this card")
     if not r["resume"]["passed"]:
-        raise SystemExit(f"guard 3 failed at the {first} shape: {r['resume']}; nothing more trains until Cowork rules")
+        raise SystemExit(f"guard 3 failed at the {at} shape: {r['resume']}; nothing more trains until Cowork rules")
 
 
 def pair_settings(ctx) -> dict:

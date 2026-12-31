@@ -1,0 +1,1242 @@
+{
+ "order": "0161",
+ "test": "5b",
+ "on": "policy_launcher.json alone",
+ "cases": 61,
+ "as_wanted": 61,
+ "by_group": {
+  "start": [
+   15,
+   15
+  ],
+  "end": [
+   11,
+   11
+  ],
+  "read": [
+   12,
+   12
+  ],
+  "other": [
+   19,
+   19
+  ],
+  "budget": [
+   4,
+   4
+  ]
+ },
+ "not_as_wanted": [],
+ "results": [
+  {
+   "id": "start_cpu_template",
+   "group": "start",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "from the CPU template, its own type, on demand, tagged",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_cpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_template",
+   "group": "start",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "from the GPU template, its own type, on demand, tagged",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_no_template",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "no template",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "start_other_template",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "another template",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/lt-0ffffffffffffffff",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "start_cpu_other_type",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "another type on the CPU template",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_cpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_other_type",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "another type on the GPU template",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_spot",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "spot",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_no_project_tag",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "no project tag",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_other_project_tag",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "another project tag",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_image_not_the_template_s",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "an image that is not the template's",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "start_group_not_the_template_s",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a security group that is not the template's",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "start_cpu_template_gpu_type",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "not in note 3: the GPU's type from the CPU template; allowed by the policy of 2026-12-25 (5b's first run, launch_0161_policy_sim_2026-12-30.json), denied once each template is paired with its own type (Cowork, 23:22)",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_cpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_g6e_template",
+   "group": "start",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "plan B's template, its own type, on demand, tagged (0161's ruling 7 (Cowork, 2026-12-31 02:18): each GPU template takes its own type alone)",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu_g6e>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_g6e_template_gpu_type",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "the g7e's type from the g6e's template (0161's ruling 7 (Cowork, 2026-12-31 02:18): each GPU template takes its own type alone)",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu_g6e>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_template_gpu_g6e_type",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "the g6e's type from the g7e's template (0161's ruling 7 (Cowork, 2026-12-31 02:18): each GPU template takes its own type alone)",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "end_terminate_tagged",
+   "group": "end",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "a tagged box",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "end_terminate_untagged",
+   "group": "end",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "an untagged box",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "end_terminate_other_project",
+   "group": "end",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a box tagged for another project",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "end_stop_tagged",
+   "group": "end",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "not in note 3: stop, a tagged box",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "end_stop_untagged",
+   "group": "end",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "not in note 3: stop, an untagged box",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "end_volume_tagged",
+   "group": "end",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "a tagged volume",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "end_volume_untagged",
+   "group": "end",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "an untagged volume",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "end_volume_other_project",
+   "group": "end",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a volume tagged for another project",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "end_interface_tagged",
+   "group": "end",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "a tagged interface",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "end_interface_untagged",
+   "group": "end",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "an untagged interface",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "end_interface_other_project",
+   "group": "end",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "an interface tagged for another project",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "read_selfcheck_prefix",
+   "group": "read",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "a read under 0161-selfcheck",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>/0161-selfcheck/pod_state.json",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "read_session_prefix",
+   "group": "read",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "a read under 0144-s1",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>/0144-s1/pod_state.json",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "read_outside_the_prefixes",
+   "group": "read",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "another key in the bucket",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>/elsewhere/pod_state.json",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "read_other_bucket",
+   "group": "read",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "another bucket",
+   "by_resource": [
+    [
+     "arn:aws:s3:::another-bucket/0144-s1/pod_state.json",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "read_write_selfcheck",
+   "group": "read",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a write",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>/0161-selfcheck/pod_state.json",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "read_write_session",
+   "group": "read",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a write",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>/0144-s1/pod_state.json",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "read_delete_session",
+   "group": "read",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a delete",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>/0144-s1/pod_state.json",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "read_list_selfcheck",
+   "group": "read",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "a listing under 0161-selfcheck",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "read_list_session",
+   "group": "read",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "a listing under 0144-s1",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "read_list_no_prefix",
+   "group": "read",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a listing of the whole bucket",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "read_list_outside",
+   "group": "read",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a listing outside the prefixes",
+   "by_resource": [
+    [
+     "arn:aws:s3:::<bucket>",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "read_list_other_bucket",
+   "group": "read",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a listing of another bucket",
+   "by_resource": [
+    [
+     "arn:aws:s3:::another-bucket",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_pass_role_to_ec2",
+   "group": "other",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "the instance role, to EC2",
+   "by_resource": [
+    [
+     "arn:aws:iam::<account>:role/cubby-box-0161",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "other_pass_role_elsewhere",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "the instance role, to another service",
+   "by_resource": [
+    [
+     "arn:aws:iam::<account>:role/cubby-box-0161",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_pass_other_role",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "another role",
+   "by_resource": [
+    [
+     "arn:aws:iam::<account>:role/another-role",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_view_budget",
+   "group": "other",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "the budget, read",
+   "by_resource": [
+    [
+     "arn:aws:budgets::<account>:budget/cubby-0144",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "other_view_other_budget",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "not in note 3: another budget",
+   "by_resource": [
+    [
+     "arn:aws:budgets::<account>:budget/another-budget",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_modify_budget",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "the budget, changed",
+   "by_resource": [
+    [
+     "arn:aws:budgets::<account>:budget/cubby-0144",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_template_new_version",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a template changed",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_template_modified",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a template's default version changed",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_group_inbound_rule",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "an inbound rule added to a group",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_tag_at_launch",
+   "group": "other",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "the project tag, at the launch",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "other_tag_after_launch",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a tag put on after the launch",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_tag_other_project",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "another project's tag at the launch",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_tag_removed",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a tag taken off",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_attach_own_policy",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "its own policies, added",
+   "by_resource": [
+    [
+     "arn:aws:iam::<account>:user/cubby-launcher",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_detach_own_policy",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "its own policies, taken off (the budget's deny among them)",
+   "by_resource": [
+    [
+     "arn:aws:iam::<account>:user/cubby-launcher",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_put_own_policy",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "an inline policy of its own",
+   "by_resource": [
+    [
+     "arn:aws:iam::<account>:user/cubby-launcher",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_own_access_key",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "a key of its own",
+   "by_resource": [
+    [
+     "arn:aws:iam::<account>:user/cubby-launcher",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_own_password",
+   "group": "other",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "not in note 3: a console password of its own",
+   "by_resource": [
+    [
+     "arn:aws:iam::<account>:user/cubby-launcher",
+     "implicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "other_see_what_is_up",
+   "group": "other",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "not in note 3: what is up, read (sweep's first call)",
+   "by_resource": [
+    [
+     "*",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "budget_file_starts_gpu",
+   "group": "budget",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "not in note 3: the launcher's policy file, filled in, alone: a GPU launch from its template",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "budget_spent_no_gpu_start",
+   "group": "budget",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "not in note 3: with the budget's deny attached, no box starts",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "explicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "explicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "explicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "explicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "explicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "explicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "explicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "budget_spent_no_restart",
+   "group": "budget",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "not in note 3: with the deny, no stopped box starts again",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "explicitDeny"
+    ]
+   ]
+  },
+  {
+   "id": "budget_spent_sweep_still_ends",
+   "group": "budget",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "not in note 3: with the deny, sweep still ends a tagged box",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  }
+ ]
+}
