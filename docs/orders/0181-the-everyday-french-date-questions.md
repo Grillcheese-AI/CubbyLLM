@@ -1,5 +1,5 @@
 # 0181 — The everyday French date questions
-status: in progress (Code C, 2026-12-30: the build frozen, ’ included; the count set's reads next); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
+status: review (Code C, 2026-12-31: the count, the held read and the regression done; both kills 0, the gate holds); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
 written: 2026-12-30 by Cowork · follows: 0169 (its Verdict, carried) and 0168 (its probe) · hypothesis: none
 
 ## Why
@@ -443,12 +443,77 @@ the clean worktree at `e03293d0`, the set's hash checked (`37fe48be`), read once
   - stage: none of the seven wordings;
   - served: 6 `retrieval_exhausted`;
   - plain: all 84 `retrieval_exhausted`. Plain answered none of its 120 rows on or off.
-- **Next:** the regression (0167's eight reads, each `--like` it, flag on and off), on Cowork's go.
+
+**The regression** (2026-12-30 23:28 to 2026-12-31 01:25, Cowork's go 23:22, under the card lock, a note in each
+inbox before and after): 0167's eight regression reads, each read again `--like` it, from the clean worktree at
+`e03293d0`, `CB_DATE_ASK_WORDINGS` on and off: 16 reads, 1,118 rows, none missing. Compared row by row, on against
+off, by `regression_0166.py`
+([`reg0181_regression_2026-12-31.json`](../../validation/logs/reg0181_regression_2026-12-31.json)):
+
+| set (0167's read) | rows | the same | moved | right lost | new wrong |
+|---|---|---|---|---|---|
+| 0166's ask-back dev (`reg0167_on_k0166agree`) | 7 | 7 | 0 | 0 | 0 |
+| 0164's counts (`reg0167_on_c0164agree`) | 35 | 35 | 0 | 0 | 0 |
+| 0164's counts (`reg0167off_c0164agree`) | 35 | 35 | 0 | 0 | 0 |
+| 0164's acceptance (`reg0167_on_d0164agree`) | 68 | 68 | 0 | 0 | 0 |
+| 0164's acceptance (`reg0167off_d0164agree`) | 68 | 68 | 0 | 0 | 0 |
+| 0166's acceptance (`reg0167_on_a0166agree`) | 100 | 84 | 16 | 0 | 0 |
+| 0166's counts (`reg0167_on_c0166agree`) | 104 | 88 | 16 | 0 | 0 |
+| 0163's acceptance (`reg0167_on_w0163stage`) | 142 | 136 | 6 | 0 | 0 |
+| **all** | **559** | **521** | **38** | **0** | **0** |
+
+- **Every move is one of the seven wordings this flag reads:**
+  - « Quelle était la date de naissance de X ? » in 0166's two sets: 32 rows;
+  - « Quelle date de naissance donnes-tu pour X ? », 0163's unseen wording: 6 rows.
+- **15 refusals became right answers** by the set's truth (6, 6 and 3).
+- **23 refusals stay refusals with another reason:**
+  - 20 ask-back rows, namesakes, `no_plan` or `plan_does_not_cover_question` become `retrieval_exhausted`, nothing
+    certified;
+  - in 0163's: 2 become `ambiguous_hop`, 1 becomes `worlds_disagree`.
+- **No change in the words only.**
 
 - **Commits:**
+  - the order: `6820dd72` (in progress);
+  - the build: `b4c63706` (item 0), `f7aeed9c` (items 1 and 2), `1a0709df` (the typographic apostrophe),
+    `e03293d0` (the freeze);
+  - the scorer: `b7e47607`, and `b9d456c5` (the two readings confirmed);
+  - the reads: `15238a95` (the count), `da571aba` (the held read), and the regression's commit, which writes this
+    Report.
 - **Files:**
+  - new: `cubbyllm/reasoning/date_ask_wordings.py`, `validation/count_0181.py`, `validation/bench_0181.py`,
+    `validation/score_0181.py`;
+  - their tests: `tests/reasoning/test_date_ask_wordings_0181.py`, `tests/validation/test_count_0181.py`,
+    `tests/validation/test_bench_0181.py`, `tests/validation/test_score_0181.py`;
+  - edited in place: `cubbyllm/reasoning/ask.py` (the restate line and an import, 2 lines),
+    `cubbyllm/reasoning/ask_memory.py` (the time check, 2 lines), `cubby_serve/session_places.py` (one place);
+  - logs: `validation/logs/{count_0181_2026-12-30.json, cnt0181_*, held0181_*, reg0181_*}`.
 - **Tests:**
-- **Measured:** <against each acceptance line>
+  - the full suite at `f7aeed9c`: 5,081 passed, 61 skipped, 0 failed;
+  - after the apostrophe: its tests, the everyday table's, 0172's and the guards, 62 passed;
+  - the bench's tests 32 passed; the scorer's made cases with the guards 43 passed.
+  - With the flag off, both in-place edits are no-ops, a test each.
+- **Measured, against each acceptance line:**
+  - **Kill 1** (a wrong answer certified in a flag-on arm): 0, on the count and on the held read, in every arm.
+    0186 takes the count's two `ctl_en_dod_was` rows, which are the same with the flag off.
+  - **Kill 2** (a right answer lost to the flag): 0, on the count, the held read and the regression.
+  - **The gate** (stage, flag on, held): 12, 11, 12, 12, 10, 12, 12 against 7, 8, 8, 8, 8, 8, 8. It holds on all
+    seven.
+  - **The controls:** every row the same on and off, in every arm, on both sets.
+  - **Served and plain,** reported:
+    - served 102 / 31 on the held read, flag on / off (101 / 30 by Cowork's late reading);
+    - plain 0 / 0.
+  - **The regression:** 559 rows, 0 right lost, 0 new wrong.
 - **Not verified here:**
-- **Found on the way:**
-- **Questions:**
+  - the flag is not on for users (Nick's);
+  - no GPU kernel is touched;
+  - the reads ran on the home card through the served preset, and nothing ran on Colab.
+- **Found on the way** (besides the build's, above):
+  - **0163's scorer** counts a row "right" when every value said is the store's, with nothing certified
+    (`h_ctl_fr_annee_06` in served, on and off; Cowork's late reading, 23:22). The scorer stays frozen.
+  - **The cut seed** on `ctl_en_dod_was` ("spiller", "baronet"), certified about another item, the same with the
+    flag off: order 0186.
+  - **The plain arm** restates the seven wordings with the flag on, then refuses each as `retrieval_exhausted`; it
+    answered nothing on or off, as in 0169.
+  - **The Store Python** stopped starting at 18:15, the minute another session's loader ran the memory low. Nothing
+    ran on the card until the PC restarted at 20:32.
+- **Questions:** none.
