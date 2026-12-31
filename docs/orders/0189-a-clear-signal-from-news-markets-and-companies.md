@@ -55,6 +55,13 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
      - `via` (the archive, GDELT, a filing, a market series, or `brave-live`), `n_seen` (how many items said it) and
        their languages as counts;
      - `confirmed_by`: empty until the event is found in a source we may keep, then that source and its date.
+   - **The flow, in Nick's words (22:21): Brave for the quick live search, then the cross-reference with GDELT.** Brave
+     says fast that something happened. The match in GDELT or in the archive is what we keep: GDELT's coded event
+     and its link to the publisher's page, and the archive's headline where a feed carried it. The article's text
+     stays at the publisher: no page is fetched (0024's rule).
+     - The match is by a rule frozen with the candidates: the same place, the same actor or type, inside a window.
+     - Reported: how many Brave sightings were confirmed, how many never were, and the time from `seen_at` to the
+       confirmation. That time is what Brave's speed is worth.
    - **A record seen only through Brave has `confirmed_by` empty.** It is kept, it can be looked at, and it enters
      no test and no reading until it is confirmed. The ledger is the event log 0026's tree forks from.
 3. **Change points** with 0020's toolkit, as in 0025: a shift is reported only when the change, its size and its
