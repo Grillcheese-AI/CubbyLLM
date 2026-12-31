@@ -109,7 +109,7 @@ def build(ctx) -> None:
     if info is None:
         P.say(ctx, "build: the smoke on a CPU skips the card's checks")
     else:
-        bad = K.build_failures(info)
+        bad = K.build_failures(info, ctx.plan.get("card"))           # the plan's card's lines (0161's ruling 7)
         ctx.state["build"] = {"info": {k: (list(v) if isinstance(v, tuple) else v) for k, v in info.items()}, "failures": bad}
         write_state(ctx.remote, ctx.work, ctx.state)
         if bad:

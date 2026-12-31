@@ -1,0 +1,108 @@
+{
+ "_about": "Order 0144's rate block on plan B, the g6e.2xlarge (one L40S, 45 GiB), prepared on 0161's ruling 7 (Nick, 2026-12-31 02:18: \"yes\"): the g7e's plan (kit_0144_plan.json) in every key but the card, the price and the ceiling's note. Only the rate block runs on it (blocks.json's rate_g6e, until rate): whether the 1B fits on this card and what the trunk would cost there. It is not the g7e's rate and does not stand in for it. The launch is Nick's go.",
+ "session_ceiling_usd": 10,
+ "_session_ceiling_usd": "Cowork, 2026-12-31 02:18, on 0161's ruling 7: a ceiling of $10, as the g7e's. At usd_per_hour, $10 is 4.46 h; the rate block ends long before (its until is rate). The kit refuses to start while it is null; the box's hard stop is ceiling / usd_per_hour hours.",
+ "usd_per_hour": 2.24208,
+ "_usd_per_hour": "g6e.2xlarge on demand, Linux, us-east-1: AWS's price list, read by Cowork as nick-admin on 2026-12-31 (0161's ruling 7).",
+ "card": "l40s",
+ "_card": "The build check's lines for this card (kit_0144_checks.CARDS): compute capability 8.9, a torch that runs sm_80 to sm_89 code, at least 44 GiB as torch reads it. Without the key the kit holds the g7e's lines (12.0, sm_120, 90 GiB), unchanged.",
+ "reserve_h": 0.5,
+ "stop_command": "sudo shutdown -h now",
+ "until_wait_min": 2,
+ "_until_wait_min": "Cowork 2026-12-31 00:47 (it was 30, Cowork 2026-12-25 12:39): after --until (rate), the box waits this long for the next line, then stops. Nothing can hand the box its next line, so a longer wait is paid for nothing; a new box resumes from S3.",
+ "dash": {"port": 8790, "every_s": 60, "mirror_s": 300},
+ "_dash": "Order 0182 (Cowork, 2026-12-31 00:36): the box's page. The kit starts dash_box: the state every every_s, mirrored to <prefix>/dash/state.json every mirror_s and at the end, the page on 127.0.0.1:port, opened at home through the tunnel or from the mirror (dash_view.py --s3).",
+ "base": {"CB_WINDOW": "512", "CB_ATTN_EVERY": "3", "CB_ANCHOR_EVERY": "3", "CB_ANCHOR_WINDOW": "2048",
+          "CB_CONV": "4", "CB_OUT_GATE": "silu", "CB_HIGHWAY": "off", "CB_FFN_MULT": "3", "CB_FUSED_CE": "1",
+          "CB_NO_FLEX": "1", "CB_CKPT_MIN": "30", "CB_EVAL": "250", "CB_GEN": "500", "CB_GEN_SET": "validation/pod/probes_0182.json",
+          "CB_STABLE_END": "1",
+          "CB_WALL_H": "10000"},
+ "_base": "base-v2 as 0143 built it. CB_NO_FLEX=1: the reference attention, as on Colab's G4 (the same card, 99 KB of shared memory a block); the rate phase benches flex on as its own shape and records whether it runs. CB_GEN 500 and CB_GEN_SET (order 0182, Cowork 2026-12-31 00:36; 500 is Nick's number): Cowork's probe set, the small set every 500 steps (widened to keep 3% of the wall time), the full set at each checkpoint and the last; generation has its own seeded generator, so training's batches and random stream are unchanged. The rate's bench trains nothing and its resume check sets CB_GEN=0.",
+ "fixed": {"CB_SEED": "0", "CB_S": "2048", "CB_TOKENS_PER_STEP": "131072", "CB_LR": "6e-4", "CB_WARMUP": "300",
+           "CB_DECAY_FRAC": "0.2"},
+ "_fixed": "The pair's shared settings, with CB_STEPS and CB_MICRO the kit decides once (kit_0144_train.pair_settings).",
+ "rate": {
+  "shapes": {
+   "approved": {"CB_D": "1536", "CB_L": "30", "CB_HEADS": "24", "CB_KV_HEADS": "6", "CB_TIE_EMBED": "1"},
+   "fallback": {"CB_D": "1280", "CB_L": "27", "CB_HEADS": "20", "CB_KV_HEADS": "5", "CB_TIE_EMBED": "1"},
+   "approved_s1024": {"CB_D": "1536", "CB_L": "30", "CB_HEADS": "24", "CB_KV_HEADS": "6", "CB_TIE_EMBED": "1",
+                      "CB_S": "1024"},
+   "approved_flex": {"CB_D": "1536", "CB_L": "30", "CB_HEADS": "24", "CB_KV_HEADS": "6", "CB_TIE_EMBED": "1",
+                     "CB_NO_FLEX": "0"}
+  },
+  "_shapes": "The approved shape (0144, Cowork 2026-12-24 11:58) and the ~700M fallback (13:04), at S 2,048; the approved shape at S 1,024 (the S condition); flex on, recorded if it runs. The first shape must bench; a later one may fail and is recorded.",
+  "resume": {"steps": 60, "warmup": 10, "ckpt_min": 2},
+  "_resume": "At the first shape: killed once its first slot is whole, run again to step 60; it must resume, every loss finite, the last losses under the first."
+ },
+ "pair": {
+  "hours_each": 3.0,
+  "_hours_each": "Cowork, 2026-12-25 01:18: 3.0 h an arm, for a session of at least 9.5 h (rate 1, the pair 6, 0146's arms 2, the reserve 0.5). If Nick's ceiling gives fewer hours, the three scale in proportion, and Cowork is told before the launch.",
+  "arms": {
+   "tied": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"},
+   "separate": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3"}
+  },
+  "_arms": "Approved by Cowork (2026-12-25 01:18), as Code A proposed: the same trunk (d 768, L 12, 84.2M non-embedding), tied 182.5M against separate 280.8M, so the tie is the one difference. The corpus (the manifest's 'corpus') carries the development facts at 30, 60 and 100 exposures: step 4b's mix."
+ },
+ "qfhrr_0146": {
+  "_about": "Order 0146's runs in the session's 2 hours, after the pair. Approved by Cowork 2026-12-25 02:44 with four changes (the order's 'Amended 2026-12-25'). The kit's phase that runs them is built next; nothing here runs yet.",
+  "hours": 2.5,
+  "shape": {"CB_D": "512", "CB_L": "8", "CB_HEADS": "8", "CB_KV_HEADS": "2", "CB_TIE_EMBED": "1"},
+  "_shape": "0143's v2_tied arm (d 512, L 8, 8 heads over 2, tied, FFN x3); the rest is the plan's base (anchors every 3 at 2,048, conv 4, silu gate, fused CE).",
+  "fixed": {"CB_S": "2048", "CB_TOKENS_PER_STEP": "131072", "CB_LR": "6e-4", "CB_WARMUP": "200", "CB_DECAY_FRAC": "0.2", "CB_COMPILE": "0", "CB_EVAL_START": "1", "CB_QFHRR_TARGETS": "<the box's copy of item 3's folder>"},
+  "_fixed": "Every run uncompiled: the head's marks change in count batch by batch, so a joint run can't be compiled, and the control runs the same way for the same speed. The compiled base-v2 pilot on CUDA is the pair's. The corpus is the pair's.",
+  "steps": "decided once by the qfhrr phase (kit_0146_qfhrr.settings): the trainer's bench at the block's shape, then CB_STEPS = minutes_each at the bench's rate, with the bench's micro (a run on the pair's tied trunk takes the pair's micro). Every run takes those steps, so every arm reads the same tokens a seed.",
+  "minutes_each": 9,
+  "_minutes_each": "2 h over 10 full runs (9 min each, about 1 min of start each) and 4 frozen-trunk runs (a third of the cost, 3 min each) = 112 min, 8 min kept. At an expected 300k to 500k tokens a second, a run reads 160M to 270M tokens (1,250 to 2,050 steps): a toy-scale read.",
+  "runs": [
+   {"name": "q_ctl_s0", "seed": 0, "env": {}, "_": "the control (no head); sizes the steps"},
+   {"name": "q_p01_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "0.1"}},
+   {"name": "q_p03_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "0.3"}},
+   {"name": "q_c03_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_LAMBDA": "0.3"}},
+   {"name": "q_ctl_s1", "seed": 1, "env": {}},
+   {"name": "q_p01_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "0.1"}},
+   {"name": "q_p03_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "0.3"}},
+   {"name": "q_c03_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_LAMBDA": "0.3"}},
+   {"name": "q_fp_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s0's final checkpoint>"}, "_": "arm F: the head alone on the frozen control"},
+   {"name": "q_fc_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s0's final checkpoint>"}},
+   {"name": "q_fp_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s1's final checkpoint>"}},
+   {"name": "q_fc_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s1's final checkpoint>"}},
+   {"name": "q_fp_pair", "seed": 0, "shape": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"}, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<the pair's tied arm's final checkpoint>"}, "_": "arm F on the pair's tied trunk (d 768, L 12)"},
+   {"name": "q_fc_pair", "seed": 0, "shape": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"}, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<the pair's tied arm's final checkpoint>"}},
+   {"name": "q_read_tied", "read_only": "<the pair's tied arm's final checkpoint>", "seen_from": "q_fp_pair", "_": "the control's read (the token head alone) on the pair's tied arm"},
+   {"name": "q_u_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>", "CB_QFHRR_UNIF": "0.05"}, "_": "arm U"},
+   {"name": "q_u_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>", "CB_QFHRR_UNIF": "0.05"}}
+  ],
+  "_runs": "In this order, one at a time: seed 0 of the control and the three joint runs, then seed 1 of the four, then arm F, then arm U, so a session cut short keeps one whole seed. A run without 'shape' takes the block's shape. Arm F's runs take the same CB_STEPS; a frozen trunk's step costs about a third of a full one. Arm B and B-D are the qfhrr_0146_b block (their four runs, about 45 min, at the session's end on Nick's go when the ceiling leaves them after the reserve).",
+  "read": {
+   "after": "each run, on its final checkpoint, and the control's read (the token head alone) on the pair's tied arm's final checkpoint",
+   "bpc": "validation/read_0146_bpc.py: the trainer's validation windows (8 a shard), the same for every run",
+   "mentions": "validation/read_0146.py on dev and on held-out (Cowork, 07:13): a split's mentions in one order seeded 146, then the first 20,000 on the run's line, the first 1,000 on shared texts and the first 1,000 unseen. Seen is the run's own count of each item, from its checkpoint: a control takes its seed's first joint run's, q_read_tied takes q_fp_pair's. Runs of a seed and shape share their mentions; the record carries their hash and the seen's",
+   "lines": "validation/read_0146_lines.py; by seed: met when both seeds meet a gate, killed when both are under its kill, else Cowork rules",
+   "time": "<the home timing of one read, stated before the launch>",
+   "home": "every final checkpoint comes home; a read not made on the box is made at home with the same script and says so"
+  },
+  "_hours": "Up to 2 h 30 min with the two added runs and the reads (Cowork, 06:23: the reads keep 20,000 mentions a split, about 27 min for the block by Code A's estimate). Past it, q_u_s1 is dropped first, then q_u_s0, and the report says so.",
+  "lambda_u": "the better of 0.1 and 0.3 by the mean of the two seeds' block agreement on dev (q_p01_s*, q_p03_s*); a tie takes 0.3. Nothing is chosen on the held-out split.",
+  "inputs": "item 3's folder goes up with the corpus (inputs/, deleted after the session like the rest)"
+ },
+ "qfhrr_0146_b": {
+  "_about": "Order 0146's arm B and arm B-D (Cowork, 2026-12-25 07:35, in 0146 at 1386b0db): the target of each fact mention is the whole fact. The kit's facts phase (kit_0146_facts) runs it after the qfhrr block when the ceiling leaves its minutes after the reserve, else a later session does. Either way it runs only on Nick's go for that session.",
+  "go": null,
+  "_go": "Nick's, for this session, with the date (e.g. 'Nick, 2026-12-27'). With none the block is skipped and the state says so.",
+  "minutes": 45,
+  "_minutes": "4 runs of 9 min at the qfhrr block's steps, and their reads (the slots read on the card, about 2 min a run by Code A's estimate; and the bpc read).",
+  "shape": {"CB_D": "512", "CB_L": "8", "CB_HEADS": "8", "CB_KV_HEADS": "2", "CB_TIE_EMBED": "1"},
+  "fixed": {"CB_S": "2048", "CB_TOKENS_PER_STEP": "131072", "CB_LR": "6e-4", "CB_WARMUP": "200", "CB_DECAY_FRAC": "0.2", "CB_COMPILE": "0", "CB_EVAL_START": "1", "CB_QFHRR_TARGETS": "<the box's copy of item 3's folder>"},
+  "minutes_each": 9,
+  "steps": "the qfhrr phase's (its CB_STEPS and micro, in the state) in the first session; a later session's plan names steps_fixed, or the trainer's bench decides them as for the qfhrr block",
+  "runs": [
+   {"name": "q_b_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "B", "CB_QFHRR_LAMBDA": "<lambda_u>"}},
+   {"name": "q_bd_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "BD", "CB_QFHRR_LAMBDA": "<lambda_u>"}},
+   {"name": "q_b_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "B", "CB_QFHRR_LAMBDA": "<lambda_u>"}},
+   {"name": "q_bd_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "BD", "CB_QFHRR_LAMBDA": "<lambda_u>"}}
+  ],
+  "_runs": "Seed 0 of both arms, then seed 1, so a session cut short keeps one whole seed. Arm U's lambda is the qfhrr phase's; a later session's plan writes it in place of <lambda_u>. Before each run, a run that doesn't fit the clock is dropped with every run after it.",
+  "read": "validation/read_0146_slots.py on dev and held-out in one call: 20,000 fact mentions a split in one order seeded 146; each slot (subject, relation, object) unbound and cleaned up against the fact pool or the 35 relations; dev's 99th percentile of the wrong picks' margins a slot kind; on held-out, the share of the handed slots that are wrong a slot kind, a kind with fewer than 200 handed unread; met when every kind read is under 2%, killed when any is over 5%; beside, by the run's count of the slot's item in its role. And validation/read_0146_bpc.py.",
+  "inputs": "item 3's folder rebuilt for arm B (entities.qfhrr.prop.u8 and subj.i32 beside the files the qfhrr block reads, which are byte-identical): the same inputs folder"
+ }
+}

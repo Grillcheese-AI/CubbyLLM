@@ -19,7 +19,9 @@ TAGS = [{"ResourceType": r, "Tags": [{"Key": "project", "Value": "cubby"}]} for 
 DATA = {"cubby-0161-cpu": {"ImageId": "ami-0123456789abcdef0", "SecurityGroupIds": ["sg-0123456789abcdef0"],
                            "TagSpecifications": TAGS},
         "cubby-0161-gpu": {"ImageId": "ami-0fedcba9876543210", "SecurityGroupIds": ["sg-0fedcba9876543210"],
-                           "TagSpecifications": TAGS}}
+                           "TagSpecifications": TAGS},
+        "cubby-0161-gpu-g6e": {"ImageId": "ami-0fedcba9876543210", "SecurityGroupIds": ["sg-0fedcba9876543210"],
+                               "TagSpecifications": TAGS}}
 OTHER = ["--other-image", "ami-0aaaaaaaaaaaaaaa1", "--other-group", "sg-0aaaaaaaaaaaaaaa1"]
 WANT = {c[0]: c[5] for c in D.CASES}
 
@@ -55,7 +57,8 @@ def test_the_cases_are_the_start_cases_a_request_can_express():
             "gpu_other_type", "gpu_no_project_tag", "no_template"} <= ids
     cases = {c["id"] for c in json.load(open(ROOT / "validation/pod/launch_0161/sim_cases.json"))["cases"]}
     assert all(c[1] in cases for c in D.CASES if c[1])
-    assert [c[0] for c in D.CASES if c[5] == "allowed"] == ["cpu_template", "gpu_template", "gpu_no_project_tag"]
+    assert [c[0] for c in D.CASES if c[5] == "allowed"] == ["cpu_template", "gpu_template", "gpu_no_project_tag",
+                                                                 "gpu_g6e_template"]
     one = next(c for c in D.CASES if c[0] == "gpu_one_other_tag")
     assert one[4] == {"order": "x"} and one[5] == "denied"           # Cowork, 00:14: another key alone
 

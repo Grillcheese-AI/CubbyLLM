@@ -1,7 +1,8 @@
 """launch_0161_setup -- the account side of order 0161, once, with Nick's sign-in (not the launcher's).
 
     python validation/pod/launch_0161_setup.py account     # the bucket, the instance role, the lifecycle rule
-    python validation/pod/launch_0161_setup.py templates   # the security group and the two launch templates
+    python validation/pod/launch_0161_setup.py templates   # the security group and the launch templates
+    python validation/pod/launch_0161_setup.py templates --only gpu_g6e --like gpu   # one, a copy with its own type
     python validation/pod/launch_0161_setup.py identity    # the launcher's user and its policy (no password, no key)
     python validation/pod/launch_0161_setup.py budget --amount <usd>   # the budget, its alarms, the action at 100%
     python validation/pod/launch_0161_setup.py stage --block <name> [--commit <rev>]   # the code archive to the prefix
@@ -63,10 +64,10 @@ def has(aws, *args) -> dict | None:
 
 
 def values(aws, cfg: dict, blocks: dict) -> dict:
-    v = dict(NAMES, account=aws.call("sts", "get-caller-identity")["Account"], region=cfg["region"], bucket=cfg["bucket"],
-             type_cpu=blocks["templates"]["cpu"]["type"], type_gpu=blocks["templates"]["gpu"]["type"])
-    for kind in ("cpu", "gpu"):
-        out = has(aws, "ec2", "describe-launch-templates", "--launch-template-names", blocks["templates"][kind]["name"])
+    v = dict(NAMES, account=aws.call("sts", "get-caller-identity")["Account"], region=cfg["region"], bucket=cfg["bucket"])
+    for kind, tpl in blocks["templates"].items():                 # cpu, gpu, gpu_g6e (0161's ruling 7)
+        v[f"type_{kind}"] = tpl["type"]
+        out = has(aws, "ec2", "describe-launch-templates", "--launch-template-names", tpl["name"])
         v[f"lt_{kind}"] = out["LaunchTemplates"][0]["LaunchTemplateId"] if out else ""
     return v
 
@@ -101,7 +102,34 @@ def account(aws, cfg, blocks, a, say=print) -> None:
     say(f"the lifecycle: {[r['ID'] for r in new]} set; {len(rules) - len(new)} rule(s) already there were kept")
 
 
+def like(aws, blocks, kind: str, src: str, say=print) -> None:
+    """One template made from another's default version with its type alone changed (0161's ruling 7: "like the first
+    in every line but its type"): nothing else of the account is read or changed."""
+    tpl, base = blocks["templates"][kind], blocks["templates"][src]
+    data = aws.template(base["name"])
+    if not data:
+        raise SystemExit(f"no template {base['name']} to copy")
+    data = dict(data, InstanceType=tpl["type"])
+    now = aws.template(tpl["name"]) if has(aws, "ec2", "describe-launch-templates", "--launch-template-names",
+                                           tpl["name"]) else None
+    if now is None:
+        aws.call("ec2", "create-launch-template", "--launch-template-name", tpl["name"], "--launch-template-data",
+                 json.dumps(data), "--tag-specifications", "ResourceType=launch-template,Tags=[{Key=project,Value=cubby}]")
+        say(f"the template {tpl['name']} ({tpl['type']}): created from {base['name']}, its type alone changed")
+    elif now != data:
+        n = aws.call("ec2", "create-launch-template-version", "--launch-template-name", tpl["name"],
+                     "--launch-template-data", json.dumps(data))["LaunchTemplateVersion"]["VersionNumber"]
+        aws.call("ec2", "modify-launch-template", "--launch-template-name", tpl["name"], "--default-version", str(n))
+        say(f"the template {tpl['name']} ({tpl['type']}): version {n}, {base['name']}'s with its type, is now its default")
+    else:
+        say(f"the template {tpl['name']} ({tpl['type']}): already {base['name']}'s with its type; nothing changed")
+    bad = L.template_faults(tpl["type"], aws.template(tpl["name"]), blocks["tag"])
+    say(f"  the launcher's own check of it: {'passes' if not bad else bad}")
+
+
 def templates(aws, cfg, blocks, a, say=print) -> None:
+    if getattr(a, "only", None):                     # one template copied from --like's, the others untouched
+        return like(aws, blocks, a.only, a.like, say)
     vpc = aws.call("ec2", "describe-vpcs", "--filters", "Name=is-default,Values=true")["Vpcs"][0]["VpcId"]
     found = aws.call("ec2", "describe-security-groups", "--filters", f"Name=group-name,Values={NAMES['group']}",
                      f"Name=vpc-id,Values={vpc}")["SecurityGroups"]
@@ -122,7 +150,7 @@ def templates(aws, cfg, blocks, a, say=print) -> None:
         script = script.replace(k, v)
     tags = [{"ResourceType": r, "Tags": [{"Key": k, "Value": v} for k, v in blocks["tag"].items()]}
             for r in ("instance", "volume", "network-interface")]
-    for kind in ("cpu", "gpu"):
+    for kind in ("cpu", "gpu"):                      # gpu_g6e is made by --only, a copy of gpu's (ruling 7)
         tpl = blocks["templates"][kind]
         data = {"ImageId": image, "InstanceType": tpl["type"], "IamInstanceProfile": {"Name": NAMES["instance_role"]},
                 "InstanceInitiatedShutdownBehavior": "terminate", "SecurityGroupIds": [sg["GroupId"]],
@@ -162,8 +190,8 @@ def managed(aws, v: dict, name: str, file: str, say) -> str:
 
 def identity(aws, cfg, blocks, a, say=print) -> None:
     v = values(aws, cfg, blocks)
-    if not v["lt_cpu"] or not v["lt_gpu"]:
-        raise SystemExit("the launcher's policy names the two templates by id: run `templates` first")
+    if not all(v[f"lt_{k}"] for k in blocks["templates"]):
+        raise SystemExit("the launcher's policy names every template by id: run `templates` first")
     arn = managed(aws, v, NAMES["launcher_policy"], "policy_launcher.json", say)
     user = NAMES["launcher"]
     if has(aws, "iam", "get-user", "--user-name", user) is None:
@@ -231,8 +259,11 @@ def main(argv=None) -> int:
     common = argparse.ArgumentParser(add_help=False)      # after the command, as the commands are written
     common.add_argument("--aws", default="aws", help="the aws command, where it is not on the PATH")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("account", "templates", "identity"):
+    for name in ("account", "identity"):
         sub.add_parser(name, parents=[common])
+    tp = sub.add_parser("templates", parents=[common])
+    tp.add_argument("--only", help="make this template alone, a copy of --like's with its own type (ruling 7)")
+    tp.add_argument("--like", default="gpu", help="the template --only copies (default: gpu)")
     sub.add_parser("budget", parents=[common]).add_argument("--amount", type=float, required=True)
     st = sub.add_parser("stage", parents=[common])
     st.add_argument("--block", required=True)

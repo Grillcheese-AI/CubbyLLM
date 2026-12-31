@@ -61,6 +61,9 @@ CASES = (
     ("gpu_image_given", "start_image_not_the_template_s", "gpu", {"image": True}, OURS, "denied"),
     ("gpu_group_given", "start_group_not_the_template_s", "gpu", {"group": True}, OURS, "denied"),
     ("no_template", "start_no_template", None, {"image": True, "type": "<type_gpu>"}, OURS, "denied"),
+    ("gpu_g6e_template", "start_gpu_g6e_template", "gpu_g6e", {}, OURS, "allowed"),          # ruling 7's three
+    ("gpu_g6e_template_gpu_type", "start_gpu_g6e_template_gpu_type", "gpu_g6e", {"type": "<type_gpu>"}, OURS, "denied"),
+    ("gpu_template_gpu_g6e_type", "start_gpu_template_gpu_g6e_type", "gpu", {"type": "<type_gpu_g6e>"}, OURS, "denied"),
 )
 IDS = re.compile(r"\b(?:ami|sg|lt|subnet|vpc|i|vol|eni)-[0-9a-f]{8,}\b|(?<!\d)\d{12}(?!\d)")
 
@@ -92,7 +95,7 @@ def request(case: tuple) -> list[str]:
 def filled(args: list[str], v: dict) -> list[str]:
     out = []
     for a in args:
-        if a in ("<groups_gpu>", "<groups_cpu>", "<groups_other>"):
+        if a.startswith("<groups_"):
             out += v[a.strip("<>")]
             continue
         for k, x in v.items():
@@ -120,8 +123,7 @@ def template_tags(data: dict) -> dict:
 
 def values(aws, blocks: dict, other_image: str = "", other_group: str = "") -> dict:
     v = {"image_other": other_image, "groups_other": [other_group] if other_group else [], "_tags": {}}
-    for kind in ("cpu", "gpu"):
-        tpl = blocks["templates"][kind]
+    for kind, tpl in blocks["templates"].items():
         data = aws.template(tpl["name"])
         if not data:
             raise SystemExit(f"refused: no template {tpl['name']}")

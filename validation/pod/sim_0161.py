@@ -44,7 +44,7 @@ from launch_0161_aws import Aws  # noqa: E402
 __wiring__ = "STANDALONE"
 
 CASES = os.path.join(HERE, "launch_0161", "sim_cases.json")
-MASKED = ("account", "bucket", "lt_cpu", "lt_gpu")
+MASKED = ("account", "bucket", "lt_cpu", "lt_gpu", "lt_gpu_g6e")   # every template id (lt_gpu_g6e: ruling 7)
 
 
 def local_bucket(path: str | None = None) -> str | None:
@@ -168,7 +168,7 @@ def main(argv=None, aws=None) -> int:
         return 2
     spec, blocks = load_cases(), L.load_blocks()
     v = SETUP.values(aws, {"region": a.region, "bucket": bucket}, blocks)
-    if not (v["lt_cpu"] and v["lt_gpu"]):
+    if not all(v[f"lt_{k}"] for k in blocks["templates"]):
         print("refused: a template is not there (describe-launch-templates found none by its name)")
         return 2
     results = run(aws, spec, v, f"arn:aws:iam::{v['account']}:user/{v['launcher']}", a.file_only, only)
