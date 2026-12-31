@@ -123,3 +123,13 @@ def test_a_root_sign_in_is_refused_and_nothing_is_written(tmp_path):
     aws = FakeAws([], arn=f"arn:aws:iam::{ACCOUNT}:root")
     code, out = _main(tmp_path, aws)
     assert code == 2 and not out.exists() and aws.calls == [("sts", "get-caller-identity")]
+
+
+def test_the_bucket_is_read_from_the_local_file_when_not_given(tmp_path, monkeypatch):
+    local = tmp_path / "launch_0161.local.json"
+    monkeypatch.setattr(S.L, "LOCAL", str(local))
+    out = tmp_path / "sim.json"
+    assert S.main(["--profile", "nick", "--out", str(out)], aws=FakeAws([])) == 2 and not out.exists()
+    local.write_text(json.dumps({"admin_profile": "nick", "region": "us-east-1", "bucket": V["bucket"]}), encoding="utf-8")
+    assert S.main(["--profile", "nick", "--out", str(out)], aws=FakeAws(_decisions())) == 0
+    assert V["bucket"] not in out.read_text(encoding="utf-8")

@@ -4,14 +4,15 @@ Code M's 49 cases of 2026-12-25 (its note 3) were kept in ``validation/logs/``, 
 they are written again in ``launch_0161/sim_cases.json`` from that note and ``policy_launcher.json`` (Code A,
 2026-12-30, on Cowork's 23:04).
 
-    python validation/pod/sim_0161.py --profile <Nick's own sign-in> --bucket <the bucket> [--region us-east-1]
+    python validation/pod/sim_0161.py --profile <Nick's own sign-in> [--bucket <the bucket>] [--region us-east-1]
         [--aws <the aws command>] [--out validation/logs/launch_0161_policy_sim_<date>.json]
 
 Every call is a read: ``sts get-caller-identity`` (the account id, held in memory and written nowhere; a root sign-in
 is refused), ``ec2 describe-launch-templates`` (the two templates' ids), then ``iam simulate-principal-policy`` on
 the user ``cubby-launcher`` for each case, or ``iam simulate-custom-policy`` on the policy files filled in (the
 budget's cases). The results are written with the account id, the bucket and the templates' ids put back to their
-placeholders. Exit 0 when every case is as wanted, 1 when one is not, 2 when refused.
+placeholders. The bucket, when not given, is read from the git-ignored ``launch_0161.local.json`` (Cowork, 23:22:
+its name goes in no note, log or commit). Exit 0 when every case is as wanted, 1 when one is not, 2 when refused.
 
 Wired: STANDALONE (run by hand with Nick's own sign-in: never the launcher's, never root).
 """
@@ -39,6 +40,14 @@ __wiring__ = "STANDALONE"
 
 CASES = os.path.join(HERE, "launch_0161", "sim_cases.json")
 MASKED = ("account", "bucket", "lt_cpu", "lt_gpu")
+
+
+def local_bucket(path: str | None = None) -> str | None:
+    """The bucket from the launcher's local file (git-ignored), or None when the file or the key is absent."""
+    try:
+        return json.load(open(path or L.LOCAL, encoding="utf-8")).get("bucket") or None
+    except FileNotFoundError:
+        return None
 
 
 def load_cases(path: str = CASES) -> dict:
@@ -125,12 +134,16 @@ def run(aws, spec: dict, v: dict, user_arn: str) -> list[dict]:
 def main(argv=None, aws=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--profile", required=True, help="Nick's own sign-in: not the launcher's, not root")
-    ap.add_argument("--bucket", required=True)
+    ap.add_argument("--bucket", help="else the local file's")
     ap.add_argument("--region", default="us-east-1")
     ap.add_argument("--aws", default="aws", help="the aws command, where it is not on the PATH")
     ap.add_argument("--out", default=os.path.join(L.REPO, "validation", "logs",
                                                   f"launch_0161_policy_sim_{datetime.date.today()}.json"))
     a = ap.parse_args(argv)
+    bucket = a.bucket or local_bucket()
+    if not bucket:
+        print("refused: no bucket (give --bucket, or write it in validation/pod/launch_0161.local.json)")
+        return 2
     if aws is None:
         aws = Aws(a.profile, a.region, run=lambda cmd, **k: subprocess.run([a.aws, *cmd[1:]], **k))
     who = aws.call("sts", "get-caller-identity")
@@ -138,7 +151,7 @@ def main(argv=None, aws=None) -> int:
         print("refused: the profile signs in as the account's root; 5b runs with Nick's own IAM sign-in")
         return 2
     spec, blocks = load_cases(), L.load_blocks()
-    v = SETUP.values(aws, {"region": a.region, "bucket": a.bucket}, blocks)
+    v = SETUP.values(aws, {"region": a.region, "bucket": bucket}, blocks)
     if not (v["lt_cpu"] and v["lt_gpu"]):
         print("refused: a template is not there (describe-launch-templates found none by its name)")
         return 2
