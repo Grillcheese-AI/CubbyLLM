@@ -38,13 +38,25 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
    about a company is a reported claim, as in 0025.
    - **Brave's search APIs, for two uses.** A live reading by place and by language (the news search's country,
      language and last-day filters; the web search where the news index is thin). And dated lookups to find a
-     company's action and date it. Nothing Brave returns is kept: an action is kept only once it is found again
-     in a source we may keep (the archive, GDELT, an official filing), with that source and its date.
+     company's action and date it. Nothing Brave returns is kept. What was seen goes into the ledger below as our own
+     minimal record, and counts only once it is found again in a source we may keep.
    - **It is never the held-back history.** A search of a past range returns what the index holds today, not what
      was known then. The tests on 2015 to 2025 run on GDELT and on the archive, never on a search made now.
    - `page_age` is the page's own date and can be a later change: it is checked against the text before it dates
      anything. A result that carries `robots_decision`, or comes back blank, is left out and counted. A query
      gives 500 results at most.
+   - **The event ledger: one minimal record an event, the same for the three streams.** Our own fields only:
+     - `event_id` (ours), `seen_at`, and `event_date` (when it happened, as read);
+     - `event_type`, from a closed list written in item 0 (a route suspended, staff withdrawn, a force majeure, cover
+       refused, a tension shift, a market shift, and 0026's kinds of event);
+     - `place` (a country or region code), and `actor_id` where there is one (a company's or a body's Wikidata id);
+     - `precursor_ids`: the ledger's earlier events this one follows, by a rule frozen with the candidates (the same
+       place or actor, inside the candidate's window). A link is a hypothesis to count, never evidence by itself;
+     - `via` (the archive, GDELT, a filing, a market series, or `brave-live`), `n_seen` (how many items said it) and
+       their languages as counts;
+     - `confirmed_by`: empty until the event is found in a source we may keep, then that source and its date.
+   - **A record seen only through Brave has `confirmed_by` empty.** It is kept, it can be looked at, and it enters
+     no test and no reading until it is confirmed. The ledger is the event log 0026's tree forks from.
 3. **Change points** with 0020's toolkit, as in 0025: a shift is reported only when the change, its size and its
    persistence all pass.
 4. **The patterns, tested:** for each candidate, on 2015 to 2025, how often a shift was followed by an event of the
@@ -74,10 +86,12 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
 - **Brave's search results are allowed; an answer written by Brave's own model is not used.** This order takes no
   external model's text into a signal or a reply (the rule above, and Nick's standing one). If Nick wants those
   endpoints used, he says so.
-- **Brave is used live only. Its results are never kept** (Nick, 2026-12-30 22:19: "no need if we do not store"). His
-  plan gives the right to use results in an AI app; its card shows the right to store data with a cross. No title,
-  address or text a Brave call returns is written to disk. The day's number computed from them is ours and is
-  kept. If the terms Code C reads in item 0 forbid even that, it stops and tells Cowork.
+- **Brave is used live. Its results are never kept; our own minimal record of what was seen is** (Nick, 2026-12-30:
+  "no need if we do not store", then at 22:21: "we should keep minimal info tho so we can use them eventually like:
+  date, event type, precursors_ids if any"). His plan gives the right to use results in an AI app; its card shows
+  the right to store data with a cross. So no title, address, publisher, picture or text a Brave call returns is
+  written to disk. What is kept is the ledger's record below, which holds none of them. If the terms Code C reads
+  in item 0 forbid even that, it stops and tells Cowork.
 - **Brave costs money by the request:** 5.00 USD per 1,000, postpaid, on Nick's plan (his dashboard, 2026-12-30).
 - **Brave's key is Nick's.** He puts it where the reader finds it at run time, in an environment variable. It is
   never printed, logged, committed or written in a note, and a request's log keeps no header.
