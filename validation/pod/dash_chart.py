@@ -82,9 +82,9 @@ def chart(points: list[dict]) -> str:
                + json.dumps(data).replace("</", "<\\/") + "</script>")
     rows = "".join(f"<tr><td>{p['step']:,}</td><td>{_cell(p.get('train'))}</td><td>{_cell(p.get('val'))}</td></tr>"
                    for p in reversed(points))
-    out.append('<details class="table" data-key="table"><summary>Table view (every point, newest first)</summary><table><thead><tr>'
+    out.append('<details class="table" data-key="table"><summary>Table view (every point, newest first)</summary><div class="scroll" tabindex="0" role="region" aria-label="Loss by step, every point"><table><thead><tr>'
                '<th>Step</th><th>Train loss</th><th>Validation loss</th></tr></thead><tbody>' + rows
-               + "</tbody></table></details>")
+               + "</tbody></table></div></details>")
     return "".join(out)
 
 
