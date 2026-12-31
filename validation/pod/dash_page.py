@@ -25,7 +25,8 @@ __wiring__ = "STANDALONE"
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 TOKENS = os.path.join(ROOT, "dashboard", "brand", "cubby-tokens.css")
-LOGO = os.path.join(ROOT, "dashboard", "brand", "cubby-logo-white.svg")
+LOGO = os.path.join(ROOT, "dashboard", "brand", "cubby-logo-white.svg")    # Nick's logos, the 2026-12 rework
+ICON = os.path.join(ROOT, "dashboard", "brand", "cubby-app-icon.svg")
 e = html.escape
 
 
@@ -108,6 +109,12 @@ def generations(st: dict) -> str:
     return "".join(out)
 
 
+def _icon() -> str:
+    icon = _read(ICON)
+    src = f"data:image/svg+xml;base64,{base64.b64encode(icon.encode()).decode()}" if icon else "data:,"
+    return f"<link rel='icon' href='{src}'>"
+
+
 def parts(st: dict) -> dict:
     """The page's live parts, rendered and escaped here: what /parts.json gives the page to swap in, no reload."""
     bad = S.check(st)
@@ -135,7 +142,7 @@ def render(st: dict, live: bool = False) -> str:
     nav = " ".join(f'<a href="#g-{s}">{e(n)}</a>' for s, n in S.STYLES)
     return "".join([
         "<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
-        "<meta name='viewport' content='width=device-width, initial-scale=1'><link rel='icon' href='data:,'>",
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>", _icon(),
         f"<title>{e(pt['title'])}</title>",
         f"<style>{_read(TOKENS)}\n{_read(os.path.join(HERE, 'dash', 'dash.css'))}</style></head>",
         f"<body data-live='{1 if live else 0}' data-written='{e(pt['written'])}'>",

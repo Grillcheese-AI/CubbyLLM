@@ -88,6 +88,7 @@ def test_the_chart_draws_both_series_with_a_legend_and_a_table_view():
     html = P.dash_chart.chart(ST["loss"])
     assert html.count('<polyline class="line"') == 2 and html.count('class="key"') == 2
     assert html.count("<tr><td>") == len(ST["loss"]) and 'data-key="table"' in html
+    assert '<div class="scroll" tabindex="0" role="region"' in html     # the table view scrolls (Nick, 2026-12-30)
     data = json.loads(re.search(r'id="loss-data">(.*?)</script>', html).group(1))
     assert len(data["x"]) == len(data["rows"]) == len(ST["loss"])
 
@@ -147,3 +148,12 @@ def test_the_page_is_written_to_a_file_without_serving(tmp_path):
     out = tmp_path / "page.html"
     assert V.main(["--sample", "--out", str(out)]) == 0
     assert "data-live='0'" in out.read_text(encoding="utf-8")
+
+
+def test_the_page_carries_the_reworked_logo_and_icon_inlined():
+    import base64
+    page = P.render(ST)
+    for path in (P.LOGO, P.ICON):
+        svg = open(path, encoding="utf-8").read()
+        assert base64.b64encode(svg.encode()).decode() in page
+    assert "<link rel='icon' href='data:image/svg+xml;base64," in page
