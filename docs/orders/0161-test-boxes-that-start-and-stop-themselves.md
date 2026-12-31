@@ -197,6 +197,27 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
      the agent; the probe sets timed once after the resume check, so the page shows generations and the rate is
      reported with them and without.
 
+7. **A second box, the g6e.2xlarge, prepared as plan B (Nick, 2026-12-31 02:18: "yes").** EC2 refused the g7e four
+   times that night for capacity: once with no zone at 01:53, then us-east-1b, 1c and 1d between 01:59 and 02:02.
+   Nick asked "can we get another box ?", was shown what his limit allows, and said yes to preparing this one.
+   - **What the account's own listings gave** (us-east-1, on demand, Linux, read by Cowork that night as
+     `nick-admin`): the g7e.2xlarge, one RTX PRO 6000, 96 GiB of card memory, $3.36312 an hour, in 3 zones; the
+     g6e.2xlarge, one L40S, 45 GiB, $2.24208 an hour, in 4 zones. Both take all 8 vCPUs of the G limit, so only one
+     of the two can run at a time. No Reserved Instance is listed for the g7e.2xlarge there, and Capacity Blocks
+     don't support it.
+   - **The g7e stays plan A.** Round 2 at 03:00 stands, and the tries go on in the morning on Cowork's word.
+   - **To prepare, and nothing more until Nick's go for a launch:**
+     - a second GPU template, like the first in every line but its type;
+     - the launcher's policy with a third pair, that template with its own type: the file first, read alone in the
+       simulator, then `identity` on Cowork's word, then 5b and the dry run again with the new cases;
+     - a block and a plan of their own, on a prefix of their own under `0144-`, with this box's price and a $10
+       ceiling, from the tests envelope (0182);
+     - the kit's card checks told what an L40S is. A shape that doesn't fit in 45 GiB is written down as not
+       fitting, with the size that did; it doesn't end the phase.
+   - **What it is for:** the same rate block, to learn whether the 1B fits on the smaller card and what the trunk
+     would cost there. It is not the g7e's rate and doesn't stand in for it.
+   - **Never two boxes.** A g6e is not started while a g7e try is under way, and the reverse.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
