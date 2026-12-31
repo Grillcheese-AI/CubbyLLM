@@ -259,6 +259,15 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
     - **Still open:** the Session Manager agent is unknown on these templates, so a held box is seen through the
       mirror only. Idle hours bill at the box's rate.
 
+11. **The held g6e goes on to the next step, as Nick said to Code A** (recorded by Cowork, 2026-12-31 06:26, as Code
+    A reports it). A g6e.2xlarge started at 05:33:57 in us-east-1a, after 15 refusals, on the $20 held session.
+    Nick, in Code A's session: "do not shut down the instance, you can run the cpu test on it then start the next
+    gpu step", and, on the first shapes' figures, "with flex attention is the way I think".
+    - **So, on that box, inside its $20:** the next-line reader is started on it and takes one line, which is its
+      test; the line is `--until pair`. The line is written as `nick-admin`, since the launcher has no write yet.
+    - **Cowork's condition before flex is anyone's attention for the trunk:** flex's values are compared with the
+      reference attention's on that card. `rate` times flex; it does not check it.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
