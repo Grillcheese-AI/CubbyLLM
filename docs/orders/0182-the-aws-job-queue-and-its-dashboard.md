@@ -68,10 +68,13 @@ us-east-1, read by Cowork the same day: the hours are the dollars over the price
      Manager's port forwarding. No inbound rule, no SSH key, no public address. The instance role gets Session
      Manager's managed-instance policy. Nick's sign-in may open a session only on boxes with the tag. RUNKIT gives
      Nick the one command.
-   - **As the account and the PC stand (Cowork, 2026-12-30):** three things the tunnel needs are not there yet.
-     - The box's role holds no Session Manager policy. It is attached with Nick's own sign-in, not as root.
-     - The PC has no Session Manager plugin for the AWS CLI. Installing it is Nick's.
-     - Whether the image runs the Session Manager agent is checked on no box yet. The first box's boot log says.
+   - **As the account and the PC stand (Cowork, 2026-12-30, end of day):** of the three things the tunnel needs,
+     two are in place.
+     - The box's role holds Session Manager's managed-instance policy (attached by Cowork with Nick's own sign-in).
+     - The PC has the Session Manager plugin for the AWS CLI, version 1.2.936.0 (installed by Nick). A terminal opened
+       before the install doesn't find it until it is opened again.
+     - Whether the image runs the Session Manager agent is checked on no box yet. The first box's boot log says
+       (`68ea8d16`).
    - **What it shows:** the job and its block, the step, train and validation loss, tokens a second, the card's use and
      memory, the box's age, the job's spend against its ceiling and the program's against $1,000, the time left, and
      the latest generations.
