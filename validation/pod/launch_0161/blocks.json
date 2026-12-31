@@ -3,8 +3,10 @@
  "tag": {"project": "cubby"},
  "templates": {
   "cpu": {"name": "cubby-0161-cpu", "type": "t3.large"},
-  "gpu": {"name": "cubby-0161-gpu", "type": "g7e.2xlarge", "zones": ["us-east-1b", "us-east-1c", "us-east-1d"]}
+  "gpu": {"name": "cubby-0161-gpu", "type": "g7e.2xlarge", "zones": ["us-east-1b", "us-east-1c", "us-east-1d"]},
+  "gpu_g6e": {"name": "cubby-0161-gpu-g6e", "type": "g6e.2xlarge", "zones": ["us-east-1a", "us-east-1b", "us-east-1c", "us-east-1d"]}
  },
+ "_gpu_g6e": "0161's ruling 7 (Nick, 2026-12-31 02:18): plan B, one L40S (45 GiB), $2.24208 an hour, in 4 zones; made like the gpu template in every line but its type (launch_0161_setup.py templates --kind gpu_g6e --like gpu). It takes all 8 vCPUs of the G limit, as the g7e does: never the two at once.",
  "_zones": "Where the type is offered, for up --zone (EC2's describe-instance-type-offerings, read as Nick's own sign-in on 2026-12-31; the launcher's policy does not read it, and gets nothing new). Without --zone EC2 picks one zone, and one refusal for capacity says nothing of the others.",
  "_templates": "One type a template. The GPU template is g7e.2xlarge on demand (Nick: no spot); the CPU one is the same image on a small type, for the self-check alone.",
  "blocks": {
@@ -13,11 +15,13 @@
   "selfcheck_hold": {"order": "0161", "template": "cpu", "plan": "validation/pod/launch_0161/selfcheck_hold_plan.json",
                      "prefix": "0161-hold", "until": ["self"]},
   "rate": {"order": "0144", "template": "gpu", "plan": "validation/pod/kit_0144_plan.json",
-           "prefix": "0144-s1", "until": ["self", "build", "rate"]}
+           "prefix": "0144-s1", "until": ["self", "build", "rate"]},
+  "rate_g6e": {"order": "0144", "template": "gpu_g6e", "plan": "validation/pod/kit_0144_plan_g6e.json",
+               "prefix": "0144-g6e-s2", "until": ["self", "build", "rate"]}
  },
  "_blocks": "selfcheck: test 5c, the box stops itself 2 minutes after the self-check. selfcheck_hold: test 5d, the box waits 25 minutes after the self-check so that sweep has a live box to end. rate: order 0144's first small session, refused while its plan's session_ceiling_usd is null.",
  "boot_stop_min": 20,
  "_boot_stop_min": "The start-up script's first act: the box stops this many minutes after boot unless the kit has replaced the stop with the ceiling's.",
- "gpu_pip": ["torch --index-url https://download.pytorch.org/whl/cu128", "numpy", "tokenizers", "pytest"],
- "_gpu_pip": "Installed on the GPU box when the image has no torch (the Base GPU image, the only one AWS lists for g7e). Not run on any box yet: Code A's to confirm."
+ "gpu_pip": ["torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128", "numpy==2.5.1", "tokenizers==0.23.2", "pytest==9.1.1"],
+ "_gpu_pip": "Installed on the GPU box when the image has no torch (the Base GPU image, the only one AWS lists for g7e). Not run on any box yet: Code A's to confirm. tokenizers is pinned (Code A, 2026-12-31 04:27): the first g6e box took 1.0.1, whose Tokenizer has no token_to_id, and its bench died loading the tokenizer; 0.23.2 is the version the suite runs with. Every line is pinned (Cowork, 2026-12-31 04:34: \"the fault is the list\"; a test refuses an unpinned line): numpy, pytest and tokenizers at the versions the suite runs; torch at 2.11.0, the cu128 build the first g6e box took and passed the build and the three kernel tests on (the suite here runs a CPU build of torch). boto3 is installed by the template's start-up script, unpinned; it changes with the template only. The rate_g6e prefix is 0144-g6e-s2 since Nick's $20 (a new session); 0144-g6e-s1 keeps the first box's state and its end."
 }

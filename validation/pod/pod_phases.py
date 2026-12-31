@@ -192,23 +192,47 @@ def hours_from_bench(corpus: str, tok_s: float, cap: float = MAX_HOURS) -> dict:
 _ROW = re.compile(r"micro\s+(\d+):\s+([\d.]+) ms/micro\s+([\d,]+) tok/s\s+MFU\s+([\d.]+|nan)%\s+peak\s+([\d.]+|nan) GB")
 
 
+_OOM = re.compile(r"micro\s+(\d+): out of memory")                  # the bench's own catch
+_OOM_DIED = re.compile(r"CUDA out of memory|OutOfMemoryError")      # one it did not catch (in a compile, say)
+
+
+class NoFit(SystemExit):
+    """A shape no micro of which ran in the card's memory: a result (0161's ruling 7), said with the micros tried."""
+
+    def __init__(self, arm: str, oom: list[int]):
+        super().__init__(f"the {arm} arm fits at no micro tried ({oom}); see logs/bench_{arm}.log")
+        self.oom = oom
+
+
 def bench_arm(ctx, arm: str, env: dict) -> dict:
-    """``train_base.py CB_MODE=bench`` at the arm's shape: the fastest micro that fits under 92% of the memory."""
+    """``train_base.py CB_MODE=bench`` at the arm's shape: the fastest micro that fits under 92% of the memory. The
+    micros that ran out of memory are kept (``oom``, absent when none did); a shape with none that ran is ``NoFit``."""
     env = dict(env, CB_MODE="bench", CB_BENCH_MICRO=("1,2" if ctx.smoke else "4,8,16,32"))
-    run(ctx, [sys.executable, "-u", "validation/train_base.py"], env, f"bench_{arm}.log")
-    rows = []
-    for line in open(os.path.join(ctx.logs, f"bench_{arm}.log"), encoding="utf-8"):
+    code = run(ctx, [sys.executable, "-u", "validation/train_base.py"], env, f"bench_{arm}.log", check=False)
+    rows, oom = [], []
+    text = open(os.path.join(ctx.logs, f"bench_{arm}.log"), encoding="utf-8").read()
+    for line in text.splitlines():
+        if _OOM.search(line):
+            oom.append(int(_OOM.search(line).group(1)))
         m = _ROW.search(line)
         if m:
             rows.append({"micro": int(m.group(1)), "tok_s": float(m.group(3).replace(",", "")),
                          "mfu": 0.0 if m.group(4) == "nan" else float(m.group(4)) / 100,   # (no peak known: the CPU)
                          "peak_gb": float("nan") if m.group(5) == "nan" else float(m.group(5))})
+    if code != 0:
+        if not _OOM_DIED.search(text):
+            raise SystemExit(f"validation/train_base.py failed (exit {code}); see logs/bench_{arm}.log")
+        tried = {r["micro"] for r in rows} | set(oom)                # it died out of memory on the next micro
+        oom += [m for m in map(int, env["CB_BENCH_MICRO"].split(",")) if m not in tried][:1]
     if not rows:
+        if oom:
+            raise NoFit(arm, oom)
         raise SystemExit(f"the bench measured nothing for the {arm} arm; see logs/bench_{arm}.log")
     gb = (ctx.card or card_info())["gb"]
     fit = [r for r in rows if not gb or r["peak_gb"] != r["peak_gb"] or r["peak_gb"] <= MEM_SHARE * gb]
     best = max(fit or rows, key=lambda r: r["tok_s"])
-    return {"micro": best["micro"], "tok_s": best["tok_s"], "mfu": best["mfu"], "peak_gb": best["peak_gb"], "rows": rows}
+    out = {"micro": best["micro"], "tok_s": best["tok_s"], "mfu": best["mfu"], "peak_gb": best["peak_gb"], "rows": rows}
+    return out | ({"oom": sorted(oom), "largest_fit": max(r["micro"] for r in rows)} if oom else {})
 
 
 def speed(ctx) -> None:

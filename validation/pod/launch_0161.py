@@ -137,17 +137,17 @@ def _utc(stamp: str | None) -> float | None:
 
 def over_on_s3(state: dict | None, launched: float, until: str | None) -> str | None:
     """Why the state on S3 says this box's work is over, or None. Only a record written since the box was launched
-    counts: the state outlives the box that wrote it."""
+    counts: the state outlives the box that wrote it. A plan with ``hold`` keeps an ended or waiting box (Nick, 12-31)."""
     if not state:
         return None
-    since = launched - SKEW_S
+    since, held = launched - SKEW_S, bool((state.get("plan") or {}).get("hold"))   # held: its ceiling's hours end it
     e = state.get("ended") or {}
-    if (_utc(e.get("at")) or 0) >= since:
+    if not held and (_utc(e.get("at")) or 0) >= since:
         return f"the state says it ended in phase {e.get('phase')} at {e.get('at')}"
     if (_utc(state.get("finished")) or 0) >= since:
         return f"the state says it finished at {state['finished']}"
     w = state.get("waiting") or {}
-    if (_utc(w.get("since")) or 0) >= since and (until is None or w.get("after") == until):
+    if not held and (_utc(w.get("since")) or 0) >= since and (until is None or w.get("after") == until):
         return f"the state says it has waited after {w.get('after')} since {w.get('since')}: no next line can reach it"
     return None
 

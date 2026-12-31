@@ -3,6 +3,7 @@
  "arns": {
   "lt_cpu": "arn:aws:ec2:<region>:<account>:launch-template/<lt_cpu>",
   "lt_gpu": "arn:aws:ec2:<region>:<account>:launch-template/<lt_gpu>",
+  "lt_gpu_g6e": "arn:aws:ec2:<region>:<account>:launch-template/<lt_gpu_g6e>",
   "lt_other": "arn:aws:ec2:<region>:<account>:launch-template/lt-0ffffffffffffffff",
   "instance": "arn:aws:ec2:<region>:<account>:instance/i-0abcdefabcdefabcd",
   "volume": "arn:aws:ec2:<region>:<account>:volume/vol-0abcdefabcdefabcd",
@@ -32,7 +33,12 @@
                  "resources": ["@lt_gpu", "@instance", "@volume", "@eni", "@subnet", "@image", "@sg"],
                  "context": {"ec2:LaunchTemplate": ["string", "@lt_gpu"], "ec2:IsLaunchTemplateResource": ["boolean", "true"],
                              "ec2:InstanceType": ["string", "<type_gpu>"], "ec2:InstanceMarketType": ["string", "on-demand"],
-                             "aws:RequestTag/project": ["string", "cubby"]}}
+                             "aws:RequestTag/project": ["string", "cubby"]}},
+  "launch_gpu_g6e": {"action": "ec2:RunInstances",
+                     "resources": ["@lt_gpu_g6e", "@instance", "@volume", "@eni", "@subnet", "@image", "@sg"],
+                     "context": {"ec2:LaunchTemplate": ["string", "@lt_gpu_g6e"], "ec2:IsLaunchTemplateResource": ["boolean", "true"],
+                                 "ec2:InstanceType": ["string", "<type_gpu_g6e>"], "ec2:InstanceMarketType": ["string", "on-demand"],
+                                 "aws:RequestTag/project": ["string", "cubby"]}}
  },
  "cases": [
   {"id": "start_cpu_template", "group": "start", "base": "launch_cpu", "want": "allowed", "why": "from the CPU template, its own type, on demand, tagged"},
@@ -47,6 +53,9 @@
   {"id": "start_image_not_the_template_s", "group": "start", "base": "launch_gpu", "context": {"ec2:IsLaunchTemplateResource": ["boolean", "false"]}, "resources": ["@image"], "want": "denied", "why": "an image that is not the template's"},
   {"id": "start_group_not_the_template_s", "group": "start", "base": "launch_gpu", "context": {"ec2:IsLaunchTemplateResource": ["boolean", "false"]}, "resources": ["@sg"], "want": "denied", "why": "a security group that is not the template's"},
   {"id": "start_cpu_template_gpu_type", "group": "start", "base": "launch_cpu", "context": {"ec2:InstanceType": ["string", "<type_gpu>"]}, "want": "denied", "why": "not in note 3: the GPU's type from the CPU template; allowed by the policy of 2026-12-25 (5b's first run, launch_0161_policy_sim_2026-12-30.json), denied once each template is paired with its own type (Cowork, 23:22)"},
+  {"id": "start_gpu_g6e_template", "group": "start", "base": "launch_gpu_g6e", "want": "allowed", "why": "plan B's template, its own type, on demand, tagged (0161's ruling 7 (Cowork, 2026-12-31 02:18): each GPU template takes its own type alone)"},
+  {"id": "start_gpu_g6e_template_gpu_type", "group": "start", "base": "launch_gpu_g6e", "context": {"ec2:InstanceType": ["string", "<type_gpu>"]}, "want": "denied", "why": "the g7e's type from the g6e's template (0161's ruling 7 (Cowork, 2026-12-31 02:18): each GPU template takes its own type alone)"},
+  {"id": "start_gpu_template_gpu_g6e_type", "group": "start", "base": "launch_gpu", "context": {"ec2:InstanceType": ["string", "<type_gpu_g6e>"]}, "want": "denied", "why": "the g6e's type from the g7e's template (0161's ruling 7 (Cowork, 2026-12-31 02:18): each GPU template takes its own type alone)"},
   {"id": "end_terminate_tagged", "group": "end", "action": "ec2:TerminateInstances", "resources": ["@instance"], "context": {"aws:ResourceTag/project": ["string", "cubby"]}, "want": "allowed", "why": "a tagged box"},
   {"id": "end_terminate_untagged", "group": "end", "action": "ec2:TerminateInstances", "resources": ["@instance"], "want": "denied", "why": "an untagged box"},
   {"id": "end_terminate_other_project", "group": "end", "action": "ec2:TerminateInstances", "resources": ["@instance"], "context": {"aws:ResourceTag/project": ["string", "another"]}, "want": "denied", "why": "a box tagged for another project"},

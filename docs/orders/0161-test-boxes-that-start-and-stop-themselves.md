@@ -218,6 +218,47 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
      would cost there. It is not the g7e's rate and doesn't stand in for it.
    - **Never two boxes.** A g6e is not started while a g7e try is under way, and the reverse.
 
+8. **The g7e is tried every 15 minutes through the night (Nick, 2026-12-31 02:48: "yes").** Nick: "how about an A100
+   ?", and of a higher limit, "yea but still would not guarantee availability". Cowork answered that nothing on AWS
+   reserves the g7e ahead of time, that a box once started is kept until it is stopped, and asked: "Do you want
+   the launcher to keep retrying for the g7e every 15 minutes through the night?" Nick: "yes".
+   - **What his yes covers:** ruling 6's launch and nothing wider. One g7e.2xlarge, the `rate` block alone, the $10
+     ceiling, the 2-minute wait, the same plan and the same staged archive and slice.
+   - **A round:** `sweep --dry` at 0, then us-east-1b, 1c and 1d in turn, stopping at the first that starts. A
+     round every 15 minutes. "Six tries at most" (Cowork's own cap) is lifted for this night only.
+   - **It ends, whichever comes first:** a box starts; 08:00 Eastern on 2026-12-31; a file named `PAUSE-AWS` at
+     master's root (Nick's hand or Cowork's), read before each round; or any answer from EC2 other than
+     insufficient capacity, which is written to Cowork as it came and not retried.
+   - **Never two boxes.** No g6e is started while this runs. The g6e stays prepared, as ruling 7 says.
+   - **When a box starts:** the kit runs and stops itself as built. Code A writes the start, then `rate.json`, the
+     probes' seconds and each unproven point, in its inbox. Cowork reads them at its checks.
+   - **What AWS showed that night, read by Cowork as `nick-admin`:** Capacity Blocks refuse the g7e.2xlarge and the
+     g6e.2xlarge in us-east-1 ("not supported"). For the P types the account's Capacity Block limits are all 0.
+     The A100 comes only as 8 to a box (p4d.24xlarge at $21.957642 an hour, p4de.24xlarge at $27.44705), 96
+     vCPUs each, against a P limit of 8. The one-H100 box (p5.4xlarge, $6.88 an hour) needs 16.
+   - **For the trunk, proposed by Cowork and not yet Nick's:** stage everything first, get the box by the same
+     patient tries, and keep it until the trunk is done, in one sitting.
+
+9. **The night's loop is the g6e's, as Nick said to Code A** (recorded by Cowork, 2026-12-31 03:45, as Code A reports
+   it; Cowork did not hear it). At about 03:32 Nick said "start g6e" in Code A's session. Code A stopped the g7e's
+   loop first, and the g6e was refused for capacity in us-east-1a, 1b, 1c and 1d between 03:34 and 03:38. Asked what
+   runs next, Nick chose "g6e loop".
+   - **So ruling 8's loop stands replaced:** the g6e.2xlarge, `rate_g6e` alone, the $10 ceiling, a round of the
+     four zones every 15 minutes from 03:45 until a box starts or 08:00, with ruling 8's four ends.
+   - The g7e isn't tried while it runs. Every g7e try of that night before it was refused for capacity.
+
+10. **A started box is held, and its ceiling is $20, as Nick said to Code A** (recorded by Cowork, 2026-12-31 04:50,
+    as Code A reports it). The first g6e (04:16 to 04:20, about $0.16) ended on a fault of ours: `tokenizers` was
+    unpinned in the box's list and the newest has no `token_to_id`. Nick, in Code A's session: "Restage, g6e
+    loop", then "do not kill the machine hold on to it", then "make the ceiling 20$".
+    - **So, for the g6e's session `0144-g6e-s2`:** a plan key `hold`. A box that ends or fails stays up to its
+      ceiling's own stop (8.92 h at $2.24208), and neither Code A nor `sweep` ends it before. Without the key
+      nothing changes. The loop tries until 08:00.
+    - **Cowork's two conditions were met before it ran:** every line of the box's list pinned, with a test, and
+      the list proved at home up to the card (`box_list_0161_home_2026-12-31.log`).
+    - **Still open:** the Session Manager agent is unknown on these templates, so a held box is seen through the
+      mirror only. Idle hours bill at the box's rate.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**

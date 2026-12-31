@@ -109,7 +109,7 @@ def build(ctx) -> None:
     if info is None:
         P.say(ctx, "build: the smoke on a CPU skips the card's checks")
     else:
-        bad = K.build_failures(info)
+        bad = K.build_failures(info, ctx.plan.get("card"))           # the plan's card's lines (0161's ruling 7)
         ctx.state["build"] = {"info": {k: (list(v) if isinstance(v, tuple) else v) for k, v in info.items()}, "failures": bad}
         write_state(ctx.remote, ctx.work, ctx.state)
         if bad:
@@ -142,15 +142,18 @@ def _say(ctx, text: str) -> None:
 
 def ended(ctx, phase, why: str, stop: bool = True) -> None:
     """The kit ends before ``done``: the box's stop scheduled, then why in the state, the state and the logs up (in the
-    stop's minutes). Each step is tried alone and none raises: a remote or a disk that fails still gets the box stopped."""
-    cmd = ["sudo", "shutdown", "-h", f"+{FAIL_STOP_MIN}"]
+    stop's minutes). Each step is tried alone and none raises: a remote or a disk that fails still gets the box stopped.
+    A plan with ``hold`` (Nick, 2026-12-31: "do not kill the machine hold on to it") keeps the box to its ceiling."""
+    held = bool((getattr(ctx, "plan", None) or {}).get("hold"))
+    minutes = ctx.clock.os_stop_minutes() if held else FAIL_STOP_MIN
+    cmd = ["sudo", "shutdown", "-h", f"+{minutes}"]
     rec = {"phase": phase, "why": redact(why.strip())[-3000:], "at": time.strftime("%F %T"),
            "stop": " ".join(cmd) if stop else None}
     with STATE_LOCK:
         ctx.state["ended"] = rec
         ctx.state["ends"] = (ctx.state.get("ends") or [])[-19:] + [rec]
     _say(ctx, f"ended in phase {phase}:\n{rec['why']}")
-    steps = (("the stop", lambda: stop and K.schedule_os_stop(FAIL_STOP_MIN, dry=S.dry(ctx.smoke))),   # first: a hung
+    steps = (("the stop", lambda: stop and K.schedule_os_stop(minutes, dry=S.dry(ctx.smoke))),   # first: a hung
              ("the state", lambda: (ctx.clock.tick(), write_state(ctx.remote, ctx.work, ctx.state))),   # upload can't hold it
              ("the logs", lambda: [ctx.remote.put(os.path.join(ctx.logs, f), f"logs/{f}") for f in sorted(os.listdir(ctx.logs))]),
              ("the page", lambda: DB.stop(getattr(ctx, "board", None))))
@@ -160,7 +163,8 @@ def ended(ctx, phase, why: str, stop: bool = True) -> None:
         except Exception as e:                       # noqa: BLE001 -- said; the steps after it still run
             _say(ctx, f"ended: {what} failed: {e}")
     if stop:
-        _say(ctx, f"the box stops in {FAIL_STOP_MIN} minutes ({rec['stop']}); `sudo shutdown -c` keeps it")
+        _say(ctx, f"the box stops in {minutes} minutes ({rec['stop']})" + ("; held to its ceiling (the plan's hold)"
+                  if held else "; `sudo shutdown -c` keeps it"))
 
 
 def phase_fn(name: str):

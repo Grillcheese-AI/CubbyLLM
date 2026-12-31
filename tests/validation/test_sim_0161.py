@@ -16,7 +16,9 @@ import sim_0161 as S  # noqa: E402
 SPEC = S.load_cases()
 ACCOUNT = "9" * 12
 V = dict(S.SETUP.NAMES, account=ACCOUNT, region="us-east-1", bucket="made-bucket-for-tests", type_cpu="t3.large",
-         type_gpu="g7e.2xlarge", lt_cpu="lt-0aaaaaaaaaaaaaaaa", lt_gpu="lt-0bbbbbbbbbbbbbbbb")
+         type_gpu="g7e.2xlarge", lt_cpu="lt-0aaaaaaaaaaaaaaaa", lt_gpu="lt-0bbbbbbbbbbbbbbbb",
+         type_gpu_g6e="g6e.2xlarge", lt_gpu_g6e="lt-0cccccccccccccccc")
+IDS = {"cubby-0161-cpu": V["lt_cpu"], "cubby-0161-gpu": V["lt_gpu"], "cubby-0161-gpu-g6e": V["lt_gpu_g6e"]}
 
 
 class FakeAws:
@@ -30,7 +32,7 @@ class FakeAws:
         if args[:2] == ("sts", "get-caller-identity"):
             return {"Account": ACCOUNT, "Arn": self.arn}
         if args[:2] == ("ec2", "describe-launch-templates"):
-            return {"LaunchTemplates": [{"LaunchTemplateId": V["lt_cpu"] if args[3].endswith("cpu") else V["lt_gpu"]}]}
+            return {"LaunchTemplates": [{"LaunchTemplateId": IDS[args[3]]}]}
         assert args[0] == "iam" and args[2] == "--cli-input-json", args
         body = json.load(open(args[3][len("file://"):], encoding="utf-8"))
         self.bodies.append((args[1], body))
@@ -55,8 +57,8 @@ def test_the_cases_cover_note_3_s_four_groups_and_the_budget():
     for c in SPEC["cases"]:
         by[c["group"]] = by.get(c["group"], 0) + 1
         assert c["want"] in ("allowed", "denied") and c["why"]
-    assert by == {"start": 12, "end": 11, "read": 12, "other": 19, "budget": 4}
-    assert len({c["id"] for c in SPEC["cases"]}) == len(SPEC["cases"]) == 58
+    assert by == {"start": 15, "end": 11, "read": 12, "other": 19, "budget": 4}
+    assert len({c["id"] for c in SPEC["cases"]}) == len(SPEC["cases"]) == 61
 
 
 def test_every_placeholder_is_filled_from_what_the_run_reads():
@@ -96,8 +98,8 @@ def test_every_case_as_wanted_exits_0_and_the_results_are_masked(tmp_path):
     code, out = _main(tmp_path, aws)
     text = out.read_text(encoding="utf-8")
     got = json.loads(text)
-    assert code == 0 and got["cases"] == got["as_wanted"] == 58 and got["not_as_wanted"] == []
-    for secret in (ACCOUNT, V["bucket"], V["lt_cpu"], V["lt_gpu"]):
+    assert code == 0 and got["cases"] == got["as_wanted"] == 61 and got["not_as_wanted"] == []
+    for secret in (ACCOUNT, V["bucket"], V["lt_cpu"], V["lt_gpu"], V["lt_gpu_g6e"]):
         assert secret not in text
     assert "<account>" in text and "<bucket>" in text
 
@@ -109,7 +111,7 @@ def test_the_budget_s_cases_simulate_the_policy_files_with_and_without_the_deny(
     assert len(custom) == 4 and all("<" not in p for b in custom for p in b["PolicyInputList"])
     assert sum("TheBudgetIsSpentNoBoxStarts" in "".join(b["PolicyInputList"]) for b in custom) == 3
     principal = [b for kind, b in aws.bodies if kind == "simulate-principal-policy"]
-    assert len(principal) == 54 and {b["PolicySourceArn"] for b in principal} == {f"arn:aws:iam::{ACCOUNT}:user/cubby-launcher"}
+    assert len(principal) == 57 and {b["PolicySourceArn"] for b in principal} == {f"arn:aws:iam::{ACCOUNT}:user/cubby-launcher"}
 
 
 def test_a_case_not_as_wanted_exits_1_and_is_named(tmp_path):

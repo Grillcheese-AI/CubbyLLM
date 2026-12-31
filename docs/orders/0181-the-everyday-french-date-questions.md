@@ -1,5 +1,5 @@
 # 0181 — The everyday French date questions
-status: review (Code C, 2026-12-31: the count, the held read and the regression done; both kills 0, the gate holds); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
+status: closed, PASSED (Cowork, 2026-12-31 01:37); taker: Code C
 written: 2026-12-30 by Cowork · follows: 0169 (its Verdict, carried) and 0168 (its probe) · hypothesis: none
 
 ## Why

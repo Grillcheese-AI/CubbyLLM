@@ -175,3 +175,38 @@ If anything is not as expected: `python validation/pod/launch_0161.py down`, say
   `aws ssm start-session --target <the box's id> --document-name AWS-StartPortForwardingSession
   --parameters "portNumber=8790,localPortNumber=8791" --profile <admin_profile> --region <region>`, then open
   `http://127.0.0.1:8791` (8791, so the mirror's page can keep 8790).
+
+## Plan B: the g6e.2xlarge (0161's ruling 7; Nick, 2026-12-31 02:18)
+
+One L40S (Ada, compute capability 8.9, 45 GiB as AWS lists it), 8 vCPUs, $2.24208 an hour on demand in us-east-1,
+offered in us-east-1a to 1d. It takes all 8 vCPUs of the account's G limit, as the g7e does: the two never run
+together, and `up` refuses while any tagged box is up. The g7e stays plan A. **Nothing here launches without Nick's
+go;** Cowork's word comes first.
+
+1. **Its template, a copy of the g7e's with its type alone changed** (the same image, user data, group, role,
+   tags), as `admin_profile`:
+   `python validation/pod/launch_0161_setup.py templates --only gpu_g6e --like gpu --aws <aws.exe>`. Nothing else
+   of the account is read or changed; run again, it says the template is already the copy.
+2. **The launcher's policy, a third pair** (`policy_launcher.json`: the template with `g6e.2xlarge` alone): the file
+   first, alone in the simulator, as `admin_profile`:
+   `python validation/pod/sim_0161.py --profile <admin_profile> --aws <aws.exe> --file-only --out <log>`.
+   Then `identity` on Cowork's word, then 5b (`sim_0161.py` on the user) and the dry run (`dry_0161.py`, as the
+   launcher) again, with the new cases: its own type allowed, each crossing with the g7e's template denied.
+3. **Its block and plan:** `rate_g6e` in `blocks.json`, prefix `0144-g6e-s2` (`0144-g6e-s1` was the first box's
+   session, at $10); `kit_0144_plan_g6e.json`, the g7e's plan with this box's price, `"card": "l40s"`, a $20
+   ceiling (8.92 h; Nick, 2026-12-31) and `"hold": true`: the box is kept to its ceiling, a failure or the wait
+   after `--until` included, and `sweep` ends it only past its ceiling's hours. Don't `down` it: that is Nick's. The code, as `admin_profile`:
+   `python validation/pod/launch_0161_setup.py stage --block rate_g6e --commit <the staged commit> --aws <aws.exe>`.
+   The same rate slice, byte for byte, copied in S3: `aws s3 cp s3://<bucket>/0144-s1/inputs/
+   s3://<bucket>/0144-g6e-s2/inputs/ --recursive --only-show-errors --profile <admin_profile>`.
+4. **The card's lines:** the build check takes the plan's `card` (`kit_0144_checks.CARDS`): for an L40S,
+   capability 8.9, a torch that runs sm_80 to sm_89 code (the cu128 wheels name sm_86, not sm_89), at least 44 GiB
+   as torch reads it. Without the key, the g7e's lines (12.0, sm_120, 90 GiB) are as they were.
+5. **A shape that doesn't fit is a result:** the rate phase writes `"fits": false` with the micros out of memory
+   (`oom`), or the largest micro that ran (`largest_fit`) when only the larger ones failed, and goes on to the next
+   shape. The resume check and the probes run at the first shape that fits. If none fits, `rate.json` says so for
+   each and the block ends. Every record in `rate.json` names its card.
+6. **The launch, on Nick's go:** `sweep --dry` shows 0 tagged boxes, then
+   `python validation/pod/launch_0161.py up --block rate_g6e --until rate --commit <the staged commit> --zone <zone> --watch`,
+   afterwards `sweep`. The page: `python validation/pod/dash_view.py --s3 0144-g6e-s2 --profile cubby-launcher
+   --aws <aws.exe> --open`.

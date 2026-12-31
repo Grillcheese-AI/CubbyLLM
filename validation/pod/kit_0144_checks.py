@@ -27,6 +27,18 @@ __wiring__ = "WIRED"
 
 MIN_DRIVER, MIN_CUDA, CAPABILITY, MIN_GIB = 570, (12, 8), (12, 0), 90.0
 ALARMS = (50, 80, 100)
+# The card a plan names (its "card"; none: the g7e's), and that card's lines. 0161's ruling 7 (Cowork, 2026-12-31 02:18):
+# the g6e.2xlarge's L40S, Ada (8.9), 45 GiB as AWS lists it (torch reads a little under). A torch build need not name
+# sm_89: a card runs the code built for its own major and a lower minor (sm_80, sm_86), so that is what is looked for.
+CARDS = {"rtx_pro_6000": {"label": "an RTX PRO 6000", "capability": CAPABILITY, "min_gib": MIN_GIB,
+                          "driver_why": "Blackwell needs R570 or higher"},
+         "l40s": {"label": "an L40S", "capability": (8, 9), "min_gib": 44.0, "driver_why": "the kit's line on every card"}}
+
+
+def runs_on(arch: str, cap: tuple) -> bool:
+    """Whether a torch build's ``sm_XY`` runs on a card of compute capability ``cap``: its major, a minor no higher."""
+    m = re.fullmatch(r"sm_(\d+)", str(arch))
+    return bool(m) and int(m.group(1)) // 10 == cap[0] and int(m.group(1)) % 10 <= cap[1]
 
 
 def _ver(s) -> tuple:
@@ -59,20 +71,25 @@ def build_info() -> dict:
     return info
 
 
-def build_failures(info: dict) -> list[str]:
-    """What is wrong with the box, in words; empty when the session may build anything."""
+def build_failures(info: dict, card: str | None = None) -> list[str]:
+    """What is wrong with the box, in words, for the plan's card; empty when the session may build anything."""
+    if (card or "rtx_pro_6000") not in CARDS:
+        return [f"the plan names a card the kit has no lines for: {card} (it has {', '.join(CARDS)})"]
+    want = CARDS[card or "rtx_pro_6000"]
+    (major, minor), line = want["capability"], f" (the line for {want['label']})"
+    archs = f"sm_{major}{minor}" if not minor else f"sm_{major}0 to sm_{major}{minor}"
     bad = []
     if _ver(info.get("driver"))[0] < MIN_DRIVER:
-        bad.append(f"driver {info.get('driver')} is under R{MIN_DRIVER} (Blackwell needs R{MIN_DRIVER} or higher)")
+        bad.append(f"driver {info.get('driver')} is under R{MIN_DRIVER} ({want['driver_why']})")
     if _ver(info.get("cuda")) < MIN_CUDA:
         bad.append(f"torch {info.get('torch')} is built for CUDA {info.get('cuda')}; a CUDA "
                    f"{MIN_CUDA[0]}.{MIN_CUDA[1]} build or later is needed (the cu128 wheels)")
-    if tuple(info.get("capability") or ()) != CAPABILITY:
-        bad.append(f"the card's compute capability is {info.get('capability')}, not {CAPABILITY[0]}.{CAPABILITY[1]}")
-    if "sm_120" not in (info.get("arch_list") or []):
-        bad.append(f"this torch names no sm_120 among its architectures ({info.get('arch_list')})")
-    if float(info.get("gib") or 0) < MIN_GIB:
-        bad.append(f"the card has {info.get('gib')} GiB, under {MIN_GIB:g}")
+    if tuple(info.get("capability") or ()) != (major, minor):
+        bad.append(f"the card's compute capability is {info.get('capability')}, not {major}.{minor}{line}")
+    if not any(runs_on(a, (major, minor)) for a in info.get("arch_list") or []):
+        bad.append(f"this torch names no {archs} among its architectures ({info.get('arch_list')}){line}")
+    if float(info.get("gib") or 0) < want["min_gib"]:
+        bad.append(f"the card has {info.get('gib')} GiB, under {want['min_gib']:g}{line}")
     if info.get("matmul") is not True:
         bad.append(f"a bf16 matmul on the card did not run: {info.get('matmul')}")
     return bad
