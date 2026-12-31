@@ -18,6 +18,7 @@ import html
 import os
 
 import dash_chart
+import dash_detail  # noqa: E402
 import dash_state as S
 
 __wiring__ = "STANDALONE"
@@ -133,7 +134,7 @@ def parts(st: dict) -> dict:
             "title": f"{'SAMPLE · ' if st.get('sample') else ''}Cubby run · {job['id']} · step {st['step']:,}",
             "sub": f"order {e(job['order'])} · block {e(job['block'])} · until {e(job['until'])} · state written "
                    f"{e(_utc(st['written']))} · read-only",
-            "now": tiles(st, d), "loss": dash_chart.chart(st["loss"]), "gens": generations(st)}
+            "now": tiles(st, d) + dash_detail.detail(st), "loss": dash_chart.chart(st["loss"]), "gens": generations(st)}
 
 
 def render(st: dict, live: bool = False) -> str:

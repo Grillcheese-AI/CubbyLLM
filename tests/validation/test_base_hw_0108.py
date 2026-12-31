@@ -231,3 +231,14 @@ def test_the_arms_verdict_follows_the_orders_lines():
     assert "Nick chooses" in arm_verdict({1: rec(3.06, 0.5), 2: rec(3.05, 0.6), 3: rec(3.2, 0.4)})[1]
     assert "arm 1 goes on" in arm_verdict({1: rec(3.06, 0.5), 2: rec(3.0, 1.2), 3: rec(MIX_LINE + 1e-4, 0.4)})[1]
     assert "no arm passes" in arm_verdict({1: rec(3.0, 0.5, step=1500), 2: None, 3: rec(3.0, None)})[1]
+
+
+def test_each_step_record_carries_the_printed_mfu_and_eta(tmp_path):
+    """The page's step line (order 0182; Nick 2026-12-31): MFU and eta, printed before, are in the record too, finite
+    only (a card with no peak records no MFU, as on this CPU without CB_PEAK_TFLOPS)."""
+    r = _run(tmp_path, _corpus(tmp_path), CB_NAME="mf", CB_HIGHWAY="off", CB_PEAK_TFLOPS="100")
+    assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
+    recs = [json.loads(x) for x in open(tmp_path / "drive" / "mf_metrics.jsonl", encoding="utf-8")]
+    steps = [x for x in recs if "loss" in x]
+    assert steps and all(0 < x["mfu"] < 1 for x in steps) and any("eta_h" in x for x in steps)
+    assert all(x["eta_h"] >= 0 for x in steps if "eta_h" in x)

@@ -79,12 +79,23 @@ def card(run=subprocess.run) -> dict:
         return {"use_pct": 0.0, "mem_used_gb": 0.0, "mem_total_gb": 0.0}
 
 
-def newest_metrics(runs: str) -> list[dict]:
+def newest_metrics_file(runs: str) -> str | None:
     files = glob.glob(os.path.join(runs, "**", "*_metrics.jsonl"), recursive=True)
-    if not files:
+    return max(files, key=os.path.getmtime) if files else None
+
+
+def run_name(path: str | None) -> str:
+    """``k0144_pair_tied_metrics.jsonl`` -> ``pair_tied``: the run the page's numbers come from."""
+    name = os.path.basename(path or "")[: -len("_metrics.jsonl")]
+    return name[len("k0144_"):] if name.startswith("k0144_") else name
+
+
+def newest_metrics(runs: str) -> list[dict]:
+    path = newest_metrics_file(runs)
+    if not path:
         return []
     rows = []
-    for line in open(max(files, key=os.path.getmtime), encoding="utf-8"):
+    for line in open(path, encoding="utf-8"):
         try:
             rows.append(json.loads(line))
         except ValueError:                           # a line the trainer is still writing
@@ -108,10 +119,21 @@ def from_metrics(rows: list[dict]) -> dict:
              "widened": bool(every[-1].get("widened"))} if every else {"every": 500, "share_pct": 0.0, "widened": False}
     if every and isinstance(every[-1].get("full_every"), int):      # the rate phase's plan (0182's ruling B)
         probe["full_every"] = every[-1]["full_every"]
-    return {"step": train[-1]["step"] if train else 0, "steps_total": sized[-1]["steps"] if sized else 0,
-            "steps_per_s": round(sps, 4), "loss": loss,
-            "tokens_per_s": float(train[-1].get("tok_s", 0.0)) if train else 0.0,
-            "probe": probe, "generations": gens}
+    total = sized[-1]["steps"] if sized else 0
+    out = {"step": train[-1]["step"] if train else 0, "steps_total": total, "steps_per_s": round(sps, 4), "loss": loss,
+           "tokens_per_s": float(train[-1].get("tok_s", 0.0)) if train else 0.0, "probe": probe, "generations": gens}
+    if train:                                        # the trainer's step line (Nick, 2026-12-31: "add the details")
+        last = {k: train[-1][k] for k in ("step", "phase", "loss", "lr", "gnorm", "tok_s", "tokens", "hours", "mfu", "eta_h")
+                if k in train[-1]}
+        if "eta_h" not in last and total and sps > 0:
+            last["eta_h"] = round((total - last["step"]) / sps / 3600, 3)
+        out["latest"] = last
+    v = [r for r in rows if isinstance(r.get("val"), dict) and "step" in r]
+    if v:
+        ev = v[-1]["val"]
+        out["val_latest"] = {"step": v[-1]["step"], "mix": ev.get("_mix"), "copy": ev.get("_copy"),
+                             "domains": {k: x for k, x in ev.items() if not k.startswith("_") and isinstance(x, (int, float))}}
+    return out
 
 
 def envelopes(path: str = JOBS) -> list[dict]:
@@ -124,6 +146,7 @@ def envelopes(path: str = JOBS) -> list[dict]:
 def collect(ctx, now: float, tags: dict, card_now: dict, spent_before: float, envs: list[dict]) -> dict:
     """The page's state of this box, now."""
     plan, clock = ctx.plan, ctx.clock
+    path = newest_metrics_file(ctx.runs)
     m = from_metrics(newest_metrics(ctx.runs))
     job_usd = round(clock.used_h() * plan["usd_per_hour"], 2)
     st = {"written": iso(now),
@@ -131,6 +154,7 @@ def collect(ctx, now: float, tags: dict, card_now: dict, spent_before: float, en
                   "order": tags.get("order") or str(plan.get("order", "")), "block": tags.get("block", ""),
                   "until": tags.get("until") or getattr(ctx, "until", "") or ""},
           **{k: m[k] for k in ("step", "steps_total", "steps_per_s", "loss", "tokens_per_s", "probe", "generations")},
+          **({"run": run_name(path)} if path else {}), **{k: m[k] for k in ("latest", "val_latest") if k in m},
           "card": card_now, "box": {"type": tags.get("type", ""), "started": iso(clock.t0)},
           "spend": {"job_usd": job_usd, "ceiling_usd": float(plan["session_ceiling_usd"]),
                     "program_usd": round(spent_before + job_usd, 2), "price_usd_h": float(plan["usd_per_hour"]),
