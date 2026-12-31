@@ -57,6 +57,7 @@ import kit_0144_train as KT  # noqa: E402
 import kit_0146_facts as KF  # noqa: E402
 import kit_0144_stop as S  # noqa: E402
 import kit_0146_qfhrr as KQ  # noqa: E402
+import dash_box as DB  # noqa: E402
 import pod_phases as P  # noqa: E402
 from pod_remote import STATE_LOCK, fetch, open_remote, read_state, redact, write_state  # noqa: E402
 
@@ -125,6 +126,7 @@ def done(ctx) -> None:
         ctx.remote.put(os.path.join(ctx.logs, f), f"logs/{f}")
     P.say(ctx, f"done: every output is on the remote ({ctx.remote.name()}); {ctx.clock.used_h():.2f} h of "
                f"{ctx.clock.hours:.1f} used")
+    DB.stop(getattr(ctx, "board", None))            # order 0182: the page's last state, mirrored
     stop = ctx.plan.get("stop_command")
     if stop and not ctx.smoke:
         P.say(ctx, f"stopping the box: {stop}")
@@ -150,7 +152,8 @@ def ended(ctx, phase, why: str, stop: bool = True) -> None:
     _say(ctx, f"ended in phase {phase}:\n{rec['why']}")
     steps = (("the stop", lambda: stop and K.schedule_os_stop(FAIL_STOP_MIN, dry=S.dry(ctx.smoke))),   # first: a hung
              ("the state", lambda: (ctx.clock.tick(), write_state(ctx.remote, ctx.work, ctx.state))),   # upload can't hold it
-             ("the logs", lambda: [ctx.remote.put(os.path.join(ctx.logs, f), f"logs/{f}") for f in sorted(os.listdir(ctx.logs))]))
+             ("the logs", lambda: [ctx.remote.put(os.path.join(ctx.logs, f), f"logs/{f}") for f in sorted(os.listdir(ctx.logs))]),
+             ("the page", lambda: DB.stop(getattr(ctx, "board", None))))
     for what, step in steps:
         try:
             step()
@@ -239,6 +242,7 @@ def start(a) -> Ctx:
     if last:
         P.say(ctx, f"the last box ended in phase {last['phase']} at {last['at']}:\n{last['why']}")
     ctx.manifest = load_manifest(a, remote)
+    ctx.until, ctx.board = a.until, DB.start(ctx)    # order 0182's page: only on a plan with "dash"
     return ctx
 
 

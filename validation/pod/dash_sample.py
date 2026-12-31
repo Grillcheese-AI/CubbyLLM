@@ -8,7 +8,9 @@ Wired: STANDALONE (dash_view.py --sample).
 """
 from __future__ import annotations
 
+import json
 import math
+import os
 
 __wiring__ = "STANDALONE"
 
@@ -69,9 +71,10 @@ def _loss(step: int) -> float:
     return round(2.55 + 9.3 * math.exp(-step / 1400) + 0.04 * math.sin(step / 333), 4)
 
 
-# 0182's budget table (Nick, 2026-12-31): the ledger's envelopes, as the box's state will carry them
-ENVELOPES = (("the 1B trunk", 800), ("the first session", 40), ("other jobs", 110),
-             ("tests and inference", 140), ("the reserve", 50))
+# 0182's budget table (Nick, 2026-12-31): the ledger's envelopes, from the queue's file as the box reads them
+ENVELOPES = tuple((e["name"], e["usd"]) for e in
+                  json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jobs.json"),
+                                 encoding="utf-8"))["envelopes"])
 
 
 def sample_state() -> dict:

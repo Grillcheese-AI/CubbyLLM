@@ -80,7 +80,8 @@ def derived(state: dict) -> dict:
     sp, price = state["spend"], state["spend"]["price_usd_h"]
     left_usd = max(0.0, sp["ceiling_usd"] - sp["job_usd"])
     to_ceiling = left_usd / price if price else None
-    to_done = (state["steps_total"] - state["step"]) / state["steps_per_s"] / 3600 if state["steps_per_s"] else None
+    known_total = state["steps_per_s"] and state["steps_total"] > 0      # 0: the trainer has not said (dash_box)
+    to_done = (state["steps_total"] - state["step"]) / state["steps_per_s"] / 3600 if known_total else None
     vals = [p for p in state["loss"] if p.get("val") is not None]
     program = float(sum(e["usd"] for e in sp["envelopes"]))     # the program's line: the envelopes' sum
     known = [x for x in (to_ceiling, to_done) if x is not None]
