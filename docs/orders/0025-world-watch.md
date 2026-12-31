@@ -1,5 +1,5 @@
 # 0025 — World watch: official warnings, tension signals and their change points
-status: approved (Nick, 2026-10-22: "yes"); taker: Code C, right after 0185 (Nick, 2026-12-30: the world watch right after the collector); next: item 0 of the 2026-12-30 amendment, with no change anywhere
+status: in progress (Code C, 2026-12-31 03:47: item 0, with no change anywhere); approved (Nick, 2026-10-22: "yes"); taker: Code C, right after 0185 (Nick, 2026-12-30: the world watch right after the collector); next: item 0 of the 2026-12-30 amendment, with no change anywhere
 written: 2026-10-22 by Cowork · approved: 2026-10-22 by Nick ("yes") · hypothesis: H-K12 (proposed: the world's state from event streams),
 with H-F2 (temporal worlds) · **after 0024 (the archive) and 0020 (the change-point toolkit)**
 
