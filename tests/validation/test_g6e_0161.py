@@ -247,3 +247,12 @@ def test_at_iams_cap_only_the_oldest_non_default_version_goes(monkeypatch):
     monkeypatch.setattr(SETUP, "filled", lambda f, v: "{}")
     SETUP.managed(aws, {"account": "000000000000"}, "p", "policy_launcher.json", say=lambda *_: None)
     assert deleted == ["v2"]
+
+
+def test_the_box_installs_the_tokenizers_the_suite_runs_with():
+    """The first g6e box (2026-12-31) took tokenizers 1.0.1 unpinned: no ``Tokenizer.token_to_id``, so the bench died
+    in ``_load_tokenizer`` before the card. The box's list pins the version that has it, the one tested here."""
+    pins = [p for p in BLOCKS["gpu_pip"] if p.split("==")[0] == "tokenizers"]
+    assert pins == ["tokenizers==0.23.2"]
+    tokenizers = pytest.importorskip("tokenizers")
+    assert hasattr(tokenizers.Tokenizer, "token_to_id")
