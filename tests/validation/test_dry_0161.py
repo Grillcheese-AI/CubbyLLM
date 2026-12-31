@@ -15,33 +15,38 @@ import dry_0161 as D  # noqa: E402
 from launch_0161_aws import AwsError  # noqa: E402
 
 ACCOUNT = "9" * 12
-DATA = {"cubby-0161-cpu": {"ImageId": "ami-0123456789abcdef0", "SecurityGroupIds": ["sg-0123456789abcdef0"]},
-        "cubby-0161-gpu": {"ImageId": "ami-0fedcba9876543210", "SecurityGroupIds": ["sg-0fedcba9876543210"]}}
+TAGS = [{"ResourceType": r, "Tags": [{"Key": "project", "Value": "cubby"}]} for r in ("instance", "volume")]
+DATA = {"cubby-0161-cpu": {"ImageId": "ami-0123456789abcdef0", "SecurityGroupIds": ["sg-0123456789abcdef0"],
+                           "TagSpecifications": TAGS},
+        "cubby-0161-gpu": {"ImageId": "ami-0fedcba9876543210", "SecurityGroupIds": ["sg-0fedcba9876543210"],
+                           "TagSpecifications": TAGS}}
+OTHER = ["--other-image", "ami-0aaaaaaaaaaaaaaa1", "--other-group", "sg-0aaaaaaaaaaaaaaa1"]
 WANT = {c[0]: c[5] for c in D.CASES}
 
 
 class FakeAws:
-    def __init__(self, arn=f"arn:aws:iam::{ACCOUNT}:user/cubby-launcher", codes=None):
+    def __init__(self, arn=f"arn:aws:iam::{ACCOUNT}:user/cubby-launcher", codes=None, asked=None):
         self.arn, self.codes, self.runs = arn, codes or {}, []
+        self.asked = asked or [c[0] for c in D.CASES]
 
     def call(self, *args, parse=True):
         if args[:2] == ("sts", "get-caller-identity"):
             return {"Account": ACCOUNT, "Arn": self.arn}
         assert args[:3] == ("ec2", "run-instances", "--dry-run"), args
         self.runs.append(args)
-        case = D.CASES[len(self.runs) - 1][0]
+        case = self.asked[len(self.runs) - 1]
         code = self.codes.get(case, "DryRunOperation" if WANT[case] == "allowed" else "UnauthorizedOperation")
         raise AwsError(f"aws ec2 run-instances failed: An error occurred ({code}) when calling the RunInstances "
-                       f"operation: Encoded authorization failure message: {ACCOUNT}xyz")
+                       f"operation: Encoded authorization failure message: (not kept)")
 
     def template(self, name):
         return DATA[name]
 
 
-def _main(tmp_path, aws, sim=None):
+def _main(tmp_path, aws, sim=None, other=OTHER):
     out, s = tmp_path / "dry.json", tmp_path / "sim.json"
     s.write_text(json.dumps({"results": [{"id": k, "got": v} for k, v in (sim or {}).items()]}), encoding="utf-8")
-    return D.main(["--profile", "launcher", "--sim", str(s), "--out", str(out)], aws=aws), out
+    return D.main(["--profile", "launcher", "--sim", str(s), "--out", str(out), *other], aws=aws), out
 
 
 def test_the_cases_are_the_start_cases_a_request_can_express():
@@ -76,9 +81,11 @@ def test_ec2_s_code_alone_is_read_and_nothing_written_holds_an_id(tmp_path):
     assert rep["simulated"] == 2 and rep["agrees_with_the_simulator"] == 1
     text = out.read_text(encoding="utf-8")
     assert not D.IDS.search(text) and "ami-" not in text and "sg-0" not in text and ACCOUNT not in text
-    sent = [a for r in aws.runs for a in r]
-    assert "ami-0fedcba9876543210" in sent and "sg-0fedcba9876543210" in sent
-    assert "LaunchTemplateName=cubby-0161-cpu,Version=$Default" in sent
+    assert rep["templates_own_tags"]["gpu"] == {"instance": {"project": "cubby"}, "volume": {"project": "cubby"}}
+    sent = {c[0]: r for c, r in zip(D.CASES, aws.runs)}
+    assert "ami-0aaaaaaaaaaaaaaa1" in sent["gpu_image_given"] and "sg-0aaaaaaaaaaaaaaa1" in sent["gpu_group_given"]
+    assert "ami-0fedcba9876543210" in sent["no_template"]           # no template: the GPU template's image
+    assert "LaunchTemplateName=cubby-0161-cpu,Version=$Default" in sent["cpu_template"]
 
 
 def test_every_case_as_wanted_exits_0(tmp_path):
@@ -91,3 +98,20 @@ def test_a_sign_in_that_is_not_the_launcher_s_is_refused_before_a_request(tmp_pa
         aws = FakeAws(arn=arn)
         code, out = _main(tmp_path, aws)
         assert code == 2 and aws.runs == [] and not out.exists()
+
+
+def test_without_another_image_and_group_those_two_cases_are_not_asked(tmp_path):
+    asked = [c[0] for c in D.CASES if c[0] not in ("gpu_image_given", "gpu_group_given")]
+    aws = FakeAws(asked=asked)
+    code, out = _main(tmp_path, aws, other=[])
+    by = {r["id"]: r for r in json.loads(out.read_text(encoding="utf-8"))["results"]}
+    assert code == 1 and by["gpu_image_given"]["ec2"] == by["gpu_group_given"]["ec2"] == "not asked"
+    assert len(aws.runs) == len(D.CASES) - 2
+
+
+def test_an_aws_failure_keeps_its_code_and_drops_ec2_s_encoded_message():
+    import launch_0161_aws as A
+    blob = "x" * 3000
+    w = A.words(f"An error occurred (UnauthorizedOperation) when calling the RunInstances operation: You are not "
+                f"authorized to perform this operation. Encoded authorization failure message: {blob}\n")
+    assert "(UnauthorizedOperation)" in w and blob[:50] not in w and w.endswith("message: (not kept)")

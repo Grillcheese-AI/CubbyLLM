@@ -9,8 +9,11 @@ the simulator can't show, by Code M's note 3).
 - The sign-in must be the launcher's own (``user/cubby-launcher``): any other, root included, is refused before a
   request. The profile is given here only: ``launch_0161.local.json`` gets no ``profile`` key from this.
 - The requests are ``up``'s (`Aws.launch`): one instance from a template's default version, tagged on the instance,
-  its volume and its interface, plus each case's change (another type, spot, no project tag, the image or the group
-  given, no template). The template's image and groups are read from its default version (the launcher may).
+  its volume and its interface, plus each case's change (another type, spot, no project tag, another image or group,
+  no template). The template's image and groups are read from its default version (the launcher may); another
+  image and another group are given with ``--other-image`` and ``--other-group`` (the launcher can't look them up),
+  and without them those two cases are not asked. The report keeps each template's own tags: EC2 counts them as the
+  request's (a request without the project tag gets the template's).
 - EC2's answer is read from its error code alone: ``DryRunOperation`` is allowed, ``UnauthorizedOperation`` denied,
   anything else an error, named. The failure's encoded message is not kept. Each case is set beside what the
   simulator said (5b's log). The requests are written with placeholders: no account id, template, image or group id.
@@ -73,9 +76,9 @@ def request(case: tuple) -> list[str]:
     if change.get("spot"):
         args += ["--instance-market-options", "MarketType=spot"]
     if change.get("image"):
-        args += ["--image-id", f"<image_{kind or 'gpu'}>"]
+        args += ["--image-id", "<image_other>" if kind else "<image_gpu>"]
     if change.get("group"):
-        args += ["--security-group-ids", f"<groups_{kind}>"]
+        args += ["--security-group-ids", "<groups_other>"]
     spec = ",".join(f"{{Key={k},Value={v}}}" for k, v in sorted(tags.items()))
     return args + ["--tag-specifications"] + [f"ResourceType={r},Tags=[{spec}]"
                                               for r in ("instance", "volume", "network-interface")]
@@ -84,7 +87,7 @@ def request(case: tuple) -> list[str]:
 def filled(args: list[str], v: dict) -> list[str]:
     out = []
     for a in args:
-        if a == "<groups_gpu>" or a == "<groups_cpu>":
+        if a in ("<groups_gpu>", "<groups_cpu>", "<groups_other>"):
             out += v[a.strip("<>")]
             continue
         for k, x in v.items():
@@ -105,8 +108,13 @@ def answer(aws, args: list[str]) -> tuple[str, str]:
     return "error", "the dry run was not refused as a dry run"
 
 
-def values(aws, blocks: dict) -> dict:
-    v = {}
+def template_tags(data: dict) -> dict:
+    return {s.get("ResourceType"): {t["Key"]: t["Value"] for t in s.get("Tags") or []}
+            for s in data.get("TagSpecifications") or []}
+
+
+def values(aws, blocks: dict, other_image: str = "", other_group: str = "") -> dict:
+    v = {"image_other": other_image, "groups_other": [other_group] if other_group else [], "_tags": {}}
     for kind in ("cpu", "gpu"):
         tpl = blocks["templates"][kind]
         data = aws.template(tpl["name"])
@@ -114,17 +122,23 @@ def values(aws, blocks: dict) -> dict:
             raise SystemExit(f"refused: no template {tpl['name']}")
         v.update({f"lt_{kind}": tpl["name"], f"type_{kind}": tpl["type"], f"image_{kind}": data.get("ImageId", ""),
                   f"groups_{kind}": groups(data)})
+        v["_tags"][kind] = template_tags(data)
     return v
 
 
-def run(aws, blocks: dict, sim: dict) -> list[dict]:
-    v, out = values(aws, blocks), []
+def run(aws, blocks: dict, sim: dict, other_image: str = "", other_group: str = "") -> tuple[list[dict], dict]:
+    v, out = values(aws, blocks, other_image, other_group), []
     for case in CASES:
+        need = {"image": "image_other", "group": "groups_other"}
+        if any(case[3].get(k) and case[2] and not v[n] for k, n in need.items()):
+            out.append({"id": case[0], "want": case[5], "ec2": "not asked", "code": "", "as_wanted": False,
+                        "simulator_case": case[1], "simulator": sim.get(case[1]), "request": " ".join(request(case))})
+            continue
         got, code = answer(aws, filled(request(case), v))
         out.append({"id": case[0], "want": case[5], "ec2": got, "code": code, "as_wanted": got == case[5],
                     "simulator_case": case[1], "simulator": sim.get(case[1]) if case[1] else None,
                     "request": " ".join(request(case))})
-    return out
+    return out, v["_tags"]
 
 
 def main(argv=None, aws=None) -> int:
@@ -132,6 +146,8 @@ def main(argv=None, aws=None) -> int:
     ap.add_argument("--profile", required=True, help="the launcher's own sign-in")
     ap.add_argument("--region", default="us-east-1")
     ap.add_argument("--aws", default="aws", help="the aws command, where it is not on the PATH")
+    ap.add_argument("--other-image", default="", help="an image that is not the templates' (never written)")
+    ap.add_argument("--other-group", default="", help="a security group that is not the templates' (never written)")
     ap.add_argument("--sim", default=os.path.join(L.REPO, "validation", "logs",
                                                   "launch_0161_policy_sim_paired_2026-12-30.json"))
     ap.add_argument("--out", default=os.path.join(L.REPO, "validation", "logs",
@@ -146,12 +162,13 @@ def main(argv=None, aws=None) -> int:
     sim = {}
     if os.path.exists(a.sim):
         sim = {r["id"]: r["got"] for r in json.load(open(a.sim, encoding="utf-8"))["results"]}
-    results = run(aws, L.load_blocks(), sim)
+    results, tags = run(aws, L.load_blocks(), sim, a.other_image, a.other_group)
     report = {"order": "0161", "test": "run-instances --dry-run as the launcher", "cases": len(results),
               "as_wanted": sum(r["as_wanted"] for r in results),
               "agrees_with_the_simulator": sum(r["ec2"] == r["simulator"] for r in results if r["simulator"]),
               "simulated": sum(1 for r in results if r["simulator"]),
-              "not_as_wanted": [r["id"] for r in results if not r["as_wanted"]], "results": results}
+              "not_as_wanted": [r["id"] for r in results if not r["as_wanted"]], "results": results,
+              "templates_own_tags": tags}
     text = json.dumps(report, indent=1)
     if IDS.search(text):
         print("refused to write: an id or a 12-digit number is in the results")

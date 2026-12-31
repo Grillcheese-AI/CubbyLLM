@@ -11,6 +11,7 @@ from __future__ import annotations
 import calendar
 import json
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -22,6 +23,16 @@ UP_STATES = ("pending", "running", "stopping", "stopped", "shutting-down")
 
 class AwsError(RuntimeError):
     """An ``aws`` call that failed: its own words, so a refusal by IAM or an expired sign-in reads as one."""
+
+
+ENCODED = re.compile(r"Encoded authorization failure message: \S+")
+
+
+def words(text: str) -> str:
+    """An ``aws`` failure in its own words, the last 600 characters, with EC2's encoded authorization message left
+    out: it runs to thousands of characters, so it pushed the error's code (``UnauthorizedOperation``) out of the
+    600, and it is decodable into the account's names (found by 0161's dry run, 2026-12-31)."""
+    return ENCODED.sub("Encoded authorization failure message: (not kept)", text.strip())[-600:]
 
 
 def epoch(iso: str) -> float:
@@ -41,7 +52,7 @@ class Aws:
         cmd = ["aws", "--profile", self.profile, "--region", self.region, "--output", "json", *args]
         p = self._run(cmd, capture_output=True, text=True, timeout=300)
         if p.returncode != 0:
-            raise AwsError(f"aws {' '.join(args[:2])} failed: {(p.stderr or p.stdout).strip()[-600:]}")
+            raise AwsError(f"aws {' '.join(args[:2])} failed: {words(p.stderr or p.stdout)}")
         return json.loads(p.stdout) if parse and p.stdout.strip() else {}
 
     # -- what is up ---------------------------------------------------------------------------------------------------
