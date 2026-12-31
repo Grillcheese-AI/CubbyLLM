@@ -792,5 +792,270 @@
    "already_in_books": "the domains folder's fiction, poetry, drama and unclassified Gutenberg books are in the pinned books shard (corpus_manifest), without a world line; a creative shard of them reads the same text again",
    "log": "validation/logs/creative_inventory_0144_2026-12-25.json"
   }
+ },
+ "leg_1": {
+  "_about": "The trunk's first leg on the held g6e (Cowork 2026-12-31 07:30, 0161's ruling 12): the built sources only, in the second mix's shares, scaled to sum to one. The second mix: the 13 at 0191's v2 (b x thirteen_factor), 0109/0115's shards at b, 0191's fifteen at its recount, less EM-DAT (not for upload; Nick has not answered). Not in this leg: facts, creative, commonsense, conversation_new, schema_plan, request_reading, route (not built). Read by train_base as CB_MIX=pinned with CB_SOURCES (each source's weight is its share).",
+  "corpus": "token_cache_c3 (the 13 at --frac 0.37 and 0109/0115's shards) and shards_0191, uploaded to the session's prefix",
+  "kept_share_sum": 0.85381,
+  "tokens_planned": 7730553600,
+  "_tokens_planned": "147 h at rate's 14,608 tok/s (the approved shape with flex), before the probes, validations, saves",
+  "sources": [
+   {
+    "name": "unified",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.20776,
+    "share": 0.24333,
+    "train_tokens": 2322526761,
+    "passes_at_tokens_planned": 0.81
+   },
+   {
+    "name": "entities",
+    "from": "0109/0115 (b)",
+    "second_share": 0.16281,
+    "share": 0.19069,
+    "train_tokens": 1225140899,
+    "passes_at_tokens_planned": 1.2
+   },
+   {
+    "name": "fineweb_edu",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.12524,
+    "share": 0.14668,
+    "train_tokens": 717225984,
+    "passes_at_tokens_planned": 1.58
+   },
+   {
+    "name": "wiki_full",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.0738,
+    "share": 0.08644,
+    "train_tokens": 1126170624,
+    "passes_at_tokens_planned": 0.59
+   },
+   {
+    "name": "nemotron_qa",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.05286,
+    "share": 0.06191,
+    "train_tokens": 605028352,
+    "passes_at_tokens_planned": 0.79
+   },
+   {
+    "name": "books",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.04698,
+    "share": 0.05502,
+    "train_tokens": 358612992,
+    "passes_at_tokens_planned": 1.19
+   },
+   {
+    "name": "nemotron_code",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.04105,
+    "share": 0.04808,
+    "train_tokens": 469762048,
+    "passes_at_tokens_planned": 0.79
+   },
+   {
+    "name": "chat",
+    "from": "0109/0115 (b)",
+    "second_share": 0.02565,
+    "share": 0.03004,
+    "train_tokens": 303032449,
+    "passes_at_tokens_planned": 0.77
+   },
+   {
+    "name": "wikibooks",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.02074,
+    "share": 0.02429,
+    "train_tokens": 158334976,
+    "passes_at_tokens_planned": 1.19
+   },
+   {
+    "name": "plans",
+    "from": "0109/0115 (b)",
+    "second_share": 0.02047,
+    "share": 0.02397,
+    "train_tokens": 154033970,
+    "passes_at_tokens_planned": 1.2
+   },
+   {
+    "name": "kbtxt",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.01636,
+    "share": 0.01916,
+    "train_tokens": 125829120,
+    "passes_at_tokens_planned": 1.18
+   },
+   {
+    "name": "nyt_headlines",
+    "from": "0191 (recount)",
+    "second_share": 0.01601,
+    "share": 0.01875,
+    "train_tokens": 120463895,
+    "passes_at_tokens_planned": 1.2
+   },
+   {
+    "name": "verified_facts",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.0133,
+    "share": 0.01558,
+    "train_tokens": 305135616,
+    "passes_at_tokens_planned": 0.39
+   },
+   {
+    "name": "nemotron_legal",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.01169,
+    "share": 0.01369,
+    "train_tokens": 268435456,
+    "passes_at_tokens_planned": 0.39
+   },
+   {
+    "name": "personas_fr",
+    "from": "0191 (recount)",
+    "second_share": 0.00645,
+    "share": 0.00755,
+    "train_tokens": 97032844,
+    "passes_at_tokens_planned": 0.6
+   },
+   {
+    "name": "wikipedia",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.00399,
+    "share": 0.00467,
+    "train_tokens": 123395015,
+    "passes_at_tokens_planned": 0.29
+   },
+   {
+    "name": "history_events",
+    "from": "0191 (recount)",
+    "second_share": 0.00286,
+    "share": 0.00335,
+    "train_tokens": 21499789,
+    "passes_at_tokens_planned": 1.2
+   },
+   {
+    "name": "helpsteer3",
+    "from": "0191 (recount)",
+    "second_share": 0.00232,
+    "share": 0.00272,
+    "train_tokens": 34884759,
+    "passes_at_tokens_planned": 0.6
+   },
+   {
+    "name": "unimorph_fra",
+    "from": "0191 (recount)",
+    "second_share": 0.00092,
+    "share": 0.00108,
+    "train_tokens": 6925174,
+    "passes_at_tokens_planned": 1.2
+   },
+   {
+    "name": "long_rows_0074",
+    "from": "0191 (recount)",
+    "second_share": 0.00071,
+    "share": 0.00083,
+    "train_tokens": 5341990,
+    "passes_at_tokens_planned": 1.2
+   },
+   {
+    "name": "arxiv",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 0.00038,
+    "share": 0.00045,
+    "train_tokens": 11640440,
+    "passes_at_tokens_planned": 0.3
+   },
+   {
+    "name": "dolly15k",
+    "from": "0191 (recount)",
+    "second_share": 0.00033,
+    "share": 0.00039,
+    "train_tokens": 2513597,
+    "passes_at_tokens_planned": 1.19
+   },
+   {
+    "name": "chatbot_arena_users",
+    "from": "0191 (recount)",
+    "second_share": 0.00024,
+    "share": 0.00028,
+    "train_tokens": 1826734,
+    "passes_at_tokens_planned": 1.19
+   },
+   {
+    "name": "view_programs_0067",
+    "from": "0191 (recount)",
+    "second_share": 0.00019,
+    "share": 0.00022,
+    "train_tokens": 1409640,
+    "passes_at_tokens_planned": 1.22
+   },
+   {
+    "name": "cubelang_0067",
+    "from": "0191 (recount)",
+    "second_share": 0.00019,
+    "share": 0.00022,
+    "train_tokens": 1406034,
+    "passes_at_tokens_planned": 1.22
+   },
+   {
+    "name": "conversations_svc",
+    "from": "0191 (recount)",
+    "second_share": 0.00018,
+    "share": 0.00021,
+    "train_tokens": 1351385,
+    "passes_at_tokens_planned": 1.21
+   },
+   {
+    "name": "gsm8k",
+    "from": "0191 (recount)",
+    "second_share": 0.00014,
+    "share": 0.00016,
+    "train_tokens": 1061956,
+    "passes_at_tokens_planned": 1.19
+   },
+   {
+    "name": "convs",
+    "from": "0109/0115 (b)",
+    "second_share": 9e-05,
+    "share": 0.00011,
+    "train_tokens": 698511,
+    "passes_at_tokens_planned": 1.17
+   },
+   {
+    "name": "rule_rows_v4",
+    "from": "0191 (recount)",
+    "second_share": 5e-05,
+    "share": 6e-05,
+    "train_tokens": 412574,
+    "passes_at_tokens_planned": 1.1
+   },
+   {
+    "name": "pretrain_ext",
+    "from": "the 13 (v2: b x 0.95078)",
+    "second_share": 3e-05,
+    "share": 4e-05,
+    "train_tokens": 846185,
+    "passes_at_tokens_planned": 0.32
+   },
+   {
+    "name": "meld",
+    "from": "0191 (recount)",
+    "second_share": 2e-05,
+    "share": 2e-05,
+    "train_tokens": 147604,
+    "passes_at_tokens_planned": 1.23
+   },
+   {
+    "name": "math",
+    "from": "0109/0115 (b)",
+    "second_share": 0.0,
+    "share": 0.0,
+    "train_tokens": 300753142,
+    "passes_at_tokens_planned": 0.0
+   }
+  ]
  }
 }

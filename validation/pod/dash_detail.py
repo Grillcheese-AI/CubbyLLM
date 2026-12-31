@@ -31,7 +31,10 @@ def detail(st: dict) -> str:
     out = ['<div class="detail">']
     if run:
         out.append(f'<div class="sub">The numbers above are from the run <b>{e(run)}</b>, the newest on the box that has '
-                   "logged a step (a bench logs none).</div>")
+                   "logged a step (a bench logs none)" + (
+                       f"; the step line is the trainer's record put with its last slot, at {e(st['latest_from'])} "
+                       "(every 30 minutes; live once the box runs the new code)" if st.get("latest_from") else "")
+                   + ".</div>")
     if last:
         out.append(f'<pre class="line">{e(step_line(last))}</pre>')
     if val:

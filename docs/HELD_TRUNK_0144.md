@@ -50,7 +50,7 @@ session's own prefix, the commit's archive checked by its sha256 and its git com
 |---|---|---|
 | the trainer exits non-zero (a NaN halt, an error) | recorded, the phase fails | resume once from the last slot; a second failure in the same chunk: save the record, wait held for a line, keep-alive still counting |
 | a loss that stops falling, a gnorm spike | the halt rule (`CB_HALT_*`) where an arm sets it | the same rule, recorded; a halt waits for a line rather than ending the session |
-| the box is lost (hardware, retirement, an AWS stop) | the NVMe is lost; only S3 survives | the slot is uploaded after each save, so at most one slot's interval (30 min) plus its upload is lost; a relaunch resumes from S3 |
+| the box is lost (hardware, retirement, an AWS stop) | the NVMe is lost; only S3 survives | the slot is uploaded after each save (the Watcher, today), so at most one slot's interval (30 min) plus its upload is lost; a relaunch resumes from S3 |
 | no capacity at relaunch | the launcher tries the next zone | the same; the trunk waits, its checkpoint safe; the refusals cost nothing but time |
 | a bad line (wrong commit, a done `--until`) | refused, the box keeps waiting | the same |
 | the clock runs out mid-chunk | the OS stop | the kit stops the chunk at the reserve, saves, uploads, then stops |
@@ -58,10 +58,16 @@ session's own prefix, the commit's archive checked by its sha256 and its git com
 ## What exists and what would be new
 
 - **Exists:** the held box and its `hold` (2a8aeb89); lines from S3 (`kit_0144_next`, `launch_0161_next`); the clock across
-  restarts; the OS stop; the trainer's resume from a slot (rate's resume check passed on this card); the page.
-- **New:** the trunk phase in chunks; each slot's upload to S3 during training (today an arm uploads its
-  stable-phase end and its final only; `fetch_inputs` already resumes from an uploaded slot, `last_step_uploaded`, but
-  nothing in 0144's kit writes it); `keep` and `halt`; the keep-alive's stop; the session's budget alarm; the two IAM lines for the verbs
-  (the launcher writes `next/line.json` only once 5b's policy change is applied, which waits for Nick).
-- **The order a build would go in:** slot uploads first (the box's loss is the costliest failure), then chunks, then
-  `halt` and `keep`. Each is testable on the CPU's tiny shape the kit's tests already run.
+  restarts; the OS stop; the trainer's resume from a slot (rate's resume check passed on this card); the page; and
+  **each slot's upload to S3 as it lands** (0045's `pod_train.Watcher`, which the kit's `KitWatcher` runs for every
+  arm: it writes `last_step_uploaded`, and `fetch_inputs` restores that slot on a new box). An earlier version of
+  this section said nothing in 0144's kit wrote it; that was wrong.
+- **Built since (2026-12-31, ruling 12):** the `trunk` phase (`kit_0144_trunk`): one run to the clock's wall, run
+  again from its newest slot while each run moves the step on, never after a non-finite loss; flex's gradient bar;
+  the corpus folder matched to the sources file; a line's `ceiling_usd` (capped at Nick's $330), and a ceiling-only
+  line that re-arms the OS stop and runs nothing. A CPU test loses a box at its slot and resumes on a new one from
+  the fetched slot (`tests/validation/test_trunk_0144.py`).
+- **Still new:** chunks with a poll between them; `keep` and `halt`; the keep-alive's stop; the session's budget
+  alarm; the two IAM lines for the verbs (waiting for Nick).
+- **The order a build would go in:** chunks, then `halt` and `keep`. Each is testable on the CPU's tiny shape the
+  kit's tests already run.

@@ -1,0 +1,14 @@
+{
+ "_about": "The 1B trunk's first leg on the held g6e (Nick 2026-12-31; Cowork 07:30, 0161's ruling 12), read by kit_0144_trunk: the rate's flex shape (the approved shape, flex on), CB_STEPS sized to the order's 15.05B tokens at 131,072 a step (so the leg ends on a mid-run slot), the leg's corpus and shares, and Cowork's bar for flex's gradients.",
+ "shape": "approved_flex",
+ "leg": "leg_1",
+ "corpus": "trunk_c3",
+ "steps": 114822,
+ "flex_bar": {
+  "layer_rel": 0.05,
+  "gnorm_rel": 0.01
+ },
+ "env": {
+  "CB_NO_FLEX": "0"
+ }
+}
