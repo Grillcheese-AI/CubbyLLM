@@ -1190,11 +1190,12 @@ def train(dev):
                      "phase": phase, **{k: v for k, v in (("mfu", tps * fpt / pk), ("eta_h", eta)) if math.isfinite(v)}, **({"qfhrr": qs} if qs else {})})
                 win_t, win_steps = now, 0
             if step % EVAL_EVERY == 0 or step == sched["steps"] or step == HALT_AT:
+                t_val = time.perf_counter()
                 ev = evaluate(corpus, tok_loss_fn, dev, corpus.probs["stable"])
                 per = "  ".join(f"{k}:{v:.2f}" for k, v in ev.items() if not k.startswith("_"))
                 print(f"  [val] step {step}  mix {ev['_mix']:.4f}  copy {ev['_copy']:.3f}"
                       f"  | {per}", flush=True)
-                log({"step": step, "val": ev})
+                log({"step": step, "val": ev, "val_s": round(time.perf_counter() - t_val, 2)})   # its seconds: 0144's estimate
                 if ref is not None:
                     c = ref.compare(step, ev)
                     print(ref.line(step, c), flush=True)
@@ -1232,6 +1233,7 @@ def train(dev):
                 last_ckpt = now
             elif (now - last_ckpt) / 60 >= CKPT_MIN:
                 ck.save(payload(model, opt, step, meta, sched, extra | _q_extra(corpus)))
+                log({"event": "ckpt", "step": step, "save_s": round(time.perf_counter() - now, 2)})   # the stall a slot costs
                 last_ckpt, last_saved = now, step
                 if probe is not None:               # order 0182: the full set at each checkpoint
                     probe.run(step, probe_gen(step), log, "full")
