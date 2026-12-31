@@ -69,6 +69,7 @@ ROUTES: dict[str, tuple[str, str]] = {
     "retrieval_exhausted": ("source_gaps", "no fact reached the next hop, even after the fetch"),
     "no_statement": ("source_gaps", "the placed item holds no statement of the placed property, read by its id (order 0157)"),
     "placement_stopped": ("entity_resolution", "a name word beside the placed name stopped its placement; not walked (order 0157)"),
+    "seed_cut_from_name": ("entity_resolution", "the seed is a shorter run of a name in the question; not walked (order 0186)"),
     "latent_only": ("latent_audit", "only the latent tier had a chain; held back, never spoken"),
     "attributed_only": ("latent_audit", "one source alone stated the chain's fact; a second was sought (order 0012)"),
     "answer_type_mismatch": ("vm_review", "the walk ended on the wrong kind of answer"),
