@@ -1,0 +1,592 @@
+{
+ "order": "0191",
+ "out": "$CUBBY_DATASETS/shards_0191",
+ "tokenizer_sha256": "4e4030e6a50e59776e68704c7b3265b82d5b64b44961b7e78e3aada04abb896e",
+ "shards": {
+  "dolly15k": {
+   "order": "0191",
+   "shard": "dolly15k",
+   "source": "dolly15k",
+   "format": "User: <instruction>\\n<context>\\nAssistant: <response>",
+   "rows_in": 15011,
+   "rows_out": {
+    "screen 1: 0077's held prompts": 320
+   },
+   "rows_out_total": 320,
+   "kept_as": {},
+   "train_docs": 14632,
+   "train_tokens": 2513597,
+   "held_out_docs": 59,
+   "held_out_tokens": 9375,
+   "held_out_rule": "SHA-256 of 0191:dolly15k:<key> starts 00",
+   "checks": [
+    {
+     "screen": "1",
+     "kind": "hash",
+     "of": "1",
+     "screens_log": "b18b74ab873a422b6488c143d6fec98f15cf4785828c1447746c026be763e47d",
+     "build": "b18b74ab873a422b6488c143d6fec98f15cf4785828c1447746c026be763e47d",
+     "ok": true
+    }
+   ],
+   "bytes": 10091888,
+   "sha256": "8ddf8b46c34a98e2cb5d82a28a8752661b65b1520f62e5e0804104687cbae89f",
+   "passes": 2.0,
+   "condition": null
+  },
+  "gsm8k": {
+   "order": "0191",
+   "shard": "gsm8k",
+   "source": "gsm8k",
+   "format": "<question>\\n<answer> (train only)",
+   "rows_in": 7473,
+   "rows_out": {
+    "screen 2: 0078's dev, or the test's text": 339
+   },
+   "rows_out_total": 339,
+   "kept_as": {},
+   "train_docs": 7105,
+   "train_tokens": 1061956,
+   "held_out_docs": 29,
+   "held_out_tokens": 4554,
+   "held_out_rule": "SHA-256 of 0191:gsm8k:<key> starts 00",
+   "checks": [
+    {
+     "screen": "2",
+     "kind": "hash",
+     "of": "2",
+     "screens_log": "95036458bdfd63287337987b448fe9b7838636cc18fc50acde0331cb14ee2112",
+     "build": "95036458bdfd63287337987b448fe9b7838636cc18fc50acde0331cb14ee2112",
+     "ok": true
+    }
+   ],
+   "bytes": 4266040,
+   "sha256": "836992fd0d178109301157fa2ecd3a6b12ef7cdf22e1cf36f53085eab5288cf4",
+   "passes": 2.0,
+   "condition": null
+  },
+  "rule_rows_v4": {
+   "order": "0191",
+   "shard": "rule_rows_v4",
+   "source": "rule_rows_0067_v4_asked",
+   "format": "<instruction>\\nPlan: <plan as JSON> (train only)",
+   "rows_in": 12198,
+   "rows_out": {
+    "screen 3: a held split's wording": 3206
+   },
+   "rows_out_total": 3206,
+   "kept_as": {},
+   "train_docs": 8958,
+   "train_tokens": 412574,
+   "held_out_docs": 34,
+   "held_out_tokens": 1635,
+   "held_out_rule": "SHA-256 of 0191:rule_rows_v4:<key> starts 00",
+   "checks": [
+    {
+     "screen": "3",
+     "kind": "hash",
+     "of": "3",
+     "screens_log": "0fb196236028208f36268bfbf086f1a5fe058625bf2fff99d5f4212985fa6f16",
+     "build": "0fb196236028208f36268bfbf086f1a5fe058625bf2fff99d5f4212985fa6f16",
+     "ok": true
+    }
+   ],
+   "bytes": 1656836,
+   "sha256": "07619d6016589bac7195dcba64b0eb0fcce6ac17103dcc22f2b9f62f2e45b58c",
+   "passes": 2.0,
+   "condition": null
+  },
+  "long_rows_0074": {
+   "order": "0191",
+   "shard": "long_rows_0074",
+   "source": "long_rows_0074",
+   "format": "<instruction>, then 'Reply: <text>' and 'Kept to the instruction: yes|no' (the VM's verdict) a reply",
+   "rows_in": 8000,
+   "rows_out": {},
+   "rows_out_total": 0,
+   "kept_as": {},
+   "train_docs": 7960,
+   "train_tokens": 5341990,
+   "held_out_docs": 40,
+   "held_out_tokens": 25371,
+   "held_out_rule": "SHA-256 of 0191:long_rows_0074:<key> starts 00",
+   "checks": [
+    {
+     "screen": "3",
+     "kind": "hash",
+     "of": "3",
+     "screens_log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "build": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "ok": true
+    }
+   ],
+   "bytes": 21469444,
+   "sha256": "f60fdb068943b6667ad1e31626795b2b1ab03083c48dc2bc67b1050df69b8b00",
+   "passes": 2.0,
+   "condition": null
+  },
+  "view_programs_0067": {
+   "order": "0191",
+   "shard": "view_programs_0067",
+   "source": "view_programs_0067",
+   "format": "<program body>, then 'Reply: <text>' and 'Passes: yes|no' (the VM's verdict) a reply",
+   "rows_in": 2000,
+   "rows_out": {},
+   "rows_out_total": 0,
+   "kept_as": {},
+   "train_docs": 1989,
+   "train_tokens": 1409640,
+   "held_out_docs": 11,
+   "held_out_tokens": 7302,
+   "held_out_rule": "SHA-256 of 0191:view_programs_0067:<key> starts 00",
+   "checks": [],
+   "bytes": 5667768,
+   "sha256": "209f4f1f08a7ce3b69f6da2a73a7b250a0d517e297fe32f4f00d7d6c55247f85",
+   "passes": 2.0,
+   "condition": null
+  },
+  "cubelang_0067": {
+   "order": "0191",
+   "shard": "cubelang_0067",
+   "source": "cubelang_curriculum_0067",
+   "format": "<program text>",
+   "rows_in": 4568,
+   "rows_out": {},
+   "rows_out_total": 0,
+   "kept_as": {},
+   "train_docs": 4553,
+   "train_tokens": 1406034,
+   "held_out_docs": 15,
+   "held_out_tokens": 3903,
+   "held_out_rule": "SHA-256 of 0191:cubelang_0067:<key> starts 00",
+   "checks": [],
+   "bytes": 5639748,
+   "sha256": "c7708b85e893eeb918beb656a8d10220b17e44ecdacfd3fb28071c3a13945601",
+   "passes": 2.0,
+   "condition": null
+  },
+  "unimorph_fra": {
+   "order": "0191",
+   "shard": "unimorph_fra",
+   "source": "unimorph_fra",
+   "format": "one lemma: its lines '<lemma>\\t<form>\\t<features>', in the file's order",
+   "rows_in": 367732,
+   "rows_out": {
+    "not a lemma line (blank, or not three columns)": 1
+   },
+   "rows_out_total": 1,
+   "kept_as": {},
+   "train_docs": 19913,
+   "train_tokens": 6925174,
+   "held_out_docs": 24,
+   "held_out_tokens": 21885,
+   "held_out_rule": "SHA-256 of 0191:unimorph_fra:<key> starts 00",
+   "checks": [],
+   "bytes": 27788236,
+   "sha256": "79b41d949a480bbdda1e910647961ec9689f4728e54551ef2d05c33eec207559",
+   "passes": 2.0,
+   "condition": null
+  },
+  "personas_fr": {
+   "order": "0191",
+   "shard": "personas_fr",
+   "source": "hf/Nemotron-Personas-France",
+   "format": "'<field>: <value>' lines (uuid and the *_list copies left out)",
+   "rows_in": 83334,
+   "rows_out": {
+    "screen 11: opens with a real person's name": 308
+   },
+   "rows_out_total": 308,
+   "kept_as": {},
+   "train_docs": 82709,
+   "train_tokens": 97032844,
+   "held_out_docs": 317,
+   "held_out_tokens": 370792,
+   "held_out_rule": "SHA-256 of 0191:personas_fr:<key> starts 00",
+   "checks": [
+    {
+     "screen": "11",
+     "kind": "hash",
+     "of": "11",
+     "screens_log": "f234464a1e9fa444c077cf493b01a94114ce13b2ae30884357a393ca0872690e",
+     "build": "f234464a1e9fa444c077cf493b01a94114ce13b2ae30884357a393ca0872690e",
+     "ok": true
+    }
+   ],
+   "bytes": 389614544,
+   "sha256": "109a2f8000bfa016640b476097e531177252af523605c7296598d398099a8c0c",
+   "passes": 1.0,
+   "condition": null
+  },
+  "meld": {
+   "order": "0191",
+   "shard": "meld",
+   "source": "MELD",
+   "format": "one train dialogue: 'Speaker: utterance' lines in utterance order",
+   "rows_in": 9989,
+   "rows_out": {
+    "screen 10: the utterance is dev's or test's": 35,
+    "screen 10: the dialogue (dev/test's, or in the scripts)": 149
+   },
+   "rows_out_total": 184,
+   "kept_as": {},
+   "train_docs": 1023,
+   "train_tokens": 147604,
+   "held_out_docs": 3,
+   "held_out_tokens": 441,
+   "held_out_rule": "SHA-256 of 0191:meld:<key> starts 00",
+   "checks": [
+    {
+     "screen": "10",
+     "kind": "hash",
+     "of": "10",
+     "screens_log": "60d50f2c9404c4a7b96975cd046e9d302a0a0a0a55d40815107609229c43bc08",
+     "build": "60d50f2c9404c4a7b96975cd046e9d302a0a0a0a55d40815107609229c43bc08",
+     "ok": true
+    }
+   ],
+   "bytes": 592180,
+   "sha256": "a45ef331171bab21a09bfe133e75c766d25d17b171d37c5bb12c755f9b4aaa32",
+   "passes": 2.0,
+   "condition": "GPL-3.0 over a TV show's dialogue"
+  },
+  "helpsteer3": {
+   "order": "0191",
+   "shard": "helpsteer3",
+   "source": "hf_0105/HelpSteer3",
+   "format": "User: <user turns>\\nAssistant: <preferred answer or the edit>",
+   "rows_in": 52199,
+   "rows_out": {
+    "screen 4: a bench's 8 words, or 0105's slice and never-lists": 1807,
+    "the answer names another model or its maker (0109's rule)": 422,
+    "ruling 5: a tie, no preferred answer": 2158
+   },
+   "rows_out_total": 4387,
+   "kept_as": {},
+   "train_docs": 47641,
+   "train_tokens": 34884759,
+   "held_out_docs": 171,
+   "held_out_tokens": 135269,
+   "held_out_rule": "SHA-256 of 0191:helpsteer3:<key> starts 00",
+   "checks": [
+    {
+     "screen": "4",
+     "kind": "hash",
+     "of": "4",
+     "screens_log": "cdb0515dcb8b90e652625ee74a9e8059196a01df6698ab2a0db116ee21d86da2",
+     "build": "cdb0515dcb8b90e652625ee74a9e8059196a01df6698ab2a0db116ee21d86da2",
+     "ok": true
+    }
+   ],
+   "bytes": 140080112,
+   "sha256": "ea5f23813b5c9921b3e4c90a54cbdcd744b742c339efe3d1b9788969b2e6f87c",
+   "passes": 1.0,
+   "condition": null
+  },
+  "chatbot_arena_users": {
+   "order": "0191",
+   "shard": "chatbot_arena_users",
+   "source": "chatbot_arena",
+   "format": "'User: <turn>' lines, the people's turns only",
+   "rows_in": 33000,
+   "rows_out": {
+    "screen 5: a person's detail": 184,
+    "screen 4: a bench's 8 words": 52
+   },
+   "rows_out_total": 236,
+   "kept_as": {},
+   "train_docs": 32638,
+   "train_tokens": 1826734,
+   "held_out_docs": 126,
+   "held_out_tokens": 7623,
+   "held_out_rule": "SHA-256 of 0191:chatbot_arena_users:<key> starts 00",
+   "checks": [
+    {
+     "screen": "4",
+     "kind": "hash",
+     "of": "4",
+     "screens_log": "de0a90c7abda915eed33b4089237065427dc33ed5441c1cdd2645942900db4d7",
+     "build": "de0a90c7abda915eed33b4089237065427dc33ed5441c1cdd2645942900db4d7",
+     "ok": true
+    },
+    {
+     "screen": "5",
+     "kind": "hash",
+     "of": "5",
+     "screens_log": "0153d7bd51710831ec1fd1eabb432d73f298c98e518be1498d2c44f6204f3856",
+     "build": "0153d7bd51710831ec1fd1eabb432d73f298c98e518be1498d2c44f6204f3856",
+     "ok": true
+    }
+   ],
+   "bytes": 7337428,
+   "sha256": "239078b656399aafcecf18a9f76d65a74297de6371725130936d47ceb577f7f8",
+   "passes": 2.0,
+   "condition": null
+  },
+  "conversations_svc": {
+   "order": "0191",
+   "shard": "conversations_svc",
+   "source": "conversations_svc",
+   "format": "one conversation's user messages, 'User: <message>' lines",
+   "rows_in": 44130,
+   "rows_out": {
+    "screen 5: a person's detail": 9
+   },
+   "rows_out_total": 9,
+   "kept_as": {},
+   "train_docs": 813,
+   "train_tokens": 1351385,
+   "held_out_docs": 2,
+   "held_out_tokens": 592,
+   "held_out_rule": "SHA-256 of 0191:conversations_svc:<key> starts 00",
+   "checks": [
+    {
+     "screen": "5",
+     "kind": "count",
+     "of": "screen 5: a person's detail",
+     "screens_log": 9,
+     "build": 9,
+     "ok": true
+    }
+   ],
+   "bytes": 5407908,
+   "sha256": "77c7f20a99ed4ff3a2000a81707cd2fc6f8f359e1223aa9d0b2eba4aeccdee75",
+   "passes": 2.0,
+   "condition": null
+  },
+  "emdat": {
+   "order": "0191",
+   "shard": "emdat",
+   "source": "EM-DAT",
+   "format": "'<field>: <value>' lines, the bookkeeping fields left out",
+   "rows_in": 28123,
+   "rows_out": {
+    "screen 8: scored_shock": 1025,
+    "screen 8: 2026": 381
+   },
+   "rows_out_total": 1406,
+   "kept_as": {},
+   "train_docs": 26615,
+   "train_tokens": 8953258,
+   "held_out_docs": 102,
+   "held_out_tokens": 35622,
+   "held_out_rule": "SHA-256 of 0191:emdat:<key> starts 00",
+   "checks": [
+    {
+     "screen": "8",
+     "kind": "count",
+     "of": "screen 8: scored_shock",
+     "screens_log": 1025,
+     "build": 1025,
+     "ok": true
+    },
+    {
+     "screen": "8",
+     "kind": "count",
+     "of": "screen 8: 2026",
+     "screens_log": 381,
+     "build": 381,
+     "ok": true
+    }
+   ],
+   "bytes": 35955520,
+   "sha256": "bfafebbe818d279d50e2ad388885ae6660258c801870c1bd092e1065b7385c42",
+   "passes": 2.0,
+   "condition": "Nick's own licence: non-commercial, non-transferable, his own research; never in the product",
+   "not_for_upload": "EM-DAT is Nick's personal licence: not uploaded until he answers (Cowork, 03:14)"
+  },
+  "history_events": {
+   "order": "0191",
+   "shard": "history_events",
+   "source": "historical/epub_pdf_consolidated",
+   "format": "'<title>\\nDate: ..\\nEntities: ..\\nCategory: ..', and the source text when its book is not in the mix",
+   "rows_in": 49226,
+   "rows_out": {
+    "screen 6: held_unit_mitchell": 2309,
+    "screen 6: 2026": 20,
+    "screen 6: shock_window": 161,
+    "screen 6: held_unit_pages2k": 35
+   },
+   "rows_out_total": 2525,
+   "kept_as": {
+    "without source_text (screen 7: its book is in the mix)": 38635
+   },
+   "train_docs": 46529,
+   "train_tokens": 21499789,
+   "held_out_docs": 172,
+   "held_out_tokens": 52593,
+   "held_out_rule": "SHA-256 of 0191:history_events:<key> starts 00",
+   "checks": [
+    {
+     "screen": "6",
+     "kind": "count",
+     "of": "screen 6: 2026",
+     "screens_log": 20,
+     "build": 20,
+     "ok": true
+    },
+    {
+     "screen": "6",
+     "kind": "count",
+     "of": "screen 6: shock_window",
+     "screens_log": 161,
+     "build": 161,
+     "ok": true
+    }
+   ],
+   "bytes": 86209528,
+   "sha256": "f83718c4c327f08d01a6e6281a3cf9b63d978f4b77d04910c8d7eb5ce58f2e03",
+   "passes": 2.0,
+   "condition": "the books' rights (the tracker): internal MVP only (Nick)"
+  },
+  "nyt_headlines": {
+   "order": "0191",
+   "shard": "nyt_headlines",
+   "source": "nyt_data",
+   "format": "one day: '<date>: <headline>. <abstract>' lines",
+   "rows_in": 2049631,
+   "rows_out": {
+    "screen 6: held_unit_mitchell": 3377,
+    "screen 6: held_unit_pages2k": 10,
+    "screen 6: shock_window": 112,
+    "no headline and no abstract": 30
+   },
+   "rows_out_total": 3529,
+   "kept_as": {},
+   "train_docs": 8800,
+   "train_tokens": 120463895,
+   "held_out_docs": 32,
+   "held_out_tokens": 432919,
+   "held_out_rule": "SHA-256 of 0191:nyt_headlines:<key> starts 00",
+   "checks": [
+    {
+     "screen": "6",
+     "kind": "count",
+     "of": "screen 6: shock_window",
+     "screens_log": 112,
+     "build": 112,
+     "ok": true
+    }
+   ],
+   "bytes": 483587256,
+   "sha256": "1eae1fc7a1c980738d56df51274756de6aa0102fe869018ab93888eb78111500",
+   "passes": 2.0,
+   "condition": "the Times' terms, as Nick knew them when he put it in (0144); the API key ends 2027-01-04"
+  }
+ },
+ "recount": {
+  "budget_tokens": 15050000000.0,
+  "new": {
+   "dolly15k": {
+    "shard": "dolly15k",
+    "tokens": 2513597,
+    "passes": 2.0,
+    "share": 0.00033
+   },
+   "gsm8k": {
+    "shard": "gsm8k",
+    "tokens": 1061956,
+    "passes": 2.0,
+    "share": 0.00014
+   },
+   "rule_rows_0067_v4_asked": {
+    "shard": "rule_rows_v4",
+    "tokens": 412574,
+    "passes": 2.0,
+    "share": 5e-05
+   },
+   "long_rows_0074": {
+    "shard": "long_rows_0074",
+    "tokens": 5341990,
+    "passes": 2.0,
+    "share": 0.00071
+   },
+   "view_programs_0067": {
+    "shard": "view_programs_0067",
+    "tokens": 1409640,
+    "passes": 2.0,
+    "share": 0.00019
+   },
+   "cubelang_curriculum_0067": {
+    "shard": "cubelang_0067",
+    "tokens": 1406034,
+    "passes": 2.0,
+    "share": 0.00019
+   },
+   "unimorph_fra": {
+    "shard": "unimorph_fra",
+    "tokens": 6925174,
+    "passes": 2.0,
+    "share": 0.00092
+   },
+   "hf/Nemotron-Personas-France": {
+    "shard": "personas_fr",
+    "tokens": 97032844,
+    "passes": 1.0,
+    "share": 0.00645
+   },
+   "MELD": {
+    "shard": "meld",
+    "tokens": 147604,
+    "passes": 2.0,
+    "share": 2e-05
+   },
+   "hf_0105/HelpSteer3": {
+    "shard": "helpsteer3",
+    "tokens": 34884759,
+    "passes": 1.0,
+    "share": 0.00232
+   },
+   "chatbot_arena": {
+    "shard": "chatbot_arena_users",
+    "tokens": 1826734,
+    "passes": 2.0,
+    "share": 0.00024
+   },
+   "conversations_svc": {
+    "shard": "conversations_svc",
+    "tokens": 1351385,
+    "passes": 2.0,
+    "share": 0.00018
+   },
+   "EM-DAT": {
+    "shard": "emdat",
+    "tokens": 8953258,
+    "passes": 2.0,
+    "share": 0.00119
+   },
+   "historical/epub_pdf_consolidated": {
+    "shard": "history_events",
+    "tokens": 21499789,
+    "passes": 2.0,
+    "share": 0.00286
+   },
+   "nyt_data": {
+    "shard": "nyt_headlines",
+    "tokens": 120463895,
+    "passes": 2.0,
+    "share": 0.01601
+   }
+  },
+  "new_tokens": 305231233,
+  "new_total_share": 0.0318,
+  "thirteen_share_b": 0.64598,
+  "thirteen_share_v2": 0.61418,
+  "thirteen_factor": 0.95078,
+  "thirteen_v2": {
+   "unified": 0.20776,
+   "wiki_full": 0.0738,
+   "fineweb_edu": 0.12524,
+   "nemotron_qa": 0.05286,
+   "nemotron_code": 0.04105,
+   "books": 0.04698,
+   "verified_facts": 0.0133,
+   "nemotron_legal": 0.01169,
+   "wikibooks": 0.02074,
+   "kbtxt": 0.01636,
+   "wikipedia": 0.00399,
+   "arxiv": 0.00038,
+   "pretrain_ext": 3e-05
+  }
+ }
+}

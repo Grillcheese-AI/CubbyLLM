@@ -67,17 +67,42 @@ def windows(scored, places) -> dict:
     return out
 
 
+def held_unit_hits(text: str, year: int) -> list[str]:
+    """The 1i held units the text names with their kind, after the unit's cut."""
+    return [k for k, (cut, place, words) in HELD_UNITS.items()
+            if year >= cut and re.search(place, text) and re.search(words, text, re.I)]
+
+
 def _held_units(text: str, year: int, c: Counter) -> None:
-    for k, (cut, place, words) in HELD_UNITS.items():
-        if year >= cut and re.search(place, text) and re.search(words, text, re.I):
-            c[f"held_unit_{k}_counted"] += 1
+    c.update(f"held_unit_{k}_counted" for k in held_unit_hits(text, year))
 
 
-def nyt_docs():
+def in_window(text: str, months, win: dict) -> bool:
+    return any(cp.search(text) and kp.search(text) for mm in months for cp, kp in win.get(mm, ()))
+
+
+def nyt_records():
+    """(pub_date, headline, abstract) of every record, the months in file order."""
     for p in sorted((TD / "temporal" / "nyt_data").glob("*_*.json")):
         d = json.load(open(p, encoding="utf-8"))
         for r in d if isinstance(d, list) else (d.get("response") or {}).get("docs", []):
-            yield r.get("pub_date") or "", " ".join(filter(None, [(r.get("headline") or {}).get("main"), r.get("abstract")]))
+            yield r.get("pub_date") or "", (r.get("headline") or {}).get("main") or "", r.get("abstract") or ""
+
+
+def nyt_docs():
+    for date, head, abstract in nyt_records():
+        yield date, " ".join(filter(None, [head, abstract]))
+
+
+def nyt_reason(date: str, text: str, win: dict) -> str | None:
+    """Why a Times record goes out (screen 6 and Cowork's ruling of 03:14 on the held units), or None."""
+    y, m = int(date[:4] or 0), int(date[5:7] or 1)
+    if y >= 2026:
+        return "2026"
+    if in_window(text, (y * 12 + m - 1,), win):
+        return "shock_window"
+    h = held_unit_hits(text, y)
+    return f"held_unit_{h[0]}" if h else None
 
 
 def _yr(v) -> int:
@@ -92,6 +117,26 @@ def epub_records() -> list[dict]:
     return d if isinstance(d, list) else next(v for v in d.values() if isinstance(v, list))
 
 
+def epub_text(r: dict) -> str:
+    return " ".join(map(str, [r.get("title"), r.get("source_text"), r.get("entities")]))
+
+
+def epub_months(r: dict) -> set:
+    y0, y1 = _yr(r.get("earliest_date_year")), _yr(r.get("latest_date_year"))
+    return {mm for y in range(max(y0, 1979), min(y1, 2025) + 1) for mm in range(y * 12, y * 12 + 12)}
+
+
+def epub_reason(r: dict, win: dict) -> str | None:
+    """Why a history record goes out (screen 6 and the ruling of 03:14), or None."""
+    text, y0 = epub_text(r), _yr(r.get("earliest_date_year"))
+    if _yr(r.get("latest_date_year")) >= 2026:
+        return "2026"
+    if in_window(text, epub_months(r), win):
+        return "shock_window"
+    h = held_unit_hits(text, y0)
+    return f"held_unit_{h[0]}" if h else None
+
+
 def screen6() -> dict:
     _, scored, places = shocks()
     win, out = windows(scored, places), {}
@@ -102,20 +147,18 @@ def screen6() -> dict:
         if y >= 2026:
             c["out_2026"] += 1
             continue
-        if any(cp.search(text) and kp.search(text) for cp, kp in win.get(y * 12 + m - 1, ())):
+        if in_window(text, (y * 12 + m - 1,), win):
             c["out_shock_window"] += 1
         _held_units(text, y, c)
     out["nyt_data"] = dict(c)
     e = Counter()
     for r in epub_records():
         e["records"] += 1
-        y0, y1 = _yr(r.get("earliest_date_year")), _yr(r.get("latest_date_year"))
-        text = " ".join(map(str, [r.get("title"), r.get("source_text"), r.get("entities")]))
-        if y1 >= 2026:
+        text, y0 = epub_text(r), _yr(r.get("earliest_date_year"))
+        if _yr(r.get("latest_date_year")) >= 2026:
             e["out_2026"] += 1
             continue
-        months = {mm for y in range(max(y0, 1979), min(y1, 2025) + 1) for mm in range(y * 12, y * 12 + 12)}
-        if months and any(cp.search(text) and kp.search(text) for mm in months for cp, kp in win.get(mm, ())):
+        if in_window(text, epub_months(r), win):
             e["out_shock_window"] += 1
         _held_units(text, y0, e)
     out["epub_pdf_consolidated"] = dict(e)
@@ -134,14 +177,15 @@ def _files_by_name(root: str, skip: str | None = None) -> dict:
     return out
 
 
-def screen7() -> dict:
+def epub_repeats(records: list[dict]) -> tuple[set, Counter]:
+    """The records (by position) with half or more of their 8-word runs in the book they name, and the counts."""
     dom = expand("$CUBBY_DATASETS/domains")
     names = _files_by_name(dom)
     words = defaultdict(set)
     for n in names:
         for w in n:
             words[w].add(n)
-    cache, c = {}, Counter()
+    cache, c, rep = {}, Counter(), set()
 
     def book_runs(n):
         if n not in cache:
@@ -149,7 +193,7 @@ def screen7() -> dict:
             hs = [h for p in paths[:8] for h in B.runs(open(p, encoding="utf-8", errors="replace").read())]
             cache[n] = np.unique(np.array(hs, dtype=np.uint64))
         return cache[n]
-    for r in epub_records():
+    for k, r in enumerate(records):
         c["records"] += 1
         n = HD.norm(r.get("source_filename") or "")
         if not n or not (n in names or (len(n) >= 3 and set.intersection(*(words.get(w, set()) for w in n)))):
@@ -163,7 +207,25 @@ def screen7() -> dict:
         f = float((br[i] == q).mean())
         c["any_run_in_its_book"] += f > 0
         c["out_half_in_its_book"] += f >= 0.5
-    return {**c, "books_read": len(cache), "kept": c["records"] - c["out_half_in_its_book"]}
+        if f >= 0.5:
+            rep.add(k)
+    c["books_read"] = len(cache)
+    return rep, c
+
+
+def screen7() -> dict:
+    _, c = epub_repeats(epub_records())
+    return {**c, "kept": c["records"] - c["out_half_in_its_book"]}
+
+
+EMDAT = "$CUBBY_WORLDS/emdat/public_emdat_incl_hist_2026-12-21.xlsx"
+
+
+def emdat_reason(r: dict, ids: set) -> str | None:
+    """Why an EM-DAT record goes out (screen 8): one of 1m's scored shocks, or dated 2026; else None."""
+    if r.get("DisNo.") in ids:
+        return "scored_shock"
+    return "2026" if (K._int(r.get("Start Year")) or 0) >= 2026 else None
 
 
 def screen8() -> dict:
@@ -171,13 +233,11 @@ def screen8() -> dict:
     _, scored, places = shocks()
     ids = {s.src for s in scored if s.kind in ("storm", "flood", "drought")}
     c = Counter()
-    for r in rows(expand("$CUBBY_WORLDS/emdat/public_emdat_incl_hist_2026-12-21.xlsx")):
+    for r in rows(expand(EMDAT)):
         c["records"] += 1
-        y = K._int(r.get("Start Year")) or 0
-        if r.get("DisNo.") in ids:
-            c["out_scored_shock"] += 1
-        elif y >= 2026:
-            c["out_2026"] += 1
+        y, why = K._int(r.get("Start Year")) or 0, emdat_reason(r, ids)
+        if why:
+            c[f"out_{why}"] += 1
         elif y >= 2020 or K.held_out(str(r.get("ISO"))):
             c["beside_held_country_or_scored_years_not_a_shock"] += 1
     c["out"] = c["out_scored_shock"] + c["out_2026"]

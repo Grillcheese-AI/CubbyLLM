@@ -65,25 +65,40 @@ def pii(text: str) -> list[str]:
     return [k for k, rx in PII.items() if rx.search(text or "")]
 
 
-def screen5() -> dict:
-    c, out = Counter(), 0
-    for line in open(TD / "conversations_svc_semantic.jsonl", encoding="utf-8"):
+SVC = TD / "conversations_svc_semantic.jsonl"
+
+
+def svc_pii() -> tuple[set, Counter]:
+    """The user rows (by id) of conversations_svc with a person's detail, and the hit counts."""
+    c, out = Counter(), set()
+    for line in open(SVC, encoding="utf-8"):
         r = json.loads(line) if line.strip() else {}
         if r.get("role") != "user":
             continue
         c["user_turns"] += 1
         hits = pii(r.get("text", ""))
         c.update(f"hit_{h}" for h in hits)
-        out += bool(hits)
-    a, a_out = Counter(), set()
+        if hits:
+            out.add(r["id"])
+    return out, c
+
+
+def arena_pii() -> tuple[set, Counter]:
+    """chatbot_arena's records (by line) whose people's turns hold a person's detail, and the hit counts."""
+    a, out = Counter(), set()
     for i, line in enumerate(open(B.ARENA, encoding="utf-8")):
         if line.strip():
             a["records"] += 1
             hits = pii(text_of(json.loads(line), ["text@user"]))
             a.update(f"hit_{h}" for h in hits)
             if hits:
-                a_out.add(i)
-    return {"conversations_svc": {**c, "out": out, "kept": c["user_turns"] - out},
+                out.add(i)
+    return out, a
+
+
+def screen5() -> dict:
+    (s_out, c), (a_out, a) = svc_pii(), arena_pii()
+    return {"conversations_svc": {**c, "out": len(s_out), "kept": c["user_turns"] - len(s_out)},
             "chatbot_arena": {**a, "out": len(a_out), "kept": a["records"] - len(a_out), "drop_sha256": A.drop_hash(a_out)}}
 
 
@@ -134,7 +149,8 @@ def _meld(split: str) -> list[dict]:
     return list(csv.DictReader(open(DS / "emotion" / "meld" / f"{split}_sent_emo.csv", encoding="utf-8")))
 
 
-def screen10() -> dict:
+def meld_drops() -> tuple[set, set, dict]:
+    """MELD train's utterances out (by `Sr No.`), its dialogues out (by id), and the counts."""
     tr, held = _meld("train"), _meld("dev") + _meld("test")
     key = lambda u: A.norm(u)
     held_utt = {key(r["Utterance"]) for r in held if len(r["Utterance"].split()) >= 4}
@@ -152,16 +168,21 @@ def screen10() -> dict:
     for r in tr:
         dialogues.setdefault(r["Dialogue_ID"], []).append(r["Utterance"])
     in_drama = {d for d, us in dialogues.items() if B.hit(" ".join(us), runs)}
-    return {"train_utterances": len(tr), "held_utterances": len(held), "out_by_utterance": len(by_utt),
-            "train_dialogues": len(tr_first), "out_dialogues_by_id": len(by_dlg), "drama_files": len(drama),
-            "dialogues_in_drama_8words": len(in_drama),
-            "drop_sha256": A.drop_hash(by_utt | {f"d{d}" for d in by_dlg | in_drama})}
+    return by_utt, by_dlg | in_drama, {
+        "train_utterances": len(tr), "held_utterances": len(held), "out_by_utterance": len(by_utt),
+        "train_dialogues": len(tr_first), "out_dialogues_by_id": len(by_dlg), "drama_files": len(drama),
+        "dialogues_in_drama_8words": len(in_drama), "drop_sha256": A.drop_hash(by_utt | {f"d{d}" for d in by_dlg | in_drama})}
+
+
+def screen10() -> dict:
+    return meld_drops()[2]
 
 
 NAME = re.compile(r"^((?:[A-ZÉÈÀÂÎÔ][\w'-]+)(?:[ -](?:[A-ZÉÈÀÂÎÔ][\w'-]+|de|du|le|la)){1,3})")
 
 
-def screen11() -> dict:
+def persona_drops() -> tuple[set, dict]:
+    """The personas (by uuid) that open with a real person's name, and the counts."""
     import sqlite3
 
     import pyarrow.parquet as pq
@@ -178,7 +199,11 @@ def screen11() -> dict:
                 continue
             if db.execute(q, (normalize(m[1]),)).fetchone():
                 drop.add(r["uuid"])
-    return {**c, "out_real_name": len(drop), "kept": c["personas"] - len(drop), "drop_sha256": A.drop_hash(drop)}
+    return drop, {**c, "out_real_name": len(drop), "kept": c["personas"] - len(drop), "drop_sha256": A.drop_hash(drop)}
+
+
+def screen11() -> dict:
+    return persona_drops()[1]
 
 
 if __name__ == "__main__":

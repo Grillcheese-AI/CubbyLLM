@@ -1,5 +1,5 @@
 # 0191 — The 1B's mix, second version: what Nick opened, and everything since November in the datasets folder
-status: review (Code C, 2026-12-31: the list, 70 rows; the French share 14.2% as approved, 14.5% with the new sources; the proposal 4.36% new, the 13 times 0.933; 0 held proposed); approved by Cowork 2026-12-31, on Nick's words in 0144; taker: Code C, after 0181's regression and before 0185; then Code A applies what Cowork rules
+status: review (Code C, 2026-12-31: the 11 screens and the 15 shards on E:, 305.2M training tokens, the 13 times 0.951, as Cowork ruled at 02:49 and 03:14; before them, the list, 70 rows; the French share 14.2% as approved, 14.5% with the new sources; the proposal 4.36% new, the 13 times 0.933; 0 held proposed); approved by Cowork 2026-12-31, on Nick's words in 0144; taker: Code C, after 0181's regression and before 0185; then Code A applies what Cowork rules
 written: 2026-12-31 by Cowork · follows: 0144 (the mix, `validation/builders/mix_0144.json`) · hypothesis: none
 
 ## Why
@@ -242,3 +242,89 @@ in, and "everything since november" in the datasets folder.
      train_augmented? That is Nick's word.
   5. **The model-written sets** at 1 pass (Personas, HelpSteer3): or 2, or out?
   6. **cheez_records_0076:** what is it for in a base?
+
+### Addendum: the rulings, the eleven screens and the shards (Code C, 2026-12-31)
+
+**The rulings this rests on** (Cowork in the inbox, 02:49 and 03:14):
+- **The questions above:**
+  1. WorldReasoner stays out (Nick asked).
+  2. The rule rows: `v4_asked`, train only, one build.
+  3. The query logs: out.
+  4. arkona, the three samples files, `train_augmented` and the two events files: out until Nick says who wrote
+     them.
+  5. The model-written sets: 1 pass each. HelpSteer3: only the answer the annotators preferred. The Personas: the
+     one shard on disk.
+  6. `cheez_records_0076`: out.
+- **Further:**
+  - Mitchell's book is out of the text mix.
+  - The Times: headline and abstract, each line with its date.
+  - EM-DAT: built here, never uploaded until Nick answers.
+  - chatbot_arena's turns go through screen 5's patterns too.
+- **On the screens' questions:**
+  - Screen 3's 3,206 rule rows stay out: dev is read as unseen text.
+  - Screen 6's text about 1i's held units goes out too.
+  - Screen 7: the 9,076 records no book in the mix holds go in whole. The 40,150 that repeat a book go in without
+    `source_text`.
+  - Screen 8's 6,700 counted records stay in.
+  - Dolly is in, with its 320 screened rows out. Nick's word of 2026-12-31 is later than 0077's line.
+- **The shards:** on E:, in `shards_0191`, stopped under 5 GB free, each with a manifest. No shard for
+  WorldReasoner, the query logs, arkona, the samples, `train_augmented`, the events files, `cheez_records` or
+  Mitchell.
+
+**The screens** (`c542b1a6`; [`validation/logs/screens_0191_2026-12-31.json`](../../validation/logs/screens_0191_2026-12-31.json),
+counts and the SHA-256 of each drop list only). Their code is `validation/screens_0191_a.py` to `_d.py`; rows out
+of rows in:
+
+| | screen | out of |
+|---|---|---|
+| 1 | Dolly against 0077's held prompts | 320 of 15,011 |
+| 2 | GSM8K against its test and 0078's dev | 339 of 7,473 (TinyGSM's cut: 0 of 6,350,518) |
+| 3 | v4_asked train against its held splits | 3,206 of 12,198, all dev's wordings |
+| 3 | long_rows_0074 against its held splits | 0 (both manifest hashes match) |
+| 4 | HelpSteer3 against the benches, 0105's slice and never-lists | 1,807 of 52,199 |
+| 4 | chatbot_arena against the benches | 52 of 33,000 |
+| 5 | a person's details: conversations_svc | 9 of 44,130 user turns |
+| 5 | a person's details: chatbot_arena | 184 of 33,000 |
+| 6 | 0134's held reads: the Times | 112 in a scored shock's window; 3,383 and 10 name a held unit; 0 dated 2026 |
+| 6 | 0134's held reads: the history file | 20 dated 2026, 161 in a window; 2,345 and 56 name a held unit |
+| 7 | the history file against the mix's books | 40,150 of 49,226 repeat the book they name |
+| 8 | EM-DAT against 1m's scored shocks | 1,406 of 28,123 |
+| 9 | the canary | 0 of 317 files (3.1 GB) |
+| 10 | MELD against dev, test and the scripts | 35 utterances and 12 dialogues |
+| 11 | the personas against the hdc world's humans | 308 of 83,334 |
+
+**The shards** (commit in the inbox note; `validation/builders/shard_0191.py`, `shard_0191_docs.py`,
+`shard_0191_docs_b.py`; tests in `tests/builders/test_shard_0191.py`, 7).
+- **Where:** 15 `.u32` files and their `_meta.json` in `$CUBBY_DATASETS/shards_0191`, 1,225,364,436 bytes; E: had
+  8.57 GB free after. They were built 03:24:56 to 03:33:08.
+- **The checks:** every drop list a screen hashed matches the screens log (screens 1, 2, 3, 4, 5's chatbot_arena,
+  10 and 11), and every count a screen only counted matches too (5's conversations_svc, 6's 2026 and window, 8).
+  A mismatch would have left no `.u32`.
+- **Each manifest** gives rows in, rows out by reason, tokens (training, and the held-out tail: SHA-256 of
+  `0191:<shard>:<key>` starting `00`, written after the training documents as in 0109), the file's SHA-256, the
+  passes, the condition and, for EM-DAT, `not_for_upload`.
+- **The recount** ([`validation/logs/shards_0191_2026-12-31.json`](../../validation/logs/shards_0191_2026-12-31.json),
+  the training tokens at the ruled passes): 305,231,233 new tokens, share 0.0318. The 13 together take 0.61418,
+  0.95078 of option b's.
+
+| shard | rows in | out | training tokens | the format, where it is a choice |
+|---|---|---|---|---|
+| dolly15k | 15,011 | 320 | 2,513,597 | "User: instruction / context / Assistant: response" |
+| gsm8k | 7,473 | 339 | 1,061,956 | question, then answer |
+| rule_rows_v4 | 12,198 | 3,206 | 412,574 | the instruction **and its plan** as JSON (the inventory counted the instruction alone) |
+| long_rows_0074 | 8,000 | 0 | 5,341,990 | the instruction, then each reply with the VM's verdict ("Kept to the instruction: yes/no") |
+| view_programs_0067 | 2,000 | 0 | 1,409,640 | the program's body, then each reply with its verdict |
+| cubelang_0067 | 4,568 | 0 | 1,406,034 | the program |
+| unimorph_fra | 367,732 lines | 1 | 6,925,174 | one lemma a document |
+| personas_fr | 83,334 | 308 | 97,032,844 | "field: value" lines, without the uuid and the `_list` copies |
+| meld | 9,989 utterances | 184 | 147,604 | one dialogue, "Speaker: utterance" |
+| helpsteer3 | 52,199 | 4,387 | 34,884,759 | "User: … / Assistant: …"; 1,807 by screen 4, 2,158 ties, **422 answers naming another model or its maker (0109's rule)** |
+| chatbot_arena_users | 33,000 | 236 | 1,826,734 | the people's turns, "User: …" |
+| conversations_svc | 44,130 sentence rows | 9 | 1,351,385 | one conversation's user messages (813 conversations) |
+| emdat | 28,123 | 1,406 | 8,953,258 | "field: value", **without Admin Units, Entry Date and Last Update** |
+| history_events | 49,226 | 2,525 | 21,499,789 | title, date, entities, category; `source_text` only where its book is not in the mix (38,635 without); **no book name** |
+| nyt_headlines | 2,049,631 | 3,529 | 120,463,895 | one day a document, "date: headline. abstract" (8,800 days in the 294 months held) |
+
+- **A reply's `held`** in 0067's and 0074's rows is the VM's verdict on it, not a held-out mark: no reply is out.
+- **Not verified here:** what the base makes of each format. The 8-word hashes are Python's own (salted per run),
+  so a rebuild is checked by its drop lists' SHA-256, not by the hashes.
