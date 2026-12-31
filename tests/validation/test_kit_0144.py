@@ -223,7 +223,8 @@ def test_the_whole_session_runs_on_a_tiny_shape(tmp_path):
     p = kit(tmp_path, "--ceiling", "1")
     assert p.returncode == 0, (p.stdout + p.stderr)[-3000:]
     st, remote = state_of(tmp_path), tmp_path / "remote"
-    assert st["done"] == ["self", "build", "fetch", "kernels", "rate", "pair", "qfhrr", "facts", "done"]
+    assert st["done"] == ["self", "build", "fetch", "kernels", "rate", "flex", "pair", "qfhrr", "facts", "done"]
+    assert "no flex shape" in st["flex"]["skipped"]             # the tiny plan benches no flex shape
     assert st["os_stop"]["cmd"].startswith("sudo shutdown -h +") and st["os_stop"]["minutes"] in (59, 60)
     r = st["rate"]
     assert {"approved", "fallback"} <= set(r) and r["resume"]["passed"], r["resume"]
