@@ -506,6 +506,20 @@ november" in the datasets folder.
   Some are in the mix already, some are tests and stay out, some are new. **Order 0191 lists every one with its
   state, licence, size and language before anything is tokenized.** `mix_0144.json` is not edited until Cowork has
   read that list and ruled on a second version of the mix.
+- **The temporal folder too (Nick, 00:35): "historical data is very important too".** It holds two things:
+  - `historical`: 9 files, 381.3 MB, nearly all of it one file of text from history books, with small lists of
+    events and inventions. It goes into 0191's list like the other books: who or what wrote each file is part of
+    its row, since no fact in the mix is written by a model.
+  - `nyt_data`: 294 monthly files of the New York Times' archive listings, 2,954.9 MB, from 148 of the years 1851
+    to 2024.
+    - **What Cowork told Nick before he chose,** from press reports and not from the Times' own page: its terms
+      have forbidden using its content, metadata included, to train an AI system without its permission since
+      August 2023; and it is closing its developer APIs, deleting accounts with keys from 2027-01-04, citing
+      unauthorised use.
+    - **Nick's choice: "Put NYT in anyway",** for this internal prototype, under his all-data rule. Cowork advised
+      keeping it out and is no lawyer.
+    - It goes into 0191's list with its months, its fields and its tokens. The key file beside it is still read by
+      no one but the collector at run time, and nothing more is downloaded with it without Nick's word.
 - **The first session is not touched by this.** It measures the rate on the mix as it stands. The long run's corpus
   waits for the second version.
 

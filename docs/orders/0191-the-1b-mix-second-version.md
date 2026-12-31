@@ -16,6 +16,13 @@ in, and "everything since november" in the datasets folder.
 0. **The list.** Every top-level entry of the datasets folder (`$CUBBY_DATASETS`) created since 2026-11-01, and the
    seven sources Nick opened, wherever they are kept: WorldReasoner, EM-DAT, Mitchell's book, MELD,
    `conversations_svc`, Dolly-15k and the conversation sets with no licence found.
+   - **And the temporal folder** (Nick, 2026-12-31: "historical data is very important too"): its `historical`
+     files and its `nyt_data`.
+     - `historical`: a row a file. Who or what wrote it (a book's text, a person's list, a model's output), and
+       whether the mix holds it already under another name (`verified_facts`, `books`).
+     - `nyt_data`: the months held and the months missing, the fields a record carries (a headline, an abstract,
+       a lead paragraph, a full text if any), its tokens on a sample, and its languages. Nick put it in for this
+       prototype knowing what its terms are reported to say (0144).
 1. **A row for each:**
    - what it is in a line, its files, its bytes, and its rows or documents;
    - **its state against `mix_0144.json`,** one of: in already (which source); a held or test set of an order (which
@@ -47,6 +54,8 @@ in, and "everything since november" in the datasets folder.
 - **`conversations_svc`:** Nick says they are his, or written by the lab. Report counts and the speakers' labels
   only. If a file names a speaker who is neither, stop on that file and say so: his rule of no client data stands.
 - **EM-DAT and Mitchell's book:** nothing of theirs is copied into the repo or a log. Counts and file names only.
+- **The New York Times' files:** counts, months and field names only in the report and the logs; no headline or
+  text of theirs. The key file beside them is not opened for this order, and nothing is downloaded.
 - The prototype's weights stay internal (0144). No account, key or address in any file.
 
 ## Out of scope

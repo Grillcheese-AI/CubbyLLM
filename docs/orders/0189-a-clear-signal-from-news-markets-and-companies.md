@@ -27,6 +27,12 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
    - what 0024's archive and GDELT already hold about companies and their actions;
    - which history we may keep carries headlines back to 2015, for the words that look ahead: the New York Times
      data Nick already has, GDELT's own files, others. Each one's size, its terms, and how many outlets it covers;
+     - **Known since 2026-12-31 about the New York Times' data** (press reports read by Cowork, not the Times' own
+       page): its terms are reported to forbid using its content, metadata included, to develop software or
+       train an AI system without its permission, and its developer APIs close to existing keys from
+       2027-01-04. So nothing of this order may count on that key after that date. Nick's word of that night
+       puts the files he has into the 1B's mix (0144); it is not a word about this order's use of them. Item
+       0 says what this order would use them for, and that waits for Nick.
    - the candidate signals, as a list: what is measured, for which place or theme, and why it could move before an
      event. No history is read to write this list;
    - the size of each download. Up to 10 GB with a note; more is Cowork's go; anything paid is Nick's;
