@@ -107,7 +107,8 @@ def from_metrics(rows: list[dict]) -> dict:
     probe = {"every": every[-1]["every"], "share_pct": float(every[-1].get("share_pct", 0.0)),
              "widened": bool(every[-1].get("widened"))} if every else {"every": 500, "share_pct": 0.0, "widened": False}
     return {"step": train[-1]["step"] if train else 0, "steps_total": sized[-1]["steps"] if sized else 0,
-            "steps_per_s": round(sps, 4), "loss": loss, "tokens_per_s": float(train[-1].get("tok_s", 0.0)) if train else 0.0,
+            "steps_per_s": round(sps, 4), "loss": loss,
+            "tokens_per_s": float(train[-1].get("tok_s", 0.0)) if train else 0.0,
             "probe": probe, "generations": gens}
 
 

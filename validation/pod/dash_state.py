@@ -9,7 +9,8 @@ Item 5's fields, each a key of the state (the kit writes them; 0182's step 2):
   written into the page (Cowork, 2026-12-31 00:00);
 - ``probe``: ``every`` (500 unless the kit widened it to keep 3% of the wall time), ``share_pct``, ``widened``;
 - ``generations``: ``{"step", "style", "id", "lang", "prompt", "output"}``, with ``turns`` (the earlier turns, for a
-  multi-turn probe, and ``at_turn``) and ``source_id`` (a listed item's id) where they apply;
+  multi-turn probe, and ``at_turn``), ``source_id`` (a listed item's id), ``ref`` (an answer for the reader's eye,
+  compared with nothing) and ``expect_lang`` where they apply (``gen_probe_0182``);
 - ``written`` (ISO, UTC) and ``sample`` (true on a made state: the page then says "sample" in every view).
 
 Wired: STANDALONE (read by dash_page.py and dash_view.py; the kit's writer is 0182's step 2).
@@ -99,8 +100,8 @@ def by_style(state: dict) -> dict:
     """Item 5's styles in order, each its probes; a probe's outputs newest step first, the earlier ones kept."""
     out = {s: {} for s, _ in STYLES}
     for g in state["generations"]:
-        p = out[g["style"]].setdefault(g["id"], {k: g.get(k) for k in ("id", "lang", "prompt", "turns", "at_turn",
-                                                                        "source_id")} | {"runs": []})
+        keep = ("id", "lang", "prompt", "turns", "at_turn", "source_id", "ref", "expect_lang")
+        p = out[g["style"]].setdefault(g["id"], {k: g.get(k) for k in keep} | {"runs": []})
         p["runs"].append((g["step"], g["output"]))
     for probes in out.values():
         for p in probes.values():
