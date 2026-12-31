@@ -192,11 +192,13 @@ go;** Cowork's word comes first.
    `python validation/pod/sim_0161.py --profile <admin_profile> --aws <aws.exe> --file-only --out <log>`.
    Then `identity` on Cowork's word, then 5b (`sim_0161.py` on the user) and the dry run (`dry_0161.py`, as the
    launcher) again, with the new cases: its own type allowed, each crossing with the g7e's template denied.
-3. **Its block and plan:** `rate_g6e` in `blocks.json`, prefix `0144-g6e-s1`; `kit_0144_plan_g6e.json`, the g7e's
-   plan with this box's price, `"card": "l40s"` and a $10 ceiling (4.46 h). The code, as `admin_profile`:
+3. **Its block and plan:** `rate_g6e` in `blocks.json`, prefix `0144-g6e-s2` (`0144-g6e-s1` was the first box's
+   session, at $10); `kit_0144_plan_g6e.json`, the g7e's plan with this box's price, `"card": "l40s"`, a $20
+   ceiling (8.92 h; Nick, 2026-12-31) and `"hold": true`: the box is kept to its ceiling, a failure or the wait
+   after `--until` included, and `sweep` ends it only past its ceiling's hours. Don't `down` it: that is Nick's. The code, as `admin_profile`:
    `python validation/pod/launch_0161_setup.py stage --block rate_g6e --commit <the staged commit> --aws <aws.exe>`.
    The same rate slice, byte for byte, copied in S3: `aws s3 cp s3://<bucket>/0144-s1/inputs/
-   s3://<bucket>/0144-g6e-s1/inputs/ --recursive --only-show-errors --profile <admin_profile>`.
+   s3://<bucket>/0144-g6e-s2/inputs/ --recursive --only-show-errors --profile <admin_profile>`.
 4. **The card's lines:** the build check takes the plan's `card` (`kit_0144_checks.CARDS`): for an L40S,
    capability 8.9, a torch that runs sm_80 to sm_89 code (the cu128 wheels name sm_86, not sm_89), at least 44 GiB
    as torch reads it. Without the key, the g7e's lines (12.0, sm_120, 90 GiB) are as they were.
@@ -206,5 +208,5 @@ go;** Cowork's word comes first.
    each and the block ends. Every record in `rate.json` names its card.
 6. **The launch, on Nick's go:** `sweep --dry` shows 0 tagged boxes, then
    `python validation/pod/launch_0161.py up --block rate_g6e --until rate --commit <the staged commit> --zone <zone> --watch`,
-   afterwards `sweep`. The page: `python validation/pod/dash_view.py --s3 0144-g6e-s1 --profile cubby-launcher
+   afterwards `sweep`. The page: `python validation/pod/dash_view.py --s3 0144-g6e-s2 --profile cubby-launcher
    --aws <aws.exe> --open`.

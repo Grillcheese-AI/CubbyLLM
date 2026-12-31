@@ -324,3 +324,16 @@ def test_the_start_up_scripts_first_act_is_the_boxs_own_stop():
     assert 'echo "session manager agent: $SSM"' in text          # 0182's tunnel: the boot log says it
     if shutil.which("bash"):
         assert subprocess.run(["bash", "-n", str(POD / "launch_0161" / "user_data.sh")], capture_output=True).returncode == 0
+
+
+def test_sweep_keeps_a_held_box_whose_state_says_it_ended_or_waits_and_ends_it_past_its_ceiling():
+    """Nick, 2026-12-31: a session whose plan has ``hold`` keeps its box to the ceiling: an end or a wait on S3 is not
+    over for it. The ceiling's hours still end it, and a plan without the key is as before."""
+    b = box(age_h=0.2)
+    since = stamp(b["launched"] + 300)
+    for state in ({"ended": {"phase": "rate", "at": since}}, {"waiting": {"after": "self", "since": since}}):
+        assert choices([b], {"0161-selfcheck": dict(state, plan={"hold": True})}) == [], state
+        assert [c["id"] for c in choices([b], {"0161-selfcheck": dict(state, plan={})})] == ["i-1"], state
+    old = box(age_h=0.9)
+    held = {"plan": {"hold": True}, "ended": {"phase": "rate", "at": stamp(old["launched"] + 300)}}
+    assert "past its ceiling's 0.72 h" in choices([old], {"0161-selfcheck": held})[0]["why"]

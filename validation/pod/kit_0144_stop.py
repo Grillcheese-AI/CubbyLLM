@@ -132,8 +132,10 @@ def self_check(ctx, run=subprocess.run, scheduled: str = SCHEDULED) -> None:
 
 
 def wait_after(ctx, name: str) -> None:
-    """``--until``: the box waits for the next line, capped, then stops; the record is on the remote first."""
-    minutes = max(1, min(int(ctx.plan.get("until_wait_min", 30)), ctx.clock.os_stop_minutes()))
+    """``--until``: the box waits for the next line, capped, then stops; the record is on the remote first. A plan with
+    ``hold`` (Nick, 2026-12-31: "do not kill the machine hold on to it") waits to the ceiling's own stop."""
+    cap = ctx.clock.os_stop_minutes() if ctx.plan.get("hold") else int(ctx.plan.get("until_wait_min", 30))
+    minutes = max(1, min(cap, ctx.clock.os_stop_minutes()))
     cmd = K.schedule_os_stop(minutes, dry=dry(ctx.smoke))
     with STATE_LOCK:
         ctx.state["waiting"] = {"after": name, "minutes": minutes, "since": time.strftime("%F %T"),

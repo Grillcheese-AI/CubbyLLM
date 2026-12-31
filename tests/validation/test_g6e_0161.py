@@ -35,12 +35,14 @@ def test_plan_b_has_its_own_template_block_prefix_and_plan_and_the_g7e_s_are_as_
     assert block["prefix"].startswith("0144-") and prefixes.count(block["prefix"]) == 1
     assert BLOCKS["templates"]["gpu"]["type"] == "g7e.2xlarge" and BLOCKS["blocks"]["rate"]["template"] == "gpu"
     g6e, g7e = L.load_plan(block), L.load_plan(BLOCKS["blocks"]["rate"])
-    assert (g6e["usd_per_hour"], g6e["session_ceiling_usd"], g6e["until_wait_min"], g6e["card"]) == (2.24208, 10, 2, "l40s")
+    assert (g6e["usd_per_hour"], g6e["session_ceiling_usd"], g6e["until_wait_min"], g6e["card"]) == (2.24208, 20, 2, "l40s")
     assert {k for k in set(g6e) | set(g7e) if g6e.get(k) != g7e.get(k)} == {
-        "_about", "_card", "_session_ceiling_usd", "_usd_per_hour", "card", "peak", "usd_per_hour"}
+        "_about", "_card", "_session_ceiling_usd", "_usd_per_hour", "card", "peak", "usd_per_hour", "hold", "_hold",
+        "session_ceiling_usd"}
     assert g6e["peak"]["tflops"] == 362 and g6e["peak"]["checked"] is False and "peak" not in g7e   # from memory
     assert "card" not in g7e and g6e["dash"] == g7e["dash"] and g6e["base"]["CB_GEN_SET"] == g7e["base"]["CB_GEN_SET"]
-    assert L.ceiling_hours(g6e) == pytest.approx(10 / 2.24208)
+    assert L.ceiling_hours(g6e) == pytest.approx(20 / 2.24208)
+    assert g6e["hold"] is True and "hold" not in g7e and block["prefix"] == "0144-g6e-s2"   # Nick, 2026-12-31: a new session
 
 
 def _policy() -> dict:
@@ -254,5 +256,8 @@ def test_the_box_installs_the_tokenizers_the_suite_runs_with():
     in ``_load_tokenizer`` before the card. The box's list pins the version that has it, the one tested here."""
     pins = [p for p in BLOCKS["gpu_pip"] if p.split("==")[0] == "tokenizers"]
     assert pins == ["tokenizers==0.23.2"]
+    for line in BLOCKS["gpu_pip"]:                    # Cowork, 2026-12-31 04:34: every line pinned, none left to the day
+        name, _, version = line.split()[0].partition("==")
+        assert name and version and version[0].isdigit(), line
     tokenizers = pytest.importorskip("tokenizers")
     assert hasattr(tokenizers.Tokenizer, "token_to_id")

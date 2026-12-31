@@ -1,7 +1,7 @@
 {
  "_about": "Order 0144's rate block on plan B, the g6e.2xlarge (one L40S, 45 GiB), prepared on 0161's ruling 7 (Nick, 2026-12-31 02:18: \"yes\"): the g7e's plan (kit_0144_plan.json) in every key but the card, the price and the ceiling's note. Only the rate block runs on it (blocks.json's rate_g6e, until rate): whether the 1B fits on this card and what the trunk would cost there. It is not the g7e's rate and does not stand in for it. The launch is Nick's go.",
- "session_ceiling_usd": 10,
- "_session_ceiling_usd": "Cowork, 2026-12-31 02:18, on 0161's ruling 7: a ceiling of $10, as the g7e's. At usd_per_hour, $10 is 4.46 h; the rate block ends long before (its until is rate). The kit refuses to start while it is null; the box's hard stop is ceiling / usd_per_hour hours.",
+ "session_ceiling_usd": 20,
+ "_session_ceiling_usd": "Nick, 2026-12-31 ~04:40, in Code A's session: \"make the ceiling 20$\" (it was $10, Cowork 02:18 on 0161's ruling 7, as the g7e's). At usd_per_hour, $20 is 8.92 h. A new session, so a new prefix (0144-g6e-s2): the kit keeps the first plan of a session, and 0144-g6e-s1's is the $10 one. The kit refuses to start while it is null; the box's hard stop is ceiling / usd_per_hour hours.",
  "usd_per_hour": 2.24208,
  "_usd_per_hour": "g6e.2xlarge on demand, Linux, us-east-1: AWS's price list, read by Cowork as nick-admin on 2026-12-31 (0161's ruling 7).",
  "card": "l40s",
@@ -9,6 +9,8 @@
  "_card": "The build check's lines for this card (kit_0144_checks.CARDS): compute capability 8.9, a torch that runs sm_80 to sm_89 code, at least 44 GiB as torch reads it. Without the key the kit holds the g7e's lines (12.0, sm_120, 90 GiB), unchanged.",
  "reserve_h": 0.5,
  "stop_command": "sudo shutdown -h now",
+ "hold": true,
+ "_hold": "Nick, 2026-12-31 ~04:36, in Code A's session: \"do not kill the machine hold on to it\". The box is kept to its ceiling: a kit that ends on a failure, and the wait after --until, both schedule the ceiling's own stop (not 5 minutes, not until_wait_min), and sweep ends it only past its ceiling's hours (launch_0161.over_on_s3). Without the key, as before.",
  "until_wait_min": 2,
  "_until_wait_min": "Cowork 2026-12-31 00:47 (it was 30, Cowork 2026-12-25 12:39): after --until (rate), the box waits this long for the next line, then stops. Nothing can hand the box its next line, so a longer wait is paid for nothing; a new box resumes from S3.",
  "dash": {"port": 8790, "every_s": 60, "mirror_s": 300},
