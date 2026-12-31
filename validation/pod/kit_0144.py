@@ -260,7 +260,7 @@ def start(a) -> Ctx:
 def phases(ctx, a) -> int:
     state, clock, remote = ctx.state, ctx.clock, ctx.remote
     for name in PHASES:
-        again = name in ("self", "build", "fetch")       # a new box checks itself and its build, and fills its disk
+        again = name in NX.AGAIN                          # a new box checks itself and its build, and fills its disk
         if name in state["done"] and not again:
             continue
         if name != "done" and clock.left_h() <= 0:

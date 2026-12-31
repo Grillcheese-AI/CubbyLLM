@@ -6,7 +6,7 @@ It writes ``<prefix>/next/line.json``: a nonce, the commit, ``["--until", <phase
 the line again itself (``kit_0144_next.check``) and takes only the archive staged under its own session's ``code/``
 whose sha256 matches; this command refuses first (``refusals``) when:
 - the commit is not 12 hex digits, or its archive and ``.sha256`` are not staged under the block's prefix;
-- ``--until`` is not one the box takes (``kit_0144_next.ALLOWED_UNTIL``);
+- ``--until`` is not one the box takes (``kit_0144_next.ALLOWED_UNTIL``), or is done and the kit would skip it;
 - no tagged box of the block's prefix is up, or that session's plan on S3 has no ``hold``;
 - that session's state says it is in a phase (not waiting and not ended): a line is taken only in the wait.
 ``--dry`` says the line and writes nothing. The write needs ``s3:PutObject`` on ``<prefix>/next/*`` for the
@@ -29,7 +29,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import launch_0161 as L  # noqa: E402
-from kit_0144_next import ALLOWED_UNTIL, COMMIT, LINE  # noqa: E402
+from kit_0144_next import AGAIN, ALLOWED_UNTIL, COMMIT, LINE  # noqa: E402
 from launch_0161_aws import UP_STATES, Aws, code_commits  # noqa: E402
 
 __wiring__ = "STANDALONE"
@@ -44,6 +44,8 @@ def refusals(block: dict, commit: str, until: str, keys: list[str], boxes: list[
         bad.append(f"code-{commit}.tar.gz and its .sha256 are not staged under {prefix}/code/")
     if until not in ALLOWED_UNTIL:
         bad.append(f"--until {until} is not one the box takes ({', '.join(ALLOWED_UNTIL)})")
+    elif until not in AGAIN and until in ((state or {}).get("done") or []):
+        bad.append(f"--until {until} is done in this session: the kit would skip it and run on past it")
     up = [b for b in boxes if b["state"] in UP_STATES and b["state"] != "shutting-down" and b["tags"].get("prefix") == prefix]
     if not up:
         bad.append(f"no tagged box of {prefix} is up")

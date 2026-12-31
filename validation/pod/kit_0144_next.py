@@ -41,6 +41,7 @@ LINE = "next/line.json"
 POLL_S = 60.0
 END_MIN = 3                                          # the wait ends this close to the ceiling's stop
 ALLOWED_UNTIL = ("build", "fetch", "kernels", "rate", "pair", "qfhrr", "facts")   # not self, not done (it stops)
+AGAIN = ("self", "build", "fetch")      # the phases a kit runs again on every start; any other done phase it skips
 KEYS = {"nonce", "commit", "argv", "by", "at"}
 NONCE = re.compile(r"^[A-Za-z0-9_.:-]{1,64}$")
 COMMIT = re.compile(r"^[0-9a-f]{12}$")
@@ -120,6 +121,8 @@ def _pip(args: list[str]) -> None:
 def take(ctx, a, line, n: int, pip=None) -> tuple[list[str], str]:
     """(argv, root) of a line taken: the archive fetched from this session's code/, checked, unpacked; else Refused."""
     commit, argv = check(line)
+    if argv[1] not in AGAIN and argv[1] in (ctx.state.get("done") or []):   # skipped, the kit would run on past it
+        raise Refused(f"--until {argv[1]} is done in this session: the kit would run on past it")
     rel = f"code/code-{commit}.tar.gz"
     if not (ctx.remote.exists(rel) and ctx.remote.exists(rel + ".sha256")):
         raise Refused(f"{rel} and its .sha256 are not staged under this session's code/")

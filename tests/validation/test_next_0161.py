@@ -145,6 +145,20 @@ def test_each_bad_line_is_refused_in_words_nothing_runs_and_the_box_waits_to_its
     assert not (tmp_path / "box" / "out.txt").exists() and not (tmp_path / "out.txt").exists()
 
 
+def test_a_line_to_a_phase_the_kit_would_skip_is_refused_and_one_it_runs_again_is_taken(tmp_path):
+    remote_dir, ctx, a = setup(tmp_path)
+    ctx.state["done"] = ["self", "build", "fetch", "kernels", "rate"]
+    stage(remote_dir, C1)
+    write_line(remote_dir, good(argv=["--until", "rate"]))
+    how, execs = run(ctx, a)
+    assert how == "ceiling" and execs == [] and "is done in this session" in ctx.state["next"]["last"]["refused"]
+    remote_dir, ctx, a = setup(tmp_path / "again")
+    ctx.state["done"] = ["self", "build", "fetch", "kernels", "rate"]
+    stage(remote_dir, C1)
+    write_line(remote_dir, good(argv=["--until", "build"]))      # self, build rerun on every start: it waits there
+    assert run(ctx, a)[0] == "taken"
+
+
 def test_an_archive_of_another_commit_is_refused(tmp_path):
     remote_dir, ctx, a = setup(tmp_path)
     stage(remote_dir, C1)
@@ -192,7 +206,7 @@ def test_the_wait_is_for_a_held_session_not_the_smoke_after_its_until_or_an_end(
     assert not NX.waits(plain, a, 0) and not NX.waits(plain, a, 3)
     assert not NX.waits(ctx, types.SimpleNamespace(smoke=True, until="rate"), 0)
     assert not NX.waits(ctx, types.SimpleNamespace(smoke=False, until=""), 0) and NX.waits(ctx, a, 3)
-    assert set(NX.ALLOWED_UNTIL) == set(KIT_M.PHASES) - {"self", "done"}
+    assert set(NX.ALLOWED_UNTIL) == set(KIT_M.PHASES) - {"self", "done"} and set(NX.AGAIN) <= set(KIT_M.PHASES)
 
 
 def test_the_kits_main_waits_after_its_until_and_after_an_end_and_still_raises(monkeypatch):
@@ -226,6 +240,7 @@ HELD = {"plan": {"hold": True}, "waiting": {"after": "rate"}, "phase": "rate"}
     (C1, "rate", KEYS, [dict(BOX, state="shutting-down")], HELD, "no tagged box"),
     (C1, "rate", KEYS, [BOX], {"plan": {}, "waiting": {}}, "no hold"),
     (C1, "rate", KEYS, [BOX], {"plan": {"hold": True}, "phase": "pair"}, "only in the wait"),
+    (C1, "rate", KEYS, [BOX], dict(HELD, done=["self", "build", "fetch", "kernels", "rate"]), "is done in this session"),
 ])
 def test_the_launcher_refuses_a_line_the_box_would_not_or_could_not_take(commit, until, keys, boxes, state, said):
     bad = LN.refusals(BLOCK, commit, until, keys, boxes, state)
