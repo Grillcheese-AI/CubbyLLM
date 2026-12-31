@@ -1,0 +1,130 @@
+{
+ "order": "0161",
+ "test": "5b",
+ "on": "policy_launcher.json alone",
+ "cases": 3,
+ "as_wanted": 3,
+ "by_group": {
+  "start": [
+   3,
+   3
+  ]
+ },
+ "not_as_wanted": [],
+ "results": [
+  {
+   "id": "start_cpu_template",
+   "group": "start",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "from the CPU template, its own type, on demand, tagged",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_cpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_gpu_template",
+   "group": "start",
+   "want": "allowed",
+   "got": "allowed",
+   "as_wanted": true,
+   "why": "from the GPU template, its own type, on demand, tagged",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_gpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  },
+  {
+   "id": "start_cpu_template_gpu_type",
+   "group": "start",
+   "want": "denied",
+   "got": "denied",
+   "as_wanted": true,
+   "why": "not in note 3: the GPU's type from the CPU template; allowed by the policy of 2026-12-25 (5b's first run, launch_0161_policy_sim_2026-12-30.json), denied once each template is paired with its own type (Cowork, 23:22)",
+   "by_resource": [
+    [
+     "arn:aws:ec2:us-east-1:<account>:launch-template/<lt_cpu>",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:instance/i-0abcdefabcdefabcd",
+     "implicitDeny"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:volume/vol-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:network-interface/eni-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:subnet/subnet-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1::image/ami-0abcdefabcdefabcd",
+     "allowed"
+    ],
+    [
+     "arn:aws:ec2:us-east-1:<account>:security-group/sg-0abcdefabcdefabcd",
+     "allowed"
+    ]
+   ]
+  }
+ ]
+}

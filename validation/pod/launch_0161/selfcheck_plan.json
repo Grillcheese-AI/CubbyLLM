@@ -1,0 +1,9 @@
+{
+ "_about": "Order 0161, test 5c: the kit's self-check on a CPU box (t3.large). The ceiling is Code M's, inside Nick's $1 for the CPU tests: $0.06 at $0.0832 an hour is 43 minutes, the box's hard stop.",
+ "session_ceiling_usd": 0.06,
+ "usd_per_hour": 0.0832,
+ "_usd_per_hour": "t3.large on demand in us-east-1, from AWS's price list on 2026-12-25.",
+ "reserve_h": 0.1,
+ "stop_command": "sudo shutdown -h now",
+ "until_wait_min": 2
+}

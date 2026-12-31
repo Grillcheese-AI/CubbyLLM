@@ -1,0 +1,22 @@
+{
+ "_about": "Order 0161: what launch_0161.py may start. A block names its template, its plan (the kit's --plan, a path in the repo), its session prefix in the bucket and the phases --until may name. The bucket, the profile and the region are in launch_0161.local.json (git-ignored).",
+ "tag": {"project": "cubby"},
+ "templates": {
+  "cpu": {"name": "cubby-0161-cpu", "type": "t3.large"},
+  "gpu": {"name": "cubby-0161-gpu", "type": "g7e.2xlarge"}
+ },
+ "_templates": "One type a template. The GPU template is g7e.2xlarge on demand (Nick: no spot); the CPU one is the same image on a small type, for the self-check alone.",
+ "blocks": {
+  "selfcheck": {"order": "0161", "template": "cpu", "plan": "validation/pod/launch_0161/selfcheck_plan.json",
+                "prefix": "0161-selfcheck", "until": ["self"]},
+  "selfcheck_hold": {"order": "0161", "template": "cpu", "plan": "validation/pod/launch_0161/selfcheck_hold_plan.json",
+                     "prefix": "0161-hold", "until": ["self"]},
+  "rate": {"order": "0144", "template": "gpu", "plan": "validation/pod/kit_0144_plan.json",
+           "prefix": "0144-s1", "until": ["self", "build", "rate"]}
+ },
+ "_blocks": "selfcheck: test 5c, the box stops itself 2 minutes after the self-check. selfcheck_hold: test 5d, the box waits 25 minutes after the self-check so that sweep has a live box to end. rate: order 0144's first small session, refused while its plan's session_ceiling_usd is null.",
+ "boot_stop_min": 20,
+ "_boot_stop_min": "The start-up script's first act: the box stops this many minutes after boot unless the kit has replaced the stop with the ceiling's.",
+ "gpu_pip": ["torch --index-url https://download.pytorch.org/whl/cu128", "numpy", "tokenizers", "pytest"],
+ "_gpu_pip": "Installed on the GPU box when the image has no torch (the Base GPU image, the only one AWS lists for g7e). Not run on any box yet: Code A's to confirm."
+}
