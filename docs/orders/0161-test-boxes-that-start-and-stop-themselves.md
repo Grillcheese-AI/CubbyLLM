@@ -154,6 +154,26 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
    - **Ruling 2's price check is done.** AWS's own price list gives g7e.2xlarge at $3.36312 an hour, on demand, in
      us-east-1 (Cowork, 2026-12-30; Code M read the same on 12-25). The plan's 3.3631 stands.
 
+5. **The account at the end of 2026-12-30 (23:54), read back by Cowork as `nick-admin`.**
+   - **Sign-ins (Nick, at the console):** `nick-admin` (his own, administrator) and `cubby-launcher`, each with a
+     password he set and a passkey. `cubby-launcher` also holds `SignInLocalDevelopmentAccess`, which `aws login`
+     needs. Neither has an access key.
+   - **On the PC:** the profile `nick-admin` is signed in. The two profiles that signed in as root are signed out
+     (Nick's yes). The launcher's profile is not signed in yet: that comes after the second 5b is read.
+   - **The budget (Nick, at the console):** `cubby-0144`, a monthly cost budget of $40 on unblended cost with credits
+     and refunds left out; alarms on actual cost at 50, 80 and 100%, one address each; one action at 100% of actual,
+     automatic, standing by: it attaches `cubby-budget-deny-0161` to the user `cubby-launcher` through the role
+     `cubby-budget-action-0161`. The month's spend so far reads $0.008.
+   - **For 0182's tunnel:** `cubby-box-0161` holds `AmazonSSMManagedInstanceCore` (Cowork, as `nick-admin`), and the PC
+     has the Session Manager plugin (Nick).
+   - **5a and 5b, by Code A on Code M's files:** 5a 63 passed; 5b on the account as it was, 58 cases, 58 as wanted.
+     Cowork read both.
+   - **A gap 5b showed, and its fix:** the launcher's policy allowed either type with either template. The file now
+     pairs each template with its own type (`021f1408` on `code-a/0161-launcher`). It goes into the account with
+     `identity` on Cowork's word (given 23:43), and 5b runs again after it.
+   - **Before the first launch, still:** that second 5b read by Cowork; the launcher's sign-in on the PC; 0182's
+     offline lines and its writer for the dashboard; the session's code and inputs staged.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
