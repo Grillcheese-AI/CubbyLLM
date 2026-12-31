@@ -73,12 +73,15 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
 - **Brave's search results are allowed; an answer written by Brave's own model is not used.** This order takes no
   external model's text into a signal or a reply (the rule above, and Nick's standing one). If Nick wants those
   endpoints used, he says so.
-- **Brave's results may be kept** (Nick, 2026-12-30 22:12: the plan allows storing them, "that's why I paid the pro ai
-  plan"). What it says about showing results to people is still recorded in item 0.
+- **Whether Brave's results may be kept is not settled** (Cowork, 2026-12-30 22:14). Nick said the plan allows it. The
+  plan's card in his dashboard, which he then showed, lists "Rights to store data" with a cross beside it, not a
+  tick. Until Nick confirms it with Brave, nothing a Brave call returns is written to disk: results are read
+  live and dropped. Item 0 reads Brave's terms on this first, and on what may be kept that is our own count.
+- **Brave costs money by the request:** 5.00 USD per 1,000, postpaid, on Nick's plan (his dashboard, 2026-12-30).
 - **Brave's key is Nick's.** He puts it where the reader finds it at run time, in an environment variable. It is
   never printed, logged, committed or written in a note, and a request's log keeps no header.
-- **A hard cap on Brave requests a day, in the code:** 500 until Nick sets his own number. At the cap the reader
-  stops and says so.
+- **A hard cap on Brave requests a day, in the code. The number is Nick's.** Until he gives one it is 100 a day,
+  0.50 USD a day at most. At the cap the reader stops and says so.
 - **The sectors above** are Cowork's assumption too, for Nick to confirm.
 - No external model. A signal is a measure of reporting and of prices, not of the world.
 - **This is a reading of risk to people in a place. It is not advice to buy or sell anything,** and nothing built
