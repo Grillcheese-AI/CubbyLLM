@@ -285,6 +285,9 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
         slot a later leg resumes.
     - **Each slot is uploaded as it is saved,** before the trunk starts. No weight, checkpoint or log is deleted by
       automation.
+    - **The ceiling became $330, as Nick said to Code A afterwards** (recorded 08:01, as Code A reports it): "in fact
+      let the machine run until im back as I dont know if it will be monday or tuesday yet, would be sad to miss
+      one day of training". $330 at $2.24208 is 147.2 hours. The kit refuses any ceiling above it.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
