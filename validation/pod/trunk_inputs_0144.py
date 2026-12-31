@@ -8,7 +8,7 @@ first folder that holds ``<name>.u32`` (``--cache``: token_cache_c3, then ``--sh
 - ``trunk_inputs.json``: every file the box fetches, with its bytes and sha256.
 
 Nothing is changed in either folder. ``--upload`` then copies each file to ``s3://<bucket>/<prefix>/inputs/<corpus>/``
-with the aws CLI (the profile and the bucket from ``launch_0161.local.json``); without it, nothing leaves the PC.
+with the aws CLI (``admin_profile`` and the bucket from ``launch_0161.local.json``); without it, nothing leaves the PC.
 
     python validation/pod/trunk_inputs_0144.py --cache <c3> --shards <shards_0191> --out <dir> [--upload --prefix 0144-g6e-s2]
 
@@ -82,7 +82,7 @@ def upload(out: str, prefix: str, aws: str, cfg: dict, run=subprocess.run) -> No
     src = json.load(open(os.path.join(out, "_from.local.json"), encoding="utf-8"))
     base = f"s3://{cfg['bucket']}/{prefix}/inputs/{CORPUS}/"
     for name, path in sorted(src.items()) + [("trunk_inputs.json", os.path.join(out, "trunk_inputs.json"))]:
-        run([aws, "s3", "cp", path, base + name, "--only-show-errors", "--profile", cfg["setup_profile"]], check=True)
+        run([aws, "s3", "cp", path, base + name, "--only-show-errors", "--profile", cfg["admin_profile"]], check=True)
         print(f"up: {name}", flush=True)
 
 
@@ -104,7 +104,8 @@ def main(argv=None) -> int:
         sys.path.insert(0, HERE)
         import launch_0161 as L
         cfg = L.load_local()
-        cfg.setdefault("setup_profile", "nick-admin")
+        if not cfg.get("admin_profile"):
+            raise SystemExit("launch_0161.local.json names no admin_profile (Nick's own sign-in, never root)")
         upload(a.out, a.prefix, a.aws, cfg)
     return 0
 
