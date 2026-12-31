@@ -73,6 +73,8 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
 - **Brave's search results are allowed; an answer written by Brave's own model is not used.** This order takes no
   external model's text into a signal or a reply (the rule above, and Nick's standing one). If Nick wants those
   endpoints used, he says so.
+- **Brave's results may be kept** (Nick, 2026-12-30 22:12: the plan allows storing them, "that's why I paid the pro ai
+  plan"). What it says about showing results to people is still recorded in item 0.
 - **Brave's key is Nick's.** He puts it where the reader finds it at run time, in an environment variable. It is
   never printed, logged, committed or written in a note, and a request's log keeps no header.
 - **A hard cap on Brave requests a day, in the code:** 500 until Nick sets his own number. At the cap the reader
