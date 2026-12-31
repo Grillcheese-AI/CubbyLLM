@@ -66,6 +66,8 @@ a free option for everyone powered by cubby". This order builds the engine for i
   - which of the sources answer today (the checks above are from 2026-10-22), and each one's format;
   - each source's terms of use, read and recorded: may its alerts be relayed, with its name, in a free feature open
     to everyone? A source whose terms forbid it is left out and listed for Nick;
+  - Brave's search APIs are allowed, on Nick's words of 2026-12-30 (his own plan). Their use is 0189's; nothing of
+    step A depends on them;
   - where the code goes in today's layout (0024's is under `cubbyllm/sources/news/`); the `standin/` paths above are
     from October;
   - the mechanism for the watch list below.

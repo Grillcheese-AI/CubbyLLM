@@ -27,13 +27,23 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
    - what 0024's archive and GDELT already hold about companies and their actions;
    - the candidate signals, as a list: what is measured, for which place or theme, and why it could move before an
      event. No history is read to write this list;
-   - the size of each download. Up to 10 GB with a note; more is Cowork's go; anything paid is Nick's.
+   - the size of each download. Up to 10 GB with a note; more is Cowork's go; anything paid is Nick's;
+   - for Brave's APIs: which endpoints the plan gives, each one's rate limit, and what the plan's terms say about
+     keeping results and about showing them to people. What only Nick's dashboard shows is asked of Nick.
 1. **Markets, daily:** broad indices, energy and metals, currencies and a measure of volatility, each mapped to the
    places it concerns. A number a day, against its own baseline.
 2. **Companies' actions, in the sectors that move first:** airlines, shipping, insurers, energy and defence. What
    counts is an action with a date and a place: a route or an operation suspended, staff withdrawn, a force majeure
    declared, cover repriced or refused, a filing that says so. Each kept with its source and its date. A report
    about a company is a reported claim, as in 0025.
+   - **Brave's search APIs, for two uses.** A live reading by place and by language (the news search's country,
+     language and last-day filters; the web search where the news index is thin). And dated lookups to find a
+     company's action and date it; the action is then kept with the publisher's page as its source.
+   - **It is never the held-back history.** A search of a past range returns what the index holds today, not what
+     was known then. The tests on 2015 to 2025 run on GDELT and on the archive, never on a search made now.
+   - `page_age` is the page's own date and can be a later change: it is checked against the text before it dates
+     anything. A result that carries `robots_decision`, or comes back blank, is left out and counted. A query
+     gives 500 results at most.
 3. **Change points** with 0020's toolkit, as in 0025: a shift is reported only when the change, its size and its
    persistence all pass.
 4. **The patterns, tested:** for each candidate, on 2015 to 2025, how often a shift was followed by an event of the
@@ -57,7 +67,16 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
 
 ## Constraints
 - The rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim).
-- **Open data only, and no spending** (Cowork's assumption, for Nick to confirm). Each source within its terms.
+- **Open data, plus Brave's search APIs under Nick's own plan** (Nick, 2026-12-30: he has had its highest plan since
+  2025, it allows AI use, and "all of brave apis are allowed"). No new spending: anything else paid is Nick's. Each
+  source within its terms.
+- **Brave's search results are allowed; an answer written by Brave's own model is not used.** This order takes no
+  external model's text into a signal or a reply (the rule above, and Nick's standing one). If Nick wants those
+  endpoints used, he says so.
+- **Brave's key is Nick's.** He puts it where the reader finds it at run time, in an environment variable. It is
+  never printed, logged, committed or written in a note, and a request's log keeps no header.
+- **A hard cap on Brave requests a day, in the code:** 500 until Nick sets his own number. At the cap the reader
+  stops and says so.
 - **The sectors above** are Cowork's assumption too, for Nick to confirm.
 - No external model. A signal is a measure of reporting and of prices, not of the world.
 - **This is a reading of risk to people in a place. It is not advice to buy or sell anything,** and nothing built
