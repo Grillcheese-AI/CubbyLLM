@@ -2,9 +2,9 @@
 
 Every field of item 5: the job and its block, the step, train and validation loss (with the chart, ``dash_chart``),
 tokens a second, the card's use and memory, the box's age, the job's spend against its ceiling and the program's
-against $1,000, the time left, the probe interval, and the generations grouped by item 5's styles, newest step
-first with the earlier steps kept. Served live, the page swaps its parts in from /parts.json
-(no reload; Nick, 2026-12-30). On a made state (``sample``) the page says "sample" in its title, in a banner
+against the sum of the ledger's envelopes, the time left, the probe interval, and the generations grouped by item
+5's styles, newest step first with the earlier steps kept. Served live, the page swaps its parts in from
+/parts.json (no reload; Nick, 2026-12-30). On a made state (``sample``) the page says "sample" in its title, in a banner
 and in every section. Everything from the state is escaped here, in the page and in its parts. Nothing outside
 is loaded: the styles, the script and the logo are inlined, and the live page fetches only its own server's
 /parts.json, so it reads the same on the box, through the tunnel, and at home.
@@ -78,7 +78,8 @@ def tiles(st: dict, d: dict) -> str:
         _tile("Box age", _hours(d["box_age_h"]), f"{st['box']['type']}, since {_utc(st['box']['started'])}"),
         _tile("Job spend", f"${sp['job_usd']:,.2f}", job_note, meter=d["job_share"]),
         _tile("Program spend", f"${sp['program_usd']:,.2f}",
-              f"of ${S.PROGRAM_USD:,.0f}, {d['program_share'] * 100:.1f}%", meter=d["program_share"]),
+              f"of ${d['program_usd']:,.0f} in {len(sp['envelopes'])} envelopes, {d['program_share'] * 100:.1f}%",
+              meter=d["program_share"]),
         _tile("Time left", _hours(d["time_left_h"]), left),
         _tile("Probes", f"every {pr['every']:,} steps", probe_note),
     ]) + "</div>"

@@ -157,3 +157,16 @@ def test_the_page_carries_the_reworked_logo_and_icon_inlined():
         svg = open(path, encoding="utf-8").read()
         assert base64.b64encode(svg.encode()).decode() in page
     assert "<link rel='icon' href='data:image/svg+xml;base64," in page
+
+
+def test_the_program_s_line_is_the_envelopes_sum_never_a_figure_in_the_page():
+    d = S.derived(ST)
+    assert d["program_usd"] == 1140 and abs(d["program_share"] - 12.61 / 1140) < 1e-9
+    assert "of $1,140 in 5 envelopes" in P.render(ST)
+    st = copy.deepcopy(ST)
+    st["spend"]["envelopes"][-1]["usd"] = 150                      # the ledger moves, the page follows
+    assert "of $1,240 in 5 envelopes" in P.render(st)
+    for src in ("dash_page.py", "dash_state.py", "dash_view.py"):
+        assert "1140" not in (ROOT / "validation" / "pod" / src).read_text(encoding="utf-8")
+    del st["spend"]["envelopes"]
+    assert "spend.envelopes: the ledger's envelopes, each a name and its dollars" in S.check(st)

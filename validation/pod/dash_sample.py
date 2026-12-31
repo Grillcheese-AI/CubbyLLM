@@ -69,6 +69,11 @@ def _loss(step: int) -> float:
     return round(2.55 + 9.3 * math.exp(-step / 1400) + 0.04 * math.sin(step / 333), 4)
 
 
+# 0182's budget table (Nick, 2026-12-31): the ledger's envelopes, as the box's state will carry them
+ENVELOPES = (("the 1B trunk", 800), ("the first session", 40), ("other jobs", 110),
+             ("tests and inference", 140), ("the reserve", 50))
+
+
 def sample_state() -> dict:
     gens = [{"step": st, "style": style, "id": pid, "lang": lang, "prompt": prompt, "output": outs[i]}
             for style, pid, lang, prompt, outs in LINES for i, st in enumerate(STEPS)]
@@ -84,5 +89,6 @@ def sample_state() -> dict:
             "step": 12500, "steps_total": 30000, "steps_per_s": 0.95, "loss": loss, "tokens_per_s": 19400,
             "card": {"use_pct": 96, "mem_used_gb": 71.4, "mem_total_gb": 96.0},
             "box": {"type": "g7e.2xlarge", "started": "2026-12-30T23:55:00Z"},
-            "spend": {"job_usd": 12.61, "ceiling_usd": 40.0, "program_usd": 12.61, "price_usd_h": 3.36312},
+            "spend": {"job_usd": 12.61, "ceiling_usd": 40.0, "program_usd": 12.61, "price_usd_h": 3.36312,
+                      "envelopes": [dict(name=n, usd=u) for n, u in ENVELOPES]},
             "probe": {"every": 500, "share_pct": 1.7, "widened": False}, "generations": gens}
