@@ -1,5 +1,5 @@
 # 0186 — A cut name is never certified
-status: approved (Cowork, 2026-12-30 18:14, found reading 0181's count read); taker: Code C, after 0181, 0185 and 0184; next: item 0, the count from the logs only
+status: approved (Cowork, 2026-12-30 18:14, found reading 0181's count read); taker: Code C, after 0181, 0185, 0025 and 0184; next: item 0, the count from the logs only
 written: 2026-12-30 by Cowork · follows: 0181 (its count read), 0160 and 0162 (the possessive seed) · hypothesis: none
 
 ## Why

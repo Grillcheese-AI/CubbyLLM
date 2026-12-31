@@ -1,5 +1,5 @@
 # 0025 — World watch: official warnings, tension signals and their change points
-status: open
+status: approved (Nick, 2026-10-22: "yes"); taker: Code C, right after 0185 (Nick, 2026-12-30: the world watch right after the collector); next: item 0 of the 2026-12-30 amendment, with no change anywhere
 written: 2026-10-22 by Cowork · approved: 2026-10-22 by Nick ("yes") · hypothesis: H-K12 (proposed: the world's state from event streams),
 with H-F2 (temporal worlds) · **after 0024 (the archive) and 0020 (the change-point toolkit)**
 
@@ -58,6 +58,39 @@ material, cooperation or conflict), a Goldstein score (-10 to +10, conflict to c
 ## Out of scope
 - Forecasts, scenarios, the branching tree: order 0026.
 - Warnings issued by Cubby itself.
+
+## Cowork's amendment (2026-12-30 22:02, on Nick's words that day)
+Nick: the world watch goes right after the collector; the GDELT history may go on G:; and "the family watch should be
+a free option for everyone powered by cubby". This order builds the engine for it. The public feature is 0188.
+- **Item 0 first, with no change anywhere.** Put to Cowork:
+  - which of the sources answer today (the checks above are from 2026-10-22), and each one's format;
+  - each source's terms of use, read and recorded: may its alerts be relayed, with its name, in a free feature open
+    to everyone? A source whose terms forbid it is left out and listed for Nick;
+  - where the code goes in today's layout (0024's is under `cubbyllm/sources/news/`); the `standin/` paths above are
+    from October;
+  - the mechanism for the watch list below.
+- **Two steps, in this order.** Step A is the warnings. Step B is the signals and their change points. Each keeps
+  its acceptance lines above. Step A is read and ruled before step B starts.
+- **Added to the warnings: official travel advice.** The Government of Canada's travel advice and advisories first.
+  Other governments' (the United States, the United Kingdom, France) only where item 0 finds terms that allow it.
+  Each is kept as an official statement: the issuer, the level, the country or region, the date it was issued or
+  changed.
+- **The watch list, for 0188.** Given a list of places, the warnings and the travel advice that concern them, and
+  what changed since a given time: issued, raised, lowered, ended. Fixed sentences filled from the alert's own
+  fields, in English and in French, each with its issuer, its dates and the official channel. No model writes them.
+  An alert past its expiry is never given as current.
+  - Added to the acceptance of step A: on 7 days of polling, for 20 places chosen by Cowork before the polling
+    starts, every change the sources published for those places is in the watch list's changes, none is there that
+    a source didn't publish, and none is given after its expiry. Counted against the sources' own records.
+- **GDELT's 2015 to 2025 history (38.2 GB): on G:, on Nick's yes (2026-12-30).** In a folder of its own; nothing
+  else on G: is read, written or moved. Cowork's go for the download (open data, under 50 GB, G: has over three
+  times the size free). It starts once the collector runs again (0185), with an inbox note, and never while a held
+  read is on the card.
+- **The sets are Cowork's,** as from 0180 on: the 20 questions and the 20 places are written from one brief and
+  split by a salt. The 10 dated events and the 10 quiet pairs of step B are chosen by Cowork and Nick before the 2025
+  signals are built.
+- **Nothing here is public.** Every flag stays off for users. What is shown to people, and when, is 0188's and
+  Nick's.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->

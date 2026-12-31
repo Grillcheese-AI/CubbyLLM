@@ -68,7 +68,8 @@ security review. Nick: "both" (this, and a morning briefing Cowork runs).
 ## Out of scope
 - Turning news on in the served brain (`CB_WEB_REPORT` and the rest): Nick's.
 - 0093's read, 0025 (the world watch) and 0026 (the forecasts): their own orders, after this one.
-- GDELT's 2015 to 2025 history.
+- GDELT's 2015 to 2025 history: 0025's, on G: on Nick's yes of 2026-12-30, in a folder of its own. That yes covers the
+  history only. This order's archive still never goes on G: unless Nick says so.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
