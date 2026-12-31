@@ -92,6 +92,33 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
 5. **One reading, only if it earns it:** a combined signal by place is kept only if, on the years held back, it
    beats each stream alone. If it doesn't, the streams are shown apart and the order says so.
 
+## From Gemini's outline (Nick, 2026-12-30 22:26: "it suggested an llm but we will use cubby instead")
+Nick pasted an outline: GDELT to spot what is unusual, Brave for context, a language model to reason from
+precursors to consequences, forecasts scored afterwards. No figure of it enters this order. Each point taken is
+checked against its source in item 0 before it enters the code (GDELT's codebook for the event codes).
+- **Taken:**
+  - **Counts by distinct publisher, never by raw mentions.** One wire story carried by 200 sites is one report.
+    This also corrects 0025's step B, which weighted by mentions.
+  - **`kind` on every ledger record: an action or a statement.** A deployment, a closure or a filing is an action;
+    a threat or a rumour is a statement. The share of each is a candidate of its own.
+  - **A pattern has layers.** Its precursors are structural, accelerant or trigger; what follows is first, second
+    or third order. These are fields of a candidate pattern.
+  - **The precursor completion ratio:** for a frozen pattern, the precursors seen over the precursors it needs. The
+    missing ones are its tripwires: each becomes a watch on GDELT and the archive, and a live Brave search.
+  - **What argues against** is listed with every reading: the signals of easing seen in the same window.
+  - **A forecast is a dated yes-or-no claim, scored by its Brier score once the date passes.** That is 0026's.
+- **Not taken:**
+  - **A language model as the reasoner.** Here no model writes a pattern. Patterns are counted on the build years,
+    kept if they hold on the choosing years, frozen, and tested once on the held years. So an event with no counted
+    pattern behind it gets no reading: it is listed as "no analogue", for a person to look at.
+  - **Brave for the past.** No backtest runs on a search made now, and no Brave address is evidence (above).
+  - **BigQuery.** It is billed by use, which is Nick's. The 15-minute files and the history on disk do the same work.
+  - **Brave's Goggles to push some sources up and others down.** Ranking sources is Nick's (0043).
+  - **A risk level from probability times severity times urgency.** No level of Cubby's own before it has a record.
+- **What Cubby gains by not using a language model here:** a model trained on the web already knows how past crises
+  ended, so its test on the past proves little. A count has no memory of the outcome. Its record on the held years
+  is a real one.
+
 ## Acceptance (pre-registered)
 - **The split is fixed now:** 2015 to 2021 to build on, 2022 to 2023 to choose on, 2024 to 2025 held back and read
   once. The candidates and their windows are frozen, with a hash, before any history is read.

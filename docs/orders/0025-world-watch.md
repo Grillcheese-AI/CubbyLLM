@@ -91,6 +91,9 @@ a free option for everyone powered by cubby". This order builds the engine for i
 - **The sets are Cowork's,** as from 0180 on: the 20 questions and the 20 places are written from one brief and
   split by a salt. The 10 dated events and the 10 quiet pairs of step B are chosen by Cowork and Nick before the 2025
   signals are built.
+- **Step B counts by distinct publisher,** not by mentions (corrected 2026-12-30 with 0189): one wire story carried
+  by many sites is one report. The Goldstein mean is taken over distinct publishers; the mention-weighted one is
+  reported beside it, with no line.
 - **After step B: 0189,** which adds markets and companies' actions to the news signals and tests the three together
   as one reading of risk by region.
 - **Nothing here is public.** Every flag stays off for users. What is shown to people, and when, is 0188's and
