@@ -166,8 +166,9 @@ class Archive:
             cfg = json.loads(pathlib.Path(manifest).read_text(encoding="utf-8")).get("gdelt") or {}
             if cfg.get("status") == "active":                 # the structured event source (news_gdelt.py)
                 try:
+                    from ...local_paths import value          # the environment, then paths.local.json (0185)
                     from .gdelt import Gdelt, hdc_known
-                    g = Gdelt(self.root / "gdelt", self.fetch, hdc_known(os.environ.get("CUBBY_HDC_WORLD")))
+                    g = Gdelt(self.root / "gdelt", self.fetch, hdc_known(value("CUBBY_HDC_WORLD")))
                     rows.append(g.poll(tuple(cfg.get("streams", ["en"]))))
                     if os.environ.get("CB_CASCADE") == "1":   # order 0134: the rows into the events' store
                         from ...cascades.hooks import archive_poll
@@ -189,15 +190,42 @@ class Archive:
         class _L:
             def __enter__(self):
                 self.p = archive.root / "_poll.lock"
-                if self.p.exists() and time.time() - self.p.stat().st_mtime > 3600:
-                    self.p.unlink()                           # a poller that died an hour ago holds nothing
+                if self.p.exists() and (time.time() - self.p.stat().st_mtime > 3600 or not _holder_alive(self.p)):
+                    self.p.unlink(missing_ok=True)            # a poller that died (killed, or an hour ago) holds nothing
                 self.fd = os.open(self.p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(self.fd, str(os.getpid()).encode())  # order 0185: the lock names its poller
                 return self
 
             def __exit__(self, *exc):
                 os.close(self.fd)
                 self.p.unlink()
         return _L()
+
+
+def _holder_alive(lock: pathlib.Path) -> bool:
+    """The poller a lock names is running (order 0185). A lock naming no pid (older pollers) counts as held."""
+    try:
+        pid = int(lock.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return True
+    if os.name != "nt":
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+        return True
+    import ctypes                                             # os.kill(pid, 0) would send Ctrl+C on Windows
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    h = k.OpenProcess(0x1000, False, pid)                     # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return ctypes.get_last_error() == 5                   # access denied: it runs, under someone else
+    try:
+        code = ctypes.c_ulong()
+        return bool(k.GetExitCodeProcess(h, ctypes.byref(code))) and code.value == 259    # STILL_ACTIVE
+    finally:
+        k.CloseHandle(h)
 
 
 def stats(root, manifest=MANIFEST) -> dict:

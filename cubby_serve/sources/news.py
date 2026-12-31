@@ -7,7 +7,11 @@ archive itself (its day files, robots and crawl delay over the fetch it is hande
     python -m cubby_serve.sources.news --root <dir> --once       a manual or catch-up poll
     python -m cubby_serve.sources.news --root <dir> --every 3600 the loop
     python -m cubby_serve.sources.news --root <dir> --stats      items per feed per day, duplicates, size
-(``python standin/news_archive.py ...`` runs this too, for one cycle.) The root defaults to ``CUBBY_NEWS_ARCHIVE``.
+    python -m cubby_serve.sources.news --once --health --stop-under-gb 5     the hourly task's run (order 0185)
+(``python standin/news_archive.py ...`` runs this too, for one cycle.) The root defaults to ``CUBBY_NEWS_ARCHIVE`` (the
+environment, then ``paths.local.json``). Every runner skips a poll while ``<root>/PAUSE-NEWS`` exists (absent, nothing
+changes); ``--health`` (off by default) writes ``<root>/_health.json`` after the run and, with ``--stop-under-gb``,
+fetches nothing while the archive's drive is under that line (``cubbyllm.sources.news.health``).
 
 Wired: WIRED (the server's ``--news-archive``; the plugins' fetch).
 """
@@ -15,12 +19,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import threading
 import time
 import urllib.error
 import urllib.request
 
+from cubbyllm.local_paths import value
+from cubbyllm.sources.news import health as nh
 from cubbyllm.sources.news.archive import MANIFEST, Archive, stats
 
 __wiring__ = "WIRED"
@@ -49,6 +54,10 @@ def start_poller(root, every_s: int = 3600, manifest=MANIFEST, log=print) -> thr
     def run():
         while True:
             try:
+                if nh.paused(root):
+                    log("news archive: PAUSE-NEWS in place; nothing fetched")
+                    time.sleep(every_s)
+                    continue
                 rows = Archive(root, fetch=get).poll_all(manifest)
                 log(f"news archive: +{sum(r['new'] for r in rows)} items from {len(rows)} feeds")
             except FileExistsError:
@@ -61,22 +70,47 @@ def start_poller(root, every_s: int = 3600, manifest=MANIFEST, log=print) -> thr
     return t
 
 
+def run_once(root, manifest=MANIFEST, fetch=get, stop_under_gb: float = 0.0) -> dict:
+    """One poll with its health line (order 0185, the hourly task): the pause and the disk line are read before
+    anything is fetched; the line is written whatever the run did, and returned."""
+    if nh.paused(root):
+        h = nh.health(root, [], note=f"paused: {nh.PAUSE} in place; nothing fetched", is_paused=True)
+    elif stop_under_gb and nh.free_gb(root) < stop_under_gb:
+        h = nh.health(root, [], note=f"stopped: the drive is under {stop_under_gb:g} GB free; nothing fetched",
+                      stopped=True)
+    else:
+        try:
+            h = nh.health(root, Archive(root, fetch=fetch).poll_all(manifest))
+        except FileExistsError:
+            h = nh.health(root, [], note="another poller holds the lock; skipped")
+    nh.write(root, h)
+    return h
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="the news archive's poller (order 0024)")
-    ap.add_argument("--root", default=os.environ.get("CUBBY_NEWS_ARCHIVE"), help="the archive folder (CUBBY_NEWS_ARCHIVE)")
+    ap.add_argument("--root", default=value("CUBBY_NEWS_ARCHIVE"), help="the archive folder (CUBBY_NEWS_ARCHIVE)")
     ap.add_argument("--manifest", default=str(MANIFEST))
     ap.add_argument("--once", action="store_true", help="one poll, then exit")
     ap.add_argument("--every", type=int, default=0, help="poll every N seconds until stopped")
     ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--health", action="store_true", help="write <root>/_health.json after the run (order 0185)")
+    ap.add_argument("--stop-under-gb", type=float, default=0.0, help="with --health: fetch nothing under this line")
     a = ap.parse_args()
     if not a.root:
         ap.error("give --root or set CUBBY_NEWS_ARCHIVE")
     if a.stats:
         print(json.dumps(stats(a.root, a.manifest), indent=1))
         return
+    if a.health and (a.once or not a.every):
+        print(json.dumps(run_once(a.root, a.manifest, stop_under_gb=a.stop_under_gb), ensure_ascii=False), flush=True)
+        return
     while True:
-        for r in Archive(a.root, fetch=get).poll_all(a.manifest):
-            print(json.dumps(r, ensure_ascii=False), flush=True)
+        if nh.paused(a.root):
+            print(json.dumps({"feed": "pause", "new": 0, "note": f"{nh.PAUSE} in place; nothing fetched"}), flush=True)
+        else:
+            for r in Archive(a.root, fetch=get).poll_all(a.manifest):
+                print(json.dumps(r, ensure_ascii=False), flush=True)
         if not a.every or a.once:
             return
         time.sleep(a.every)
