@@ -8,7 +8,10 @@ takes nothing ends with the box. A line is read only here, never while a phase r
 
 What a line may say, checked on the box (``check``), whatever the launcher checked: ``nonce`` (1-64 of
 ``[A-Za-z0-9_.:-]``), ``commit`` (12 hex digits), ``argv`` (exactly ``["--until", <one of ALLOWED_UNTIL>]``), and
-``by`` / ``at`` (kept, not used). Any other key refuses the line. Nothing in a line is run, or read as a path.
+``by`` / ``at`` (kept, not used), and ``ceiling_usd``, optional (Nick, 2026-12-31: "let the machine run until im back"):
+the session's new ceiling, a number above what the session has spent and at most ``MAX_CEILING_USD``. A line with a
+ceiling whose ``--until`` names a phase already done only moves the ceiling: the OS stop is armed again from it and
+the box goes on waiting, running nothing. Any other key refuses the line. Nothing in a line is run, or read as a path.
 
 What the box takes (``take``): only ``code/code-<commit>.tar.gz`` from its own session's remote, whose ``.sha256``
 file names the archive's own sha256 and whose ``git archive`` header names the commit. It is unpacked with
@@ -16,8 +19,9 @@ tarfile's ``data`` filter (no absolute path, no ``..``, no link out) into a new 
 commit's ``gpu_pip`` differs from the running code's, every line must be pinned and the Python a venv, and each line
 is installed alone. Then the line goes in the state (``next``), and the kit runs again from the new code with the
 same ``--plan``, ``--work`` and ``--remote`` and the line's argv (``os.execv``, after a ``chdir``). The session's plan
-and clock are the state's, so a line can't move the ceiling. A line refused for any reason is recorded in the state
-with why, and the box goes on waiting.
+and clock are the state's: only a line's ``ceiling_usd`` moves the ceiling, written into the state's plan before the
+kit runs again (each change kept in ``state['ceilings']``), so the clock and the OS stop are the new ceiling's. A line
+refused for any reason is recorded in the state with why, and the box goes on waiting.
 
 Wired: WIRED (``kit_0144.main``).
 """
@@ -40,9 +44,10 @@ __wiring__ = "WIRED"
 LINE = "next/line.json"
 POLL_S = 60.0
 END_MIN = 3                                          # the wait ends this close to the ceiling's stop
-ALLOWED_UNTIL = ("build", "fetch", "kernels", "rate", "flex", "pair", "trunk_step", "qfhrr", "facts")   # not self, not done (it stops)
+ALLOWED_UNTIL = ("build", "fetch", "kernels", "rate", "flex", "pair", "trunk_step", "trunk", "qfhrr", "facts")   # not self, not done
+MAX_CEILING_USD = 330.0                  # Nick, 2026-12-31: the g6e until he is back, Monday or Tuesday ($330 to Wednesday 10:00)
 AGAIN = ("self", "build", "fetch")      # the phases a kit runs again on every start; any other done phase it skips
-KEYS = {"nonce", "commit", "argv", "by", "at"}
+KEYS = {"nonce", "commit", "argv", "by", "at", "ceiling_usd"}
 NONCE = re.compile(r"^[A-Za-z0-9_.:-]{1,64}$")
 COMMIT = re.compile(r"^[0-9a-f]{12}$")
 PINNED = re.compile(r"^[A-Za-z0-9_.-]+==[0-9][A-Za-z0-9_.+!-]*( --index-url https://download\.pytorch\.org/whl/[a-z0-9]+)?$")
@@ -78,7 +83,45 @@ def check(line) -> tuple[str, list[str]]:
     argv = line.get("argv")
     if not (isinstance(argv, list) and len(argv) == 2 and argv[0] == "--until" and argv[1] in ALLOWED_UNTIL):
         raise Refused(f"the line's argv is not ['--until', one of {list(ALLOWED_UNTIL)}]")
+    c = line.get("ceiling_usd")
+    if c is not None and not (isinstance(c, (int, float)) and not isinstance(c, bool) and 0 < c <= MAX_CEILING_USD):
+        raise Refused(f"the line's ceiling_usd is not a number in (0, {MAX_CEILING_USD:g}]")
     return line["commit"], list(argv)
+
+
+def raise_ceiling(ctx, line: dict) -> None:
+    """A line's ``ceiling_usd`` into the state's plan, kept in ``state['ceilings']``; refused at or under what is spent."""
+    c = line.get("ceiling_usd")
+    if c is None:
+        return
+    plan = ctx.state["plan"]
+    spent = ctx.clock.used_h() * float(plan["usd_per_hour"])
+    if float(c) <= spent + float(plan.get("reserve_h", 0.5)) * float(plan["usd_per_hour"]):
+        raise Refused(f"ceiling_usd {c:g} is not above the ${spent:.2f} spent and the reserve")
+    with STATE_LOCK:
+        ctx.state.setdefault("ceilings", []).append({"from": plan["session_ceiling_usd"], "to": float(c), "nonce": line["nonce"],
+                                                     "by": line.get("by"), "at": time.strftime("%F %T")})
+        plan["session_ceiling_usd"] = float(c)
+        ctx.state.setdefault("clock", {})["ceiling_usd"] = float(c)       # the clock's hours (Clock.hours reads it)
+
+
+def ceiling_only(ctx, line: dict) -> bool:
+    """A line that only moves the ceiling: ``ceiling_usd`` with ``--until`` a phase done (and not run again)."""
+    commit, argv = check(line)
+    return (line.get("ceiling_usd") is not None and argv[1] not in AGAIN
+            and argv[1] in (ctx.state.get("done") or []))
+
+
+def rearm(ctx, run=subprocess.run) -> int:
+    """The OS stop from the ceiling now in the state, replacing the wait's (``shutdown -h`` again replaces it)."""
+    minutes = ctx.clock.os_stop_minutes()
+    if not getattr(ctx, "smoke", False):
+        run(["sudo", "shutdown", "-h", f"+{minutes}"], check=True, timeout=60)
+    with STATE_LOCK:
+        w = ctx.state.get("waiting")
+        if isinstance(w, dict):
+            w.update(minutes=minutes, deadline=time.time() + 60 * minutes, stop=f"sudo shutdown -h +{minutes}")
+    return minutes
 
 
 def unpack(archive: str, commit: str, dest: str) -> None:
@@ -172,7 +215,7 @@ def record(ctx, key: str, **what) -> None:
     write_state(ctx.remote, ctx.work, ctx.state)
 
 
-def wait(ctx, a, exec_fn=None, sleep=time.sleep, poll_s: float = POLL_S, pip=None) -> str:
+def wait(ctx, a, exec_fn=None, sleep=time.sleep, poll_s: float = POLL_S, pip=None, stop_run=None) -> str:
     """The held wait: a line taken ends it in ``exec_fn`` (the kit again, from the new code); the ceiling, in "ceiling"."""
     say(ctx, f"held: waiting for a next line at {LINE}, every {poll_s:g} s, until the ceiling's stop")
     d = os.path.join(ctx.work, "next")
@@ -186,13 +229,22 @@ def wait(ctx, a, exec_fn=None, sleep=time.sleep, poll_s: float = POLL_S, pip=Non
         if got and got[0] not in ((ctx.state.get("next") or {}).get("seen") or []):
             key, line = got
             try:
+                if ceiling_only(ctx, line):
+                    raise_ceiling(ctx, line)
+                    minutes = rearm(ctx, **({"run": stop_run} if stop_run else {}))
+                    record(ctx, key, ceiling_only=True, ceiling_usd=line["ceiling_usd"], os_stop_min=minutes)
+                    say(ctx, f"held: the line {key} moves the ceiling to ${line['ceiling_usd']:g}: the stop in {minutes} min; waiting on")
+                    sleep(poll_s)
+                    continue
                 argv, root = take(ctx, a, line, len((ctx.state.get("next") or {}).get("seen") or []), pip)
+                raise_ceiling(ctx, line)
             except Refused as e:
                 record(ctx, key, refused=str(e))
                 say(ctx, f"held: the line {key} is refused: {e}")
             else:
                 cmd = [sys.executable, "-u", KIT, "--plan", a.plan, "--work", a.work, "--remote", a.remote, *argv]
-                record(ctx, key, taken=True, commit=line["commit"], argv=argv, root=os.path.basename(root))
+                record(ctx, key, taken=True, commit=line["commit"], argv=argv, root=os.path.basename(root),
+                       **({"ceiling_usd": line["ceiling_usd"]} if line.get("ceiling_usd") is not None else {}))
                 say(ctx, f"held: the line {key} is taken: commit {line['commit']}, {' '.join(argv)}; the kit again")
                 (exec_fn or _exec)(root, cmd)
                 return "taken"

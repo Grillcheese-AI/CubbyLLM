@@ -147,7 +147,7 @@ def test_the_page_at_home_reads_the_mirror_from_s3_at_most_once_a_minute(tmp_pat
     def run(cmd, **k):
         calls.append(cmd)
         with open(cmd[4], "w", encoding="utf-8") as f:
-            json.dump(dict(dash_sample.sample_state(), step=len(calls)), f)
+            json.dump(dict(dash_sample.sample_state(), step=len(calls), latest={"step": len(calls)}), f)
         return subprocess.CompletedProcess(cmd, 0, "", "")
     get = V.from_s3("s3://made-bucket/0144-s1/dash/state.json", "cubby-launcher", "aws", 60, run, lambda: t[0])
     assert get()["step"] == 1 and get()["step"] == 1                # within the minute: no second fetch
@@ -170,3 +170,29 @@ def test_a_mirror_that_can_t_be_read_is_an_error_the_page_keeps_its_frame_on(tmp
         raise AssertionError("no refusal")
     except SystemExit as e:
         assert e.code == 2                                          # --s3 needs --profile
+
+
+def test_a_box_sending_no_step_line_gets_it_from_the_newest_slots_records_on_s3(tmp_path):
+    import dash_sample
+    import dash_view as V
+    rec = [{"step": 250, "loss": 6.17, "lr": 5e-4, "gnorm": 1.27, "tok_s": 18488.0, "tokens": 32768000, "hours": 0.49,
+            "phase": "warm"}, {"step": 250, "val": {"_mix": 5.8955, "_copy": 12.47, "books": 6.61}}]
+    calls = []
+
+    def run(cmd, **k):
+        calls.append(cmd)
+        if cmd[2] == "ls":
+            out = ("2026-12-31 07:01:00   10 0144-s1/runs/rate/k0144_rate_metrics.jsonl\n"
+                   "2026-12-31 07:25:54 5542 0144-s1/runs/tied/k0144_tied_metrics.jsonl\n"
+                   "2026-12-31 07:25:50   99 0144-s1/runs/tied/k0144_tied_slota.pt\n")
+            return subprocess.CompletedProcess(cmd, 0, out, "")
+        with open(cmd[4], "w", encoding="utf-8") as f:
+            if cmd[3].endswith("state.json"):
+                json.dump({k: v for k, v in dash_sample.sample_state().items() if k not in ("latest", "val_latest", "run")}, f)
+            else:
+                f.write("\n".join(json.dumps(r) for r in rec) + "\n")
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+    st = V.from_s3("s3://made-bucket/0144-s1/dash/state.json", "cubby-launcher", "aws", 60, run, lambda: 0.0)()
+    assert st["latest"]["phase"] == "warm" and st["latest"]["lr"] == 5e-4 and st["latest"]["step"] == 250
+    assert st["val_latest"]["mix"] == 5.8955 and st["run"] == "tied" and st["latest_from"] == "2026-12-31 07:25:54"
+    assert calls[2][3] == "s3://made-bucket/0144-s1/runs/tied/k0144_tied_metrics.jsonl"     # the newest records

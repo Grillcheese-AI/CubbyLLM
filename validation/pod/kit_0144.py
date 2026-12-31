@@ -58,6 +58,7 @@ import kit_0144_train as KT  # noqa: E402
 import kit_0146_facts as KF  # noqa: E402
 import kit_0144_flex as KX  # noqa: E402
 import kit_0144_next as NX  # noqa: E402
+import kit_0144_trunk as KR  # noqa: E402
 import kit_0144_stop as S  # noqa: E402
 import kit_0146_qfhrr as KQ  # noqa: E402
 import dash_box as DB  # noqa: E402
@@ -66,7 +67,7 @@ from pod_remote import STATE_LOCK, fetch, open_remote, read_state, redact, write
 
 __wiring__ = "STANDALONE"
 
-PHASES = ("self", "build", "fetch", "kernels", "rate", "flex", "pair", "trunk_step", "qfhrr", "facts", "done")   # flex: 0161 ruling 11; trunk_step: Cowork 12-31 07:14
+PHASES = ("self", "build", "fetch", "kernels", "rate", "flex", "pair", "trunk_step", "trunk", "qfhrr", "facts", "done")   # 0161 rulings 11, 12
 MANIFEST = "pod_inputs.json"
 FAIL_STOP_MIN = 5                                    # a box whose kit ended on a failure stops this long after
 
@@ -171,7 +172,7 @@ def ended(ctx, phase, why: str, stop: bool = True) -> None:
 
 
 def phase_fn(name: str):
-    return {"self": S.self_check, "build": build, "fetch": P.fetch_inputs, "kernels": P.kernels, "rate": KT.rate, "flex": KX.flex, "pair": KT.pair, "trunk_step": KX.trunk_step,
+    return {"self": S.self_check, "build": build, "fetch": P.fetch_inputs, "kernels": P.kernels, "rate": KT.rate, "flex": KX.flex, "pair": KT.pair, "trunk_step": KX.trunk_step, "trunk": KR.trunk,
             "qfhrr": KQ.qfhrr, "facts": KF.facts, "done": done}[name]
 
 

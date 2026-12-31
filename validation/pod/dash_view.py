@@ -33,6 +33,7 @@ if HERE not in sys.path:
 
 import dash_page  # noqa: E402
 import dash_sample  # noqa: E402
+import dash_box  # noqa: E402
 import dash_state  # noqa: E402
 
 __wiring__ = "STANDALONE"
@@ -54,8 +55,9 @@ def s3_url(spec: str, local: str = LOCAL) -> str:
 
 def from_s3(url: str, profile: str, aws: str = "aws", every_s: float = 60, run=subprocess.run, clock=time.time):
     """A function giving the mirror's state, fetched again at most every ``every_s``; a failed fetch is an OSError
-    (the page keeps its last frame and says since when it can't reach it)."""
-    tmp, last = os.path.join(tempfile.mkdtemp(prefix="dash_s3_"), "state.json"), [None]
+    (the page keeps its last frame and says since when it can't reach it). A box whose code sends no step line
+    (before 33cd6078) gets it from the trainer's records the slot watcher puts under ``runs/`` (``slot_detail``)."""
+    tmp, last, extra = os.path.join(tempfile.mkdtemp(prefix="dash_s3_"), "state.json"), [None], [{}]
 
     def get() -> dict:
         if last[0] is None or clock() - last[0] >= every_s:
@@ -64,8 +66,43 @@ def from_s3(url: str, profile: str, aws: str = "aws", every_s: float = 60, run=s
             if p.returncode != 0:
                 raise OSError(f"the mirror could not be read ({(p.stderr or p.stdout).strip()[-200:]})")
             last[0] = clock()
-        return dash_state.load(tmp)
+            st = dash_state.load(tmp)
+            if "latest" not in st:
+                try:
+                    extra[0] = slot_detail(url, profile, aws, os.path.dirname(tmp), run)
+                except (OSError, ValueError, subprocess.SubprocessError):
+                    pass                             # the page goes on without the step line
+            else:
+                extra[0] = {}
+        st = dash_state.load(tmp)
+        return {**st, **extra[0]} if "latest" not in st else st
     return get
+
+
+def slot_detail(url: str, profile: str, aws: str, d: str, run=subprocess.run) -> dict:
+    """The step line, the validation and the run's name from the newest ``runs/*/<name>_metrics.jsonl`` on S3 (put
+    with each slot), with when it was put: ``latest_from``."""
+    base = url[: -len("dash/state.json")] + "runs/"
+    p = run([aws, "s3", "ls", base, "--recursive", "--profile", profile], capture_output=True, text=True, timeout=120)
+    if p.returncode != 0:
+        raise OSError(p.stderr[-200:])
+    rows = [ln.split(None, 3) for ln in p.stdout.splitlines() if ln.strip().endswith("_metrics.jsonl")]
+    if not rows:
+        return {}
+    day, hm, _size, key = max(rows, key=lambda r: (r[0], r[1]))
+    local = os.path.join(d, "metrics.jsonl")
+    bucket = url[len("s3://"):].split("/", 1)[0]
+    q = run([aws, "s3", "cp", f"s3://{bucket}/{key}", local, "--profile", profile, "--only-show-errors"],
+            capture_output=True, text=True, timeout=120)
+    if q.returncode != 0:
+        raise OSError(q.stderr[-200:])
+    recs = [json.loads(x) for x in open(local, encoding="utf-8") if x.strip()]
+    m = dash_box.from_metrics(recs)
+    out = {k: m[k] for k in ("latest", "val_latest") if k in m}
+    if out:
+        out["run"] = dash_box.run_name(os.path.basename(key))
+        out["latest_from"] = f"{day} {hm}"
+    return out
 
 
 def source(args) -> callable:
