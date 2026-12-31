@@ -196,8 +196,12 @@ HELD = {
        for c, a in (("OwnTable", "own"), ("OwnSet", "added"), ("OwnSet", "released"))},
     "BraveBackend._next": ("shared", "the search API's rate clock, one for the server on purpose"),
     **{f"Archive.{a}": ("shared", "the news archive's poller (the owner's): its crawl clock, robots, keys and file "
-                                  "lock; no asker's words") for a in ("_last", "_robots", "keys", "fd", "p")},
+                                  "lock, and the bot checks' hold count (0185); no asker's words") for a in (
+        "_last", "_robots", "keys", "fd", "p", "challenge_hold")},
     "Gdelt.ids": ("shared", "the events the archive holds, by id (the poller's)"),
+    **{f"Store.{a}": ("shared", "the official warnings' store (0025), written by the archive's poller (the owner's): "
+                                "each statement's versions, its issuer's changes, the files kept; no asker's words")
+       for a in ("_changes", "declared", "kept", "last", "n_versions", "names")},
     **{f"{c}.{a}": ("boot", "made on first use: the same whoever asks") for c, a in (
         ("WikiNamesakes", "_ns_state"), ("WebSource", "_aliases"), ("Cubby450mTalk", "_vocab"))},
     **{f"Library.{a}": ("boot", "the skills library: the night practice and the host's discount change it (the "
