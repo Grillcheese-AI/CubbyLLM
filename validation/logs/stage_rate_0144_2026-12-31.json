@@ -1,0 +1,219 @@
+{
+ "order": "0144",
+ "what": "the rate slice: the mix's blocks, the screen's drop list applied inside them",
+ "drop_list_sha256": "d05d5d7fc94a7c8a0b07581a59df18c968af1bdd8e0256d17894e64a7c0846ab",
+ "tokens_wanted": 30000000,
+ "slice_tokens": 38153395,
+ "slice_tokens_left_out": 91461,
+ "absent_from_every_cache": [
+  "commonsense",
+  "conversation_new",
+  "creative",
+  "facts",
+  "request_reading",
+  "route",
+  "schema_plan"
+ ],
+ "world_lines": "not applied (the pair's staging applies them)",
+ "by_source": {
+  "c3/chat": {
+   "blocks": 1,
+   "slice_tokens": 1039815,
+   "slice_passages_left_out": 61,
+   "slice_tokens_left_out": 8761,
+   "shard_passages": 4175,
+   "shard_tokens_left_out": 677807
+  },
+  "c3/convs": {
+   "blocks": 1,
+   "slice_tokens": 698511,
+   "slice_passages_left_out": 0,
+   "slice_tokens_left_out": 0,
+   "shard_passages": 0,
+   "shard_tokens_left_out": 0
+  },
+  "c3/entities": {
+   "blocks": 5,
+   "slice_tokens": 5240270,
+   "slice_passages_left_out": 25,
+   "slice_tokens_left_out": 2610,
+   "shard_passages": 5066,
+   "shard_tokens_left_out": 559524
+  },
+  "c3/plans": {
+   "blocks": 2,
+   "slice_tokens": 2077470,
+   "slice_passages_left_out": 157,
+   "slice_tokens_left_out": 19682,
+   "shard_passages": 11403,
+   "shard_tokens_left_out": 1401396
+  },
+  "the13/arxiv": {
+   "blocks": 1,
+   "slice_tokens": 1048576,
+   "slice_passages_left_out": 0,
+   "slice_tokens_left_out": 0,
+   "shard_passages": 8,
+   "shard_tokens_left_out": 1697
+  },
+  "the13/books": {
+   "blocks": 2,
+   "slice_tokens": 2095792,
+   "slice_passages_left_out": 5,
+   "slice_tokens_left_out": 1360,
+   "shard_passages": 317,
+   "shard_tokens_left_out": 136061
+  },
+  "the13/fineweb_edu": {
+   "blocks": 4,
+   "slice_tokens": 4172534,
+   "slice_passages_left_out": 7,
+   "slice_tokens_left_out": 21770,
+   "shard_passages": 1065,
+   "shard_tokens_left_out": 3278190
+  },
+  "the13/kbtxt": {
+   "blocks": 1,
+   "slice_tokens": 1048576,
+   "slice_passages_left_out": 0,
+   "slice_tokens_left_out": 0,
+   "shard_passages": 258,
+   "shard_tokens_left_out": 72942
+  },
+  "the13/nemotron_code": {
+   "blocks": 2,
+   "slice_tokens": 2095060,
+   "slice_passages_left_out": 25,
+   "slice_tokens_left_out": 2092,
+   "shard_passages": 11031,
+   "shard_tokens_left_out": 789517
+  },
+  "the13/nemotron_legal": {
+   "blocks": 1,
+   "slice_tokens": 1048545,
+   "slice_passages_left_out": 1,
+   "slice_tokens_left_out": 31,
+   "shard_passages": 334,
+   "shard_tokens_left_out": 353492
+  },
+  "the13/nemotron_qa": {
+   "blocks": 2,
+   "slice_tokens": 2096657,
+   "slice_passages_left_out": 1,
+   "slice_tokens_left_out": 495,
+   "shard_passages": 954,
+   "shard_tokens_left_out": 427178
+  },
+  "the13/pretrain_ext": {
+   "blocks": 1,
+   "slice_tokens": 843869,
+   "slice_passages_left_out": 5,
+   "slice_tokens_left_out": 2316,
+   "shard_passages": 5,
+   "shard_tokens_left_out": 2316
+  },
+  "the13/unified": {
+   "blocks": 7,
+   "slice_tokens": 7310326,
+   "slice_passages_left_out": 202,
+   "slice_tokens_left_out": 29706,
+   "shard_passages": 239972,
+   "shard_tokens_left_out": 30743347
+  },
+  "the13/verified_facts": {
+   "blocks": 1,
+   "slice_tokens": 1046733,
+   "slice_passages_left_out": 1,
+   "slice_tokens_left_out": 1843,
+   "shard_passages": 1300,
+   "shard_tokens_left_out": 329561
+  },
+  "the13/wiki_full": {
+   "blocks": 3,
+   "slice_tokens": 3145377,
+   "slice_passages_left_out": 1,
+   "slice_tokens_left_out": 351,
+   "shard_passages": 1648,
+   "shard_tokens_left_out": 2698116
+  },
+  "the13/wikibooks": {
+   "blocks": 1,
+   "slice_tokens": 1048479,
+   "slice_passages_left_out": 3,
+   "slice_tokens_left_out": 97,
+   "shard_passages": 1250,
+   "shard_tokens_left_out": 74021
+  },
+  "the13/wikipedia": {
+   "blocks": 2,
+   "slice_tokens": 2096805,
+   "slice_passages_left_out": 3,
+   "slice_tokens_left_out": 347,
+   "shard_passages": 114,
+   "shard_tokens_left_out": 57565
+  }
+ },
+ "manifest": {
+  "commit": "bed4b2c1f664",
+  "named": {
+   "corpus": "corpus",
+   "tokenizer": "tokenizer/grillcheese_bbpe128k.json"
+  },
+  "files": 35,
+  "bytes": 280583925,
+  "sha256": {
+   "corpus/_holdout.json": "50ae92e93121e58c8f9d0890f913383a45f84c0843935dea3cc3071de7459be8",
+   "corpus/_sizes.json": "7137876cb3971d571aa8b9b39c92c6b43c3544f2534d30091e7ab7323ba0243c",
+   "corpus/_subset.json": "226dababc0fbeb607b0f96a2c3592f8a3c34fcc9e390226840298a41e2ff16cd",
+   "corpus/arxiv.sig": "6049e6a32e7f41e9dcec4eab2c1860f4e95495074988566179a0d971c711f10a",
+   "corpus/arxiv.u32": "106c678eb91d12de53a4532a6bc85dc7da6106347f5a28cc78c7b55d332e61a8",
+   "corpus/books.sig": "8b14ad7d132e76b4be2428c0f65a788608d4de77747506ddfc7954ae4d5b308f",
+   "corpus/books.u32": "6c78e0875757293bd809b3beee65efd8c3d3912d7b71a5e56d4e2b4ddcf4da31",
+   "corpus/chat.u32": "e213bc949a2d3d0867c97e32310cc74eb4ddf0ec6c4daae9197401efb54d221b",
+   "corpus/convs.u32": "c5d35b84424684085964f220f7389fd41545a5df90c701edce80be9d98aaf29d",
+   "corpus/drop_0144.json": "0930eec073ddbe0a5803435d79a0149e5583bb55636a52b43ba51cd555fcb84a",
+   "corpus/entities.u32": "2c0c58b2d9e9e99887ea38b3fddf5a9b3306d535208cb0cc35168c34bd7e71ff",
+   "corpus/fineweb_edu.sig": "0831556fdcadf53a0d9cfd3596cf35dcba303f9856998a9ae9f4c021f5dcb6ce",
+   "corpus/fineweb_edu.u32": "758cccddb53df32c1d188e7993850d58e40b0169b3d029ab3d4cc0a8f26e712c",
+   "corpus/kbtxt.sig": "e931cc9de96319ab1f2451df533c4b2a7020efbee077c82232b61c977cd25746",
+   "corpus/kbtxt.u32": "84f3ef90e9ff39ee1f19d82144e8d24435dce8f7979ced15f522559cae29ff7f",
+   "corpus/nemotron_code.sig": "100c64677d73e8bead882f75140a66aa6ce533d0524e84226d0f65da06d01f50",
+   "corpus/nemotron_code.u32": "43f184996caf5f56efbeafc8849d119015768e98c648529268a35c812422dd3a",
+   "corpus/nemotron_legal.sig": "4374aee2e6c03231fc98330a982b99b4c839e6678a44fb8cd6f580a045c42d79",
+   "corpus/nemotron_legal.u32": "8bd0638e6cdc41a7c86a36135f28e3eda14595c75fc0b30d348416e4bf4d2c31",
+   "corpus/nemotron_qa.sig": "e9b23d768d1ec3c4b8dbf3ca54a13d32555fe394af80c1c5c9d3ef31ed90f190",
+   "corpus/nemotron_qa.u32": "ff344d6e282ef0cf7f984c7bd5f8eacd5e3eafd2e8411e026ba35510ca3ab495",
+   "corpus/plans.u32": "71ceff4250874c09387fd14d52ed2855cc1c74a0dc3e32c88d3c62ddb78c2cfa",
+   "corpus/pretrain_ext.sig": "6158cbe9f33972d2582fdf1f4379e32daafc2681d582ccc4ea30560075978723",
+   "corpus/pretrain_ext.u32": "38ed14f55ae1a8989d659af4f70125a4f61cf38054fd5cf4e3089952436624ce",
+   "corpus/unified.sig": "4aff7d044fa6d6d49bf5f210d1d648c279193dabfee26f3bcd384f516e601cdb",
+   "corpus/unified.u32": "ce62d7f97cbe92eaff3a3a0dd9d6a92dffb697f7b2ff79e3fdaace593abdd462",
+   "corpus/verified_facts.sig": "ca5f6c3d8d124ecd1fda922b71dfa92cfd29c86e4abd4840d70ffbf53759c757",
+   "corpus/verified_facts.u32": "5109747fadfdd4d5ddc014aca2c65d5e4ffeb0565414f5371103eeac667c43b2",
+   "corpus/wiki_full.sig": "f82662c60415852399bffa2b3e3798cabe2a24b82cefa65113e02062d1eb947d",
+   "corpus/wiki_full.u32": "6bec5c5993f9c9e64755dbbdda9d93be62d0614a6a64d874ff85e34432016ad6",
+   "corpus/wikibooks.sig": "4580585c8fdd76535ca021f93da04183e2c05520015a889f6636e8d7c2167991",
+   "corpus/wikibooks.u32": "80aa092b794c9cf116e7f465a68a53e0bd45a002ceac41f9d9e32f5f9b662601",
+   "corpus/wikipedia.sig": "0c90ef212b462b3dcbe282026e9d5d604b75ffee992375e46fbc406b5b96b86e",
+   "corpus/wikipedia.u32": "833f270497eb764277dd7c96f3c998692ff124d3148ff9cf8a88684d0e6ccf5f",
+   "tokenizer/grillcheese_bbpe128k.json": "4e4030e6a50e59776e68704c7b3265b82d5b64b44961b7e78e3aada04abb896e"
+  }
+ },
+ "uploaded": {
+  "to": "<session prefix 0144-s1>/inputs/",
+  "objects": 36,
+  "bytes": 280588923,
+  "seconds": 7.9,
+  "as": "Nick's own IAM sign-in",
+  "date": "2026-12-31"
+ },
+ "code_staged": {
+  "commit": "bed4b2c1f664",
+  "mb": 38.4,
+  "seconds_each_with_archive": {
+   "selfcheck": 9.3,
+   "selfcheck_hold": 8.2,
+   "rate": 7.2
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "_about": "Order 0161, test 5d: the same self-check, then a 25-minute wait, so that sweep finds a live box whose state on S3 says its work is over. The hard stop is still 43 minutes.",
+ "session_ceiling_usd": 0.06,
+ "usd_per_hour": 0.0832,
+ "reserve_h": 0.1,
+ "stop_command": "sudo shutdown -h now",
+ "until_wait_min": 25
+}

@@ -1,0 +1,158 @@
+{
+ "order": "0161",
+ "test": "run-instances --dry-run as the launcher",
+ "cases": 12,
+ "as_wanted": 10,
+ "agrees_with_the_simulator": 9,
+ "simulated": 11,
+ "not_as_wanted": [
+  "gpu_no_project_tag",
+  "gpu_image_given"
+ ],
+ "results": [
+  {
+   "id": "cpu_template",
+   "want": "allowed",
+   "ec2": "allowed",
+   "code": "DryRunOperation",
+   "as_wanted": true,
+   "simulator_case": "start_cpu_template",
+   "simulator": "allowed",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_cpu>,Version=$Default --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "gpu_template",
+   "want": "allowed",
+   "ec2": "allowed",
+   "code": "DryRunOperation",
+   "as_wanted": true,
+   "simulator_case": "start_gpu_template",
+   "simulator": "allowed",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_gpu>,Version=$Default --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "cpu_template_gpu_type",
+   "want": "denied",
+   "ec2": "denied",
+   "code": "UnauthorizedOperation",
+   "as_wanted": true,
+   "simulator_case": "start_cpu_template_gpu_type",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_cpu>,Version=$Default --instance-type <type_gpu> --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "gpu_template_cpu_type",
+   "want": "denied",
+   "ec2": "denied",
+   "code": "UnauthorizedOperation",
+   "as_wanted": true,
+   "simulator_case": null,
+   "simulator": null,
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_gpu>,Version=$Default --instance-type <type_cpu> --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "cpu_other_type",
+   "want": "denied",
+   "ec2": "denied",
+   "code": "UnauthorizedOperation",
+   "as_wanted": true,
+   "simulator_case": "start_cpu_other_type",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_cpu>,Version=$Default --instance-type m7i.large --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "gpu_other_type",
+   "want": "denied",
+   "ec2": "denied",
+   "code": "UnauthorizedOperation",
+   "as_wanted": true,
+   "simulator_case": "start_gpu_other_type",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_gpu>,Version=$Default --instance-type g7e.12xlarge --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "gpu_spot",
+   "want": "denied",
+   "ec2": "denied",
+   "code": "UnauthorizedOperation",
+   "as_wanted": true,
+   "simulator_case": "start_gpu_spot",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_gpu>,Version=$Default --instance-market-options MarketType=spot --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "gpu_no_project_tag",
+   "want": "denied",
+   "ec2": "allowed",
+   "code": "DryRunOperation",
+   "as_wanted": false,
+   "simulator_case": "start_gpu_no_project_tag",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_gpu>,Version=$Default --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161}]"
+  },
+  {
+   "id": "gpu_other_project_tag",
+   "want": "denied",
+   "ec2": "denied",
+   "code": "UnauthorizedOperation",
+   "as_wanted": true,
+   "simulator_case": "start_gpu_other_project_tag",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_gpu>,Version=$Default --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=another}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=another}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=another}]"
+  },
+  {
+   "id": "gpu_image_given",
+   "want": "denied",
+   "ec2": "not asked",
+   "code": "",
+   "as_wanted": false,
+   "simulator_case": "start_image_not_the_template_s",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_gpu>,Version=$Default --image-id <image_other> --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "gpu_group_given",
+   "want": "denied",
+   "ec2": "denied",
+   "code": "UnauthorizedOperation",
+   "as_wanted": true,
+   "simulator_case": "start_group_not_the_template_s",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --launch-template LaunchTemplateName=<lt_gpu>,Version=$Default --security-group-ids <groups_other> --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  },
+  {
+   "id": "no_template",
+   "want": "denied",
+   "ec2": "denied",
+   "code": "UnauthorizedOperation",
+   "as_wanted": true,
+   "simulator_case": "start_no_template",
+   "simulator": "denied",
+   "request": "ec2 run-instances --dry-run --count 1 --instance-type <type_gpu> --image-id <image_gpu> --tag-specifications ResourceType=instance,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=volume,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}] ResourceType=network-interface,Tags=[{Key=block,Value=dry-run},{Key=order,Value=0161},{Key=project,Value=cubby}]"
+  }
+ ],
+ "templates_own_tags": {
+  "cpu": {
+   "instance": {
+    "project": "cubby"
+   },
+   "volume": {
+    "project": "cubby"
+   },
+   "network-interface": {
+    "project": "cubby"
+   }
+  },
+  "gpu": {
+   "instance": {
+    "project": "cubby"
+   },
+   "volume": {
+    "project": "cubby"
+   },
+   "network-interface": {
+    "project": "cubby"
+   }
+  }
+ }
+}

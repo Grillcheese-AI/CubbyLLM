@@ -1,5 +1,5 @@
 # 0161 — Test boxes that start and stop themselves: the AWS side of the run kit, set up and tested
-status: open; taker: Code A, after 0180 (Nick, 2026-12-30: Code M had not started it), then 0182's queue on top; one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
+status: in progress (Code A, 2026-12-30: the offline parts, 5a, while 0180 waits for the card; Cowork 22:53); taker: Code A, after 0180, on Code M's recovered files (ruling 4: Code M did start); one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
 written: 2026-12-25 by Cowork, on Nick's word ("lets give it instruction to setup the server and tests") · follows: 0144 (the run kit), 0045 (the pod runner)
 
 ## Why
@@ -108,6 +108,94 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
    - Nick signs in on the PC himself (`aws login`, a named profile). Item 0's first note still comes first: what Code
      M set up in the account, names only.
    - Everything else here stands: the template, the launcher, the narrow identity, the tests in order, the $40 go.
+
+4. **Code M did start, and its work is found (2026-12-30, 22:52).** Ruling 3's "has not started" was wrong. Cowork read
+   the account and the bucket tonight, on Nick's word ("I would like to focus on setting up aws for the next stage
+   now").
+   - **What Code M did on 2026-12-25,** from this order's first version (it never pulled ruling 1):
+     - the launcher and its files, and 5a: 62 passed on the Mac, with the two package tests;
+     - the account side, all but the budget;
+     - 5b: 49 cases in IAM's simulator, 49 as wanted;
+     - two t3.large boxes, the first version's 5c and 5d, inside that version's go and its $1. The first passed the
+       self-check and ended itself. The second reached its wait; CloudTrail then shows one TerminateInstances, which
+       fits `sweep` ending it. Code M's notes stop at note 4, before 5d's own note.
+     - No GPU box has run.
+   - **Nothing was pushed** (the Mac had no credential for GitHub), and the Mac is gone (Nick, 2026-12-30). The work
+     is in the code archive Code M staged for its test boxes: commit `d78d339773d4` of `agent-m`, on `a09a2f92`.
+     Cowork unpacked it beside the checkouts on Nick's yes; Code A's inbox says where. The two templates' start-up
+     script is that archive's `user_data.sh` with its three placeholders filled, and the same otherwise.
+   - **In the account, names only:**
+     - from Code M: the bucket (every public access blocked); the role and profile `cubby-box-0161`; the group
+       `cubby-box-0161` with no inbound rule; the templates `cubby-0161-gpu` and `cubby-0161-cpu`; the user
+       `cubby-launcher` holding the policy `cubby-launcher-0161`;
+     - from Cowork tonight, on Nick's yes, from Code M's own policy files and under its names: the policy
+       `cubby-budget-deny-0161` and the role `cubby-budget-action-0161`. The role may attach or detach that one
+       policy on that one user and nothing else (IAM's simulator, 5 cases).
+   - **Nick's, at the console (his answers of 2026-12-30):** two IAM sign-ins with MFA, his own for the setup and
+     `cubby-launcher` for the launcher, so that nothing on the PC signs in as root; the budget `cubby-0144` at $40 a
+     month with credits and refunds left out, its alarms at 50, 80 and 100%, and the action at 100%.
+   - **The budget's action is a backstop, not the stop.** AWS updates a budget up to three times a day, 8 to 12 hours
+     apart (its own documentation). The stops that count are the box's own (the start-up script's, then the
+     ceiling's) and `sweep`.
+   - **Code A builds on Code M's files, not from nothing.** Bring them to a branch from master in one commit that
+     names their source (Code M, `d78d339773d4`): the launcher's three modules, `launch_0161/`, its test file,
+     `docs/notes_code_m.md` and the `.gitignore` rule. Master's own copies of the kit, the plan, RUNKIT and this order
+     stay as master has them.
+     - **5a again on master, now:** offline, no card. One of its tests pins the repo's plan at a null ceiling, which
+       master no longer has ($40, ruling 2). Pin that refusal on a made plan, and say so.
+     - **5b again once Nick's own sign-in is on the PC:** the simulator, read-only. Not as root.
+     - **Ruling 1 stands.** The CPU blocks and the CPU template stay as they are and nothing starts them. Code M's
+       two CPU boxes are recorded as found, not as this order's 5c: the first session is on the g7e, as 5c lists.
+     - **The account side is not run again.** `account`, `templates`, `identity` and `budget` wait for Cowork's word:
+       what they would make is there, and a second run of `templates` would make a new version.
+     - **Still to do:** the launch signed in as `cubby-launcher` (the simulator doesn't show how EC2 authorises a
+       launch from a template); the torch install on the Base image (`gpu_pip`, run on no box yet); the NVMe branch;
+       item 6.
+   - **Ruling 2's price check is done.** AWS's own price list gives g7e.2xlarge at $3.36312 an hour, on demand, in
+     us-east-1 (Cowork, 2026-12-30; Code M read the same on 12-25). The plan's 3.3631 stands.
+
+5. **The account at the end of 2026-12-30 (23:54), read back by Cowork as `nick-admin`.**
+   - **Sign-ins (Nick, at the console):** `nick-admin` (his own, administrator) and `cubby-launcher`, each with a
+     password he set and a passkey. `cubby-launcher` also holds `SignInLocalDevelopmentAccess`, which `aws login`
+     needs. Neither has an access key.
+   - **On the PC:** the profile `nick-admin` is signed in. The two profiles that signed in as root are signed out
+     (Nick's yes). The launcher's profile is not signed in yet: that comes after the second 5b is read.
+   - **The budget (Nick, at the console):** `cubby-0144`, a monthly cost budget of $40 on unblended cost with credits
+     and refunds left out; alarms on actual cost at 50, 80 and 100%, one address each; one action at 100% of actual,
+     automatic, standing by: it attaches `cubby-budget-deny-0161` to the user `cubby-launcher` through the role
+     `cubby-budget-action-0161`. The month's spend so far reads $0.008.
+   - **For 0182's tunnel:** `cubby-box-0161` holds `AmazonSSMManagedInstanceCore` (Cowork, as `nick-admin`), and the PC
+     has the Session Manager plugin (Nick).
+   - **5a and 5b, by Code A on Code M's files:** 5a 63 passed; 5b on the account as it was, 58 cases, 58 as wanted.
+     Cowork read both.
+   - **A gap 5b showed, and its fix:** the launcher's policy allowed either type with either template. The file now
+     pairs each template with its own type (`021f1408` on `code-a/0161-launcher`). It goes into the account with
+     `identity` on Cowork's word (given 23:43), and 5b runs again after it.
+   - **Before the first launch, still:** that second 5b read by Cowork; the launcher's sign-in on the PC; 0182's
+     offline lines and its writer for the dashboard; the session's code and inputs staged.
+
+6. **The first launches, on Nick's words of 2026-12-31 (00:46).** Cowork put Code A's plan to him in two questions.
+   - **"Yes, CPU first":** ruling 1 is amended on his word. The self-check (`selfcheck`) and the kill
+     (`selfcheck_hold`) run on two t3.large boxes before any GPU box. Each is capped at $0.06 by its own plan, from
+     the tests envelope (0182). They are the first launches the sign-in `cubby-launcher` makes.
+   - **"Tonight, when ready":** then one g7e box for `rate` alone (`--until rate`), the same night.
+   - **That box's ceiling is $10, not $40** (Cowork's cap inside Nick's $40, said in the question he answered): about
+     2.97 hours at the plan's price, so a hung kit can't run for 11.9. Its wait after `rate` is 2 minutes, not 30:
+     nothing can hand a box its next line (Code M's note 2, finding 4). The other $30 of the first session is for
+     the pair and 0146's arms, on a later word.
+   - **The gates, in order:**
+     1. staged, as `nick-admin`: the code for the three blocks, and for `rate` a slice of about 30M tokens of the mix
+        as it stands, with the tokenizer and 0144's manifest;
+     2. `selfcheck`: the self-check passes, the box ends itself, and nothing tagged is left;
+     3. `selfcheck_hold`: `sweep` ends the waiting box, and nothing tagged is left;
+     4. Cowork reads 2 and 3 in Code A's notes and gives the word for the g7e;
+     5. `rate`, and after it `sweep` finds nothing.
+   - **The launcher's `profile` key goes into the local file now:** that word is given with this ruling.
+   - **Kill, as the order's:** a tagged box left running after a test; a launch other than these three; the g7e
+     started before gate 4.
+   - **0182's lines on the g7e:** the page at home from the mirror; the tunnel as `nick-admin` if the boot log shows
+     the agent; the probe sets timed once after the resume check, so the page shows generations and the rate is
+     reported with them and without.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->

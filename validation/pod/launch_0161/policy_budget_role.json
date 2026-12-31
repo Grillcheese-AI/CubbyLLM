@@ -1,0 +1,5 @@
+{"Version": "2012-10-17", "Statement": [
+ {"Sid": "AttachTheDenyToTheLauncherOnly", "Effect": "Allow",
+  "Action": ["iam:AttachUserPolicy", "iam:DetachUserPolicy"],
+  "Resource": "arn:aws:iam::<account>:user/<launcher>",
+  "Condition": {"ArnEquals": {"iam:PolicyARN": "arn:aws:iam::<account>:policy/<deny_policy>"}}}]}

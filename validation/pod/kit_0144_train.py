@@ -118,6 +118,10 @@ def rate(ctx) -> None:
     if "resume" not in r:
         r["resume"] = resume_check(ctx, first, shapes[first], r[first]["micro"])
         P.say(ctx, f"rate: the resume at the {first} shape: {r['resume']}")
+    if "probe" not in r and r["resume"].get("passed"):              # order 0182's ruling A: the probes timed once
+        import kit_0182_probe as KP
+        r["probe"] = KP.timed(ctx, first, shapes[first], r)
+        P.say(ctx, f"rate: the probes: {r['probe']}")
     out = os.path.join(ctx.runs, "rate.json")
     json.dump(r, open(out, "w", encoding="utf-8"), indent=1)
     ctx.remote.put(out, "runs/rate.json")
