@@ -179,6 +179,10 @@ class Archive:
                         rows.append({"feed": "changes", "new": len(scan(self.root, g.known, None, start))})
                 except Exception as e:                        # noqa: BLE001 -- the feeds' poll still counts
                     rows.append({"feed": "gdelt", "new": 0, "error": f"{type(e).__name__}: {str(e)[:100]}"})
+            wroot = _warnings_root()                          # order 0025: the key absent, nothing of it runs
+            if wroot:
+                from ..warnings import poll as warnings_poll
+                rows.extend(warnings_poll.poll_all(wroot, self))
             with (self.root / "_polls.jsonl").open("a", encoding="utf-8", newline="\n") as f:
                 for r in rows:
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -200,6 +204,12 @@ class Archive:
                 os.close(self.fd)
                 self.p.unlink()
         return _L()
+
+
+def _warnings_root() -> str | None:
+    """The warnings' folder (order 0025): ``CUBBY_WARNINGS_ARCHIVE`` in the environment, then ``paths.local.json``."""
+    from ...local_paths import value
+    return value("CUBBY_WARNINGS_ARCHIVE") or None
 
 
 def _holder_alive(lock: pathlib.Path) -> bool:
