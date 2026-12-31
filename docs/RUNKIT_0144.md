@@ -218,3 +218,8 @@ go;** Cowork's word comes first.
    `python validation/pod/launch_0161_next.py next --block <block> --commit <12 hex> --until <phase> [--dry]`. The
    write needs the launcher's `WriteTheNextLine` and the box role's `NoLineNoCode` in the account: `identity` and
    `account`, on Nick's go, then 5b (its `next` group).
+
+## The trunk as one held session
+
+A design, not built (Cowork, 2026-12-31 07:14): [`HELD_TRUNK_0144.md`](HELD_TRUNK_0144.md) -- the ceiling as hours, a
+keep-alive and a halt, the trunk in chunks that take lines, and what happens at each failure.

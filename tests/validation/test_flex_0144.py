@@ -119,3 +119,95 @@ def test_the_check_goes_down_an_S_when_the_reference_does_not_fit_and_says_which
     assert FC.main(["--out", str(out)]) == 0
     rec = json.loads(out.read_text(encoding="utf-8"))
     assert rec["S"] == 1024 and [r["S"] for r in rec["did_not_fit"]] == [2048] and "out of memory" in rec["did_not_fit"][0]["oom"]
+
+
+# --- trunk_step (Cowork 2026-12-31 07:14): the gradients through flex, then the trunk's own step, after pair ---
+
+def test_grad_pass_counts_flex_and_the_groups_name_each_layer(monkeypatch):
+    hb = types.SimpleNamespace(flex_attention=lambda y: y * 1.001)
+    m = Tiny(hb)
+    named = [(f"embedding.{n}", q) for n, q in m.emb.named_parameters()] + list(m.backbone.named_parameters())
+    tokens = torch.randint(0, 8, (1, 6))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        lf, gf, nf = FC.grad_pass(torch, m, named, tokens, True, hb)
+        lr, gr, nr = FC.grad_pass(torch, m, named, tokens, False, hb)
+    assert nf == 2 and nr == 0 and set(gf) == set(gr) == {n for n, _q in named}
+    assert all(q.grad is None for _n, q in named)                       # nothing left on the parameters
+    assert any((gf[n] - gr[n]).abs().max() > 0 for n in gr) and lf != lr
+    assert {FC._group(n) for n in gr} == {"embedding", "0", "1"}
+    assert FC._group("layers.12.mix.qkv.weight") == "layers.12" and FC._group("norm.weight") == "norm"
+
+
+def test_the_grad_check_falls_back_an_S_the_same_way(tmp_path, monkeypatch):
+    def grad_check(S, seed=0):
+        if S == 2048:
+            raise torch.cuda.OutOfMemoryError("CUDA out of memory.")
+        return {k: 0 for k in FC.SHOWN[True]} | {"S": S}
+
+    monkeypatch.setattr(FC, "grad_check", grad_check)
+    monkeypatch.setattr(FC, "check", lambda S, seed=0: pytest.fail("the forward check ran"))
+    monkeypatch.setattr(torch.cuda, "empty_cache", lambda: None)
+    out = tmp_path / "g.json"
+    assert FC.main(["--out", str(out), "--grad"]) == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["S"] == 1024
+
+
+def _step_ctx(tmp_path, left_h):
+    ctx = ctx_of(tmp_path, {"approved": {"fits": False}, "approved_flex": {"micro": 4}})
+    ctx.plan = dict(PLAN, fixed={"CB_SEED": "0", "CB_TOKENS_PER_STEP": "131072", "CB_S": "2048"})
+    ctx.clock = types.SimpleNamespace(left_h=lambda: left_h)
+    return ctx
+
+
+def _fake_run(seen):
+    def run(ctx, cmd, env, log, check=True):
+        seen.append((cmd, env, log))
+        if "--grad" in cmd:
+            json.dump({"S": 2048, "flex_calls": 7, "reference_flex_calls": 0, "grad_worst_layer": "layers.3",
+                       "grad_worst_rel": 0.004, "gnorm_flex": 2.0, "gnorm_reference": 2.001, "finite": True},
+                      open(cmd[cmd.index("--out") + 1], "w", encoding="utf-8"))
+        else:
+            d = env["CB_DRIVE_DIR"]
+            os.makedirs(d, exist_ok=True)
+            rows = [{"event": "steps_total", "steps": 40}]
+            rows += [{"step": s, "loss": 11 - s / 10, "tok_s": 9000 if s == 5 else 14500 + s, "mfu": 0.25} for s in range(5, 45, 5)]
+            rows += [{"step": 20, "val": {"_mix": 9.0}, "val_s": 41.5}, {"event": "ckpt", "step": 18, "save_s": 12.3},
+                     {"step": 40, "val": {"_mix": 8.0}, "val_s": 40.9}]
+            open(os.path.join(d, "k0144_trunk_step_metrics.jsonl"), "w", encoding="utf-8").write(
+                "".join(json.dumps(r) + "\n" for r in rows))
+        return 0
+    return run
+
+
+def test_trunk_step_runs_the_gradients_then_the_step_and_records_their_seconds(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(KX.P, "run", _fake_run(seen))
+    ctx = _step_ctx(tmp_path, 1.2)
+    assert KX.trunk_step(ctx) is None
+    (gcmd, genv, _), (scmd, senv, slog) = seen
+    assert "--grad" in gcmd and "CB_NO_FLEX" not in genv and genv["CB_D"] == "1536"
+    assert scmd[-1] == "validation/train_base.py" and senv["CB_NO_FLEX"] == "0" and senv["CB_MICRO"] == "4"
+    assert senv["CB_STEPS"] == "40" and senv["CB_EVAL"] == "20" and senv["CB_GEN"] == "0" and slog == "train_trunk_step.log"
+    r = ctx.state["trunk_step"]
+    assert r["grad"]["grad_worst_layer"] == "layers.3" and r["grad"]["flex_calls"] == 7
+    st = r["step"]
+    assert st["accumulation"] == 16 and st["val_s"] == [41.5, 40.9] and st["ckpt_save_s"] == [12.3]
+    assert st["tok_s"][0] == 9000 and st["tok_s_after_first"] == 14525 and st["steps"] == 40 and st["exit"] == 0
+    assert (tmp_path / "remote" / "runs" / "flex_grad.json").exists()
+
+
+def test_trunk_step_with_too_little_clock_runs_the_gradients_alone(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(KX.P, "run", _fake_run(seen))
+    ctx = _step_ctx(tmp_path, 0.2)
+    KX.trunk_step(ctx)
+    assert len(seen) == 1 and "--grad" in seen[0][0]
+    assert "the gradient check alone" in ctx.state["trunk_step"]["step"]["skipped"]
+
+
+def test_trunk_step_skips_a_session_with_no_flex_shape(tmp_path, monkeypatch):
+    monkeypatch.setattr(KX.P, "run", lambda *a, **k: pytest.fail("ran"))
+    ctx = ctx_of(tmp_path, {"approved": {"fits": False}})
+    KX.trunk_step(ctx)
+    assert "no flex shape" in ctx.state["trunk_step"]["skipped"]

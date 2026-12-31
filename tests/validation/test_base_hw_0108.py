@@ -236,7 +236,7 @@ def test_the_arms_verdict_follows_the_orders_lines():
 def test_each_step_record_carries_the_printed_mfu_and_eta(tmp_path):
     """The page's step line (order 0182; Nick 2026-12-31): MFU and eta, printed before, are in the record too, finite
     only (a card with no peak records no MFU, as on this CPU without CB_PEAK_TFLOPS)."""
-    r = _run(tmp_path, _corpus(tmp_path), CB_NAME="mf", CB_HIGHWAY="off", CB_PEAK_TFLOPS="100")
+    r = _run(tmp_path, _corpus(tmp_path), CB_NAME="mf", CB_HIGHWAY="off", CB_PEAK_TFLOPS="100", CB_CKPT_MIN="0")
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
     recs = [json.loads(x) for x in open(tmp_path / "drive" / "mf_metrics.jsonl", encoding="utf-8")]
     steps = [x for x in recs if "loss" in x]
@@ -245,3 +245,7 @@ def test_each_step_record_carries_the_printed_mfu_and_eta(tmp_path):
     total = [x for x in recs if x.get("event") == "steps_total"]     # CB_STEPS=10: the total, logged before step 1
     assert total and total[0]["steps"] == 10 and recs.index(total[0]) < recs.index(steps[0])
     assert not any(x.get("event") == "sized" for x in recs)          # "sized" stays the record of a resize by speed
+    vals = [x for x in recs if isinstance(x.get("val"), dict)]       # each validation's seconds, each slot's stall
+    assert vals and all(x["val_s"] >= 0 for x in vals)
+    saves = [x for x in recs if x.get("event") == "ckpt"]
+    assert saves and all(x["save_s"] >= 0 and isinstance(x["step"], int) for x in saves)
