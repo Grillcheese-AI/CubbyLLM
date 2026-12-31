@@ -38,7 +38,8 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
    about a company is a reported claim, as in 0025.
    - **Brave's search APIs, for two uses.** A live reading by place and by language (the news search's country,
      language and last-day filters; the web search where the news index is thin). And dated lookups to find a
-     company's action and date it; the action is then kept with the publisher's page as its source.
+     company's action and date it. Nothing Brave returns is kept: an action is kept only once it is found again
+     in a source we may keep (the archive, GDELT, an official filing), with that source and its date.
    - **It is never the held-back history.** A search of a past range returns what the index holds today, not what
      was known then. The tests on 2015 to 2025 run on GDELT and on the archive, never on a search made now.
    - `page_age` is the page's own date and can be a later change: it is checked against the text before it dates
@@ -73,10 +74,10 @@ signal". And, the same evening: with no place set, Cubby shows the world by risk
 - **Brave's search results are allowed; an answer written by Brave's own model is not used.** This order takes no
   external model's text into a signal or a reply (the rule above, and Nick's standing one). If Nick wants those
   endpoints used, he says so.
-- **Whether Brave's results may be kept is not settled** (Cowork, 2026-12-30 22:14). Nick said the plan allows it. The
-  plan's card in his dashboard, which he then showed, lists "Rights to store data" with a cross beside it, not a
-  tick. Until Nick confirms it with Brave, nothing a Brave call returns is written to disk: results are read
-  live and dropped. Item 0 reads Brave's terms on this first, and on what may be kept that is our own count.
+- **Brave is used live only. Its results are never kept** (Nick, 2026-12-30 22:19: "no need if we do not store"). His
+  plan gives the right to use results in an AI app; its card shows the right to store data with a cross. No title,
+  address or text a Brave call returns is written to disk. The day's number computed from them is ours and is
+  kept. If the terms Code C reads in item 0 forbid even that, it stops and tells Cowork.
 - **Brave costs money by the request:** 5.00 USD per 1,000, postpaid, on Nick's plan (his dashboard, 2026-12-30).
 - **Brave's key is Nick's.** He puts it where the reader finds it at run time, in an environment variable. It is
   never printed, logged, committed or written in a note, and a request's log keeps no header.
