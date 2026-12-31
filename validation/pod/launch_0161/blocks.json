@@ -3,8 +3,9 @@
  "tag": {"project": "cubby"},
  "templates": {
   "cpu": {"name": "cubby-0161-cpu", "type": "t3.large"},
-  "gpu": {"name": "cubby-0161-gpu", "type": "g7e.2xlarge"}
+  "gpu": {"name": "cubby-0161-gpu", "type": "g7e.2xlarge", "zones": ["us-east-1b", "us-east-1c", "us-east-1d"]}
  },
+ "_zones": "Where the type is offered, for up --zone (EC2's describe-instance-type-offerings, read as Nick's own sign-in on 2026-12-31; the launcher's policy does not read it, and gets nothing new). Without --zone EC2 picks one zone, and one refusal for capacity says nothing of the others.",
  "_templates": "One type a template. The GPU template is g7e.2xlarge on demand (Nick: no spot); the CPU one is the same image on a small type, for the self-check alone.",
  "blocks": {
   "selfcheck": {"order": "0161", "template": "cpu", "plan": "validation/pod/launch_0161/selfcheck_plan.json",

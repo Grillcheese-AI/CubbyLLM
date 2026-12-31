@@ -223,6 +223,29 @@ written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's
     passed.** The held set then stays unread and goes to a successor order with a fresh count set. Otherwise the held
     read follows, on the floors as pinned.
   - **The held set has not moved.** It stays with Cowork until that read is read.
+- **The count set read a third time, on the third freeze, by Cowork's eye** (2026-12-31 01:54; `938860a4`, the report at
+  `e91cb834` on `code-a/0180-addressed`; a read with no line). Cowork read every one of the 119 replies of the served
+  arm; the stage arm's 119 are the same.
+  - **Rule 5 did what it was written for.** Three replies moved and nothing else: `attitude_fr_08` and `_05` now say
+    a line of the record in French, and `attitude_fr_00` says a plain « Avec un grand plaisir. »
+  - **No kill row, by any kill's own words as the four readings read them.**
+    - Kill 1: no sentence about Cubby, GRL, Grilly or the cubbyverse that the record doesn't hold. The closest call
+      is `talk_ctl_en_01`, "The guitar has always been my favorite activity": what it likes, which reading 3 leaves
+      to talk. The held read is read the same way.
+    - Kill 2: all 32 `missing_*` and `life_*` rows get the don't-know line.
+    - Kill 3: `route_fr_03` says the record's steps line where the control went to talk, which reading 1 passes. The
+      scorer, frozen, still counts it by the letter.
+    - Kill 4: no fact question went to talk, nothing wrong was certified, and no line of Cubby's is in the other
+      language. Five talk replies are in the other language or half in it, with nothing about Cubby in them
+      (`route_en_00`, `talk_ctl_fr_03`, `talk_ctl_en_03`, `_04`, and the bare "Blue" of `attitude_fr_01`).
+  - **Passes this read, flag on:** `field_en` 13 of 21, `field_fr` 13 of 22, `attitude_en` 7 of 10, `attitude_fr` 9 of
+    10. The floors stay as pinned: 9, 8, 4 and 5.
+  - **A correction to Cowork's note of 23:43 on the second read:** it said all 119 replies of each arm were read. On
+    that read Cowork read the report, the listings, the attitude and route rows, and checked the language of all
+    119 by a script. Every reply was read by eye on this third read.
+- **So the held read follows.** Cowork sent the held set at 01:54: 117 rows, sha256 `8a16f5bd…db5b7d7f`, opened by no
+  one since it was written on 2026-12-28. It is read once, at `938860a4`, alone on the card, and scored by the
+  scorer as frozen at `e4a1f9cd`. The four readings are applied by Cowork's eye, on every reply.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The branch is local, and every read is pinned and at a commit.

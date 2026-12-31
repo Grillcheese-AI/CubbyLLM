@@ -1,6 +1,6 @@
 """launch_0161 -- test boxes that start and stop themselves (order 0161): the launcher, run at home.
 
-    python validation/pod/launch_0161.py up --block selfcheck --until self [--watch]
+    python validation/pod/launch_0161.py up --block selfcheck --until self --commit <12 hex> [--zone Z] [--watch]
     python validation/pod/launch_0161.py watch | down | sweep [--dry]
 
 It uses a named profile (``launch_0161.local.json``: profile, region, bucket; git-ignored) and no key. What it may
@@ -8,8 +8,8 @@ start is ``launch_0161/blocks.json``: a block names its launch template, its pla
 
 - ``up`` sweeps first, then **refuses** (``refusals``) while the block's plan has no ``session_ceiling_usd``, while a
   tagged box is up, for a type that is not the template's, for a template that is not what the order asks (its type,
-  shutdown ``terminate``, IMDSv2, no key, no spot, a role), or when the prefix holds no code archive. It passes the
-  template and tags only: the box reads its block, phase, prefix and commit from its tags (``user_data.sh``).
+  shutdown ``terminate``, IMDSv2, no key, no spot, a role), or when ``--commit`` names no archive of the prefix. It
+  passes the template and tags only (the box reads them, ``user_data.sh``); EC2's own refusal is said in a line.
 - ``watch`` reads the state on S3 (phase, the self-check, ``waiting``, ``ended``) until the box ends.
 - ``down`` terminates every tagged box.
 - ``sweep`` (``sweep_choices``) terminates a tagged box older than its ceiling's hours, or whose state on S3 says its
@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from launch_0161_aws import UP_STATES, Aws  # noqa: E402
+from launch_0161_aws import UP_STATES, Aws, AwsError, code_commit, code_commits  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
@@ -101,7 +101,7 @@ def template_faults(want_type: str, data: dict, tag: dict) -> list[str]:
 
 
 def refusals(name: str, until: str, itype: str | None, blocks: dict, plan: dict | None, template: dict,
-             up_boxes: list[dict], code: str | None) -> list[str]:
+             up_boxes: list[dict], code: str | None, zone: str | None = None) -> list[str]:
     """Why ``up`` starts nothing, in words; empty when it may. Pure: the caller reads the plan, the template, the
     tagged boxes that are up and the prefix's code archive."""
     block = (blocks.get("blocks") or {}).get(name)
@@ -116,6 +116,8 @@ def refusals(name: str, until: str, itype: str | None, blocks: dict, plan: dict 
                    "plan before a launch")
     if itype and itype != tpl["type"]:
         bad.append(f"the type {itype} is outside the template {tpl['name']} ({tpl['type']})")
+    if zone and zone not in tpl.get("zones", []):                # the zones the type is offered in, from blocks.json
+        bad.append(f"{tpl['type']} is not offered in {zone} (the template's zones: {', '.join(tpl.get('zones', []))})")
     bad += [f"the template {tpl['name']}: {f}" for f in template_faults(tpl["type"], template, blocks["tag"])]
     for b in up_boxes:
         bad.append(f"a tagged box is up: {b['id']} ({b['type']}, {b['state']}, block "
@@ -194,17 +196,6 @@ def do_sweep(aws, cfg: dict, blocks: dict, dry: bool = False, say=print) -> list
     return choices
 
 
-def code_commits(keys: list[str], prefix: str) -> list[str]:                # each archive with its .sha256, sorted
-    names = {k[len(prefix) + 6:] for k in keys if k.startswith(f"{prefix}/code/")}
-    return sorted(n[5:17] for n in names if n.startswith("code-") and n.endswith(".tar.gz") and n + ".sha256" in names)
-
-
-def code_commit(keys: list[str], prefix: str, wanted: str | None = None) -> str | None:
-    """``wanted`` if its archive is in the prefix, else the prefix's only one, else ``None`` (a name says no age)."""
-    found = code_commits(keys, prefix)
-    return (wanted[:12] if wanted[:12] in found else None) if wanted else (found[0] if len(found) == 1 else None)
-
-
 def cmd_up(a, aws, cfg, blocks, say=print) -> int:
     do_sweep(aws, cfg, blocks, say=say)
     block = (blocks.get("blocks") or {}).get(a.block)
@@ -218,7 +209,7 @@ def cmd_up(a, aws, cfg, blocks, say=print) -> int:
         keys = aws.keys(cfg["bucket"], f"{block['prefix']}/code/")
         commit, archives = code_commit(keys, block["prefix"], a.commit), code_commits(keys, block["prefix"])
     up_boxes = [b for b in aws.instances(blocks["tag"]) if b["state"] in UP_STATES]
-    bad = refusals(a.block, a.until, a.type, blocks, plan, template or {}, up_boxes, commit)
+    bad = refusals(a.block, a.until, a.type, blocks, plan, template or {}, up_boxes, commit, a.zone)
     if block and not commit and archives:                        # several archives, or a --commit not among them
         bad = [b for b in bad if not b.startswith("no code archive")]
         bad.append(f"{block['prefix']}/code/ holds {', '.join(archives)}: --commit names the one to run")
@@ -230,9 +221,13 @@ def cmd_up(a, aws, cfg, blocks, say=print) -> int:
                 commit=commit, ceiling_h=f"{hours:.4f}")
     tpl = blocks["templates"][block["template"]]
     if a.dry:
-        say(f"up (dry): would start one {tpl['type']} from {tpl['name']} with the tags {tags}")
+        say(f"up (dry): would start one {tpl['type']} from {tpl['name']} in {a.zone or 'a zone EC2 picks'} "
+            f"with the tags {tags}")
         return 0
-    box = aws.launch(tpl["name"], tags, uuid.uuid4().hex)
+    try:
+        box = aws.launch(tpl["name"], tags, uuid.uuid4().hex, zone=a.zone)
+    except AwsError as e:                                        # no capacity, a limit: EC2's words, not a traceback
+        return say(f"up: EC2 refused, nothing is started: {e}") or 3
     stop = time.strftime("%F %T UTC", time.gmtime(box["launched"] + hours * 3600))
     say(f"up: {box['id']} ({box['type']}, {box.get('az')}), block {a.block}, --until {a.until}, commit {commit}; "
         f"ceiling ${plan['session_ceiling_usd']} = {hours:.2f} h, so its hard stop is by {stop}")
@@ -278,6 +273,7 @@ def main(argv=None) -> int:
     up.add_argument("--until", required=True)
     up.add_argument("--type", default=None, help="refused unless it is the template's own type")
     up.add_argument("--commit", default=None, help="12 hex digits, an archive in the prefix; needed if it has several")
+    up.add_argument("--zone", default=None, help="the placement, one of the template's zones; default: EC2 picks")
     up.add_argument("--dry", action="store_true")
     up.add_argument("--watch", action="store_true")
     w = sub.add_parser("watch")

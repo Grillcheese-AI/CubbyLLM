@@ -87,14 +87,17 @@ class Aws:
         return dict(v.get("LaunchTemplateData") or {}, _version=v.get("VersionNumber"))
 
     # -- what changes -------------------------------------------------------------------------------------------------
-    def launch(self, template: str, tags: dict, token: str) -> dict:
-        """One on-demand instance from the template's default version, tagged; nothing else is passed, so the type,
-        the image, the role, the group and the shutdown behaviour are the template's."""
+    def launch(self, template: str, tags: dict, token: str, zone: str | None = None, dry_run: bool = False) -> dict:
+        """One on-demand instance from the template's default version, tagged, in ``zone`` if one is named (its
+        default subnet); nothing else is passed, so the type, the image, the role, the group and the shutdown
+        behaviour are the template's. ``dry_run``: EC2's own check of the permission, which starts nothing."""
         spec = ",".join(f"{{Key={k},Value={v}}}" for k, v in sorted(tags.items()))
         out = self.call("ec2", "run-instances", "--launch-template", f"LaunchTemplateName={template},Version=$Default",
                         "--count", "1", "--client-token", token, "--tag-specifications",
                         f"ResourceType=instance,Tags=[{spec}]", f"ResourceType=volume,Tags=[{spec}]",
-                        f"ResourceType=network-interface,Tags=[{spec}]")
+                        f"ResourceType=network-interface,Tags=[{spec}]",
+                        *(["--placement", f"AvailabilityZone={zone}"] if zone else []),
+                        *(["--dry-run"] if dry_run else []))
         i = out["Instances"][0]
         return {"id": i["InstanceId"], "type": i["InstanceType"], "state": i["State"]["Name"],
                 "launched": epoch(i["LaunchTime"]), "az": (i.get("Placement") or {}).get("AvailabilityZone")}
@@ -141,4 +144,19 @@ def _filters(tag: dict) -> list[str]:
     return [f"Name=tag:{k},Values={v}" for k, v in sorted(tag.items())]
 
 
-__all__ = ["Aws", "AwsError", "UP_STATES", "epoch", "tags_of"]
+
+
+def code_commits(keys: list[str], prefix: str) -> list[str]:
+    """The 12-digit commits of the prefix's code archives that have their .sha256 beside them, sorted."""
+    names = {k[len(prefix) + 6:] for k in keys if k.startswith(f"{prefix}/code/")}
+    return sorted(n[5:17] for n in names if n.startswith("code-") and n.endswith(".tar.gz") and n + ".sha256" in names)
+
+
+def code_commit(keys: list[str], prefix: str, wanted: str | None = None) -> str | None:
+    """The commit a box runs: ``wanted`` if its archive is in the prefix, else the prefix's only archive, else
+    ``None``. A commit's name says nothing of its age (on 2026-12-31 the last by name was the older archive)."""
+    found = code_commits(keys, prefix)
+    return (wanted[:12] if wanted[:12] in found else None) if wanted else (found[0] if len(found) == 1 else None)
+
+
+__all__ = ["Aws", "AwsError", "UP_STATES", "code_commit", "code_commits", "epoch", "tags_of"]
