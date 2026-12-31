@@ -2,7 +2,8 @@
 
 - ``up`` refuses, and starts nothing, while the plan has no ceiling, while a tagged box is up, for a type outside the
   template, for a template that is not what the order asks, for a phase outside the block, with no code staged. The
-  GPU block is refused as the repo stands (its plan's ceiling is null).
+  GPU block's refusal while its plan has no ceiling is in ``test_launch_0161_ceiling.py``, on a made plan (the
+  repo's holds the first session's $40 since ruling 2).
 - ``sweep`` ends a box past its ceiling's hours, a stopped one, and one whose state on S3 says its work is over since
   it was launched; it leaves a young box, and one whose prefix holds an older box's end; it deletes tagged leftovers.
 - The launch passes the template and tags only. The committed files hold placeholders, no account id.
@@ -82,15 +83,6 @@ def test_up_may_start_when_nothing_is_wrong():
 def test_up_refuses(kw, said):
     bad = refused(**kw)
     assert any(said in b for b in bad), bad
-
-
-def test_the_gpu_block_is_refused_as_the_repo_stands():
-    """The kill line: no GPU box before Nick writes the ceiling in the plan."""
-    block = BLOCKS["blocks"]["rate"]
-    plan = L.load_plan(block)
-    assert plan["session_ceiling_usd"] is None and BLOCKS["templates"][block["template"]]["type"] == "g7e.2xlarge"
-    bad = L.refusals("rate", "rate", None, BLOCKS, plan, template(InstanceType="g7e.2xlarge"), [], "abcdef012345")
-    assert len(bad) == 1 and "no session_ceiling_usd" in bad[0]
 
 
 def test_the_cpu_test_plans_stay_far_under_a_dollar():
@@ -216,7 +208,6 @@ def test_up_starts_one_box_from_the_template_with_the_tags():
     (dict(), FakeAws(boxes=[dict(box(), launched=time.time())])),
     (dict(), FakeAws(keys=[])),
     (dict(), FakeAws(tpl={})),
-    (dict(block="rate", until="rate"), FakeAws(tpl=template(InstanceType="g7e.2xlarge"), keys=["0144-s1/code/code-abcdef012345.tar.gz", "0144-s1/code/code-abcdef012345.tar.gz.sha256"])),
     (dict(dry=True), FakeAws()),
 ])
 def test_up_starts_nothing_when_refused_or_dry(kw, aws):
