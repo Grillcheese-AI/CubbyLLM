@@ -133,3 +133,23 @@ def test_the_bucket_is_read_from_the_local_file_when_not_given(tmp_path, monkeyp
     local.write_text(json.dumps({"admin_profile": "nick", "region": "us-east-1", "bucket": V["bucket"]}), encoding="utf-8")
     assert S.main(["--profile", "nick", "--out", str(out)], aws=FakeAws(_decisions())) == 0
     assert V["bucket"] not in out.read_text(encoding="utf-8")
+
+
+def test_file_only_puts_the_cases_named_to_the_policy_file_alone(tmp_path):
+    ids = ["start_cpu_template", "start_gpu_template", "start_cpu_template_gpu_type"]
+    want = {c["id"]: c["want"] for c in SPEC["cases"]}
+    aws = FakeAws(["allowed" if want[i] == "allowed" else "implicitDeny" for i in ids])
+    out = tmp_path / "sim.json"
+    code = S.main(["--profile", "nick", "--bucket", V["bucket"], "--out", str(out), "--file-only", "--only",
+                   ",".join(ids)], aws=aws)
+    rep = json.loads(out.read_text(encoding="utf-8"))
+    assert code == 0 and rep["on"] == "policy_launcher.json alone" and [r["id"] for r in rep["results"]] == ids
+    assert [k for k, _ in aws.bodies] == ["simulate-custom-policy"] * 3
+    assert all(len(b["PolicyInputList"]) == 1 and "PolicySourceArn" not in b for _, b in aws.bodies)
+
+
+def test_an_unknown_case_is_refused_before_any_call(tmp_path):
+    aws = FakeAws([])
+    code = S.main(["--profile", "nick", "--bucket", V["bucket"], "--out", str(tmp_path / "x.json"), "--only",
+                   "no_such_case"], aws=aws)
+    assert code == 2 and aws.calls == [] and not (tmp_path / "x.json").exists()

@@ -6,6 +6,7 @@ they are written again in ``launch_0161/sim_cases.json`` from that note and ``po
 
     python validation/pod/sim_0161.py --profile <Nick's own sign-in> [--bucket <the bucket>] [--region us-east-1]
         [--aws <the aws command>] [--out validation/logs/launch_0161_policy_sim_<date>.json]
+        [--file-only] [--only <case id>,<case id>,...]
 
 Every call is a read: ``sts get-caller-identity`` (the account id, held in memory and written nowhere; a root sign-in
 is refused), ``ec2 describe-launch-templates`` (the two templates' ids), then ``iam simulate-principal-policy`` on
@@ -13,6 +14,10 @@ the user ``cubby-launcher`` for each case, or ``iam simulate-custom-policy`` on 
 budget's cases). The results are written with the account id, the bucket and the templates' ids put back to their
 placeholders. The bucket, when not given, is read from the git-ignored ``launch_0161.local.json`` (Cowork, 23:22:
 its name goes in no note, log or commit). Exit 0 when every case is as wanted, 1 when one is not, 2 when refused.
+
+``--file-only`` puts every case to ``simulate-custom-policy`` on ``policy_launcher.json`` filled in, alone (the
+budget's cases keep their files): the policy file as written, before it is in the account (Cowork, 23:43, step 1 of
+the paired policy). ``--only`` runs the cases named, in the cases file's order.
 
 Wired: STANDALONE (run by hand with Nick's own sign-in: never the launcher's, never root).
 """
@@ -122,9 +127,13 @@ def masked(x, v: dict):
     return json.loads(s)
 
 
-def run(aws, spec: dict, v: dict, user_arn: str) -> list[dict]:
+def run(aws, spec: dict, v: dict, user_arn: str, file_only: bool = False, only=None) -> list[dict]:
     out = []
     for case in spec["cases"]:
+        if only and case["id"] not in only:
+            continue
+        if file_only and not case.get("custom"):
+            case = dict(case, custom=["policy_launcher.json"])
         got, by = decision(simulate(aws, spec, case, v, user_arn))
         out.append({"id": case["id"], "group": case["group"], "want": case["want"], "got": got,
                     "as_wanted": got == case["want"], "why": case["why"], "by_resource": by})
@@ -139,7 +148,14 @@ def main(argv=None, aws=None) -> int:
     ap.add_argument("--aws", default="aws", help="the aws command, where it is not on the PATH")
     ap.add_argument("--out", default=os.path.join(L.REPO, "validation", "logs",
                                                   f"launch_0161_policy_sim_{datetime.date.today()}.json"))
+    ap.add_argument("--file-only", action="store_true", help="the launcher's policy file alone, not the account's user")
+    ap.add_argument("--only", help="the case ids to run, comma-separated")
     a = ap.parse_args(argv)
+    only = [x.strip() for x in a.only.split(",") if x.strip()] if a.only else None
+    unknown = sorted(set(only or []) - {c["id"] for c in load_cases()["cases"]})
+    if unknown:
+        print("refused: no such case: " + ", ".join(unknown))
+        return 2
     bucket = a.bucket or local_bucket()
     if not bucket:
         print("refused: no bucket (give --bucket, or write it in validation/pod/launch_0161.local.json)")
@@ -155,18 +171,19 @@ def main(argv=None, aws=None) -> int:
     if not (v["lt_cpu"] and v["lt_gpu"]):
         print("refused: a template is not there (describe-launch-templates found none by its name)")
         return 2
-    results = run(aws, spec, v, f"arn:aws:iam::{v['account']}:user/{v['launcher']}")
+    results = run(aws, spec, v, f"arn:aws:iam::{v['account']}:user/{v['launcher']}", a.file_only, only)
     groups = {}
     for r in results:
         g = groups.setdefault(r["group"], [0, 0])
         g[0], g[1] = g[0] + r["as_wanted"], g[1] + 1
-    report = masked({"order": "0161", "test": "5b", "cases": len(results),
+    report = masked({"order": "0161", "test": "5b", "on": "policy_launcher.json alone" if a.file_only else
+                     "the user in the account", "cases": len(results),
                      "as_wanted": sum(r["as_wanted"] for r in results), "by_group": groups,
                      "not_as_wanted": [r["id"] for r in results if not r["as_wanted"]], "results": results}, v)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, indent=1)
         f.write("\n")
-    print(json.dumps({k: report[k] for k in ("cases", "as_wanted", "by_group", "not_as_wanted")}))
+    print(json.dumps({k: report[k] for k in ("on", "cases", "as_wanted", "by_group", "not_as_wanted")}))
     return 0 if report["as_wanted"] == report["cases"] else 1
 
 
