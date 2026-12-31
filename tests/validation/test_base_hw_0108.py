@@ -242,3 +242,6 @@ def test_each_step_record_carries_the_printed_mfu_and_eta(tmp_path):
     steps = [x for x in recs if "loss" in x]
     assert steps and all(0 < x["mfu"] < 1 for x in steps) and any("eta_h" in x for x in steps)
     assert all(x["eta_h"] >= 0 for x in steps if "eta_h" in x)
+    total = [x for x in recs if x.get("event") == "steps_total"]     # CB_STEPS=10: the total, logged before step 1
+    assert total and total[0]["steps"] == 10 and recs.index(total[0]) < recs.index(steps[0])
+    assert not any(x.get("event") == "sized" for x in recs)          # "sized" stays the record of a resize by speed

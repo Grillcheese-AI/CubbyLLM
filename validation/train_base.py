@@ -1103,6 +1103,8 @@ def train(dev):
     def log(rec):
         mlog.write(json.dumps(rec) + "\n")
         mlog.flush()
+    if sched["sized"]:                    # sized from the start (CB_STEPS, the kit's pair): the page's total, never "sized"
+        log({"event": "steps_total", "steps": sched["steps"], "decay_start": sched["decay_start"]})
     if TRAIN_ONLY:
         log({"event": "train_only", "part": TRAIN_ONLY, "trainable": n_train, "peak_lr": peak})
 
