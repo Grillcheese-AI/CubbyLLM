@@ -1,7 +1,7 @@
 """validation/mix2_0191.py -- order 0191, items 3 and 4: the second version of the 1B's mix, as numbers only, and the
 check that no held or test set is in it. `mix_0144.json` is read, never written.
 
-    python validation/mix2_0191.py <out.json> <inventory_0191 json>
+    python validation/mix2_0191.py <out.json> <inventory_0191 json> [--recount <screens_0191 log>]
 
 - **Each new source** of `PROPOSE` takes its side's tokens (`inventory_0191`'s `tokens_est`, or its measured
   count) at `PASSES` (2) passes or fewer: share = passes x tokens / the budget (`mix_0144.json`'s 15.05B example).
@@ -11,6 +11,8 @@ check that no held or test set is in it. `mix_0144.json` is read, never written.
   the inventory names (a file whose name is a held split's is refused); and by SHA-256 against every hash the held
   and test entries' manifests give and the kept-out orders name (a 16-hex one as a prefix). A hash taken over a
   set's ids, not a file, is caught only by a verbatim copy: the screens (item 4) are what read the rows. A split read out of a file that holds a held split names the splits it excludes.
+- **The recount** (Cowork, 2026-12-31 02:49, ruling 5): with `--recount`, HelpSteer3 takes the screens log's
+  `hs3.kept_tokens` (the answer the annotators preferred, or the edit, with its prompt, after screen 4).
 - **A condition** (`CONDITIONS`): a source Nick opened under terms that bind the base carries them beside its share.
 
 Wired: STANDALONE (order 0191's proposal; nothing imports it).
@@ -150,6 +152,11 @@ def check(name: str, root: str, files: list[str], kept_out: list[dict], hashes: 
 def main(argv=None) -> int:
     from cubbyllm.local_paths import expand
     a = list(sys.argv[1:] if argv is None else argv)
+    recount = {}
+    if "--recount" in a:
+        i = a.index("--recount")
+        recount = {"hf_0105/HelpSteer3": json.load(open(a[i + 1], encoding="utf-8"))["screens"]["hs3"]["kept_tokens"]}
+        del a[i:i + 2]
     mix = json.load(open(os.path.join(ROOT, "validation", "builders", "mix_0144.json"), encoding="utf-8"))
     inv = json.load(open(a[1], encoding="utf-8"))["rows"]
     by = {r["name"]: r for r in inv}
@@ -158,12 +165,13 @@ def main(argv=None) -> int:
     rows, total = [], 0.0
     for name, files, excl, word in PROPOSE:
         r = by[name]
-        t = tokens_of(r)
+        t = int(recount.get(name, tokens_of(r)))
         passes = PASSES_OF.get(name, PASSES)
         sh = passes * t / B
         total += sh
         rows.append({"source": name, "class": r.get("cls"), "tokens": t, "passes": passes, "share": round(sh, 5),
-                     "condition": CONDITIONS.get(name), "excludes": excl, "note": word,
+                     "condition": CONDITIONS.get(name), "excludes": excl,
+                     "note": word + ("; recounted (ruling 5)" if name in recount else ""),
                      "check": check(name, expand(r["root"]), files, mix["kept_out"], hashes)})
     thirteen = [s for s in mix["sources"] if s["group"].startswith("the 13")]
     t13 = sum(s["b"]["share"] for s in thirteen)
