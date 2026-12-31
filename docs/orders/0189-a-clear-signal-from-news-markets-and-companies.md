@@ -1,0 +1,80 @@
+# 0189 — A clear signal: news, markets and companies' actions, read together
+status: approved (Cowork, 2026-12-30 22:06, on Nick's direction that day; two assumptions below are his to confirm); taker: Code C, after 0025's step B; next: item 0, the inventory, with nothing fetched in bulk
+written: 2026-12-30 by Cowork · follows: 0025 (the world watch, step B), 0024 (the archive), 0020 (the change-point toolkit) · hypothesis: H-K12 (proposed: the world's state from event streams)
+
+## Why
+Nick (2026-12-30): "we also need to find patterns in news / markets / top companies actions, to have a clear
+signal". And, the same evening: with no place set, Cubby shows the world by risk level.
+- **One purpose: risk rising in a place.** A country or a region, read daily.
+- **Three streams, one form.** 0025's step B gives the first: tension in the news between countries, against each
+  pair's own normal. This order adds markets and companies' actions, in the same form: a daily number for a place or
+  a theme, against its own rolling baseline, with the evidence kept.
+- **The danger of this work is the false pattern.** With many series and many lags, something always seems to come
+  before something. So every candidate is written down before the history is read, and each is scored on years held
+  back.
+- **What it brings:** "risk is rising here" as a measured change, with what moved, since when, and how often the
+  same change was followed by an event on past years, and how often by nothing.
+- **Advantage over conventional models:** a chat model gives an impression of the news. Here the reading has its
+  evidence, its hit rate and its false alarms beside it, and it is silent where it has no record.
+- **In plain words:** Cubby notices when the news, the markets and the companies that move first all start to say
+  the same thing about a place.
+
+## Build (Code C)
+0. **The inventory first, with nothing fetched in bulk.** Put to Cowork:
+   - for markets and for companies' actions, the open sources that answer today, each one's history back to 2015,
+     its format, and its terms of use, read and recorded. A source whose terms forbid this use is left out and listed
+     for Nick;
+   - what 0024's archive and GDELT already hold about companies and their actions;
+   - the candidate signals, as a list: what is measured, for which place or theme, and why it could move before an
+     event. No history is read to write this list;
+   - the size of each download. Up to 10 GB with a note; more is Cowork's go; anything paid is Nick's.
+1. **Markets, daily:** broad indices, energy and metals, currencies and a measure of volatility, each mapped to the
+   places it concerns. A number a day, against its own baseline.
+2. **Companies' actions, in the sectors that move first:** airlines, shipping, insurers, energy and defence. What
+   counts is an action with a date and a place: a route or an operation suspended, staff withdrawn, a force majeure
+   declared, cover repriced or refused, a filing that says so. Each kept with its source and its date. A report
+   about a company is a reported claim, as in 0025.
+3. **Change points** with 0020's toolkit, as in 0025: a shift is reported only when the change, its size and its
+   persistence all pass.
+4. **The patterns, tested:** for each candidate, on 2015 to 2025, how often a shift was followed by an event of the
+   kind it names within the window it names, and how often by nothing. Events are those of 0026's questions
+   (organized violence over UCDP's threshold, a red or orange disaster alert, a tension shift), not chosen after.
+5. **One reading, only if it earns it:** a combined signal by place is kept only if, on the years held back, it
+   beats each stream alone. If it doesn't, the streams are shown apart and the order says so.
+
+## Acceptance (pre-registered)
+- **The split is fixed now:** 2015 to 2021 to build on, 2022 to 2023 to choose on, 2024 to 2025 held back and read
+  once. The candidates and their windows are frozen, with a hash, before any history is read.
+- **Kill: a candidate added, dropped or re-windowed after the held years are read.** Counted and listed if it
+  happens on the choosing years.
+- **Each candidate is reported with** its hits, its misses and its false alarms on the held years, and the base
+  rate of the event it names. A candidate no better than the base rate is listed as such.
+- **The combined reading** is kept only if it beats each stream alone on the held years, by a margin written
+  before they are read.
+- **Nothing is spoken** from this order: no reply, no level, no message. What is shown to people is 0188's and
+  0026's, and only with the record beside it.
+- Off = unchanged; the suites pass.
+
+## Constraints
+- The rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim).
+- **Open data only, and no spending** (Cowork's assumption, for Nick to confirm). Each source within its terms.
+- **The sectors above** are Cowork's assumption too, for Nick to confirm.
+- No external model. A signal is a measure of reporting and of prices, not of the world.
+- **This is a reading of risk to people in a place. It is not advice to buy or sell anything,** and nothing built
+  here says so.
+- ACLED is not used (0025). A company is named in the audit view with the source of the claim, never in a reply.
+
+## Out of scope
+- Forecasts as probabilities, and the branching tree: 0026.
+- Anything shown to people: 0188.
+- A reading of economic shocks for businesses: its own order, if Nick asks for it.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**

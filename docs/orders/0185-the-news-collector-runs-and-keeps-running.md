@@ -27,7 +27,11 @@ security review. Nick: "both" (this, and a morning briefing Cowork runs).
    - one `--once` poll into a scratch folder, not the archive: feeds answered, refused and failed, any `new_ai_block`,
      GDELT's row, the time it took and the bytes kept;
    - the size of GDELT's files from the archive's last day to today.
-1. **The archive's folder:** proposed in item 0's note, ruled by Cowork. Never on G: (Nick's). At least 20 GB free.
+1. **The archive's folder:** proposed in item 0's note, ruled by Cowork. Never on G: (Nick's).
+   - **The bar, changed by Cowork (2026-12-30 22:06):** the drive holds 180 days of the growth item 0 measures, above
+     the 5 GB line under which the task stops. "At least 20 GB free" was my margin, and tonight no drive but G: has
+     it. Nick was asked about G: for this archive and has not answered, so it stays off G:.
+   - Not on C: (the system's drive, 19.7 GB free). If neither D: nor E: meets the bar, the collector waits for Nick.
    `CUBBY_NEWS_ARCHIVE` goes in the checkouts' `paths.local.json`. The days already kept are copied in. Nothing is
    moved or deleted.
 2. **The run: an hourly Windows scheduled task, `Cubby news collector`,** under Nick's user, with no password stored

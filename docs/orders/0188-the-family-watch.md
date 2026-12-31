@@ -17,6 +17,17 @@ within cubby".
 - **In plain words:** pick the places your family is, and Cubby tells you when the authorities there say
   something changed.
 
+## Cowork's addition (2026-12-30 22:06, on Nick's words)
+Nick: "if no places are set, cubby should filter by risk levels worldwide, and have a 'select this region' for a
+quick selection".
+- **With no place set, the watch shows the world by risk level.** The level is the issuer's own: an official travel
+  advice level for a country, an official alert level for a disaster. Each is shown with its issuer and its date. A
+  person filters by level, and adds a region to their watch with one "select this region".
+- **Cubby's own measured signal (0189) is not a level here** until it has a record on years it never saw. Then it is
+  shown beside the official level, never in its place, with that record.
+- Added to item 0: each source's scale of levels, as the issuer defines it, and how two issuers' levels for one place
+  are shown side by side without being merged.
+
 ## Build
 0. **The design first, put to Cowork and to Nick, with nothing built:**
    - where it lives (a page of the site first), how a person signs up, and how a message reaches them (email first,
