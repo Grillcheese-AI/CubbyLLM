@@ -106,6 +106,8 @@ def from_metrics(rows: list[dict]) -> dict:
     every = [r for r in rows if r.get("event") == "gen_every"]
     probe = {"every": every[-1]["every"], "share_pct": float(every[-1].get("share_pct", 0.0)),
              "widened": bool(every[-1].get("widened"))} if every else {"every": 500, "share_pct": 0.0, "widened": False}
+    if every and isinstance(every[-1].get("full_every"), int):      # the rate phase's plan (0182's ruling B)
+        probe["full_every"] = every[-1]["full_every"]
     return {"step": train[-1]["step"] if train else 0, "steps_total": sized[-1]["steps"] if sized else 0,
             "steps_per_s": round(sps, 4), "loss": loss,
             "tokens_per_s": float(train[-1].get("tok_s", 0.0)) if train else 0.0,

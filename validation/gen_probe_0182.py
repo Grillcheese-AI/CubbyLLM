@@ -13,6 +13,10 @@ in its metrics as ``{"step", "gen": [...], "set", "gen_s"}``, which ``dash_box``
 - **The interval** (item 5): if the small set's time is more than 3% of the wall time between two small runs, the
   interval widens to the smallest multiple of 500 that keeps 3%, and says so in a ``gen_every`` record; it never
   narrows below 500. A full set run in between (at a checkpoint) is left out of that wall time.
+- **The plan for a long run** (``plan``, Cowork's rulings A and B, 2026-12-31 00:47): from the two sets' seconds,
+  timed once on a checkpoint (``time_probe_0182.py``), and a step's seconds, the 3% covers every probe: the small set
+  every 500 steps (widened if it alone can't fit) and the full set at every ``k``-th checkpoint, ``k`` the smallest
+  that keeps the whole share at 3% or under. The run's last full set is once a run and outside the share.
 
 Wired: STANDALONE (``validation/train_base.py`` imports it when ``CB_GEN_SET`` is set; never ``cubbyllm/``).
 """
@@ -87,3 +91,25 @@ class Probe:
                  "widened": self.every > self.base})
         self.last, self.between = (step, end), 0.0
         return recs
+
+
+def plan(small_s: float, full_s: float, step_s: float, ckpt_min: float, every: int = 500,
+         share_max: float = SHARE_MAX, k_max: int = 1000) -> dict:
+    """The small set's interval and the full set's ``k`` (every k-th checkpoint) that keep every probe's share of the
+    wall time at ``share_max`` or under; ``share_pct`` is that whole share. Probe seconds per training second must
+    stay under ``share_max / (1 - share_max)``. The interval widens by ``every`` up to 1,000 times; if nothing then
+    fits (the full set too dear even every ``k_max`` checkpoints), ``fits`` is false and nothing is planned."""
+    budget, ckpt_s, base = share_max / (1 - share_max), 60.0 * ckpt_min, int(every)
+    for e in range(base, 1001 * base, base):
+        small = small_s / (e * step_s)
+        if small >= budget:
+            continue
+        k = max(1, math.ceil(full_s / ((budget - small) * ckpt_s) - 1e-9)) if full_s > 0 else 1
+        if k > k_max:
+            continue
+        full = full_s / (k * ckpt_s)
+        pct = lambda x: round(100 * x / (1 + small + full), 2)  # noqa: E731
+        return {"fits": True, "every": e, "full_every": k, "share_pct": pct(small + full), "small_pct": pct(small),
+                "full_pct": pct(full), "widened": e > base}
+    return {"fits": False, "every": None, "full_every": None, "share_pct": None, "widened": True,
+            "why": f"no interval up to {1000 * base:,} steps and no k up to {k_max} keeps {100 * share_max:.0f}%"}

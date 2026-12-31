@@ -66,6 +66,9 @@ def tiles(st: dict, d: dict) -> str:
     job_note = f"of the job's ${sp['ceiling_usd']:,.2f} ceiling, {d['job_share'] * 100:.0f}%" if d["job_share"] is not None else ""
     probe_note = (f"widened to keep 3%: {pr['share_pct']:.1f}% of the wall time" if pr["widened"]
                   else f"{pr['share_pct']:.1f}% of the wall time (the line is 3%)")
+    if pr.get("full_every"):
+        k = pr["full_every"]
+        probe_note += "; the full set at every checkpoint" if k == 1 else f"; the full set every {k} checkpoints"
     return '<div class="tiles">' + "".join([
         _tile("Step", f"{st['step']:,}", f"of {st['steps_total']:,} ({share * 100:.1f}%)"),
         _tile("Train loss", "—" if d["train"] is None else f"{d['train']:.3f}", f"at step {st['step']:,}"),
