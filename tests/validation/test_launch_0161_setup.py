@@ -51,5 +51,5 @@ def test_the_setup_loads_the_local_file_with_no_launcher_profile(local, monkeypa
 def test_a_root_sign_in_is_refused_before_any_other_call(local, monkeypatch):
     monkeypatch.setattr(S, "identity", lambda *a: (_ for _ in ()).throw(AssertionError("ran as root")))
     FakeAws.arn = "arn:aws:iam::999999999999:root"
-    assert S.main(["identity", "--aws", "C:/Program Files/made/aws.exe"]) == 2      # --aws after the command
+    assert S.main(["identity", "--aws", "made-aws"]) == 2      # --aws after the command
     assert FakeAws.made[0].calls == [("sts", "get-caller-identity")]
