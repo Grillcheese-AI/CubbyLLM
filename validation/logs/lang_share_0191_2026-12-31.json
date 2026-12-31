@@ -1,0 +1,297 @@
+{
+ "order": "0191",
+ "seed": 191,
+ "windows": 256,
+ "window": 512,
+ "shards": {
+  "unified": {
+   "tokens": 1287554176,
+   "train_tokens": 1285554176,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.8474,
+    "fr": 0.0511,
+    "other": 0.1016
+   },
+   "fr_se": 0.012
+  },
+  "wiki_full": {
+   "tokens": 611222656,
+   "train_tokens": 609222656,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.5141,
+    "fr": 0.4839,
+    "other": 0.002
+   },
+   "fr_se": 0.0312
+  },
+  "fineweb_edu": {
+   "tokens": 389973120,
+   "train_tokens": 387973120,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.9912,
+    "fr": 0.0016,
+    "other": 0.0073
+   },
+   "fr_se": 0.0009
+  },
+  "nemotron_qa": {
+   "tokens": 329155712,
+   "train_tokens": 327155712,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.9959,
+    "fr": 0.0,
+    "other": 0.0041
+   },
+   "fr_se": 0.0
+  },
+  "nemotron_code": {
+   "tokens": 256803968,
+   "train_tokens": 254803968,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.9164,
+    "fr": 0.0,
+    "other": 0.0836
+   },
+   "fr_se": 0.0
+  },
+  "books": {
+   "tokens": 195986560,
+   "train_tokens": 193986560,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.8651,
+    "fr": 0.0888,
+    "other": 0.0461
+   },
+   "fr_se": 0.0171
+  },
+  "verified_facts": {
+   "tokens": 166626432,
+   "train_tokens": 164626432,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.9229,
+    "fr": 0.0078,
+    "other": 0.0693
+   },
+   "fr_se": 0.0047
+  },
+  "nemotron_legal": {
+   "tokens": 146703488,
+   "train_tokens": 144703488,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.9853,
+    "fr": 0.0,
+    "other": 0.0147
+   },
+   "fr_se": 0.0
+  },
+  "wikibooks": {
+   "tokens": 87983232,
+   "train_tokens": 85983232,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.3672,
+    "fr": 0.125,
+    "other": 0.5078
+   },
+   "fr_se": 0.0207
+  },
+  "kbtxt": {
+   "tokens": 70157440,
+   "train_tokens": 68157440,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.9634,
+    "fr": 0.0022,
+    "other": 0.0345
+   },
+   "fr_se": 0.0012
+  },
+  "wikipedia": {
+   "tokens": 125395015,
+   "train_tokens": 123395015,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.8349,
+    "fr": 0.1461,
+    "other": 0.019
+   },
+   "fr_se": 0.0217
+  },
+  "arxiv": {
+   "tokens": 12253094,
+   "train_tokens": 11640440,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.9396,
+    "fr": 0.0,
+    "other": 0.0604
+   },
+   "fr_se": 0.0
+  },
+  "pretrain_ext": {
+   "tokens": 890721,
+   "train_tokens": 846185,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.9829,
+    "fr": 0.0,
+    "other": 0.0171
+   },
+   "fr_se": 0.0
+  },
+  "entities": {
+   "tokens": 1229972192,
+   "train_tokens": 1225140899,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.7566,
+    "fr": 0.2351,
+    "other": 0.0084
+   },
+   "fr_se": 0.0137
+  },
+  "math": {
+   "tokens": 308934536,
+   "train_tokens": 300753142,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.7105,
+    "fr": 0.0,
+    "other": 0.2895
+   },
+   "fr_se": 0.0
+  },
+  "plans": {
+   "tokens": 154654811,
+   "train_tokens": 154033970,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.8622,
+    "fr": 0.0,
+    "other": 0.1378
+   },
+   "fr_se": 0.0
+  },
+  "chat": {
+   "tokens": 304190452,
+   "train_tokens": 303032449,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.8892,
+    "fr": 0.0149,
+    "other": 0.0959
+   },
+   "fr_se": 0.0069
+  },
+  "convs": {
+   "tokens": 700026,
+   "train_tokens": 698511,
+   "windows": 256,
+   "window": 512,
+   "langs": {
+    "en": 0.8048,
+    "fr": 0.1951,
+    "other": 0.0001
+   },
+   "fr_se": 0.022
+  }
+ },
+ "unbuilt": {
+  "creative": {
+   "from": "creative_inventory_0144_2026-12-25.json",
+   "tokens": 198906105,
+   "langs": {
+    "en": 0.7484,
+    "fr": 0.0848,
+    "other": 0.1668
+   }
+  },
+  "facts": {
+   "from": "dev_facts_0144_2026-12-26.json",
+   "entities": 19500,
+   "langs": {
+    "en": 0.5292,
+    "fr": 0.4708,
+    "other": 0.0
+   },
+   "note": "entities, not tokens"
+  },
+  "conversation_new": {
+   "from": "conv_inventory_0144_2026-12-25.json",
+   "tokens": 61861646,
+   "langs": {
+    "en": 0.5979,
+    "fr": 0.4021,
+    "other": 0.0
+   },
+   "note": "by set, the language its card gives; OASST2 by its rows' lang (en, fr)"
+  },
+  "schema_plan": {
+   "from": "$CUBBY_DATASETS/schema_plan_0144/dev.jsonl",
+   "records": 4000,
+   "sampled": 400,
+   "langs": {
+    "en": 0.2516,
+    "fr": 0.3924,
+    "other": 0.356
+   }
+  },
+  "route": {
+   "from": "$CUBBY_DATASETS/route_0120/train.jsonl",
+   "records": 25185,
+   "sampled": 406,
+   "langs": {
+    "en": 0.7426,
+    "fr": 0.004,
+    "other": 0.2534
+   }
+  }
+ },
+ "mix_b": {
+  "measured_share": 0.985,
+  "en": 0.7863,
+  "fr": 0.1417,
+  "other": 0.0571,
+  "fr_of_measured": 0.1439,
+  "unmeasured": {
+   "request_reading": 0.005,
+   "commonsense": 0.01
+  }
+ },
+ "mix_v2": {
+  "measured_share": 0.985,
+  "en": 0.7776,
+  "fr": 0.1452,
+  "other": 0.0623,
+  "fr_of_measured": 0.1474,
+  "unmeasured": {
+   "request_reading": 0.005,
+   "commonsense": 0.01
+  }
+ }
+}

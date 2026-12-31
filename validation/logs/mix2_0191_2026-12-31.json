@@ -1,0 +1,498 @@
+{
+ "order": "0191",
+ "budget_tokens": 15050000000.0,
+ "passes": 2.0,
+ "new_total_share": 0.04356,
+ "thirteen_share_b": 0.64598,
+ "thirteen_share_v2": 0.60242,
+ "thirteen_factor": 0.93257,
+ "thirteen_v2": {
+  "unified": 0.20379,
+  "wiki_full": 0.07239,
+  "fineweb_edu": 0.12284,
+  "nemotron_qa": 0.05185,
+  "nemotron_code": 0.04027,
+  "books": 0.04608,
+  "verified_facts": 0.01305,
+  "nemotron_legal": 0.01146,
+  "wikibooks": 0.02034,
+  "kbtxt": 0.01605,
+  "wikipedia": 0.00392,
+  "arxiv": 0.00037,
+  "pretrain_ext": 3e-05
+ },
+ "new": [
+  {
+   "source": "dolly15k",
+   "class": "share-alike",
+   "tokens": 2339719,
+   "passes": 2.0,
+   "share": 0.00031,
+   "condition": null,
+   "excludes": [
+    "0077's dev_real, test_real, test_dolly prompts, by text"
+   ],
+   "note": "",
+   "check": {
+    "files": [
+     "databricks-dolly-15k.jsonl"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "gsm8k",
+   "class": "open",
+   "tokens": 1072306,
+   "passes": 2.0,
+   "share": 0.00014,
+   "condition": null,
+   "excludes": [
+    "0078's 329 dev problems, by id"
+   ],
+   "note": "",
+   "check": {
+    "files": [
+     "train.jsonl"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [
+     "0078/0086/0115/0121"
+    ],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "rule_rows_0067_v4_asked",
+   "class": "own",
+   "tokens": 158497,
+   "passes": 2.0,
+   "share": 2e-05,
+   "condition": null,
+   "excludes": [
+    "dev",
+    "new_wording",
+    "natural_test",
+    "none_test",
+    "asked_test"
+   ],
+   "note": "one build of the seven",
+   "check": {
+    "files": [
+     "rows.jsonl"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "long_rows_0074",
+   "class": "own",
+   "tokens": 3027808,
+   "passes": 2.0,
+   "share": 0.0004,
+   "condition": null,
+   "excludes": [
+    "dev",
+    "test",
+    "test_long",
+    "test_longer"
+   ],
+   "note": "the largest",
+   "check": {
+    "files": [
+     "pair_rows.jsonl",
+     "rows.jsonl"
+    ],
+    "n_files": 2,
+    "held_names": [],
+    "kept_out_naming_it": [
+     "0074"
+    ],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "view_programs_0067",
+   "class": "own",
+   "tokens": 1296580,
+   "passes": 2.0,
+   "share": 0.00017,
+   "condition": null,
+   "excludes": [],
+   "note": "",
+   "check": {
+    "files": [
+     "rows.jsonl"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "cubelang_curriculum_0067",
+   "class": "own",
+   "tokens": 1486218,
+   "passes": 2.0,
+   "share": 0.0002,
+   "condition": null,
+   "excludes": [],
+   "note": "",
+   "check": {
+    "files": [
+     "programs.jsonl"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "unimorph_fra",
+   "class": "share-alike",
+   "tokens": 6541952,
+   "passes": 2.0,
+   "share": 0.00087,
+   "condition": null,
+   "excludes": [],
+   "note": "",
+   "check": {
+    "files": [
+     "fra"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "hf/Nemotron-Personas-France",
+   "class": "model-written",
+   "tokens": 101599524,
+   "passes": 1.0,
+   "share": 0.00675,
+   "condition": null,
+   "excludes": [],
+   "note": "",
+   "check": {
+    "files": [
+     "data/train-00000-of-00012.parquet"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "hf_0105/HelpSteer3",
+   "class": "model-written",
+   "tokens": 115680700,
+   "passes": 1.0,
+   "share": 0.00769,
+   "condition": null,
+   "excludes": [],
+   "note": "",
+   "check": {
+    "files": [
+     "edit/train.jsonl.gz",
+     "preference/train.jsonl.gz"
+    ],
+    "n_files": 2,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "MELD",
+   "class": "non-commercial",
+   "tokens": 127048,
+   "passes": 2.0,
+   "share": 2e-05,
+   "condition": "GPL-3.0 over a TV show's dialogue",
+   "excludes": [
+    "dev",
+    "test"
+   ],
+   "note": "",
+   "check": {
+    "files": [
+     "train_sent_emo.csv"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "chatbot_arena",
+   "class": "unstated",
+   "tokens": 1695067,
+   "passes": 2.0,
+   "share": 0.00023,
+   "condition": null,
+   "excludes": [
+    "the models' turns"
+   ],
+   "note": "the people's turns",
+   "check": {
+    "files": [
+     "chatbot_arena.jsonl"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "conversations_svc",
+   "class": "own",
+   "tokens": 1406030,
+   "passes": 2.0,
+   "share": 0.00019,
+   "condition": null,
+   "excludes": [],
+   "note": "Nick's turns",
+   "check": {
+    "files": [
+     "conversations_svc_semantic.jsonl"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "EM-DAT",
+   "class": "non-commercial",
+   "tokens": 11173119,
+   "passes": 2.0,
+   "share": 0.00148,
+   "condition": "Nick's own licence: non-commercial, non-transferable, his own research; never in the product",
+   "excludes": [],
+   "note": "Nick's personal licence",
+   "check": {
+    "files": [
+     "public_emdat_incl_hist_2026-12-21.xlsx"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "historical/epub_pdf_consolidated",
+   "class": "held-not-cleared",
+   "tokens": 67380918,
+   "passes": 2.0,
+   "share": 0.00895,
+   "condition": "the books' rights (the tracker): internal MVP only (Nick)",
+   "excludes": [
+    "its model-written fields"
+   ],
+   "note": "",
+   "check": {
+    "files": [
+     "epub_pdf_consolidated.json"
+    ],
+    "n_files": 1,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  },
+  {
+   "source": "nyt_data",
+   "class": "held-not-cleared",
+   "tokens": 121423705,
+   "passes": 2.0,
+   "share": 0.01614,
+   "condition": "the Times' terms, as Nick knew them when he put it in (0144); the API key ends 2027-01-04",
+   "excludes": [
+    "2026 (never held)"
+   ],
+   "note": "the headlines and abstracts only",
+   "check": {
+    "files": [
+     "1851_8.json",
+     "1852_1.json",
+     "1852_6.json",
+     "1852_7.json",
+     "1853_12.json",
+     "1853_2.json",
+     "1855_4.json",
+     "1856_9.json"
+    ],
+    "n_files": 294,
+    "held_names": [],
+    "kept_out_naming_it": [],
+    "held_hashes": [],
+    "ok": true
+   }
+  }
+ ],
+ "not_proposed": {
+  "wikidata_query_logs": {
+   "why": "SPARQL query logs (CC0): code-like, not language; 0055 read them for which properties are asked. A ruling: a lot of tokens for one skill",
+   "tokens": 179388512,
+   "state": "new"
+  },
+  "hf_0105/Nemotron-RL-IF-Structured-v2": {
+   "why": "RL prompts with formatting checks, written by a model: for a later stage",
+   "tokens": 291125467,
+   "state": "new"
+  },
+  "hf_0105/Nemotron-RL-IF-Free-Form-v1": {
+   "why": "the same, free-form",
+   "tokens": 10795939,
+   "state": "new"
+  },
+  "hf_0105/databricks-dolly-15k": {
+   "why": "a copy of dolly15k",
+   "tokens": 0,
+   "state": "new"
+  },
+  "hf_0105/slice": {
+   "why": "0105's slices of rows proposed above",
+   "tokens": 0,
+   "state": "new"
+  },
+  "Dolly-15k": {
+   "why": "dolly15k's row",
+   "tokens": 0,
+   "state": "new"
+  },
+  "rule_say_0067": {
+   "why": "a review sample of rule rows",
+   "tokens": 0,
+   "state": "new"
+  },
+  "rule_rows_0067": {
+   "why": "one build of the seven at most (they overlap): v4_asked is proposed; Cowork's pick",
+   "tokens": 126878,
+   "state": "new"
+  },
+  "rule_rows_0067_v2": {
+   "why": "the same",
+   "tokens": 129518,
+   "state": "new"
+  },
+  "rule_rows_0067_v3": {
+   "why": "the same",
+   "tokens": 132117,
+   "state": "new"
+  },
+  "rule_rows_0067_v4": {
+   "why": "the same",
+   "tokens": 153939,
+   "state": "new"
+  },
+  "rule_rows_0067_v4b": {
+   "why": "the same",
+   "tokens": 130857,
+   "state": "new"
+  },
+  "rule_rows_0067_v4_asked_real": {
+   "why": "the same (its real-asked rows: a ruling)",
+   "tokens": 594543,
+   "state": "new"
+  },
+  "long_rows_0067": {
+   "why": "one long-rows build: 0074's is the largest",
+   "tokens": 1673586,
+   "state": "new"
+  },
+  "long_rows_0073": {
+   "why": "the same",
+   "tokens": 1702793,
+   "state": "new"
+  },
+  "long_rows_0077": {
+   "why": "the same (and 0077's train_real sits beside its held test_real: a screen first)",
+   "tokens": 1230881,
+   "state": "new"
+  },
+  "cheez_records_0076": {
+   "why": "0076's records: what they are for in a base, a ruling",
+   "tokens": 3049770,
+   "state": "new"
+  },
+  "Mitchell's book": {
+   "why": "its series are numbers 0134 reads; the PDF's text has no builder",
+   "tokens": 50198,
+   "state": "new"
+  },
+  "historical/arkona_intermediate_3000_detailed": {
+   "why": "a model's student and expert lines (0144: no fact from a model)",
+   "tokens": 661439,
+   "state": "new"
+  },
+  "historical/events_1800-1850": {
+   "why": "a model's analyses",
+   "tokens": 554,
+   "state": "new"
+  },
+  "historical/events_1800-1900": {
+   "why": "a model's analyses",
+   "tokens": 3551,
+   "state": "new"
+  },
+  "historical/train_augmented": {
+   "why": "half its periods a teacher model's",
+   "tokens": 194620,
+   "state": "new"
+  },
+  "historical/high_confidence_831": {
+   "why": "templated questions over an unnamed source: who wrote it, first",
+   "tokens": 70084,
+   "state": "new"
+  },
+  "historical/modern_history_771": {
+   "why": "the same",
+   "tokens": 63574,
+   "state": "new"
+  },
+  "historical/wars_conflicts_648": {
+   "why": "the same",
+   "tokens": 52288,
+   "state": "new"
+  },
+  "historical/inventions": {
+   "why": "one book's events: whether verified_facts holds the book, first (a screen)",
+   "tokens": 16272,
+   "state": "new"
+  }
+ },
+ "new_rows_unplaced": [],
+ "held_hashes_known": 48,
+ "all_checks_ok": true
+}

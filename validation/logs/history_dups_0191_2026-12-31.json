@@ -1,0 +1,68 @@
+{
+ "order": "0191",
+ "method": "file names, normalized (see the module)",
+ "books_files": 23319,
+ "verified_facts_files": 4075,
+ "files": {
+  "epub_pdf_consolidated": {
+   "books": {
+    "names": 418,
+    "exact": 9,
+    "within": 240,
+    "neither": 169
+   },
+   "verified_facts": {
+    "names": 418,
+    "exact": 1,
+    "within": 0,
+    "neither": 417
+   },
+   "either": {
+    "names": 418,
+    "exact": 10,
+    "within": 240,
+    "neither": 168
+   }
+  },
+  "arkona_intermediate_3000_detailed": {
+   "books": {
+    "names": 62,
+    "exact": 9,
+    "within": 37,
+    "neither": 16
+   },
+   "verified_facts": {
+    "names": 62,
+    "exact": 0,
+    "within": 0,
+    "neither": 62
+   },
+   "either": {
+    "names": 62,
+    "exact": 9,
+    "within": 37,
+    "neither": 16
+   }
+  },
+  "inventions": {
+   "books": {
+    "names": 2,
+    "exact": 0,
+    "within": 0,
+    "neither": 2
+   },
+   "verified_facts": {
+    "names": 2,
+    "exact": 0,
+    "within": 0,
+    "neither": 2
+   },
+   "either": {
+    "names": 2,
+    "exact": 0,
+    "within": 0,
+    "neither": 2
+   }
+  }
+ }
+}

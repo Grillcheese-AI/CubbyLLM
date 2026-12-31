@@ -1,0 +1,4130 @@
+{
+ "order": "0191",
+ "tokenizer": "grillcheese_bbpe128k",
+ "sample_per_file": 400,
+ "rows": [
+  {
+   "name": "wikidata_query_logs",
+   "root": "$CUBBY_DATASETS/wikidata_query_logs",
+   "files": 2,
+   "state": "new",
+   "of": "0055 (a count of query shapes)",
+   "what": "Wikidata's organic SPARQL query log",
+   "cls": "open",
+   "who": "Wikidata's users (queries)",
+   "lic": "repo:docs/orders/0055-full-knowledge-base.md",
+   "split_in": "all (no order holds any of it)",
+   "bytes": 480260052,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "repo:docs/orders/0055-full-knowledge-base.md",
+    "lines": [
+     "`validation/logs/wikidata_query_logs_projection_2026-11-10.json`). Licence: the logs are CC0 (TU Dresden: \"All of"
+    ]
+   },
+   "counted": [
+    {
+     "file": "raw/organic.jsonl",
+     "rows": 859305
+    }
+   ],
+   "sample": {
+    "records": 400,
+    "tokens": 83504,
+    "langs": {
+     "en": 0.0,
+     "fr": 0.0091,
+     "other": 0.9909
+    }
+   },
+   "side_rows": 859305,
+   "tokens_est": 179388512
+  },
+  {
+   "name": "qawiki",
+   "root": "$CUBBY_DATASETS/qawiki",
+   "files": 11,
+   "state": "benchmark split",
+   "of": "0055 (gold ids resolved)",
+   "what": "WikiKGQA's questions and SPARQL, its 2026 test files, 0055's resolved ids",
+   "held": "its test files (a benchmark)",
+   "bytes": 305122279,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "qawiki_ids.txt",
+     "rows": 990203
+    },
+    {
+     "file": "qawiki_resolved.tsv",
+     "rows": 990202
+    },
+    {
+     "file": "raw/wikikgqa.json",
+     "rows": 1
+    },
+    {
+     "file": "raw/wikikgqa2026_test_with_mentions_questions.json",
+     "rows": 1
+    },
+    {
+     "file": "raw/wikikgqa2026_test_with_mentions_solutions.json",
+     "rows": 1
+    },
+    {
+     "file": "raw/wikikgqa2026_test_without_mentions_questions.json",
+     "rows": 1
+    },
+    {
+     "file": "raw/wikikgqa2026_test_without_mentions_solutions.json",
+     "rows": 1
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/qawiki and its first level"
+   }
+  },
+  {
+   "name": "ifeval",
+   "root": "$CUBBY_DATASETS/ifeval",
+   "files": 9,
+   "state": "benchmark split",
+   "of": "0067 (spent)",
+   "what": "IFEval's prompts and its checker",
+   "lic": "README.md",
+   "bytes": 376514,
+   "aside_files": 8546,
+   "aside_bytes": 415869633,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: apache-2.0",
+     "The dataset is available under the [Apache 2.0 license](https://www.apache.org/licenses/LICENSE-2.0)."
+    ]
+   },
+   "counted": [
+    {
+     "file": "ifeval_input_data.jsonl",
+     "rows": 541
+    }
+   ]
+  },
+  {
+   "name": "rule_rows_0067",
+   "root": "$CUBBY_DATASETS/rule_rows_0067",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (its manifest: train, dev, new_wording and the *_test splits)",
+   "what": "0067's rule rows (an instruction and its plan), one build of the templates",
+   "by": "split",
+   "cls": "own",
+   "who": "our templates; v4's builds add 2,5xx Alpaca instructions (CC BY-NC 4.0) with Nick's annotations",
+   "split_in": "train only (the builds overlap: one at most)",
+   "held": "dev, new_wording and every *_test split (0067)",
+   "bytes": 4342876,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 12872,
+     "by_split": {
+      "dev": 1103,
+      "new_wording": 1800,
+      "train": 9969
+     }
+    }
+   ],
+   "sample": {
+    "records": 319,
+    "tokens": 4060,
+    "langs": {
+     "en": 0.298,
+     "fr": 0.4539,
+     "other": 0.248
+    }
+   },
+   "side_rows": 9969,
+   "tokens_est": 126878,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/rule_rows_0067 and its first level",
+    "note": "ours: made by the lab's generator (0067 (its manifest: train, dev, new_wording and the *_test splits))"
+   }
+  },
+  {
+   "name": "rule_rows_0067_v2",
+   "root": "$CUBBY_DATASETS/rule_rows_0067_v2",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (its manifest: train, dev, new_wording and the *_test splits)",
+   "what": "0067's rule rows (an instruction and its plan), one build of the templates",
+   "by": "split",
+   "cls": "own",
+   "who": "our templates; v4's builds add 2,5xx Alpaca instructions (CC BY-NC 4.0) with Nick's annotations",
+   "split_in": "train only (the builds overlap: one at most)",
+   "held": "dev, new_wording and every *_test split (0067)",
+   "bytes": 4317406,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 12870,
+     "by_split": {
+      "dev": 1143,
+      "new_wording": 1800,
+      "train": 9927
+     }
+    }
+   ],
+   "sample": {
+    "records": 319,
+    "tokens": 4162,
+    "langs": {
+     "en": 0.3248,
+     "fr": 0.4483,
+     "other": 0.2268
+    }
+   },
+   "side_rows": 9927,
+   "tokens_est": 129518,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/rule_rows_0067_v2 and its first level",
+    "note": "ours: made by the lab's generator (0067 (its manifest: train, dev, new_wording and the *_test splits))"
+   }
+  },
+  {
+   "name": "rule_rows_0067_v3",
+   "root": "$CUBBY_DATASETS/rule_rows_0067_v3",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (its manifest: train, dev, new_wording and the *_test splits)",
+   "what": "0067's rule rows (an instruction and its plan), one build of the templates",
+   "by": "split",
+   "cls": "own",
+   "who": "our templates; v4's builds add 2,5xx Alpaca instructions (CC BY-NC 4.0) with Nick's annotations",
+   "split_in": "train only (the builds overlap: one at most)",
+   "held": "dev, new_wording and every *_test split (0067)",
+   "bytes": 4345194,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 12883,
+     "by_split": {
+      "dev": 1138,
+      "new_wording": 1800,
+      "train": 9945
+     }
+    }
+   ],
+   "sample": {
+    "records": 309,
+    "tokens": 4105,
+    "langs": {
+     "en": 0.3048,
+     "fr": 0.4801,
+     "other": 0.2151
+    }
+   },
+   "side_rows": 9945,
+   "tokens_est": 132117,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/rule_rows_0067_v3 and its first level",
+    "note": "ours: made by the lab's generator (0067 (its manifest: train, dev, new_wording and the *_test splits))"
+   }
+  },
+  {
+   "name": "rule_rows_0067_v4",
+   "root": "$CUBBY_DATASETS/rule_rows_0067_v4",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (its manifest: train, dev, new_wording and the *_test splits)",
+   "what": "0067's rule rows (an instruction and its plan), one build of the templates",
+   "by": "split",
+   "cls": "own",
+   "who": "our templates; v4's builds add 2,5xx Alpaca instructions (CC BY-NC 4.0) with Nick's annotations",
+   "split_in": "train only (the builds overlap: one at most)",
+   "held": "dev, new_wording and every *_test split (0067)",
+   "bytes": 4938656,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 15390,
+     "by_split": {
+      "dev": 1308,
+      "natural_test": 116,
+      "new_wording": 1800,
+      "none_test": 300,
+      "train": 11866
+     }
+    }
+   ],
+   "sample": {
+    "records": 298,
+    "tokens": 3866,
+    "langs": {
+     "en": 0.4234,
+     "fr": 0.3694,
+     "other": 0.2073
+    }
+   },
+   "side_rows": 11866,
+   "tokens_est": 153939,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/rule_rows_0067_v4 and its first level",
+    "note": "ours: made by the lab's generator (0067 (its manifest: train, dev, new_wording and the *_test splits))"
+   }
+  },
+  {
+   "name": "rule_rows_0067_v4b",
+   "root": "$CUBBY_DATASETS/rule_rows_0067_v4b",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (its manifest: train, dev, new_wording and the *_test splits)",
+   "what": "0067's rule rows (an instruction and its plan), one build of the templates",
+   "by": "split",
+   "cls": "own",
+   "who": "our templates; v4's builds add 2,5xx Alpaca instructions (CC BY-NC 4.0) with Nick's annotations",
+   "split_in": "train only (the builds overlap: one at most)",
+   "held": "dev, new_wording and every *_test split (0067)",
+   "bytes": 4324011,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 12844,
+     "by_split": {
+      "dev": 1110,
+      "new_wording": 1800,
+      "train": 9934
+     }
+    }
+   ],
+   "sample": {
+    "records": 307,
+    "tokens": 4044,
+    "langs": {
+     "en": 0.3412,
+     "fr": 0.4708,
+     "other": 0.1879
+    }
+   },
+   "side_rows": 9934,
+   "tokens_est": 130857,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/rule_rows_0067_v4b and its first level",
+    "note": "ours: made by the lab's generator (0067 (its manifest: train, dev, new_wording and the *_test splits))"
+   }
+  },
+  {
+   "name": "rule_rows_0067_v4_asked",
+   "root": "$CUBBY_DATASETS/rule_rows_0067_v4_asked",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (its manifest: train, dev, new_wording and the *_test splits)",
+   "what": "0067's rule rows (an instruction and its plan), one build of the templates",
+   "by": "split",
+   "cls": "own",
+   "who": "our templates; v4's builds add 2,5xx Alpaca instructions (CC BY-NC 4.0) with Nick's annotations",
+   "split_in": "train only (the builds overlap: one at most)",
+   "held": "dev, new_wording and every *_test split (0067)",
+   "bytes": 5056611,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 15851,
+     "by_split": {
+      "asked_test": 92,
+      "dev": 1345,
+      "natural_test": 116,
+      "new_wording": 1800,
+      "none_test": 300,
+      "train": 12198
+     }
+    }
+   ],
+   "sample": {
+    "records": 316,
+    "tokens": 4106,
+    "langs": {
+     "en": 0.3918,
+     "fr": 0.385,
+     "other": 0.2231
+    }
+   },
+   "side_rows": 12198,
+   "tokens_est": 158497,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/rule_rows_0067_v4_asked and its first level",
+    "note": "ours: made by the lab's generator (0067 (its manifest: train, dev, new_wording and the *_test splits))"
+   }
+  },
+  {
+   "name": "rule_rows_0067_v4_asked_real",
+   "root": "$CUBBY_DATASETS/rule_rows_0067_v4_asked_real",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (its manifest: train, dev, new_wording and the *_test splits)",
+   "what": "0067's rule rows (an instruction and its plan), one build of the templates",
+   "by": "split",
+   "cls": "own",
+   "who": "our templates; v4's builds add 2,5xx Alpaca instructions (CC BY-NC 4.0) with Nick's annotations",
+   "split_in": "train only (the builds overlap: one at most)",
+   "held": "dev, new_wording and every *_test split (0067)",
+   "bytes": 10255510,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 26267,
+     "by_split": {
+      "asked_test": 92,
+      "dev": 2268,
+      "natural_test": 116,
+      "new_wording": 1800,
+      "none_test": 300,
+      "real_asked_test": 360,
+      "real_none_test": 360,
+      "real_rule_test": 360,
+      "train": 20611
+     }
+    }
+   ],
+   "sample": {
+    "records": 318,
+    "tokens": 9173,
+    "langs": {
+     "en": 0.7847,
+     "fr": 0.1613,
+     "other": 0.054
+    }
+   },
+   "side_rows": 20611,
+   "tokens_est": 594543,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/rule_rows_0067_v4_asked_real and its first level",
+    "note": "ours: made by the lab's generator (0067 (its manifest: train, dev, new_wording and the *_test splits))"
+   }
+  },
+  {
+   "name": "ifbench",
+   "root": "$CUBBY_DATASETS/ifbench",
+   "files": 9,
+   "state": "benchmark split",
+   "of": "0067 (spent)",
+   "what": "IFBench's test",
+   "lic": "checker/LICENSE",
+   "bytes": 261447,
+   "aside_files": 5,
+   "aside_bytes": 188350,
+   "licence_quoted": {
+    "file": "checker/LICENSE",
+    "lines": [
+     "Apache License",
+     "http://www.apache.org/licenses/",
+     "\"License\" shall mean the terms and conditions for use, reproduction,",
+     "the copyright owner that is granting the License.",
+     "exercising permissions granted by this License.",
+     "Object form, made available under the License, as indicated by a",
+     "of this License, Derivative Works shall not include works that remain",
+     "2. Grant of Copyright License. Subject to the terms and conditions of",
+     "this License, each Contributor hereby grants to You a perpetual,",
+     "copyright license to reproduce, prepare Derivative Works of,",
+     "publicly display, publicly perform, sublicense, and distribute the",
+     "3. Grant of Patent License. Subject to the terms and conditions of",
+     "this License, each Contributor hereby grants to You a perpetual,",
+     "(except as stated in this section) patent license to make, have made,",
+     "where such license applies only to those patent claims licensable",
+     "or contributory patent infringement, then any patent licenses",
+     "granted to You under this License for that Work shall terminate",
+     "Derivative Works a copy of this License; and",
+     "do not modify the License. You may add Your own attribution",
+     "as modifying the License."
+    ]
+   },
+   "counted": [
+    {
+     "file": "ifbench_test.parquet",
+     "rows": 300
+    }
+   ]
+  },
+  {
+   "name": "dolly15k",
+   "root": "$CUBBY_DATASETS/dolly15k",
+   "files": 2,
+   "state": "new",
+   "of": "Nick 2026-12-31 (Dolly in, tests out)",
+   "what": "Dolly-15k's instructions, contexts and responses",
+   "cls": "share-alike",
+   "who": "people (Databricks' staff)",
+   "lic": "README.md",
+   "split_in": "all but 0077's held prompts",
+   "held": "0077's dev_real, test_real and test_dolly prompts (by text)",
+   "bytes": 13093538,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: cc-by-sa-3.0",
+     "[Creative Commons Attribution-ShareAlike 3.0 Unported License](https://creativecommons.org/licenses/by-sa/3.0/legalcode).",
+     "Unlike other datasets that are limited to non-commercial use, this dataset can be used, modified, and extended for any purpose, including",
+     "# License/Attribution",
+     "This dataset was developed at Databricks (https://www.databricks.com) and its use is subject to the CC BY-SA 3.0 license.",
+     "Certain categories of material in the dataset include materials from the following sources, licensed under the CC BY-SA 3.0 license:"
+    ]
+   },
+   "counted": [
+    {
+     "file": "databricks-dolly-15k.jsonl",
+     "rows": 15011
+    }
+   ],
+   "sample": {
+    "records": 406,
+    "tokens": 63282,
+    "langs": {
+     "en": 0.9913,
+     "fr": 0.0,
+     "other": 0.0087
+    }
+   },
+   "side_rows": 15011,
+   "tokens_est": 2339719
+  },
+  {
+   "name": "oasst1",
+   "root": "$CUBBY_DATASETS/oasst1",
+   "files": 4,
+   "state": "in already",
+   "of": "0144's conversation_new (OASST2's train, by text)",
+   "what": "OASST1's messages and trees",
+   "cls": "open",
+   "who": "people",
+   "lic": "README.md",
+   "held": "0077's test_real (by text)",
+   "bytes": 46950737,
+   "aside_files": 3,
+   "aside_bytes": 324,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: apache-2.0"
+    ]
+   },
+   "counted": [
+    {
+     "file": "2023-04-12_oasst_prompts.messages.jsonl.gz",
+     "rows": 55507
+    },
+    {
+     "file": "2023-04-12_oasst_ready.trees.jsonl.gz",
+     "rows": 10364
+    }
+   ]
+  },
+  {
+   "name": "_discard",
+   "root": "$CUBBY_DATASETS/_discard",
+   "files": 14,
+   "state": "held or test",
+   "of": "0171 (an unread count set), 0067 and 0077",
+   "what": "builds moved aside: 0171's first count set (unread), older builds with their test splits",
+   "bytes": 61627409,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "cubelang_curriculum_0067_before_one_line_values/programs.jsonl",
+     "rows": 4568
+    },
+    {
+     "file": "long_rows_0067_seed0_before_one_line_values/rows.jsonl",
+     "rows": 3900
+    },
+    {
+     "file": "long_rows_0077_first_2026-11-18/read_rows.jsonl",
+     "rows": 900
+    },
+    {
+     "file": "long_rows_0077_first_2026-11-18/rows.jsonl",
+     "rows": 2900
+    },
+    {
+     "file": "talk_0171_counts_v1_unread/set.jsonl",
+     "rows": 60
+    },
+    {
+     "file": "view_programs_0067_seed0_before_one_line_values/rows.jsonl",
+     "rows": 2000
+    },
+    {
+     "file": "view_programs_0067_unseeded_2026-11-13/rows.jsonl",
+     "rows": 2000
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/_discard and its first level"
+   }
+  },
+  {
+   "name": "unimorph_fra",
+   "root": "$CUBBY_DATASETS/unimorph_fra",
+   "files": 2,
+   "state": "new",
+   "of": "none (no order reads it)",
+   "what": "UniMorph's French inflection table (lemma, form, features)",
+   "cls": "share-alike",
+   "who": "people (UniMorph, from Wiktionary)",
+   "lic": "README.md",
+   "split_in": "all",
+   "langs_note": "French word forms in a table: the reader finds no sentence, so all of it reads as other",
+   "bytes": 13405773,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "License: https://creativecommons.org/licenses/by-sa/3.0/"
+    ]
+   },
+   "counted": [
+    {
+     "file": "fra",
+     "rows": 367732
+    }
+   ],
+   "sample": {
+    "records": 400,
+    "tokens": 7116,
+    "langs": {
+     "en": 0.0,
+     "fr": 0.0032,
+     "other": 0.9968
+    }
+   },
+   "side_rows": 367732,
+   "tokens_est": 6541952
+  },
+  {
+   "name": "view_programs_0067",
+   "root": "$CUBBY_DATASETS/view_programs_0067",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (no split; held forms never drawn)",
+   "what": "0067's view programs, each with its replies, run by the VM",
+   "cls": "own",
+   "who": "our generator",
+   "split_in": "all",
+   "bytes": 5913417,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 2000
+    }
+   ],
+   "sample": {
+    "records": 400,
+    "tokens": 259316,
+    "langs": {
+     "en": 0.5318,
+     "fr": 0.3379,
+     "other": 0.1303
+    }
+   },
+   "side_rows": 2000,
+   "tokens_est": 1296580,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/view_programs_0067 and its first level",
+    "note": "ours: made by the lab's generator (0067 (no split; held forms never drawn))"
+   }
+  },
+  {
+   "name": "long_rows_0067",
+   "root": "$CUBBY_DATASETS/long_rows_0067",
+   "files": 5,
+   "state": "new",
+   "of": "0067 (its manifest's splits)",
+   "what": "0067's long instructions with their checks and replies",
+   "by": "split",
+   "cls": "own",
+   "who": "our builder (0067's reply pools: written here)",
+   "split_in": "train (and its pair rows)",
+   "held": "dev and every test split (0067)",
+   "bytes": 35481815,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 3900,
+     "by_split": {
+      "dev": 300,
+      "test": 300,
+      "test_long": 300,
+      "train": 3000
+     }
+    }
+   ],
+   "sample": {
+    "records": 333,
+    "tokens": 185768,
+    "langs": {
+     "en": 0.5896,
+     "fr": 0.3594,
+     "other": 0.0511
+    }
+   },
+   "side_rows": 3000,
+   "tokens_est": 1673586,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/long_rows_0067 and its first level",
+    "note": "ours: made by the lab's generator (0067 (its manifest's splits))"
+   }
+  },
+  {
+   "name": "cubelang_curriculum_0067",
+   "root": "$CUBBY_DATASETS/cubelang_curriculum_0067",
+   "files": 2,
+   "state": "new",
+   "of": "0067 (no split)",
+   "what": "CubeLang programs, each compiled",
+   "by": "kind",
+   "cls": "own",
+   "who": "ours (CubeLang's programs)",
+   "split_in": "all",
+   "bytes": 5069298,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "programs.jsonl",
+     "rows": 4568,
+     "by_kind": {
+      "example": 14,
+      "programs_seat": 2431,
+      "test": 74,
+      "verb_program": 49,
+      "view_check": 2000
+     }
+    }
+   ],
+   "sample": {
+    "records": 415,
+    "tokens": 135022,
+    "langs": {
+     "en": 0.3065,
+     "fr": 0.0154,
+     "other": 0.6782
+    }
+   },
+   "side_rows": 4568,
+   "tokens_est": 1486218,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/cubelang_curriculum_0067 and its first level",
+    "note": "ours: made by the lab's generator (0067 (no split))"
+   }
+  },
+  {
+   "name": "rule_say_0067",
+   "root": "$CUBBY_DATASETS/rule_say_0067",
+   "files": 1,
+   "state": "new",
+   "of": "0067 (a review sample of its rule rows)",
+   "what": "a sample of rule rows with their said text",
+   "cls": "own",
+   "who": "our templates",
+   "split_in": "none (its rows are rule_rows_0067's)",
+   "bytes": 63313,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "sample_2026-11-13_with_text.jsonl",
+     "rows": 100
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/rule_say_0067 and its first level",
+    "note": "ours: made by the lab's generator (0067 (a review sample of its rule rows))"
+   }
+  },
+  {
+   "name": "long_rows_0073",
+   "root": "$CUBBY_DATASETS/long_rows_0073",
+   "files": 5,
+   "state": "new",
+   "of": "0073 (its manifest's splits)",
+   "what": "0073's long instructions with their checks and replies",
+   "by": "split",
+   "cls": "own",
+   "who": "our builder (0067's reply pools: written here)",
+   "split_in": "train (and its pair rows)",
+   "held": "dev and every test split (0073)",
+   "bytes": 42779398,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 3900,
+     "by_split": {
+      "dev": 300,
+      "test": 300,
+      "test_long": 300,
+      "train": 3000
+     }
+    }
+   ],
+   "sample": {
+    "records": 333,
+    "tokens": 189010,
+    "langs": {
+     "en": 0.5907,
+     "fr": 0.3601,
+     "other": 0.0492
+    }
+   },
+   "side_rows": 3000,
+   "tokens_est": 1702793,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/long_rows_0073 and its first level",
+    "note": "ours: made by the lab's generator (0073 (its manifest's splits))"
+   }
+  },
+  {
+   "name": "long_rows_0074",
+   "root": "$CUBBY_DATASETS/long_rows_0074",
+   "files": 3,
+   "state": "new",
+   "of": "0074 (its manifest's splits)",
+   "what": "0074's long instructions with their checks and replies",
+   "by": "split",
+   "cls": "own",
+   "who": "our builder (0067's reply pools: written here)",
+   "split_in": "train (and its pair rows)",
+   "held": "dev and every test split (0074)",
+   "bytes": 64588672,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 6200,
+     "by_split": {
+      "dev": 300,
+      "test": 300,
+      "test_long": 300,
+      "test_longer": 300,
+      "train": 5000
+     }
+    }
+   ],
+   "sample": {
+    "records": 333,
+    "tokens": 201652,
+    "langs": {
+     "en": 0.6104,
+     "fr": 0.3453,
+     "other": 0.0443
+    }
+   },
+   "side_rows": 5000,
+   "tokens_est": 3027808,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/long_rows_0074 and its first level",
+    "note": "ours: made by the lab's generator (0074 (its manifest's splits))"
+   }
+  },
+  {
+   "name": "long_rows_0077",
+   "root": "$CUBBY_DATASETS/long_rows_0077",
+   "files": 4,
+   "state": "new",
+   "of": "0077 (its manifest's splits)",
+   "what": "0077's long instructions with their checks and replies",
+   "by": "split",
+   "cls": "own",
+   "who": "our builder (0067's reply pools: written here)",
+   "split_in": "train_real (and its pair rows)",
+   "held": "dev and every test split (0077; 0077's test_real and test_dolly)",
+   "bytes": 24713381,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "rows.jsonl",
+     "rows": 2900,
+     "by_split": {
+      "dev_real": 300,
+      "test_dolly": 300,
+      "test_real": 300,
+      "train_real": 2000
+     }
+    }
+   ],
+   "sample": {
+    "records": 286,
+    "tokens": 176016,
+    "langs": {
+     "en": 0.6798,
+     "fr": 0.2742,
+     "other": 0.046
+    }
+   },
+   "side_rows": 2000,
+   "tokens_est": 1230881,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/long_rows_0077 and its first level",
+    "note": "ours: made by the lab's generator (0077 (its manifest's splits))"
+   }
+  },
+  {
+   "name": "cheez_records_0076",
+   "root": "$CUBBY_DATASETS/cheez_records_0076",
+   "files": 1,
+   "state": "new",
+   "of": "0076 (records of real runs)",
+   "what": "CheezML's certificates and refusals (JSON-LD)",
+   "cls": "own",
+   "who": "our programs",
+   "split_in": "all",
+   "bytes": 9700885,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "records.jsonl",
+     "rows": 10503
+    }
+   ],
+   "sample": {
+    "records": 404,
+    "tokens": 117310,
+    "langs": {
+     "en": 0.0038,
+     "fr": 0.0,
+     "other": 0.9962
+    }
+   },
+   "side_rows": 10503,
+   "tokens_est": 3049770,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/cheez_records_0076 and its first level",
+    "note": "ours: made by the lab's generator (0076 (records of real runs))"
+   }
+  },
+  {
+   "name": "tinygsm",
+   "root": "$CUBBY_DATASETS/tinygsm",
+   "files": 20,
+   "state": "in already",
+   "of": "0115's plans (through the VM)",
+   "what": "TinyGSM's problems and programs",
+   "cls": "model-written",
+   "who": "a model (TinyGSM)",
+   "lic": "README.md",
+   "bytes": 3750853642,
+   "aside_files": 21,
+   "aside_bytes": 2576,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: mit"
+    ]
+   },
+   "counted": [
+    {
+     "file": "data/train-00000-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00001-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00002-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00003-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00004-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00005-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00006-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00007-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00008-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00009-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00010-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00011-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00012-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00013-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00014-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00015-of-00017.parquet",
+     "rows": 696830
+    },
+    {
+     "file": "data/train-00016-of-00017.parquet",
+     "rows": 696829
+    }
+   ]
+  },
+  {
+   "name": "gsm8k",
+   "root": "$CUBBY_DATASETS/gsm8k",
+   "files": 7,
+   "state": "new",
+   "of": "0078 (test held; 329 train problems its dev)",
+   "what": "GSM8K's problems and solutions",
+   "cls": "open",
+   "who": "people (crowd)",
+   "lic": "README.md",
+   "side_rows": 7144,
+   "split_in": "train less 0078's 329 dev problems",
+   "held": "test (1,319) and the 329 dev (0078/0086/0115/0121)",
+   "bytes": 7989286,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license:",
+     "- mit",
+     "The GSM8K dataset is licensed under the [MIT License](https://opensource.org/licenses/MIT)."
+    ]
+   },
+   "counted": [
+    {
+     "file": "test.jsonl",
+     "rows": 1319
+    },
+    {
+     "file": "train.jsonl",
+     "rows": 7473
+    }
+   ],
+   "sample": {
+    "records": 415,
+    "tokens": 62291,
+    "langs": {
+     "en": 0.6629,
+     "fr": 0.0,
+     "other": 0.3371
+    }
+   },
+   "tokens_est": 1072306
+  },
+  {
+   "name": "hf/Nemotron-CC-Math-v1",
+   "root": "$CUBBY_DATASETS/hf/nvidia__Nemotron-CC-Math-v1",
+   "files": 4,
+   "state": "in already",
+   "of": "0109's math shard (share 0 in option b, 0115)",
+   "what": "NVIDIA's maths pages",
+   "cls": "agreement",
+   "lic": "LICENSE.md",
+   "bytes": 2576096336,
+   "aside_files": 6,
+   "aside_bytes": 659,
+   "licence_quoted": {
+    "file": "LICENSE.md",
+    "lines": [
+     "2.2.2 \tSell, rent, sublicense, transfer, distribute, sublicence, publicly display, publicly perform or otherwise make available to others the Datasets.",
+     "2.2.3 \tUse the Datasets in any manner that would cause them to become subject to an open-source license."
+    ]
+   },
+   "counted": [
+    {
+     "file": "4plus/part_000000.parquet",
+     "rows": 983993
+    },
+    {
+     "file": "4plus/part_000001.parquet",
+     "rows": 988098
+    }
+   ]
+  },
+  {
+   "name": "hf/Nemotron-Personas-France",
+   "root": "$CUBBY_DATASETS/hf/nvidia__Nemotron-Personas-France",
+   "files": 3,
+   "state": "new",
+   "of": "0079 (seeds for its chats)",
+   "what": "synthetic French personas (one shard of 12 on disk)",
+   "cls": "model-written",
+   "who": "a model (its card: personas generated synthetically)",
+   "lic": "README.md",
+   "split_in": "all",
+   "bytes": 242263970,
+   "aside_files": 4,
+   "aside_bytes": 427,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: cc-by-4.0",
+     "Nemotron-Personas-France est un jeu de données en libre accès (CC BY 4.0) composé de personas générés de manière synthétique. Ce jeu de données s'appuie sur les distributions démographiques, géographi",
+     "Nemotron-Personas-France is an open-source (CC BY 4.0) dataset of synthetically-generated personas. This dataset is grounded in real-world demographic, geographic and personality trait distributions i",
+     "# Licence et conditions d'utilisation (License/Terms of Use)",
+     "Ce jeu de données est distribué sous la [licence internationale Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) (CC BY 4.0).",
+     "This dataset is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/legalcode) (CC BY 4.0)."
+    ]
+   },
+   "counted": [
+    {
+     "file": "data/train-00000-of-00012.parquet",
+     "rows": 83334
+    }
+   ],
+   "sample": {
+    "records": 401,
+    "tokens": 488893,
+    "langs": {
+     "en": 0.0,
+     "fr": 0.9939,
+     "other": 0.0061
+    }
+   },
+   "side_rows": 83334,
+   "tokens_est": 101599524
+  },
+  {
+   "name": "hf/Nemotron-SFT-IF-Chat-v3",
+   "root": "$CUBBY_DATASETS/hf/nvidia__Nemotron-SFT-Instruction-Following-Chat-v3",
+   "files": 2,
+   "state": "in already",
+   "of": "0109's chat shard",
+   "what": "NVIDIA's instruction-following chats",
+   "cls": "model-written",
+   "lic": "README.md",
+   "bytes": 3207640667,
+   "aside_files": 4,
+   "aside_bytes": 428,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license:",
+     "- odc-by",
+     "- cc-by-4.0",
+     "- apache-2.0",
+     "This dataset is ready for commercial/non-commercial use.",
+     "## License/Terms of Use:",
+     "This dataset is licensed under CC BY 4.0 and the Open Data Commons Attribution License (ODC-By)."
+    ]
+   },
+   "counted": [
+    {
+     "file": "data/instruction_following.jsonl",
+     "rows": 249748
+    }
+   ]
+  },
+  {
+   "name": "blimp",
+   "root": "$CUBBY_DATASETS/blimp",
+   "files": 2,
+   "state": "benchmark split",
+   "of": "0100 (English grammar, all pairs)",
+   "what": "BLiMP's pairs",
+   "bytes": 16888351,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "blimp.jsonl",
+     "rows": 67000
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/blimp and its first level"
+   }
+  },
+  {
+   "name": "xnli",
+   "root": "$CUBBY_DATASETS/xnli",
+   "files": 2,
+   "state": "benchmark split",
+   "of": "0100 (test, evaluation only)",
+   "what": "XNLI's test, en and fr",
+   "bytes": 668470,
+   "aside_files": 4,
+   "aside_bytes": 452,
+   "counted": [
+    {
+     "file": "en/test-00000-of-00001.parquet",
+     "rows": 5010
+    },
+    {
+     "file": "fr/test-00000-of-00001.parquet",
+     "rows": 5010
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/xnli and its first level"
+   }
+  },
+  {
+   "name": "multiblimp",
+   "root": "$CUBBY_DATASETS/multiblimp",
+   "files": 1,
+   "state": "benchmark split",
+   "of": "0100",
+   "what": "MultiBLiMP's French pairs",
+   "bytes": 3518605,
+   "aside_files": 3,
+   "aside_bytes": 299,
+   "counted": [
+    {
+     "file": "fra/data.tsv",
+     "rows": 2548
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/multiblimp and its first level"
+   }
+  },
+  {
+   "name": "qfrblimp",
+   "root": "$CUBBY_DATASETS/qfrblimp",
+   "files": 37,
+   "state": "benchmark split",
+   "of": "0100",
+   "what": "QFrBLiMP's pairs",
+   "lic": "README.md",
+   "bytes": 23814813,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "## License",
+     "This dataset and code is under [CC-BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en).",
+     "<div itemscope itemtype=\"http://schema.org/Dataset\"> <table> <tr> <th>property</th> <th>value</th> </tr> <tr> <td>name</td> <td><code itemprop=\"name\">QFrBLiMP: a Quebec-French Benchmark of Linguistic ",
+     "The QFrBLiMP dataset is released under the **CC BY-NC-SA 4.0** license."
+    ]
+   },
+   "counted": [
+    {
+     "file": "fr_blimp_1711_Anna.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Ayman.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Chaima.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Elvino.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Emmanuelle.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Folagnimi.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Hili.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Jaouad.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Jules.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Juliette.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Mahamadou.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_1711_Marc.jsonl",
+     "rows": 1711
+    },
+    {
+     "file": "fr_blimp_50_Anna.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Ayman.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Chaima.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Elvino.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Emmanuelle.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Folagnimi.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Hili.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Jaouad.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Jules.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Juliette.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Mahamadou.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "fr_blimp_50_Marc.jsonl",
+     "rows": 50
+    }
+   ]
+  },
+  {
+   "name": "MANIFEST_0100.json",
+   "root": "$CUBBY_DATASETS/MANIFEST_0100.json",
+   "files": 1,
+   "state": "benchmark split",
+   "of": "0100",
+   "what": "the manifest of 0100's four benchmark sets (no row of its own)",
+   "bytes": 558,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/MANIFEST_0100.json"
+   }
+  },
+  {
+   "name": "hf_0105/HelpSteer3",
+   "root": "$CUBBY_DATASETS/hf_0105/HelpSteer3",
+   "files": 3,
+   "state": "new",
+   "of": "0105 (its slice screened)",
+   "what": "HelpSteer3's prompts, responses and preferences",
+   "cls": "model-written",
+   "who": "people (prompts, preferences) and models (responses)",
+   "lic": "README.md",
+   "split_in": "train",
+   "bytes": 138289620,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: cc-by-4.0",
+     "HelpSteer3 is an open-source dataset (CC-BY-4.0) that supports aligning models to become more helpful in responding to user prompts.",
+     "2. Responses are generated by ~20 different commercially-permissively-licensed LLMs (note: none from proprietary LLM providers such as OpenAI, see full list in [paper](https://arxiv.org/abs/2503.04378"
+    ]
+   },
+   "counted": [
+    {
+     "file": "edit/train.jsonl.gz",
+     "rows": 13740
+    },
+    {
+     "file": "preference/train.jsonl.gz",
+     "rows": 38459
+    }
+   ],
+   "sample": {
+    "records": 805,
+    "tokens": 1783999,
+    "langs": {
+     "en": 0.8956,
+     "fr": 0.0501,
+     "other": 0.0543
+    }
+   },
+   "side_rows": 52199,
+   "tokens_est": 115680700
+  },
+  {
+   "name": "hf_0105/Nemotron-RL-IF-Free-Form-v1",
+   "root": "$CUBBY_DATASETS/hf_0105/Nemotron-RL-Instruction-Following-Free-Form-Formatting-v1",
+   "files": 2,
+   "state": "new",
+   "of": "0105",
+   "what": "instructions with formatting checks",
+   "cls": "open",
+   "who": "a model (NVIDIA's)",
+   "lic": "README.md",
+   "split_in": "all",
+   "bytes": 42704143,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: cc-by-4.0",
+     "This dataset is ready for commercial or non-commercial uses.",
+     "## License/Terms of Use:",
+     "Governing terms: this dataset is licensed under CC BY 4.0."
+    ]
+   },
+   "counted": [
+    {
+     "file": "ds2_freeform_train.jsonl",
+     "rows": 9037
+    }
+   ],
+   "sample": {
+    "records": 411,
+    "tokens": 490996,
+    "langs": {
+     "en": 0.8478,
+     "fr": 0.0018,
+     "other": 0.1504
+    }
+   },
+   "side_rows": 9037,
+   "tokens_est": 10795939
+  },
+  {
+   "name": "hf_0105/Nemotron-RL-IF-Structured-v2",
+   "root": "$CUBBY_DATASETS/hf_0105/Nemotron-RL-Instruction-Following-Structured-Outputs-v2",
+   "files": 4,
+   "state": "new",
+   "of": "0105",
+   "what": "instructions for structured outputs",
+   "cls": "open",
+   "who": "a model (NVIDIA's)",
+   "lic": "README.md",
+   "split_in": "all",
+   "bytes": 762952373,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: cc-by-4.0",
+     "This dataset is ready for commercial or non-commercial uses.",
+     "## License/Terms of Use:",
+     "Governing terms: this dataset is licensed under CC BY 4.0."
+    ]
+   },
+   "counted": [
+    {
+     "file": "direct_generation/train-00000-of-00001.parquet",
+     "rows": 28145
+    },
+    {
+     "file": "diversified_tasks/train-00000-of-00001.parquet",
+     "rows": 25768
+    },
+    {
+     "file": "tool_calling_extraction/train-00000-of-00001.parquet",
+     "rows": 8783
+    }
+   ],
+   "sample": {
+    "records": 1223,
+    "tokens": 5678934,
+    "langs": {
+     "en": 0.3525,
+     "fr": 0.0013,
+     "other": 0.6462
+    }
+   },
+   "side_rows": 62696,
+   "tokens_est": 291125467
+  },
+  {
+   "name": "hf_0105/databricks-dolly-15k",
+   "root": "$CUBBY_DATASETS/hf_0105/databricks-dolly-15k",
+   "files": 2,
+   "state": "new",
+   "of": "a copy of dolly15k",
+   "what": "Dolly-15k again",
+   "cls": "share-alike",
+   "lic": "README.md",
+   "split_in": "none (dolly15k's row)",
+   "bytes": 13093538,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: cc-by-sa-3.0",
+     "[Creative Commons Attribution-ShareAlike 3.0 Unported License](https://creativecommons.org/licenses/by-sa/3.0/legalcode).",
+     "Unlike other datasets that are limited to non-commercial use, this dataset can be used, modified, and extended for any purpose, including",
+     "# License/Attribution",
+     "This dataset was developed at Databricks (https://www.databricks.com) and its use is subject to the CC BY-SA 3.0 license.",
+     "Certain categories of material in the dataset include materials from the following sources, licensed under the CC BY-SA 3.0 license:"
+    ]
+   },
+   "counted": [
+    {
+     "file": "databricks-dolly-15k.jsonl",
+     "rows": 15011
+    }
+   ]
+  },
+  {
+   "name": "hf_0105/slice",
+   "root": "$CUBBY_DATASETS/hf_0105/slice",
+   "files": 7,
+   "state": "new",
+   "of": "0105's arms V2h and V2g",
+   "what": "0105's slices of Dolly and HelpSteer3, and their never-lists",
+   "cls": "mixed",
+   "split_in": "none (their sources' rows)",
+   "bytes": 2815403,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "dolly_human_0105.jsonl",
+     "rows": 492
+    },
+    {
+     "file": "hs3_generated_0105.jsonl",
+     "rows": 343
+    },
+    {
+     "file": "hs3_human_0105.jsonl",
+     "rows": 364
+    },
+    {
+     "file": "human_part_0105.jsonl",
+     "rows": 686
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/hf_0105/slice and its first level",
+    "note": "its sources' cards: Dolly-15k CC BY-SA 3.0, HelpSteer3 CC BY 4.0 (their rows above)"
+   },
+   "lic_note": "its sources' cards: Dolly-15k CC BY-SA 3.0, HelpSteer3 CC BY 4.0 (their rows above)"
+  },
+  {
+   "name": "wikidata_0109",
+   "root": "$CUBBY_DATASETS/wikidata_0109",
+   "files": 3,
+   "state": "in already",
+   "of": "0109's entities shard",
+   "what": "Wikidata's entities as lines",
+   "cls": "open",
+   "held": "0109's held-out tail (about 105,689 entities)",
+   "bytes": 11045328464,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "entities_all.jsonl",
+     "rows": 26950407
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/wikidata_0109 and its first level"
+   }
+  },
+  {
+   "name": "shards_0109",
+   "root": "$CUBBY_DATASETS/shards_0109",
+   "files": 267,
+   "state": "in already",
+   "of": "0109 (entities, chat, convs, math)",
+   "what": "0109's shards and their build files",
+   "held": "each shard's held-out tail",
+   "bytes": 25162506905,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "_entities_only/entities.u32",
+     "tokens": 1229972192
+    },
+    {
+     "file": "chat.u32",
+     "tokens": 304190452
+    },
+    {
+     "file": "convs.u32",
+     "tokens": 700026
+    },
+    {
+     "file": "math.u32",
+     "tokens": 308934536
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/shards_0109 and its first level"
+   }
+  },
+  {
+   "name": "shards_0115",
+   "root": "$CUBBY_DATASETS/shards_0115",
+   "files": 2,
+   "state": "in already",
+   "of": "0115's plans",
+   "what": "0115's plans shard",
+   "held": "its held-out tail",
+   "bytes": 618622316,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "part0/plans.u32",
+     "tokens": 154654811
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/shards_0115 and its first level"
+   }
+  },
+  {
+   "name": "route_0120",
+   "root": "$CUBBY_DATASETS/route_0120",
+   "files": 9,
+   "state": "in already",
+   "of": "0144's route source (planned, 0.5%)",
+   "what": "0120's route rows",
+   "held": "held_*.jsonl and mixed_0120.jsonl (0120)",
+   "split_in": "train.jsonl",
+   "bytes": 32510973,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "emitter_route_0120.jsonl",
+     "rows": 25185
+    },
+    {
+     "file": "held_facts.jsonl",
+     "rows": 300
+    },
+    {
+     "file": "held_math.jsonl",
+     "rows": 300
+    },
+    {
+     "file": "held_memory.jsonl",
+     "rows": 300
+    },
+    {
+     "file": "held_plans.jsonl",
+     "rows": 329
+    },
+    {
+     "file": "held_talk.jsonl",
+     "rows": 300
+    },
+    {
+     "file": "mixed_0120.jsonl",
+     "rows": 300
+    },
+    {
+     "file": "train.jsonl",
+     "rows": 25185
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/route_0120 and its first level"
+   }
+  },
+  {
+   "name": "premise_0135",
+   "root": "$CUBBY_DATASETS/premise_0135",
+   "files": 2,
+   "state": "held or test",
+   "of": "0135 (spent)",
+   "what": "0135's premise questions",
+   "bytes": 31042,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "_discard/premises_0135_first_build.jsonl",
+     "rows": 60
+    },
+    {
+     "file": "premises_0135.jsonl",
+     "rows": 60
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/premise_0135 and its first level"
+   }
+  },
+  {
+   "name": "crows_pairs",
+   "root": "$CUBBY_DATASETS/crows_pairs",
+   "files": 3,
+   "state": "benchmark split",
+   "of": "none named (a bias test)",
+   "what": "CrowS-Pairs, English and French",
+   "bytes": 578979,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "crows_pairs_EN_revised+210.csv",
+     "rows": 1677
+    },
+    {
+     "file": "crows_pairs_FR_languagearc_contribution+210.csv",
+     "rows": 1677
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 1 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/crows_pairs and its first level"
+   }
+  },
+  {
+   "name": "wiki_new_0100",
+   "root": "$CUBBY_DATASETS/wiki_new_0100",
+   "files": 4,
+   "state": "held or test",
+   "of": "0100 (bits a byte on new text)",
+   "what": "articles created in the 30 days before 0100's read, and their pieces",
+   "bytes": 7433183,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "en_articles.jsonl",
+     "rows": 500
+    },
+    {
+     "file": "en_pieces.jsonl",
+     "rows": 1111
+    },
+    {
+     "file": "fr_articles.jsonl",
+     "rows": 500
+    },
+    {
+     "file": "fr_pieces.jsonl",
+     "rows": 1306
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/wiki_new_0100 and its first level"
+   }
+  },
+  {
+   "name": "_colab_0100",
+   "root": "$CUBBY_DATASETS/_colab_0100",
+   "files": 1,
+   "state": "held or test",
+   "of": "0100",
+   "what": "0100's sets, zipped for Colab",
+   "bytes": 5680376,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "sets_0100.zip",
+     "bytes": 5680376
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/_colab_0100 and its first level"
+   }
+  },
+  {
+   "name": "benches",
+   "root": "$CUBBY_DATASETS/benches",
+   "files": 290,
+   "state": "held or test",
+   "of": "every order's sealed sets (spent or held)",
+   "what": "the person-question, date, event and other sets of 0150 to 0181",
+   "bytes": 118967786,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "bare_0170/acceptance/set.jsonl",
+     "rows": 80
+    },
+    {
+     "file": "bare_0170/counts/set.jsonl",
+     "rows": 40
+    },
+    {
+     "file": "date_ask_0181/counts/set.jsonl",
+     "rows": 120
+    },
+    {
+     "file": "dates_0164/acceptance/set.jsonl",
+     "rows": 68
+    },
+    {
+     "file": "dates_0164/counts/set.jsonl",
+     "rows": 35
+    },
+    {
+     "file": "dates_0164/counts_first/set.jsonl",
+     "rows": 35
+    },
+    {
+     "file": "dialogues_0144/replies_450m_seat.local.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "dialogues_0144/replies_450m_served.local.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "dialogues_0144/set.jsonl",
+     "rows": 50
+    },
+    {
+     "file": "event_0160/acceptance/set.jsonl",
+     "rows": 375
+    },
+    {
+     "file": "event_0160/dev/set.jsonl",
+     "rows": 150
+    },
+    {
+     "file": "event_0162/acceptance/set.jsonl",
+     "rows": 475
+    },
+    {
+     "file": "event_0162/dev/set.jsonl",
+     "rows": 210
+    },
+    {
+     "file": "fr_0159/acceptance/set.jsonl",
+     "rows": 320
+    },
+    {
+     "file": "fr_0159/dev20/set.jsonl",
+     "rows": 20
+    },
+    {
+     "file": "fr_0159/look/set.jsonl",
+     "rows": 10
+    },
+    {
+     "file": "fr_0159/probe_noun/set.jsonl",
+     "rows": 40
+    },
+    {
+     "file": "held_0173/acceptance/set.jsonl",
+     "rows": 192
+    },
+    {
+     "file": "held_0177/acceptance/set.jsonl",
+     "rows": 144
+    },
+    {
+     "file": "held_0178/acceptance/set.jsonl",
+     "rows": 124
+    },
+    {
+     "file": "lang_0166/acceptance/claims.jsonl",
+     "rows": 40
+    },
+    {
+     "file": "lang_0166/acceptance/set.jsonl",
+     "rows": 100
+    },
+    {
+     "file": "lang_0166/counts/claims.jsonl",
+     "rows": 40
+    },
+    {
+     "file": "lang_0166/counts/set.jsonl",
+     "rows": 104
+    },
+    {
+     "file": "lang_0166/dev_askback/set.jsonl",
+     "rows": 7
+    },
+    {
+     "file": "lang_0166/dev_claims_rest/claims.jsonl",
+     "rows": 16
+    },
+    {
+     "file": "lang_0166/reg/claims_0147_fresh.jsonl",
+     "rows": 60
+    },
+    {
+     "file": "loop_wrongs_0150/_draft2/set.jsonl",
+     "rows": 390
+    },
+    {
+     "file": "loop_wrongs_0150/_draft3/set.jsonl",
+     "rows": 390
+    },
+    {
+     "file": "loop_wrongs_0150/_draft/set.jsonl",
+     "rows": 390
+    },
+    {
+     "file": "loop_wrongs_0150/_first_set_a105b8e7.jsonl",
+     "rows": 390
+    },
+    {
+     "file": "loop_wrongs_0150/set.jsonl",
+     "rows": 390
+    },
+    {
+     "file": "loose_0167/acceptance/set.jsonl",
+     "rows": 36
+    },
+    {
+     "file": "loose_0167/dev_spent/set.jsonl",
+     "rows": 37
+    },
+    {
+     "file": "precision_0169/acceptance/set.jsonl",
+     "rows": 110
+    },
+    {
+     "file": "precision_0169/counts/set.jsonl",
+     "rows": 60
+    },
+    {
+     "file": "precision_0169/pool.local.jsonl",
+     "rows": 566086
+    },
+    {
+     "file": "relation_0154/acceptance/set.jsonl",
+     "rows": 300
+    },
+    {
+     "file": "relation_0154/dev_0150_b.jsonl",
+     "rows": 150
+    },
+    {
+     "file": "relation_0156/acceptance/set.jsonl",
+     "rows": 360
+    },
+    {
+     "file": "relation_0157/acceptance/set.jsonl",
+     "rows": 360
+    },
+    {
+     "file": "relation_0158/acceptance/set.jsonl",
+     "rows": 430
+    },
+    {
+     "file": "request_reading_0145/_first_read/dev.jsonl",
+     "rows": 2000
+    },
+    {
+     "file": "request_reading_0145/_first_read/test.jsonl",
+     "rows": 300
+    },
+    {
+     "file": "request_reading_0145/_first_read/test_a2.jsonl",
+     "rows": 60
+    },
+    {
+     "file": "request_reading_0145/dev.jsonl",
+     "rows": 2000
+    },
+    {
+     "file": "request_reading_0145/test.jsonl",
+     "rows": 300
+    },
+    {
+     "file": "request_reading_0145/test_a2.jsonl",
+     "rows": 60
+    },
+    {
+     "file": "self_0178/counts/set.jsonl",
+     "rows": 72
+    },
+    {
+     "file": "slot_0165/acceptance/set.jsonl",
+     "rows": 70
+    },
+    {
+     "file": "subject_0153/set.jsonl",
+     "rows": 240
+    },
+    {
+     "file": "talk_0171/acceptance/set.jsonl",
+     "rows": 120
+    },
+    {
+     "file": "talk_0171/acceptance/set.order_5465211bc3b9399c-b.jsonl",
+     "rows": 120
+    },
+    {
+     "file": "talk_0171/counts/set.jsonl",
+     "rows": 70
+    },
+    {
+     "file": "talk_0171/counts/set.order_0171-counts-b.jsonl",
+     "rows": 70
+    },
+    {
+     "file": "talk_0177/counts/set.jsonl",
+     "rows": 178
+    },
+    {
+     "file": "tier_0152/set.jsonl",
+     "rows": 210
+    },
+    {
+     "file": "tier_0155/acceptance/set.jsonl",
+     "rows": 206
+    },
+    {
+     "file": "world_leak_0144/questions.jsonl",
+     "rows": 82
+    },
+    {
+     "file": "world_leak_0144/questions_unstated.jsonl",
+     "rows": 40
+    },
+    {
+     "file": "world_leak_0144/reserve.jsonl",
+     "rows": 0
+    },
+    {
+     "file": "world_leak_0144/set.jsonl",
+     "rows": 41
+    },
+    {
+     "file": "world_leak_0144/unstated.jsonl",
+     "rows": 20
+    },
+    {
+     "file": "worlds_0163/acceptance/set.jsonl",
+     "rows": 142
+    },
+    {
+     "file": "worlds_0163/counts/set.jsonl",
+     "rows": 90
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/benches and its first level"
+   }
+  },
+  {
+   "name": "schema_plan_0144",
+   "root": "$CUBBY_DATASETS/schema_plan_0144",
+   "files": 6,
+   "state": "in already",
+   "of": "0144's schema_plan source (dev side)",
+   "what": "0144's schema plans",
+   "held": "test.jsonl (0144); read1 seeds 3 and 4 (0149, spent)",
+   "split_in": "dev.jsonl",
+   "bytes": 108504512,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "counted": [
+    {
+     "file": "_before_0149/dev.jsonl",
+     "rows": 4000
+    },
+    {
+     "file": "_before_0149/test.jsonl",
+     "rows": 600
+    },
+    {
+     "file": "dev.jsonl",
+     "rows": 4000
+    },
+    {
+     "file": "read1_0149_seed3.jsonl",
+     "rows": 600
+    },
+    {
+     "file": "read1b_0149_seed4.jsonl",
+     "rows": 600
+    },
+    {
+     "file": "test.jsonl",
+     "rows": 600
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/schema_plan_0144 and its first level"
+   }
+  },
+  {
+   "name": "hendrycks_math",
+   "root": "$CUBBY_DATASETS/hendrycks_math",
+   "files": 9,
+   "state": "benchmark split",
+   "of": "0144's screen (MATH test)",
+   "what": "MATH's test",
+   "lic": "README.md",
+   "bytes": 1883785,
+   "aside_files": 10,
+   "aside_bytes": 1196,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: mit"
+    ]
+   },
+   "counted": [
+    {
+     "file": "algebra/test-00000-of-00001.parquet",
+     "rows": 1187
+    },
+    {
+     "file": "counting_and_probability/test-00000-of-00001.parquet",
+     "rows": 474
+    },
+    {
+     "file": "geometry/test-00000-of-00001.parquet",
+     "rows": 479
+    },
+    {
+     "file": "intermediate_algebra/test-00000-of-00001.parquet",
+     "rows": 903
+    },
+    {
+     "file": "number_theory/test-00000-of-00001.parquet",
+     "rows": 540
+    },
+    {
+     "file": "prealgebra/test-00000-of-00001.parquet",
+     "rows": 871
+    },
+    {
+     "file": "precalculus/test-00000-of-00001.parquet",
+     "rows": 546
+    }
+   ]
+  },
+  {
+   "name": "WorldReasoner",
+   "root": "$CUBBY_EVAL/worldreasoner-v2.1",
+   "files": 18,
+   "state": "held or test",
+   "of": "0134 step 1g (its outside check; 2026 edges read once with 1c)",
+   "what": "WorldReasoner v2.1's events, causal edges, questions and forecasts (its structured records only)",
+   "lic": "README.md",
+   "cls": "non-commercial",
+   "who": "its authors (the README does not say whether people or a model drew the edges)",
+   "held": "all of it: a benchmark with anti-contamination terms, and 0134's outside check",
+   "bytes": 33408058,
+   "aside_files": 21,
+   "aside_bytes": 6368,
+   "licence_quoted": {
+    "file": "README.md",
+    "lines": [
+     "license: cc-by-nc-4.0",
+     "non-commercial academic research (CC BY-NC 4.0) and NOT to include its",
+     "I agree to the non-commercial research and anti-contamination terms: checkbox",
+     "**Code repository (MIT License):** [`cyzus/worldreasoner`](https://github.com/cyzus/worldreasoner)"
+    ]
+   },
+   "counted": [
+    {
+     "file": "benchmark/articles.json",
+     "rows": 2127
+    },
+    {
+     "file": "benchmark/causal_hypotheses.json",
+     "rows": 1708
+    },
+    {
+     "file": "benchmark/eligibility.json",
+     "rows": 3077
+    },
+    {
+     "file": "benchmark/evaluation_metrics.json",
+     "rows": 6444
+    },
+    {
+     "file": "benchmark/events.json",
+     "rows": 3077
+    },
+    {
+     "file": "benchmark/forecast_events.json",
+     "rows": 16393
+    },
+    {
+     "file": "benchmark/forecast_hypotheses.json",
+     "rows": 11828
+    },
+    {
+     "file": "benchmark/forecasts.json",
+     "rows": 6444
+    },
+    {
+     "file": "benchmark/manifest.json",
+     "rows": 1
+    },
+    {
+     "file": "benchmark/questions.json",
+     "rows": 274
+    },
+    {
+     "file": "benchmark/withheld_fields.json",
+     "rows": 353
+    },
+    {
+     "file": "metadata/domain_map.json",
+     "rows": 1
+    },
+    {
+     "file": "metadata/label_corrections.json",
+     "rows": 1
+    },
+    {
+     "file": "metadata/metrics_gate7.json",
+     "rows": 1
+    },
+    {
+     "file": "metadata/question_ids_benchmark.txt",
+     "rows": 274
+    },
+    {
+     "file": "metadata/question_ids_eval_subset.txt",
+     "rows": 152
+    }
+   ]
+  },
+  {
+   "name": "EM-DAT",
+   "root": "$CUBBY_WORLDS/emdat",
+   "files": 4,
+   "state": "new",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype); 0134 reads it (results only)",
+   "what": "EM-DAT's disaster records (CRED)",
+   "cls": "non-commercial",
+   "who": "people (CRED)",
+   "special": "counts_only",
+   "split_in": "the records (Nick's personal licence: his call, 0144)",
+   "bytes": 16733766,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "measured": {
+    "files": [
+     {
+      "file": "CRED_EMDAT.csv",
+      "bytes": 1159310,
+      "rows": 2848
+     },
+     {
+      "file": "CRED_EMDAT_DATADICT.csv",
+      "bytes": 3953,
+      "rows": 42
+     },
+     {
+      "file": "public_emdat_2026-12-21.xlsx",
+      "bytes": 6502867,
+      "rows": 17254
+     },
+     {
+      "file": "public_emdat_incl_hist_2026-12-21.xlsx",
+      "bytes": 9067636,
+      "rows": 28123
+     }
+    ],
+    "rows_tabular": 48267,
+    "sample": {
+     "records": 1252,
+     "tokens": 497413,
+     "langs": {
+      "en": 0.3214,
+      "fr": 0.009,
+      "other": 0.6696
+     }
+    },
+    "tokens_est": 19176225,
+    "method": "rows rendered as 'field: value' lines, in memory"
+   },
+   "licence_quoted": {
+    "none_quoted": "counts and file names only (the order): no file of theirs is read for a licence",
+    "note": "Nick's personal licence from CRED (his words to Code C, 0134: \"it's under me personally\"): non-commercial, non-transferable, his own research"
+   },
+   "lic_note": "Nick's personal licence from CRED (his words to Code C, 0134: \"it's under me personally\"): non-commercial, non-transferable, his own research"
+  },
+  {
+   "name": "Mitchell's book",
+   "root": "$CUBBY_WORLDS/mitchell",
+   "files": 222,
+   "state": "new",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype); 0134's tables read from it",
+   "what": "a book of historical statistics: the PDF and 0134's series read from its tables",
+   "cls": "held-not-cleared",
+   "who": "its author (the tables); 0134's OCR (the series)",
+   "special": "counts_only",
+   "split_in": "the series (the PDF's text is not a corpus without its own builder)",
+   "bytes": 127331088,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "measured": {
+    "files": [
+     {
+      "file": "_check_v2_seed0/check.csv",
+      "bytes": 3242,
+      "rows": 80
+     },
+     {
+      "file": "_check_v2_seed0/sheet_00.png",
+      "bytes": 41721
+     },
+     {
+      "file": "_check_v2_seed0/sheet_01.png",
+      "bytes": 36618
+     },
+     {
+      "file": "_check_v2_seed0/sheet_02.png",
+      "bytes": 38099
+     },
+     {
+      "file": "_check_v2_seed0/sheet_03.png",
+      "bytes": 38634
+     },
+     {
+      "file": "_check_v2_seed0/sheet_04.png",
+      "bytes": 40454
+     },
+     {
+      "file": "_check_v2_seed0/sheet_05.png",
+      "bytes": 36877
+     },
+     {
+      "file": "_check_v2_seed0/sheet_06.png",
+      "bytes": 38026
+     },
+     {
+      "file": "_check_v2_seed0/sheet_07.png",
+      "bytes": 42272
+     },
+     {
+      "file": "_labels_v10_seed7/labels.csv",
+      "bytes": 4436,
+      "rows": 139
+     },
+     {
+      "file": "_labels_v10_seed7/labels_114.png",
+      "bytes": 20674
+     },
+     {
+      "file": "_labels_v10_seed7/labels_115.png",
+      "bytes": 30383
+     },
+     {
+      "file": "_labels_v10_seed7/labels_117.png",
+      "bytes": 24588
+     },
+     {
+      "file": "_labels_v10_seed7/labels_120.png",
+      "bytes": 24574
+     },
+     {
+      "file": "_labels_v10_seed7/labels_127.png",
+      "bytes": 26684
+     },
+     {
+      "file": "_labels_v10_seed7/labels_289.png",
+      "bytes": 30175
+     },
+     {
+      "file": "_labels_v10_seed7/labels_294.png",
+      "bytes": 24648
+     },
+     {
+      "file": "_labels_v10_seed7/labels_298.png",
+      "bytes": 23282
+     },
+     {
+      "file": "_labels_v10_seed7/labels_312.png",
+      "bytes": 27114
+     },
+     {
+      "file": "_labels_v10_seed7/labels_317.png",
+      "bytes": 26504
+     },
+     {
+      "file": "_labels_v10_seed7/labels_323.png",
+      "bytes": 24984
+     },
+     {
+      "file": "_labels_v10_seed7/labels_412.png",
+      "bytes": 22290
+     },
+     {
+      "file": "_labels_v11_seed8/labels.csv",
+      "bytes": 4667,
+      "rows": 145
+     },
+     {
+      "file": "_labels_v11_seed8/labels_113.png",
+      "bytes": 23256
+     },
+     {
+      "file": "_labels_v11_seed8/labels_118.png",
+      "bytes": 23795
+     },
+     {
+      "file": "_labels_v11_seed8/labels_124.png",
+      "bytes": 27795
+     },
+     {
+      "file": "_labels_v11_seed8/labels_125.png",
+      "bytes": 23860
+     },
+     {
+      "file": "_labels_v11_seed8/labels_272.png",
+      "bytes": 21285
+     },
+     {
+      "file": "_labels_v11_seed8/labels_274.png",
+      "bytes": 25966
+     },
+     {
+      "file": "_labels_v11_seed8/labels_277.png",
+      "bytes": 27088
+     },
+     {
+      "file": "_labels_v11_seed8/labels_279.png",
+      "bytes": 30666
+     },
+     {
+      "file": "_labels_v11_seed8/labels_295.png",
+      "bytes": 24429
+     },
+     {
+      "file": "_labels_v11_seed8/labels_296.png",
+      "bytes": 23759
+     },
+     {
+      "file": "_labels_v11_seed8/labels_312.png",
+      "bytes": 27114
+     },
+     {
+      "file": "_labels_v11_seed8/labels_859.png",
+      "bytes": 22663
+     },
+     {
+      "file": "_labels_v12_seed9/labels.csv",
+      "bytes": 4898,
+      "rows": 154
+     },
+     {
+      "file": "_labels_v12_seed9/labels_108.png",
+      "bytes": 21335
+     },
+     {
+      "file": "_labels_v12_seed9/labels_118.png",
+      "bytes": 23795
+     },
+     {
+      "file": "_labels_v12_seed9/labels_125.png",
+      "bytes": 23860
+     },
+     {
+      "file": "_labels_v12_seed9/labels_131.png",
+      "bytes": 28026
+     },
+     {
+      "file": "_labels_v12_seed9/labels_282.png",
+      "bytes": 26477
+     },
+     {
+      "file": "_labels_v12_seed9/labels_291.png",
+      "bytes": 30484
+     },
+     {
+      "file": "_labels_v12_seed9/labels_295.png",
+      "bytes": 24429
+     },
+     {
+      "file": "_labels_v12_seed9/labels_307.png",
+      "bytes": 25771
+     },
+     {
+      "file": "_labels_v12_seed9/labels_312.png",
+      "bytes": 27745
+     },
+     {
+      "file": "_labels_v12_seed9/labels_326.png",
+      "bytes": 25507
+     },
+     {
+      "file": "_labels_v12_seed9/labels_407.png",
+      "bytes": 29147
+     },
+     {
+      "file": "_labels_v12_seed9/labels_855.png",
+      "bytes": 29998
+     },
+     {
+      "file": "_labels_v13_seed10/labels.csv",
+      "bytes": 4364,
+      "rows": 137
+     },
+     {
+      "file": "_labels_v13_seed10/labels_109.png",
+      "bytes": 21989
+     },
+     {
+      "file": "_labels_v13_seed10/labels_112.png",
+      "bytes": 24200
+     },
+     {
+      "file": "_labels_v13_seed10/labels_128.png",
+      "bytes": 25287
+     },
+     {
+      "file": "_labels_v13_seed10/labels_274.png",
+      "bytes": 25966
+     },
+     {
+      "file": "_labels_v13_seed10/labels_283.png",
+      "bytes": 24271
+     },
+     {
+      "file": "_labels_v13_seed10/labels_302.png",
+      "bytes": 27566
+     },
+     {
+      "file": "_labels_v13_seed10/labels_307.png",
+      "bytes": 25771
+     },
+     {
+      "file": "_labels_v13_seed10/labels_309.png",
+      "bytes": 26269
+     },
+     {
+      "file": "_labels_v13_seed10/labels_310.png",
+      "bytes": 25543
+     },
+     {
+      "file": "_labels_v13_seed10/labels_315.png",
+      "bytes": 22431
+     },
+     {
+      "file": "_labels_v13_seed10/labels_322.png",
+      "bytes": 25336
+     },
+     {
+      "file": "_labels_v13_seed10/labels_412.png",
+      "bytes": 22290
+     },
+     {
+      "file": "_labels_v3_seed0/labels.csv",
+      "bytes": 3171,
+      "rows": 95
+     },
+     {
+      "file": "_labels_v3_seed0/labels_113.png",
+      "bytes": 23256
+     },
+     {
+      "file": "_labels_v3_seed0/labels_279.png",
+      "bytes": 30666
+     },
+     {
+      "file": "_labels_v3_seed0/labels_284.png",
+      "bytes": 21691
+     },
+     {
+      "file": "_labels_v3_seed0/labels_295.png",
+      "bytes": 24429
+     },
+     {
+      "file": "_labels_v3_seed0/labels_297.png",
+      "bytes": 26091
+     },
+     {
+      "file": "_labels_v3_seed0/labels_299.png",
+      "bytes": 28065
+     },
+     {
+      "file": "_labels_v3_seed0/labels_308.png",
+      "bytes": 24993
+     },
+     {
+      "file": "_labels_v3_seed0/labels_311.png",
+      "bytes": 25077
+     },
+     {
+      "file": "_labels_v4_seed1/labels.csv",
+      "bytes": 3422,
+      "rows": 109
+     },
+     {
+      "file": "_labels_v4_seed1/labels_116.png",
+      "bytes": 21725
+     },
+     {
+      "file": "_labels_v4_seed1/labels_123.png",
+      "bytes": 24633
+     },
+     {
+      "file": "_labels_v4_seed1/labels_125.png",
+      "bytes": 23860
+     },
+     {
+      "file": "_labels_v4_seed1/labels_278.png",
+      "bytes": 23336
+     },
+     {
+      "file": "_labels_v4_seed1/labels_294.png",
+      "bytes": 24648
+     },
+     {
+      "file": "_labels_v4_seed1/labels_303.png",
+      "bytes": 28466
+     },
+     {
+      "file": "_labels_v4_seed1/labels_306.png",
+      "bytes": 22769
+     },
+     {
+      "file": "_labels_v4_seed1/labels_309.png",
+      "bytes": 26269
+     },
+     {
+      "file": "_labels_v4_seed1/labels_319.png",
+      "bytes": 26505
+     },
+     {
+      "file": "_labels_v4_seed1/labels_408.png",
+      "bytes": 22007
+     },
+     {
+      "file": "_labels_v5_seed2/labels.csv",
+      "bytes": 3723,
+      "rows": 120
+     },
+     {
+      "file": "_labels_v5_seed2/labels_115.png",
+      "bytes": 30383
+     },
+     {
+      "file": "_labels_v5_seed2/labels_118.png",
+      "bytes": 23795
+     },
+     {
+      "file": "_labels_v5_seed2/labels_119.png",
+      "bytes": 25265
+     },
+     {
+      "file": "_labels_v5_seed2/labels_129.png",
+      "bytes": 24786
+     },
+     {
+      "file": "_labels_v5_seed2/labels_278.png",
+      "bytes": 23336
+     },
+     {
+      "file": "_labels_v5_seed2/labels_285.png",
+      "bytes": 26212
+     },
+     {
+      "file": "_labels_v5_seed2/labels_292.png",
+      "bytes": 30963
+     },
+     {
+      "file": "_labels_v5_seed2/labels_324.png",
+      "bytes": 24121
+     },
+     {
+      "file": "_labels_v5_seed2/labels_410.png",
+      "bytes": 23025
+     },
+     {
+      "file": "_labels_v5_seed2/labels_858.png",
+      "bytes": 21953
+     },
+     {
+      "file": "_labels_v6_seed3/labels.csv",
+      "bytes": 3112,
+      "rows": 95
+     },
+     {
+      "file": "_labels_v6_seed3/labels_116.png",
+      "bytes": 21725
+     },
+     {
+      "file": "_labels_v6_seed3/labels_124.png",
+      "bytes": 28003
+     },
+     {
+      "file": "_labels_v6_seed3/labels_276.png",
+      "bytes": 27345
+     },
+     {
+      "file": "_labels_v6_seed3/labels_293.png",
+      "bytes": 26394
+     },
+     {
+      "file": "_labels_v6_seed3/labels_306.png",
+      "bytes": 22769
+     },
+     {
+      "file": "_labels_v6_seed3/labels_316.png",
+      "bytes": 24243
+     },
+     {
+      "file": "_labels_v6_seed3/labels_321.png",
+      "bytes": 26858
+     },
+     {
+      "file": "_labels_v6_seed3/labels_322.png",
+      "bytes": 25336
+     },
+     {
+      "file": "_labels_v6_seed3/labels_324.png",
+      "bytes": 24121
+     },
+     {
+      "file": "_labels_v6_seed3/labels_327.png",
+      "bytes": 81179
+     },
+     {
+      "file": "_labels_v7_seed4/labels.csv",
+      "bytes": 3934,
+      "rows": 126
+     },
+     {
+      "file": "_labels_v7_seed4/labels_110.png",
+      "bytes": 23439
+     },
+     {
+      "file": "_labels_v7_seed4/labels_116.png",
+      "bytes": 21725
+     },
+     {
+      "file": "_labels_v7_seed4/labels_119.png",
+      "bytes": 25265
+     },
+     {
+      "file": "_labels_v7_seed4/labels_121.png",
+      "bytes": 24622
+     },
+     {
+      "file": "_labels_v7_seed4/labels_127.png",
+      "bytes": 26310
+     },
+     {
+      "file": "_labels_v7_seed4/labels_277.png",
+      "bytes": 27088
+     },
+     {
+      "file": "_labels_v7_seed4/labels_285.png",
+      "bytes": 26212
+     },
+     {
+      "file": "_labels_v7_seed4/labels_297.png",
+      "bytes": 26742
+     },
+     {
+      "file": "_labels_v7_seed4/labels_308.png",
+      "bytes": 26043
+     },
+     {
+      "file": "_labels_v7_seed4/labels_859.png",
+      "bytes": 22663
+     },
+     {
+      "file": "_labels_v8_seed5/labels.csv",
+      "bytes": 3393,
+      "rows": 107
+     },
+     {
+      "file": "_labels_v8_seed5/labels_111.png",
+      "bytes": 21044
+     },
+     {
+      "file": "_labels_v8_seed5/labels_114.png",
+      "bytes": 20674
+     },
+     {
+      "file": "_labels_v8_seed5/labels_278.png",
+      "bytes": 23336
+     },
+     {
+      "file": "_labels_v8_seed5/labels_279.png",
+      "bytes": 30666
+     },
+     {
+      "file": "_labels_v8_seed5/labels_292.png",
+      "bytes": 30963
+     },
+     {
+      "file": "_labels_v8_seed5/labels_306.png",
+      "bytes": 22769
+     },
+     {
+      "file": "_labels_v8_seed5/labels_315.png",
+      "bytes": 22913
+     },
+     {
+      "file": "_labels_v8_seed5/labels_328.png",
+      "bytes": 54828
+     },
+     {
+      "file": "_labels_v8_seed5/labels_410.png",
+      "bytes": 23025
+     },
+     {
+      "file": "_labels_v8_seed5/labels_855.png",
+      "bytes": 29998
+     },
+     {
+      "file": "_labels_v9_seed6/labels.csv",
+      "bytes": 4485,
+      "rows": 141
+     },
+     {
+      "file": "_labels_v9_seed6/labels_108.png",
+      "bytes": 21335
+     },
+     {
+      "file": "_labels_v9_seed6/labels_112.png",
+      "bytes": 24200
+     },
+     {
+      "file": "_labels_v9_seed6/labels_118.png",
+      "bytes": 23795
+     },
+     {
+      "file": "_labels_v9_seed6/labels_126.png",
+      "bytes": 27769
+     },
+     {
+      "file": "_labels_v9_seed6/labels_281.png",
+      "bytes": 28031
+     },
+     {
+      "file": "_labels_v9_seed6/labels_288.png",
+      "bytes": 29300
+     },
+     {
+      "file": "_labels_v9_seed6/labels_295.png",
+      "bytes": 24429
+     },
+     {
+      "file": "_labels_v9_seed6/labels_308.png",
+      "bytes": 26043
+     },
+     {
+      "file": "_labels_v9_seed6/labels_310.png",
+      "bytes": 25543
+     },
+     {
+      "file": "_labels_v9_seed6/labels_322.png",
+      "bytes": 25336
+     },
+     {
+      "file": "_labels_v9_seed6/labels_324.png",
+      "bytes": 24121
+     },
+     {
+      "file": "_labels_v9_seed6/labels_414.png",
+      "bytes": 24230
+     },
+     {
+      "file": "check/check.csv",
+      "bytes": 3686,
+      "rows": 80
+     },
+     {
+      "file": "check/sheet_00.png",
+      "bytes": 41182
+     },
+     {
+      "file": "check/sheet_01.png",
+      "bytes": 36396
+     },
+     {
+      "file": "check/sheet_02.png",
+      "bytes": 38969
+     },
+     {
+      "file": "check/sheet_03.png",
+      "bytes": 39189
+     },
+     {
+      "file": "check/sheet_04.png",
+      "bytes": 41567
+     },
+     {
+      "file": "check/sheet_05.png",
+      "bytes": 39913
+     },
+     {
+      "file": "check/sheet_06.png",
+      "bytes": 39683
+     },
+     {
+      "file": "check/sheet_07.png",
+      "bytes": 39607
+     },
+     {
+      "file": "labels/labels.csv",
+      "bytes": 4715,
+      "rows": 144
+     },
+     {
+      "file": "labels/labels_120.png",
+      "bytes": 24924
+     },
+     {
+      "file": "labels/labels_131.png",
+      "bytes": 28026
+     },
+     {
+      "file": "labels/labels_272.png",
+      "bytes": 21285
+     },
+     {
+      "file": "labels/labels_286.png",
+      "bytes": 26419
+     },
+     {
+      "file": "labels/labels_305.png",
+      "bytes": 27492
+     },
+     {
+      "file": "labels/labels_307.png",
+      "bytes": 25771
+     },
+     {
+      "file": "labels/labels_308.png",
+      "bytes": 26043
+     },
+     {
+      "file": "labels/labels_314.png",
+      "bytes": 22643
+     },
+     {
+      "file": "labels/labels_320.png",
+      "bytes": 26906
+     },
+     {
+      "file": "labels/labels_324.png",
+      "bytes": 24121
+     },
+     {
+      "file": "labels/labels_407.png",
+      "bytes": 29147
+     },
+     {
+      "file": "labels/labels_409.png",
+      "bytes": 24829
+     },
+     {
+      "file": "labels_b3/labels.csv",
+      "bytes": 7368,
+      "rows": 214
+     },
+     {
+      "file": "labels_b3/labels_185.png",
+      "bytes": 37170
+     },
+     {
+      "file": "labels_b3/labels_186.png",
+      "bytes": 28774
+     },
+     {
+      "file": "labels_b3/labels_187.png",
+      "bytes": 29728
+     },
+     {
+      "file": "labels_b3/labels_188.png",
+      "bytes": 45267
+     },
+     {
+      "file": "labels_b3/labels_189.png",
+      "bytes": 37513
+     },
+     {
+      "file": "labels_b3/labels_190.png",
+      "bytes": 36459
+     },
+     {
+      "file": "labels_b3/labels_191.png",
+      "bytes": 29751
+     },
+     {
+      "file": "labels_b3/labels_192.png",
+      "bytes": 31867
+     },
+     {
+      "file": "labels_b3/labels_193.png",
+      "bytes": 26547
+     },
+     {
+      "file": "labels_b3/labels_194.png",
+      "bytes": 34824
+     },
+     {
+      "file": "labels_b3/labels_195.png",
+      "bytes": 26493
+     },
+     {
+      "file": "labels_b3/labels_196.png",
+      "bytes": 30213
+     },
+     {
+      "file": "ocr_run.out",
+      "bytes": 87
+     },
+     {
+      "file": "pdfcoffee.com_mitchell-b-r-international-historical-statistics-europe-1750-1988-3-pdf-free.pdf",
+      "bytes": 34235823
+     },
+     {
+      "file": "run10.out",
+      "bytes": 226
+     },
+     {
+      "file": "run11.out",
+      "bytes": 226
+     },
+     {
+      "file": "run12.out",
+      "bytes": 226
+     },
+     {
+      "file": "run13.out",
+      "bytes": 226
+     },
+     {
+      "file": "run14.out",
+      "bytes": 166
+     },
+     {
+      "file": "run15.out",
+      "bytes": 0
+     },
+     {
+      "file": "run16.out",
+      "bytes": 226
+     },
+     {
+      "file": "run17.out",
+      "bytes": 131
+     },
+     {
+      "file": "run4.out",
+      "bytes": 166
+     },
+     {
+      "file": "run5.out",
+      "bytes": 107
+     },
+     {
+      "file": "run6.out",
+      "bytes": 209
+     },
+     {
+      "file": "run7.out",
+      "bytes": 208
+     },
+     {
+      "file": "run8.out",
+      "bytes": 226
+     },
+     {
+      "file": "run9.out",
+      "bytes": 226
+     },
+     {
+      "file": "series/_cells_v10.jsonl",
+      "bytes": 4804313
+     },
+     {
+      "file": "series/_cells_v11.jsonl",
+      "bytes": 4807247
+     },
+     {
+      "file": "series/_cells_v12.jsonl",
+      "bytes": 4804037
+     },
+     {
+      "file": "series/_cells_v13.jsonl",
+      "bytes": 4804395
+     },
+     {
+      "file": "series/_cells_v14.jsonl",
+      "bytes": 4806503
+     },
+     {
+      "file": "series/_cells_v14b_partial.jsonl",
+      "bytes": 2614086
+     },
+     {
+      "file": "series/_cells_v15.jsonl",
+      "bytes": 4807529
+     },
+     {
+      "file": "series/_cells_v1_fixedoffset.jsonl",
+      "bytes": 3794888
+     },
+     {
+      "file": "series/_cells_v2_edgeyears.jsonl",
+      "bytes": 4847866
+     },
+     {
+      "file": "series/_cells_v3.jsonl",
+      "bytes": 4804791
+     },
+     {
+      "file": "series/_cells_v4.jsonl",
+      "bytes": 4823375
+     },
+     {
+      "file": "series/_cells_v5.jsonl",
+      "bytes": 4823914
+     },
+     {
+      "file": "series/_cells_v6.jsonl",
+      "bytes": 4805670
+     },
+     {
+      "file": "series/_cells_v7.jsonl",
+      "bytes": 4821388
+     },
+     {
+      "file": "series/_cells_v8.jsonl",
+      "bytes": 4812928
+     },
+     {
+      "file": "series/_cells_v9.jsonl",
+      "bytes": 4815199
+     },
+     {
+      "file": "series/_series_v10.jsonl",
+      "bytes": 284162
+     },
+     {
+      "file": "series/_series_v11.jsonl",
+      "bytes": 293517
+     },
+     {
+      "file": "series/_series_v12.jsonl",
+      "bytes": 294512
+     },
+     {
+      "file": "series/_series_v13.jsonl",
+      "bytes": 296608
+     },
+     {
+      "file": "series/_series_v14.jsonl",
+      "bytes": 296672
+     },
+     {
+      "file": "series/_series_v15.jsonl",
+      "bytes": 296682
+     },
+     {
+      "file": "series/_series_v5.jsonl",
+      "bytes": 271145
+     },
+     {
+      "file": "series/_series_v6.jsonl",
+      "bytes": 240532
+     },
+     {
+      "file": "series/_series_v7.jsonl",
+      "bytes": 269917
+     },
+     {
+      "file": "series/_series_v8.jsonl",
+      "bytes": 269759
+     },
+     {
+      "file": "series/_series_v9.jsonl",
+      "bytes": 271108
+     },
+     {
+      "file": "series/cells.jsonl",
+      "bytes": 5314354
+     },
+     {
+      "file": "series/series.jsonl",
+      "bytes": 307607
+     },
+     {
+      "file": "series_b3/_series_log.json",
+      "bytes": 2420
+     },
+     {
+      "file": "series_b3/cells.jsonl",
+      "bytes": 5314354
+     },
+     {
+      "file": "series_b3/cells_b3.jsonl",
+      "bytes": 503665
+     },
+     {
+      "file": "series_b3/series.jsonl",
+      "bytes": 307607
+     }
+    ],
+    "rows_tabular": 1886,
+    "sample": {
+     "records": 1886,
+     "tokens": 50198,
+     "langs": {
+      "en": 0.0,
+      "fr": 0.0,
+      "other": 1.0
+     }
+    },
+    "tokens_est": 50198,
+    "method": "rows rendered as 'field: value' lines, in memory"
+   },
+   "licence_quoted": {
+    "none_quoted": "counts and file names only (the order): no file of theirs is read for a licence",
+    "note": "a published book, not cleared (0134 read its tables for counts); no card in its folder"
+   },
+   "lic_note": "a published book, not cleared (0134 read its tables for counts); no card in its folder"
+  },
+  {
+   "name": "MELD",
+   "root": "$CUBBY_DATASETS/emotion/meld",
+   "files": 4,
+   "state": "new",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype)",
+   "what": "MELD's utterances with emotion labels (a show's scripts)",
+   "cls": "non-commercial",
+   "who": "a TV show's writers (its dialogue), annotated by MELD's authors",
+   "lic": "LICENSE",
+   "split_in": "train",
+   "held": "dev and test (a benchmark's splits)",
+   "bytes": 1570605,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "LICENSE",
+    "lines": [
+     "GNU GENERAL PUBLIC LICENSE",
+     "of this license document, but changing it is not allowed.",
+     "The GNU General Public License is a free, copyleft license for",
+     "The licenses for most software and other practical works are designed",
+     "the GNU General Public License is intended to guarantee your freedom to",
+     "GNU General Public License for most of our software; it applies also to",
+     "price.  Our General Public Licenses are designed to make sure that you",
+     "Developers that use the GNU GPL protect your rights with two steps:",
+     "(1) assert copyright on the software, and (2) offer you this License",
+     "For the developers' and authors' protection, the GPL clearly explains",
+     "authors' sake, the GPL requires that modified versions be marked as",
+     "have designed this version of the GPL to prohibit the practice for those",
+     "of the GPL, as needed to protect the freedom of users.",
+     "make it effectively proprietary.  To prevent this, the GPL assures that",
+     "\"This License\" refers to version 3 of the GNU General Public License.",
+     "\"The Program\" refers to any copyrightable work licensed under this",
+     "License.  Each licensee is addressed as \"you\".  \"Licensees\" and",
+     "extent that warranties are provided), that licensees may convey the",
+     "work under this License, and how to view a copy of this License.  If",
+     "All rights granted under this License are granted for the term of"
+    ]
+   },
+   "counted": [
+    {
+     "file": "dev_sent_emo.csv",
+     "rows": 1109
+    },
+    {
+     "file": "test_sent_emo.csv",
+     "rows": 2610
+    },
+    {
+     "file": "train_sent_emo.csv",
+     "rows": 9989
+    }
+   ],
+   "sample": {
+    "records": 416,
+    "tokens": 5291,
+    "langs": {
+     "en": 0.7819,
+     "fr": 0.0,
+     "other": 0.2181
+    }
+   },
+   "side_rows": 9989,
+   "tokens_est": 127048
+  },
+  {
+   "name": "conversations_svc",
+   "root": "$CUBBY_TRAINING_DATA",
+   "files": 3,
+   "state": "new",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype) (his: 'Mine or written by us')",
+   "what": "Nick's conversation lines with his annotations (svc, pos, deps, realm)",
+   "cls": "own",
+   "who": "by the role labels counted (no client data: a third speaker stops the file)",
+   "special": "svc_labels",
+   "split_in": "the turns Nick wrote; a model's turns are model-written (no fact from them)",
+   "bytes": 167173603,
+   "measured": {
+    "files": [
+     {
+      "file": "conversations_svc_100.jsonl",
+      "rows": 100,
+      "roles": {
+       "user": 10,
+       "assistant": 90
+      },
+      "sources": {
+       "conversation": 100
+      },
+      "line_labels": {},
+      "third_speaker_labels": [],
+      "sample": {
+       "assistant": {
+        "records": 90,
+        "tokens": 1852,
+        "langs": {
+         "en": 0.9773,
+         "fr": 0.0,
+         "other": 0.0227
+        }
+       },
+       "user": {
+        "records": 10,
+        "tokens": 142,
+        "langs": {
+         "en": 1.0,
+         "fr": 0.0,
+         "other": 0.0
+        }
+       }
+      }
+     },
+     {
+      "file": "conversations_svc_semantic.jsonl",
+      "rows": 161632,
+      "roles": {
+       "user": 44130,
+       "assistant": 117502
+      },
+      "sources": {
+       "conversation": 161632
+      },
+      "line_labels": {},
+      "third_speaker_labels": [],
+      "sample": {
+       "assistant": {
+        "records": 292,
+        "tokens": 7429,
+        "langs": {
+         "en": 0.8008,
+         "fr": 0.0157,
+         "other": 0.1835
+        }
+       },
+       "user": {
+        "records": 108,
+        "tokens": 3441,
+        "langs": {
+         "en": 0.6521,
+         "fr": 0.0462,
+         "other": 0.3017
+        }
+       }
+      }
+     },
+     {
+      "file": "conversations_svc_threaded.jsonl",
+      "rows": 89186,
+      "roles": {},
+      "sources": {},
+      "line_labels": {
+       "assistant": 69809,
+       "user": 20349
+      },
+      "third_speaker_labels": [],
+      "sample": {
+       "all": {
+        "records": 402,
+        "tokens": 16187,
+        "langs": {
+         "en": 0.8455,
+         "fr": 0.0224,
+         "other": 0.1321
+        }
+       }
+      }
+     }
+    ]
+   },
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA",
+    "note": "Nick's (the order: \"his, or written by the lab\"); the speakers' labels counted"
+   },
+   "lic_note": "Nick's (the order: \"his, or written by the lab\"); the speakers' labels counted"
+  },
+  {
+   "name": "Dolly-15k",
+   "root": "$CUBBY_DATASETS/dolly15k",
+   "files": 0,
+   "state": "new",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype)",
+   "what": "Dolly-15k: see the row dolly15k (counted once)",
+   "cls": "share-alike",
+   "split_in": "dolly15k's row",
+   "bytes": 0,
+   "counted": [],
+   "licence_quoted": {
+    "files": [
+     "README.md"
+    ],
+    "lines": [
+     "license: cc-by-sa-3.0",
+     "[Creative Commons Attribution-ShareAlike 3.0 Unported License](https://creativecommons.org/licenses/by-sa/3.0/legalcode).",
+     "Unlike other datasets that are limited to non-commercial use, this dataset can be used, modified, and extended for any purpose, including",
+     "# License/Attribution",
+     "This dataset was developed at Databricks (https://www.databricks.com) and its use is subject to the CC BY-SA 3.0 license.",
+     "Certain categories of material in the dataset include materials from the following sources, licensed under the CC BY-SA 3.0 license:"
+    ],
+    "note": "see dolly15k (CC BY-SA 3.0, its README)"
+   },
+   "lic_note": "see dolly15k (CC BY-SA 3.0, its README)"
+  },
+  {
+   "name": "chatbot_arena",
+   "root": "$CUBBY_DATASETS/domains/conversation",
+   "files": 1,
+   "state": "new",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype)",
+   "what": "LMSYS's arena conversations (people's prompts, 20 models' replies)",
+   "cls": "unstated",
+   "who": "people (prompts) and models (replies)",
+   "lic": "repo:validation/logs/conv_inventory_0144_2026-12-25.json",
+   "split_in": "the people's turns (0144's inventory: the models' turns out)",
+   "bytes": 37179950,
+   "licence_quoted": {
+    "file": "repo:validation/logs/conv_inventory_0144_2026-12-25.json",
+    "lines": [
+     "chatbot_arena, the people's turns: CC, no version given (lmsys/chatbot_arena_conversations)",
+     "chatbot_arena, whole: CC; the models' turns under each model's terms (its card)"
+    ]
+   },
+   "counted": [
+    {
+     "file": "chatbot_arena.jsonl",
+     "rows": 33000
+    }
+   ],
+   "sample": {
+    "records": 402,
+    "tokens": 20649,
+    "langs": {
+     "en": 0.7779,
+     "fr": 0.0297,
+     "other": 0.1925
+    }
+   },
+   "side_rows": 33000,
+   "tokens_est": 1695067
+  },
+  {
+   "name": "Claire FR",
+   "root": "$CUBBY_HF/claire/FR",
+   "files": 23,
+   "state": "in already",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype); 0144's conversation_new holds it (its inventory, 2026-12-25); 0144's inventory classed each subset",
+   "what": "transcribed French speech, 16 subsets",
+   "cls": "non-commercial",
+   "who": "people (transcribed speech)",
+   "lic": "repo:validation/logs/conv_inventory_0144_2026-12-25.json",
+   "split_in": "train.txt of each subset but OTG (contact first)",
+   "held": "each subset's test.txt (0144's inventory)",
+   "bytes": 53563195,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "licence_quoted": {
+    "file": "repo:validation/logs/conv_inventory_0144_2026-12-25.json",
+    "lines": [
+     "claire CFPP: CC BY-NC-SA 3.0",
+     "claire CID: CC BY-NC-SA 4.0",
+     "claire CLAPI: CC BY-NC-SA 4.0",
+     "claire ESLO_assistance: CC BY-NC-SA 4.0",
+     "claire ESLO_free: CC BY-NC-SA 4.0",
+     "claire ESLO_interview: CC BY-NC-SA 4.0",
+     "claire LINAGORA_free: CC BY-SA 4.0",
+     "claire OFROM: CC BY-NC-SA 3.0",
+     "claire ORFEO_coralrom: CC BY-NC-SA 4.0",
+     "claire ORFEO_crfp: CC BY-NC-SA 4.0",
+     "claire ORFEO_valibel_interview: CC BY-NC-SA 4.0",
+     "claire OTG: CC BY-SA 3.0, contact before usage",
+     "claire PFC_free: CC BY-NC-SA 4.0",
+     "claire PFC_guided: CC BY-NC-SA 4.0",
+     "claire ParisStories: CC BY-SA 4.0",
+     "claire TCOF_adults: CC BY-NC-SA 2.0",
+     "claire test splits: per subset"
+    ]
+   },
+   "counted": [
+    {
+     "file": "CFPP/train.txt",
+     "rows": 47913
+    },
+    {
+     "file": "CID/train.txt",
+     "rows": 8610
+    },
+    {
+     "file": "CLAPI/train.txt",
+     "rows": 14540
+    },
+    {
+     "file": "ESLO_assistance/train.txt",
+     "rows": 10863
+    },
+    {
+     "file": "ESLO_free/train.txt",
+     "rows": 46045
+    },
+    {
+     "file": "ESLO_interview/train.txt",
+     "rows": 323583
+    },
+    {
+     "file": "LINAGORA_free/train.txt",
+     "rows": 2002
+    },
+    {
+     "file": "OFROM/train.txt",
+     "rows": 42494
+    },
+    {
+     "file": "ORFEO_coralrom/train.txt",
+     "rows": 6215
+    },
+    {
+     "file": "ORFEO_crfp/train.txt",
+     "rows": 9153
+    },
+    {
+     "file": "ORFEO_valibel_interview/train.txt",
+     "rows": 18807
+    },
+    {
+     "file": "OTG/train.txt",
+     "rows": 4150
+    },
+    {
+     "file": "PFC_free/train.txt",
+     "rows": 14413
+    },
+    {
+     "file": "PFC_guided/train.txt",
+     "rows": 14894
+    },
+    {
+     "file": "ParisStories/train.txt",
+     "rows": 212
+    },
+    {
+     "file": "TCOF_adults/train.txt",
+     "rows": 49112
+    }
+   ]
+  },
+  {
+   "name": "FineInstructions",
+   "root": "$CUBBY_DATASETS/domains/instruction",
+   "files": 1,
+   "state": "in already",
+   "of": "the nemotron_qa shard (one of the 13)",
+   "what": "the only FineInstructions file on disk: nemotron_qa's source",
+   "cls": "unstated",
+   "split_in": "none (in already)",
+   "bytes": 8012347571,
+   "counted": [
+    {
+     "file": "nemotron_fineinstructions.jsonl",
+     "rows": 4773852
+    }
+   ],
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_DATASETS/domains/instruction"
+   }
+  },
+  {
+   "name": "SystemChat",
+   "root": "$CUBBY_HF",
+   "files": 1,
+   "state": "in already",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype); 0144's conversation_new holds it (its inventory, 2026-12-25)",
+   "what": "SystemChat-2.0 via SmolTalk",
+   "cls": "model-written",
+   "who": "models",
+   "lic": "repo:validation/logs/conv_inventory_0144_2026-12-25.json",
+   "split_in": "all",
+   "bytes": 47871128,
+   "licence_quoted": {
+    "file": "repo:validation/logs/conv_inventory_0144_2026-12-25.json",
+    "lines": [
+     "systemchats: Apache-2.0 (QuixiAI/SystemChat-2.0; SmolTalk points to it)"
+    ]
+   },
+   "counted": [
+    {
+     "file": "systemchats_train.parquet",
+     "rows": 34133
+    }
+   ]
+  },
+  {
+   "name": "everyday",
+   "root": "$CUBBY_HF",
+   "files": 1,
+   "state": "in already",
+   "of": "Nick 2026-12-31 (0144: opened for this prototype); 0144's conversation_new holds it (its inventory, 2026-12-25)",
+   "what": "everyday-conversations (Llama-3.1-70B)",
+   "cls": "model-written",
+   "who": "a model",
+   "lic": "repo:validation/logs/conv_inventory_0144_2026-12-25.json",
+   "split_in": "all",
+   "bytes": 2050609,
+   "licence_quoted": {
+    "file": "repo:validation/logs/conv_inventory_0144_2026-12-25.json",
+    "lines": [
+     "everyday conversations: Apache-2.0 (HuggingFaceTB/everyday-conversations-llama3.1-2k)"
+    ]
+   },
+   "counted": [
+    {
+     "file": "everyday_train.parquet",
+     "rows": 2260
+    }
+   ]
+  },
+  {
+   "name": "historical/epub_pdf_consolidated",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "dated events parsed from history books by a rule-based parser (Nick)",
+   "cls": "held-not-cleared",
+   "who": "a rule-based parser over books (dates, entities); its summary, precursor and llm_* fields a model",
+   "special": "epub_fields",
+   "split_in": "the rule-parsed fields only (0144: no fact written by a model)",
+   "bytes": 385509128,
+   "measured": {
+    "records": 49226,
+    "fields": {
+     "event_id": 49226,
+     "source_filename": 49226,
+     "source_text": 49226,
+     "title": 49226,
+     "dates": 49226,
+     "category": 49226,
+     "confidence": 49226,
+     "page": 49226,
+     "entities": 49226,
+     "sentiment": 49226,
+     "sentiment_score": 49226,
+     "event_type": 49226,
+     "summary": 49226,
+     "precursor_events": 49226,
+     "cleaned_dates": 49226,
+     "earliest_date_year": 49226,
+     "latest_date_year": 49226,
+     "date_span_years": 49226,
+     "num_dates_mentioned": 49226,
+     "has_date_range": 49226,
+     "person_count": 49226,
+     "llm_entities_person": 49226,
+     "org_count": 49226,
+     "llm_entities_org": 49226,
+     "gpe_count": 49226,
+     "llm_entities_gpe": 49226,
+     "loc_count": 49226,
+     "llm_entities_loc": 49226,
+     "emotion": 49226,
+     "emotion_score": 49226,
+     "q_entropy": 49226,
+     "q_coherence": 49226,
+     "q_interference": 49226,
+     "q_entanglement": 49226
+    },
+    "model_fields": [
+     "llm_entities_gpe",
+     "llm_entities_loc",
+     "llm_entities_org",
+     "llm_entities_person",
+     "precursor_events",
+     "summary"
+    ],
+    "sample_rule_parsed": {
+     "records": 400,
+     "tokens": 547523,
+     "langs": {
+      "en": 0.9305,
+      "fr": 0.0027,
+      "other": 0.0668
+     }
+    },
+    "sample_model_fields": {
+     "records": 400,
+     "tokens": 94188,
+     "langs": {
+      "en": 0.9033,
+      "fr": 0.0085,
+      "other": 0.0882
+     }
+    },
+    "tokens_est_rule_parsed": 67380918,
+    "tokens_est_model_fields": 11591246
+   },
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "historical/arkona_intermediate_3000_detailed",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "student and expert dialogues over 62 books",
+   "cls": "model-written",
+   "who": "by its form a model (two speakers, 18,441 lines over 62 books): needs Nick's word",
+   "split_in": "none until Nick says who wrote it",
+   "bytes": 8661593,
+   "counted": [
+    {
+     "file": "arkona_intermediate_3000_detailed.json",
+     "rows": 18441
+    }
+   ],
+   "sample": {
+    "records": 401,
+    "tokens": 14383,
+    "langs": {
+     "en": 1.0,
+     "fr": 0.0,
+     "other": 0.0
+    }
+   },
+   "side_rows": 18441,
+   "tokens_est": 661439,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "historical/events_1800-1850",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "events with a model's causal, similarity and 'butterfly effect' analysis, and the source text",
+   "cls": "model-written",
+   "who": "a model (the analyses), books (source_text)",
+   "split_in": "source_text only, if its books are not in the mix already",
+   "bytes": 26955,
+   "counted": [
+    {
+     "file": "historical_events_1800-1850.jsonl",
+     "rows": 4
+    }
+   ],
+   "sample": {
+    "records": 4,
+    "tokens": 554,
+    "langs": {
+     "en": 1.0,
+     "fr": 0.0,
+     "other": 0.0
+    }
+   },
+   "side_rows": 4,
+   "tokens_est": 554,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "historical/events_1800-1900",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "the same, 1800 to 1900",
+   "cls": "model-written",
+   "who": "a model (the analyses), books (source_text)",
+   "split_in": "source_text only, if its books are not in the mix already",
+   "bytes": 254200,
+   "counted": [
+    {
+     "file": "historical_events_1800-1900.jsonl",
+     "rows": 36
+    }
+   ],
+   "sample": {
+    "records": 36,
+    "tokens": 3551,
+    "langs": {
+     "en": 1.0,
+     "fr": 0.0,
+     "other": 0.0
+    }
+   },
+   "side_rows": 36,
+   "tokens_est": 3551,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "historical/high_confidence_831",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "questions by a template over '10k_years_human_history' events, with answers",
+   "key": "training_data",
+   "cls": "unstated",
+   "who": "a template (3 to 7 openings) over a set whose writer is not recorded",
+   "split_in": "none until its source's writer is known",
+   "bytes": 734055,
+   "counted": [
+    {
+     "file": "historical_high_confidence_831_samples.json",
+     "rows": 831
+    }
+   ],
+   "sample": {
+    "records": 415,
+    "tokens": 35000,
+    "langs": {
+     "en": 1.0,
+     "fr": 0.0,
+     "other": 0.0
+    }
+   },
+   "side_rows": 831,
+   "tokens_est": 70084,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "historical/modern_history_771",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "the same form, modern history",
+   "key": "training_data",
+   "cls": "unstated",
+   "who": "as above",
+   "split_in": "none until its source's writer is known",
+   "bytes": 673267,
+   "counted": [
+    {
+     "file": "historical_modern_history_771_samples.json",
+     "rows": 771
+    }
+   ],
+   "sample": {
+    "records": 771,
+    "tokens": 63574,
+    "langs": {
+     "en": 0.9997,
+     "fr": 0.0,
+     "other": 0.0003
+    }
+   },
+   "side_rows": 771,
+   "tokens_est": 63574,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "historical/wars_conflicts_648",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "the same form, wars and conflicts",
+   "key": "training_data",
+   "cls": "unstated",
+   "who": "as above",
+   "split_in": "none until its source's writer is known",
+   "bytes": 559649,
+   "counted": [
+    {
+     "file": "historical_wars_conflicts_648_samples.json",
+     "rows": 648
+    }
+   ],
+   "sample": {
+    "records": 648,
+    "tokens": 52288,
+    "langs": {
+     "en": 0.9993,
+     "fr": 0.0,
+     "other": 0.0007
+    }
+   },
+   "side_rows": 648,
+   "tokens_est": 52288,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "historical/inventions",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "155 dated inventions parsed from one 306-page book",
+   "key": "events",
+   "cls": "held-not-cleared",
+   "who": "a parser over a book",
+   "split_in": "all, if the book is not in the mix",
+   "bytes": 88165,
+   "counted": [
+    {
+     "file": "inventions.json",
+     "rows": 155
+    }
+   ],
+   "sample": {
+    "records": 155,
+    "tokens": 16272,
+    "langs": {
+     "en": 0.957,
+     "fr": 0.0,
+     "other": 0.043
+    }
+   },
+   "side_rows": 155,
+   "tokens_est": 16272,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "historical/train_augmented",
+   "root": "$CUBBY_TRAINING_DATA/temporal/historical",
+   "files": 1,
+   "state": "new",
+   "of": "Nick's temporal folder",
+   "what": "4,000 event texts over 1,285 titles, half their periods labelled by a 'teacher'",
+   "cls": "model-written",
+   "who": "by its name and its 'teacher' labels, augmented by a model: needs Nick's word",
+   "split_in": "none until Nick says who wrote it",
+   "bytes": 3365496,
+   "counted": [
+    {
+     "file": "train_augmented.jsonl",
+     "rows": 4000
+    }
+   ],
+   "sample": {
+    "records": 400,
+    "tokens": 19462,
+    "langs": {
+     "en": 1.0,
+     "fr": 0.0,
+     "other": 0.0
+    }
+   },
+   "side_rows": 4000,
+   "tokens_est": 194620,
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/historical",
+    "note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+   },
+   "lic_note": "Nick's temporal folder: its writers are in `who`; no card beside the files"
+  },
+  {
+   "name": "nyt_data",
+   "root": "$CUBBY_TRAINING_DATA/temporal/nyt_data",
+   "files": 294,
+   "state": "new",
+   "of": "Nick 2026-12-31 ('Put NYT in anyway')",
+   "what": "the New York Times' Archive API listings, a file a month",
+   "cls": "held-not-cleared",
+   "who": "the Times (its headlines, abstracts and lead paragraphs)",
+   "special": "nyt_months",
+   "split_in": "the months held, 2026 never (0134 holds it out)",
+   "bytes": 3098477756,
+   "aside_files": 0,
+   "aside_bytes": 0,
+   "measured": {
+    "files": 294,
+    "months_held": 293,
+    "empty_files": [
+     "1851-08"
+    ],
+    "years_held": 148,
+    "first": "1851-08",
+    "last": "2024-07",
+    "months_in_range": 2080,
+    "months_missing": 1787,
+    "records": 2049631,
+    "record_fields": {
+     "abstract": 14650,
+     "web_url": 14650,
+     "snippet": 14650,
+     "lead_paragraph": 14650,
+     "source": 14650,
+     "multimedia": 14650,
+     "headline": 14650,
+     "keywords": 14650,
+     "pub_date": 14650,
+     "document_type": 14650,
+     "news_desk": 14650,
+     "section_name": 14650,
+     "byline": 14650,
+     "type_of_material": 14650,
+     "_id": 14650,
+     "word_count": 14650,
+     "uri": 14650,
+     "print_page": 14017,
+     "print_section": 5380,
+     "subsection_name": 628
+    },
+    "headline_fields": {
+     "main": 14650,
+     "kicker": 14650,
+     "content_kicker": 14650,
+     "print_headline": 14650,
+     "name": 14650,
+     "seo": 14650,
+     "sub": 14650
+    },
+    "sample_months": 24,
+    "sample": {
+     "headline.main": {
+      "records": 1150,
+      "tokens": 19336,
+      "langs": {
+       "en": 0.6986,
+       "fr": 0.0,
+       "other": 0.3014
+      }
+     },
+     "abstract": {
+      "records": 1150,
+      "tokens": 48792,
+      "langs": {
+       "en": 0.9368,
+       "fr": 0.0,
+       "other": 0.0632
+      }
+     },
+     "lead_paragraph": {
+      "records": 1150,
+      "tokens": 27956,
+      "langs": {
+       "en": 0.982,
+       "fr": 0.0,
+       "other": 0.018
+      }
+     },
+     "snippet": {
+      "records": 1150,
+      "tokens": 9822,
+      "langs": {
+       "en": 0.8219,
+       "fr": 0.0,
+       "other": 0.1781
+      }
+     }
+    },
+    "tokens_est": {
+     "headline.main": 34462317,
+     "abstract": 86961388,
+     "lead_paragraph": 49825638,
+     "snippet": 17505631
+    }
+   },
+   "licence_quoted": {
+    "none_found": "no line names a licence in 0 file(s) named like a card (licen[cs]e|readme|copying|notice|terms|card|metadata) in $CUBBY_TRAINING_DATA/temporal/nyt_data and its first level",
+    "note": "the Times' terms are not in the folder (its key file beside it is not opened); Nick put it in knowing what its terms are reported to say (0144)"
+   },
+   "lic_note": "the Times' terms are not in the folder (its key file beside it is not opened); Nick put it in knowing what its terms are reported to say (0144)"
+  }
+ ]
+}
