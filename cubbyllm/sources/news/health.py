@@ -2,6 +2,8 @@
 
 After each run of the hourly task, `<root>/_health.json` holds one line Cowork reads:
 - the run's time, the feeds answered, refused, held for a new AI-agent block and failed (each failure with its reason);
+  with `CUBBY_NEWS_CHALLENGE_HOLD` set, the feeds that answered a bot check (`challenged`) and those it holds
+  (`challenge_held`, `challenge.py`), each key only when it has a feed;
 - the new items of the last hour and of the last 24 (from the day files' `first_seen`), GDELT's new rows and its last
   file taken (`gdelt/_taken.txt`), the folder's size and its drive's free space;
 - `paused` and `stopped`, with a note, when the run fetched nothing.
@@ -19,6 +21,8 @@ import json
 import os
 import pathlib
 import shutil
+
+from . import challenge
 
 __wiring__ = "WIRED"
 
@@ -85,6 +89,8 @@ def health(root, rows: list[dict], now: dt.datetime | None = None, note: str | N
     gd = [r for r in rows if r.get("feed") == "gdelt"]
     warn = {r["feed"].split(":", 1)[1]: {k: v for k, v in r.items() if k != "feed"}
             for r in rows if str(r.get("feed", "")).startswith("warnings:")}   # order 0025: absent when off
+    challenged = [r["feed"] for r in feeds if "challenged" in r]   # order 0185: absent when none
+    ch_held = challenge.held(root) if root.exists() else []
     n1, n24 = _new_since(root, now) if root.exists() else (0, 0)
     return {"at": now.isoformat(timespec="seconds"), "paused": is_paused, "stopped": stopped, "note": note,
             "feeds": {"answered": sum("items" in r for r in feeds), "refused": len(refused),
@@ -93,6 +99,8 @@ def health(root, rows: list[dict], now: dt.datetime | None = None, note: str | N
             "new_1h": n1, "new_24h": n24, "gdelt_new": sum(r.get("new", 0) for r in gd),
             "gdelt_errors": [r["error"] for r in gd if "error" in r], "gdelt_last": _gdelt_last(root),
             "bytes": _size(root) if root.exists() else 0, "free_gb": free_gb(root),
+            **({"challenged": challenged} if challenged else {}),
+            **({"challenge_held": ch_held} if ch_held else {}),
             **({"warnings": warn} if warn else {})}
 
 

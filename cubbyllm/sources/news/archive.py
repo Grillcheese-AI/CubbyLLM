@@ -37,6 +37,7 @@ HERE = pathlib.Path(__file__).resolve().parents[3] / "standin"
 from .parse import DC, SUMMARY_MAX, date_of, parse  # noqa: E402,F401 -- parse and the rest re-exported
 from .source import UA  # noqa: E402
 from ..robots import ai_named, crawl_delay, refuses  # noqa: E402
+from . import challenge  # noqa: E402
 
 MANIFEST = HERE / "data" / "news_feeds.json"
 ROBOTS_TTL_S = 6 * 3600
@@ -66,10 +67,10 @@ class Archive:
         self.fetch, self.sleep, self._last = fetch if fetch is not None else _no_fetch, sleep, {}
         self.keys = set()
         for f in sorted(self.root.glob("????-??-??.jsonl")) + sorted(self.root.glob("backfill/*/*.jsonl")):
-            for line in f.open(encoding="utf-8"):
-                if line.strip():
-                    self.keys.add(json.loads(line)["key"])
+            with f.open(encoding="utf-8") as fh:
+                self.keys.update(json.loads(line)["key"] for line in fh if line.strip())
         self._robots: dict[str, tuple[float, str | None]] = {}
+        self.challenge_hold = 0                              # order 0185: set by poll_all from CUBBY_NEWS_CHALLENGE_HOLD
 
     # -- robots ---------------------------------------------------------------------------------------------------------
     def robots(self, host: str) -> str | None:
@@ -123,6 +124,8 @@ class Archive:
             code, body = self.polite(feed["url"])
             if code != 200:
                 return {**row, "error": f"HTTP {code}"}
+            if self.challenge_hold and challenge.is_html(body):   # a bot check: a refusal, never worked around
+                return {**row, "challenged": challenge.WHY}
             items = parse(body, full=bool(feed.get("full_text")))
             if feed.get("full_text") == "globalvoices":       # Nick: this publisher's story text is kept (CC BY 3.0)
                 from .globalvoices import categories, story
@@ -148,7 +151,9 @@ class Archive:
         or daily (`every_h` in the manifest) waits that long; 5 minutes' slack keeps an hourly loop on time."""
         out, log = {}, self.root / "_polls.jsonl"
         if log.exists():
-            for line in log.open(encoding="utf-8"):
+            with log.open(encoding="utf-8") as fh:
+                lines = fh.readlines()
+            for line in lines:
                 r = json.loads(line) if line.strip() else {}
                 if "items" in r and "at" in r:
                     out[r["feed"]] = dt.datetime.fromisoformat(r["at"]).timestamp()
@@ -158,8 +163,12 @@ class Archive:
         with self._lock():
             last = self.last_polled()
             now = time.time()
-            rows = [self.poll(f) for f in feeds(manifest) if f.get("status") == "active"
+            self.challenge_hold = _challenge_hold()
+            held = set(challenge.held(self.root)) if self.challenge_hold else set()
+            rows = [self.poll(f) for f in feeds(manifest) if f.get("status") == "active" and f["id"] not in held
                     and now - last.get(f["id"], 0) >= f.get("every_h", 1) * 3600 - 300]
+            if self.challenge_hold:
+                challenge.record(self.root, rows, self.challenge_hold)
             if os.environ.get("CUBBY_GV_BACKFILL"):          # Global Voices' history pages, as they land (news_backfill)
                 from .backfill import ingest_all
                 rows.append(ingest_all(self, os.environ["CUBBY_GV_BACKFILL"], manifest))
@@ -204,6 +213,14 @@ class Archive:
                 os.close(self.fd)
                 self.p.unlink()
         return _L()
+
+
+def _challenge_hold() -> int:
+    """Order 0185: ``CUBBY_NEWS_CHALLENGE_HOLD`` (the environment, then ``paths.local.json``), the bot checks in a row
+    that hold a feed; absent or 0, off: a bot check stays a parse error."""
+    from ...local_paths import value
+    v = str(value("CUBBY_NEWS_CHALLENGE_HOLD") or "0").strip()
+    return int(v) if v.isdigit() else 0
 
 
 def _warnings_root() -> str | None:
