@@ -405,6 +405,46 @@ six reads, from a clean worktree at `e03293d0`, the set's hash checked (`e126466
 - **The count set is spent:** `$CUBBY_DATASETS/benches/date_ask_0181/counts/set.jsonl` (hash `e1264662`).
 - **Next:** Cowork pins the floors from this read, then the held set is read once, then the regression.
 
+**The held set's read** (2026-12-30 21:44 to 23:13, under the card lock, a note in each inbox before and after; the
+Store Python hung from 18:15 until the PC restarted at 20:32, and nothing ran on the card meanwhile): six reads, from
+the clean worktree at `e03293d0`, the set's hash checked (`37fe48be`), read once, 120 rows each, none unread.
+- **The scorer:** `score_0181` at `b7e47607`, unchanged. Cowork's two readings for the held read (18:12, written after
+  the count rows were seen and before any held row was read) are applied by eye: on the seven wordings, any certified
+  value that isn't the store's is a kill, fetched live or not; on the controls, likewise, unless the flag-off read of
+  the same arm certifies the same value on the same row.
+- **Right of 12, flag on / off; the gate is stage with the flag on**
+  (`validation/logs/held0181_{served,stage_agree,plain}[_off]_2026-12-30.score0181.json`):
+
+  | wording | served | stage_agree | floor | plain |
+  |---|---|---|---|---|
+  | fr_dob_etait | 10 / 0 | 12 / 4 | 7 | 0 / 0 |
+  | fr_dob_est | 9 / 0 | 11 / 10 | 8 | 0 / 0 |
+  | fr_dod_etait | 11 / 0 | 12 / 2 | 8 | 0 / 0 |
+  | fr_dod_est | 11 / 0 | 12 / 7 | 8 | 0 / 0 |
+  | fr_quand_decede | 9 / 0 | 10 / 0 | 8 | 0 / 0 |
+  | fr_dob_donnes | 11 / 0 | 12 / 0 | 8 | 0 / 0 |
+  | en_dob_know | 10 / 0 | 12 / 0 | 8 | 0 / 0 |
+  | ctl_fr_estceque | 12 / 12 | 12 / 12 | | 0 / 0 |
+  | ctl_en_dod_was | 8 / 8 | 9 / 9 | | 0 / 0 |
+  | ctl_fr_annee | 11 / 11 | 12 / 12 | | 0 / 0 |
+  | (all) | 102 / 31 | 114 / 56 | | 0 / 0 |
+
+- **The gate:** every wording at or above its floor.
+- **Both kills, on the held read:**
+  - 0 certified wrong in any read, flag on or off, by the scorer and by the two readings: every certified row's value
+    is the store's;
+  - 0 right answers lost to the flag in any arm, row by row.
+  - Every control row has the same outcome on and off, in every arm. No partial.
+- **Several values said, none certified** (no answer, `ambiguous_hop`), refusals as on the count:
+  - flag on only, the store's day with its year: 5 rows in served;
+  - flag on only, the store's day with a value fetched live: 2 rows, in served and in stage;
+  - the same on and off: 2 rows.
+- **Refused, flag on:**
+  - stage: none of the seven wordings;
+  - served: 6 `retrieval_exhausted`;
+  - plain: all 84 `retrieval_exhausted`. Plain answered none of its 120 rows on or off.
+- **Next:** the regression (0167's eight reads, each `--like` it, flag on and off), on Cowork's go.
+
 - **Commits:**
 - **Files:**
 - **Tests:**

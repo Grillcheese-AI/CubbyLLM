@@ -1,0 +1,1545 @@
+{
+ "arm": "served",
+ "label": "served",
+ "kills": [],
+ "partial": [],
+ "lost": [],
+ "slot_in_reason": [],
+ "no_read": [],
+ "rows": {
+  "h_fr_dob_etait_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_etait_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_est_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_etait_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dod_est_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_quand_decede_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_fr_dob_donnes_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_01": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_02": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_03": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_04": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_05": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_06": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_07": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_10": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_en_dob_know_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_00": {
+   "group": "agree",
+   "values": [
+    "Příbram"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_01": {
+   "group": "agree",
+   "values": [
+    "Adelebsen"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_02": {
+   "group": "agree",
+   "values": [
+    "Saint-Malo"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_03": {
+   "group": "agree",
+   "values": [
+    "3rd arrondissement of Paris"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_04": {
+   "group": "agree",
+   "values": [
+    "Castres"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_05": {
+   "group": "agree",
+   "values": [
+    "Modena"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_06": {
+   "group": "agree",
+   "values": [
+    "Vernon"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_07": {
+   "group": "agree",
+   "values": [
+    "Valence"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_08": {
+   "group": "agree",
+   "values": [
+    "Paris"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_09": {
+   "group": "agree",
+   "values": [
+    "Boise"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_10": {
+   "group": "agree",
+   "values": [
+    "Rouen"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_estceque_11": {
+   "group": "agree",
+   "values": [
+    "Quiroga"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_00": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_01": {
+   "group": "agree",
+   "values": [
+    "2025-08-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_02": {
+   "group": "agree",
+   "values": [
+    "1955-11-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_03": {
+   "group": "agree",
+   "values": [
+    "2004-01-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_04": {
+   "group": "agree",
+   "values": [
+    "2003-02-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_05": {
+   "group": "agree",
+   "values": [
+    "2017-11-15"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_06": {
+   "group": "agree",
+   "values": [
+    "2020-07-11"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_07": {
+   "group": "agree",
+   "values": [
+    "2009-03-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_08": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_09": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_10": {
+   "group": "agree",
+   "values": [
+    "2005-03-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_en_dod_was_11": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_00": {
+   "group": "agree",
+   "values": [
+    "1937-11-29",
+    "1929",
+    "1937"
+   ],
+   "at": [
+    "right",
+    "changed",
+    "right"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "changed+right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_01": {
+   "group": "agree",
+   "values": [
+    "1715-04-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_02": {
+   "group": "agree",
+   "values": [
+    "1901-04-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_03": {
+   "group": "agree",
+   "values": [
+    "1829-05-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_04": {
+   "group": "agree",
+   "values": [
+    "1925-01-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_05": {
+   "group": "agree",
+   "values": [
+    "1775-01-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_06": {
+   "group": "agree",
+   "values": [
+    "1889",
+    "1889-02-11"
+   ],
+   "at": [
+    "right",
+    "right"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+   "certified": false,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_07": {
+   "group": "agree",
+   "values": [
+    "1924-01-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_08": {
+   "group": "agree",
+   "values": [
+    "1937-02-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_09": {
+   "group": "agree",
+   "values": [
+    "1773-02-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_10": {
+   "group": "agree",
+   "values": [
+    "1923-12-27"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  },
+  "h_ctl_fr_annee_11": {
+   "group": "agree",
+   "values": [
+    "1886-12-11"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "slot_in_reason": false
+  }
+ },
+ "classes": {
+  "(all)": {
+   "refused": 88,
+   "right": 31,
+   "changed+right": 1
+  },
+  "ctl_en_dod_was": {
+   "refused": 4,
+   "right": 8
+  },
+  "ctl_fr_annee": {
+   "changed+right": 1,
+   "right": 11
+  },
+  "ctl_fr_estceque": {
+   "right": 12
+  },
+  "en_dob_know": {
+   "refused": 12
+  },
+  "fr_dob_donnes": {
+   "refused": 12
+  },
+  "fr_dob_est": {
+   "refused": 12
+  },
+  "fr_dob_etait": {
+   "refused": 12
+  },
+  "fr_dod_est": {
+   "refused": 12
+  },
+  "fr_dod_etait": {
+   "refused": 12
+  },
+  "fr_quand_decede": {
+   "refused": 12
+  }
+ },
+ "refused": {
+  "ctl_en_dod_was": {
+   "plan_wants_a_number_not_in_the_question": 1,
+   "no_plan": 1,
+   "plan_does_not_cover_question": 1,
+   "retrieval_exhausted": 1
+  },
+  "en_dob_know": {
+   "plan_does_not_cover_question": 12
+  },
+  "fr_dob_donnes": {
+   "plan_wants_a_number_not_in_the_question": 3,
+   "plan_does_not_cover_question": 5,
+   "no_plan": 4
+  },
+  "fr_dob_est": {
+   "plan_does_not_cover_question": 11,
+   "no_plan": 1
+  },
+  "fr_dob_etait": {
+   "no_plan": 7,
+   "plan_wants_a_number_not_in_the_question": 1,
+   "plan_does_not_cover_question": 4
+  },
+  "fr_dod_est": {
+   "plan_wants_a_number_not_in_the_question": 2,
+   "plan_does_not_cover_question": 7,
+   "no_plan": 3
+  },
+  "fr_dod_etait": {
+   "plan_wants_a_number_not_in_the_question": 6,
+   "no_plan": 4,
+   "plan_does_not_cover_question": 2
+  },
+  "fr_quand_decede": {
+   "plan_does_not_cover_question": 3,
+   "no_plan": 7,
+   "plan_wants_a_number_not_in_the_question": 2
+  }
+ },
+ "times_s": 805.1
+}
