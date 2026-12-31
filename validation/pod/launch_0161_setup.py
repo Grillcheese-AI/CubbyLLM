@@ -19,6 +19,7 @@ import base64
 import json
 import os
 import secrets
+import subprocess
 import sys
 import tempfile
 
@@ -234,14 +235,18 @@ def main(argv=None) -> int:
     st = sub.add_parser("stage")
     st.add_argument("--block", required=True)
     st.add_argument("--commit", default="HEAD")
+    ap.add_argument("--aws", default="aws", help="the aws command, where it is not on the PATH")
     a = ap.parse_args(argv)
     if not os.path.exists(L.LOCAL):                      # the first run: a private bucket name, kept at home only
-        json.dump({"profile": "default", "admin_profile": "default", "region": "us-east-1",
+        json.dump({"admin_profile": "", "region": "us-east-1",           # Nick's own IAM sign-in, never root
                    "bucket": f"cubby-{secrets.token_hex(6)}", "alarm_address": ""}, open(L.LOCAL, "w", encoding="utf-8"), indent=1)
         print(f"wrote {os.path.basename(L.LOCAL)} (git-ignored): check it, then run this again")
         return 1
-    cfg, blocks = L.load_local(), L.load_blocks()
-    aws = Aws(cfg.get("admin_profile") or cfg["profile"], cfg["region"])
+    cfg, blocks = L.load_local(need=("admin_profile", "region", "bucket")), L.load_blocks()   # Nick's own sign-in
+    aws = Aws(cfg["admin_profile"], cfg["region"], run=lambda cmd, **k: subprocess.run([a.aws, *cmd[1:]], **k))
+    if str(aws.call("sts", "get-caller-identity").get("Arn", "")).endswith(":root"):
+        print("refused: admin_profile signs in as the account's root; the setup runs with Nick's own IAM sign-in")
+        return 2
     {"account": account, "templates": templates, "identity": identity, "budget": budget, "stage": stage}[a.cmd](aws, cfg, blocks, a)
     return 0
 

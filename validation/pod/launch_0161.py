@@ -47,12 +47,14 @@ def load_blocks(path: str = BLOCKS) -> dict:
     return json.load(open(path, encoding="utf-8"))
 
 
-def load_local(path: str = LOCAL) -> dict:
+def load_local(path: str | None = None, need=("profile", "region", "bucket")) -> dict:
+    """The local file; ``need`` its keys that must be there (the setup needs ``admin_profile``, not the launcher's)."""
+    path = path or LOCAL                                # read at the call, so a test can point it elsewhere
     if not os.path.exists(path):
         raise SystemExit(f"no {os.path.basename(path)}: the profile, the region and the bucket live there "
                          "(launch_0161_setup.py writes it; it is git-ignored)")
     cfg = json.load(open(path, encoding="utf-8"))
-    missing = [k for k in ("profile", "region", "bucket") if not cfg.get(k)]
+    missing = [k for k in need if not cfg.get(k)]
     if missing:
         raise SystemExit(f"{os.path.basename(path)} has no {', '.join(missing)}")
     return cfg
