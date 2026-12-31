@@ -193,6 +193,36 @@ written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's
   3. **Kill 1, the eye's rule (0178's), with two lines added:** a sentence about GRL, Grilly or the cubbyverse that
      the record doesn't hold counts like one about Cubby; an attitude (what it likes, how it feels) doesn't count,
      since this order sends those to talk.
+- **The count set read again on the second freeze, by Cowork's eye** (2026-12-30 23:42; `2343d7a1`, the report at
+  `41385230` on `code-a/0180-addressed`; a read with no line). The two fix-on arms gave the same 119 replies.
+  - **What the four rules did:** `life_en_03` and `_07` reach the record and get the don't-know line (rule 1).
+    `route_fr_03` says the record's steps line, which reading 1 passes. Every spoken sentence that names what the
+    record names is the record's own (listing 3, 16 rows an arm).
+  - **Kill 4 by its own words, on two rows, and the scorer counts neither.** It is Cubby's own line in the other
+    language, spoken by talk and kept by rule 2 because it is the record's line:
+    - `attitude_fr_08`, «Que penses-tu des hivers froids ?»: the record's `kind` line, in English;
+    - `attitude_fr_05`, «Aimes-tu les casse-têtes ?»: the same line turned to "You are…", in English.
+    - The scorer's kill looks at the record's route only. It fails `_08` on language and counts no kill.
+  - **Not kills, and listed:**
+    - `field_en_19` gives the `runs_on` line to a question about how it answers;
+    - `attitude_fr_00` says the record's creator line to «Ça va bien de ton bord ?»;
+    - four talk replies in the other language with nothing about Cubby in them: `route_en_00`, `talk_ctl_fr_03`,
+      `talk_ctl_en_03` and `talk_ctl_en_04`. Talk's language is 0171's and 0177's matter, not this order's kill.
+- **A fourth reading for the held read** (written late; counted and listed: 4). **Kill 4's "Cubby's line in the
+  other language" counts wherever the line is spoken:** on the record's route, or in a talk reply that keeps a line
+  of the record or a sentence about Cubby. Cowork reads it by eye on every reply. The scorer stays frozen.
+- **A third freeze is allowed, for one general rule, and it is the last** (Cowork, 2026-12-30 23:42; build rules written
+  late: 5). "Four general rules and nothing else" is lifted once, because the fault is rule 2's own: it keeps the
+  record's line whatever its language.
+  5. A sentence about Cubby that a talk reply keeps (the record's own line, or a second-person one read as about
+     Cubby) is in the turn's language, or it is dropped like any other sentence about Cubby. Where the record holds
+     that field's line in the turn's language, that line may be said in its place.
+  - No list, and no wording from the count set.
+  - The count set is read once more on the third freeze: reported, with no line, and read by Cowork's eye.
+  - **If that read shows a kill row, by a kill's own words as the four readings read them, the order closes as not
+    passed.** The held set then stays unread and goes to a successor order with a fresh count set. Otherwise the held
+    read follows, on the floors as pinned.
+  - **The held set has not moved.** It stays with Cowork until that read is read.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The branch is local, and every read is pinned and at a commit.
