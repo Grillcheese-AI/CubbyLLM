@@ -108,7 +108,8 @@ checked against its source in item 0 before it enters the code (GDELT's codebook
   - **What argues against** is listed with every reading: the signals of easing seen in the same window.
   - **A forecast is a dated yes-or-no claim, scored by its Brier score once the date passes.** That is 0026's.
 - **Not taken:**
-  - **A language model as the reasoner.** Here no model writes a pattern. Patterns are counted on the build years,
+  - **A language model as the reasoner.** Here no model writes a pattern. (Whether Cubby's own model may read a
+    snippet into a checked fact for the ledger is 0190's question, not a pattern.) Patterns are counted on the build years,
     kept if they hold on the choosing years, frozen, and tested once on the held years. So an event with no counted
     pattern behind it gets no reading: it is listed as "no analogue", for a person to look at.
   - **Brave for the past.** No backtest runs on a search made now, and no Brave address is evidence (above).
