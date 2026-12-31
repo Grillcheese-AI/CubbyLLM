@@ -55,7 +55,9 @@ def test_the_cases_are_the_start_cases_a_request_can_express():
             "gpu_other_type", "gpu_no_project_tag", "no_template"} <= ids
     cases = {c["id"] for c in json.load(open(ROOT / "validation/pod/launch_0161/sim_cases.json"))["cases"]}
     assert all(c[1] in cases for c in D.CASES if c[1])
-    assert [c[0] for c in D.CASES if c[5] == "allowed"] == ["cpu_template", "gpu_template"]
+    assert [c[0] for c in D.CASES if c[5] == "allowed"] == ["cpu_template", "gpu_template", "gpu_no_project_tag"]
+    one = next(c for c in D.CASES if c[0] == "gpu_one_other_tag")
+    assert one[4] == {"order": "x"} and one[5] == "denied"           # Cowork, 00:14: another key alone
 
 
 def test_every_request_is_a_dry_run_of_up_s_request_with_its_one_change():
@@ -67,7 +69,8 @@ def test_every_request_is_a_dry_run_of_up_s_request_with_its_one_change():
     assert "--launch-template" not in req["no_template"] and "--image-id" in req["no_template"]
     assert all(r[-3:] == [f"ResourceType={x},Tags=[{{Key=block,Value=dry-run}},{{Key=order,Value=0161}},"
                           f"{{Key=project,Value=cubby}}]" for x in ("instance", "volume", "network-interface")]
-               for k, r in req.items() if k not in ("gpu_no_project_tag", "gpu_other_project_tag"))
+               for k, r in req.items() if k not in ("gpu_no_project_tag", "gpu_other_project_tag", "gpu_one_other_tag"))
+    assert req["gpu_one_other_tag"][-3] == "ResourceType=instance,Tags=[{Key=order,Value=x}]"
     assert not any("project" in x for x in req["gpu_no_project_tag"])
 
 

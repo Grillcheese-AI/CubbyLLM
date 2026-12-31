@@ -42,6 +42,10 @@ __wiring__ = "STANDALONE"
 
 NONE = {"order": "0161", "block": "dry-run"}
 OURS, ANOTHER = dict(NONE, project="cubby"), dict(NONE, project="another")
+WHY = {"gpu_no_project_tag": "allowed, and tagged by the template: EC2 counts the template's project tag as the "
+                             "request's (Cowork, 2026-12-31 00:14); the simulator's case, on the request alone, denies",
+       "gpu_one_other_tag": "one other key alone (order=x), no project: denied if the request's tags replaced the "
+                            "template's (Cowork, 2026-12-31 00:14)"}
 # (id, the simulator's case, template, changes, tags, wanted)
 CASES = (
     ("cpu_template", "start_cpu_template", "cpu", {}, OURS, "allowed"),
@@ -51,7 +55,8 @@ CASES = (
     ("cpu_other_type", "start_cpu_other_type", "cpu", {"type": "m7i.large"}, OURS, "denied"),
     ("gpu_other_type", "start_gpu_other_type", "gpu", {"type": "g7e.12xlarge"}, OURS, "denied"),
     ("gpu_spot", "start_gpu_spot", "gpu", {"spot": True}, OURS, "denied"),
-    ("gpu_no_project_tag", "start_gpu_no_project_tag", "gpu", {}, NONE, "denied"),
+    ("gpu_no_project_tag", "start_gpu_no_project_tag", "gpu", {}, NONE, "allowed"),
+    ("gpu_one_other_tag", None, "gpu", {}, {"order": "x"}, "denied"),
     ("gpu_other_project_tag", "start_gpu_other_project_tag", "gpu", {}, ANOTHER, "denied"),
     ("gpu_image_given", "start_image_not_the_template_s", "gpu", {"image": True}, OURS, "denied"),
     ("gpu_group_given", "start_group_not_the_template_s", "gpu", {"group": True}, OURS, "denied"),
@@ -137,7 +142,7 @@ def run(aws, blocks: dict, sim: dict, other_image: str = "", other_group: str = 
         got, code = answer(aws, filled(request(case), v))
         out.append({"id": case[0], "want": case[5], "ec2": got, "code": code, "as_wanted": got == case[5],
                     "simulator_case": case[1], "simulator": sim.get(case[1]) if case[1] else None,
-                    "request": " ".join(request(case))})
+                    "request": " ".join(request(case)), **({"why": WHY[case[0]]} if case[0] in WHY else {})})
     return out, v["_tags"]
 
 
