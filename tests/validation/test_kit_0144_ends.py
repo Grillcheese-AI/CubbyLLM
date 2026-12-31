@@ -276,3 +276,18 @@ def test_until_is_a_capped_wait_and_a_box_past_the_cap_records_no_next_line(tmp_
     ctx.clock.os_stop_minutes = lambda: 12                              # the ceiling's stop comes sooner: it wins
     S.wait_after(ctx, "rate")
     assert got[-1] == 12
+
+
+def test_a_held_plan_keeps_the_box_to_its_ceiling_after_a_failure_and_after_until(tmp_path, monkeypatch):
+    """Nick, 2026-12-31: "do not kill the machine hold on to it". With the plan's ``hold``, a kit that ends schedules
+    the ceiling's own stop (not ``FAIL_STOP_MIN``), and the wait after ``--until`` is the ceiling's too. Without the
+    key both are as they were: 5 minutes, and ``until_wait_min``."""
+    got = []
+    monkeypatch.setattr(S.K, "schedule_os_stop", lambda minutes, dry: got.append(minutes) or ["sudo", "shutdown", "-h", f"+{minutes}"])
+    for plan, want_end, want_wait in (({"hold": True, "until_wait_min": 2}, 500, 500), ({"until_wait_min": 2}, 5, 2)):
+        ctx = _ctx(tmp_path, remote=FolderRemote(str(tmp_path / f"remote_{len(plan)}")))
+        ctx.plan, ctx.clock.os_stop_minutes = plan, lambda: 500
+        KIT_M.ended(ctx, "rate", "Traceback ...\nAttributeError: made")
+        assert got[-1] == want_end and ctx.state["ended"]["stop"] == f"sudo shutdown -h +{want_end}", plan
+        S.wait_after(ctx, "rate")
+        assert got[-1] == want_wait and ctx.state["waiting"]["minutes"] == want_wait, plan

@@ -17,11 +17,11 @@
   "rate": {"order": "0144", "template": "gpu", "plan": "validation/pod/kit_0144_plan.json",
            "prefix": "0144-s1", "until": ["self", "build", "rate"]},
   "rate_g6e": {"order": "0144", "template": "gpu_g6e", "plan": "validation/pod/kit_0144_plan_g6e.json",
-               "prefix": "0144-g6e-s1", "until": ["self", "build", "rate"]}
+               "prefix": "0144-g6e-s2", "until": ["self", "build", "rate"]}
  },
  "_blocks": "selfcheck: test 5c, the box stops itself 2 minutes after the self-check. selfcheck_hold: test 5d, the box waits 25 minutes after the self-check so that sweep has a live box to end. rate: order 0144's first small session, refused while its plan's session_ceiling_usd is null.",
  "boot_stop_min": 20,
  "_boot_stop_min": "The start-up script's first act: the box stops this many minutes after boot unless the kit has replaced the stop with the ceiling's.",
- "gpu_pip": ["torch --index-url https://download.pytorch.org/whl/cu128", "numpy", "tokenizers==0.23.2", "pytest"],
- "_gpu_pip": "Installed on the GPU box when the image has no torch (the Base GPU image, the only one AWS lists for g7e). Not run on any box yet: Code A's to confirm. tokenizers is pinned (Code A, 2026-12-31 04:27): the first g6e box took 1.0.1, whose Tokenizer has no token_to_id, and its bench died loading the tokenizer; 0.23.2 is the version the suite runs with."
+ "gpu_pip": ["torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128", "numpy==2.5.1", "tokenizers==0.23.2", "pytest==9.1.1"],
+ "_gpu_pip": "Installed on the GPU box when the image has no torch (the Base GPU image, the only one AWS lists for g7e). Not run on any box yet: Code A's to confirm. tokenizers is pinned (Code A, 2026-12-31 04:27): the first g6e box took 1.0.1, whose Tokenizer has no token_to_id, and its bench died loading the tokenizer; 0.23.2 is the version the suite runs with. Every line is pinned (Cowork, 2026-12-31 04:34: \"the fault is the list\"; a test refuses an unpinned line): numpy, pytest and tokenizers at the versions the suite runs; torch at 2.11.0, the cu128 build the first g6e box took and passed the build and the three kernel tests on (the suite here runs a CPU build of torch). boto3 is installed by the template's start-up script, unpinned; it changes with the template only. The rate_g6e prefix is 0144-g6e-s2 since Nick's $20 (a new session); 0144-g6e-s1 keeps the first box's state and its end."
 }
