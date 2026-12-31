@@ -22,6 +22,6 @@
  "_blocks": "selfcheck: test 5c, the box stops itself 2 minutes after the self-check. selfcheck_hold: test 5d, the box waits 25 minutes after the self-check so that sweep has a live box to end. rate: order 0144's first small session, refused while its plan's session_ceiling_usd is null.",
  "boot_stop_min": 20,
  "_boot_stop_min": "The start-up script's first act: the box stops this many minutes after boot unless the kit has replaced the stop with the ceiling's.",
- "gpu_pip": ["torch --index-url https://download.pytorch.org/whl/cu128", "numpy", "tokenizers", "pytest"],
- "_gpu_pip": "Installed on the GPU box when the image has no torch (the Base GPU image, the only one AWS lists for g7e). Not run on any box yet: Code A's to confirm."
+ "gpu_pip": ["torch --index-url https://download.pytorch.org/whl/cu128", "numpy", "tokenizers==0.23.2", "pytest"],
+ "_gpu_pip": "Installed on the GPU box when the image has no torch (the Base GPU image, the only one AWS lists for g7e). Not run on any box yet: Code A's to confirm. tokenizers is pinned (Code A, 2026-12-31 04:27): the first g6e box took 1.0.1, whose Tokenizer has no token_to_id, and its bench died loading the tokenizer; 0.23.2 is the version the suite runs with."
 }
