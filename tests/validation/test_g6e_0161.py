@@ -88,8 +88,8 @@ class CopyAws:
             self.have[args[3]] = json.loads(args[5])
         return {}
 
-    def template(self, name):
-        return self.have.get(name)
+    def template(self, name):                                       # as Aws.template: the data and its _version
+        return dict(self.have[name], _version=1) if name in self.have else {}
 
 
 def test_the_copy_is_the_g7e_template_in_every_line_but_its_type_and_touches_nothing_else():
@@ -99,7 +99,7 @@ def test_the_copy_is_the_g7e_template_in_every_line_but_its_type_and_touches_not
                                  for r in ("instance", "volume", "network-interface")]}
     aws, said = CopyAws({"cubby-0161-gpu": dict(src)}), []
     SETUP.like(aws, BLOCKS, "gpu_g6e", "gpu", said.append)
-    assert aws.changes == [("ec2", "create-launch-template")]
+    assert aws.changes == [("ec2", "create-launch-template")]         # nothing but the data EC2 takes is sent
     assert aws.have["cubby-0161-gpu-g6e"] == dict(src, InstanceType="g6e.2xlarge")
     assert aws.have["cubby-0161-gpu"] == src
     SETUP.like(aws, BLOCKS, "gpu_g6e", "gpu", said.append)             # run again: nothing to change

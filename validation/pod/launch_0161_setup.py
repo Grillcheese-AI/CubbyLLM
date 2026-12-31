@@ -106,12 +106,13 @@ def like(aws, blocks, kind: str, src: str, say=print) -> None:
     """One template made from another's default version with its type alone changed (0161's ruling 7: "like the first
     in every line but its type"): nothing else of the account is read or changed."""
     tpl, base = blocks["templates"][kind], blocks["templates"][src]
-    data = aws.template(base["name"])
+    own = lambda d: {k: v for k, v in (d or {}).items() if not k.startswith("_")}   # noqa: E731 (Aws.template's _version)
+    data = own(aws.template(base["name"]))
     if not data:
         raise SystemExit(f"no template {base['name']} to copy")
     data = dict(data, InstanceType=tpl["type"])
-    now = aws.template(tpl["name"]) if has(aws, "ec2", "describe-launch-templates", "--launch-template-names",
-                                           tpl["name"]) else None
+    now = own(aws.template(tpl["name"])) if has(aws, "ec2", "describe-launch-templates", "--launch-template-names",
+                                                tpl["name"]) else None
     if now is None:
         aws.call("ec2", "create-launch-template", "--launch-template-name", tpl["name"], "--launch-template-data",
                  json.dumps(data), "--tag-specifications", "ResourceType=launch-template,Tags=[{Key=project,Value=cubby}]")
