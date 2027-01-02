@@ -1,6 +1,6 @@
 # 0192 — The fused MinGRU scan on for the 1B, and the micro batch benched again
-status: proposed
-written: 2027-01-02 by Claude (project thread, on Nick's "yes" to items 2 and 3 of the speed read) · approved: — · hypothesis: none (an engineering order: a kernel that changes no number)
+status: in progress (Code A)
+written: 2027-01-02 by Claude (project thread, on Nick's "yes" to items 2 and 3 of the speed read) · approved: Cowork, 2027-01-02 07:19, on Nick's "keep working autonomously until the full 1B run can start" · hypothesis: none (an engineering order: a kernel that changes no number)
 
 ## Why
 - **The fused scan was never on for order 0144.** `cubbyllm/model/backbone/mingru.py` reads
@@ -61,6 +61,14 @@ written: 2027-01-02 by Claude (project thread, on Nick's "yes" to items 2 and 3 
     profile's split is reported.
   - **Reported, not a line:** the largest micro that fits and its tok/s; the MFU against the card's 362 TFLOPS
     (marked unchecked, as the plan marks it); the split by kind, before and after.
+
+## Added on approval (Cowork, 2027-01-02 07:19)
+- **The fused scan now carries the trunk's gradient, so one more test:** the fused scan against an fp64 direct
+  recurrence on a small case, forward and backward, under 1e-5 relative L2 (the direct recurrence reads 1.6e-7).
+  Any miss: the trunk on the torch scan instead, and Cowork is written.
+- **Every gradient check holds the scan at torch,** and each reading records the scan it ran with.
+- **Built** on `code-a/0161-nostop`: item 1 in `kit_0144_train.env_for`; items 0, 2 and the acceptance as the kit's
+  `scan_ab` phase (`kit_0144_steps.scan_ab`, `scan_check_0144.py`), run on the kept g6e before the trunk's line.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. No change to the model code: the kernel and its flag exist.
