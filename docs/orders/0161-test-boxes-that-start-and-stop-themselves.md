@@ -289,6 +289,16 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
       let the machine run until im back as I dont know if it will be monday or tuesday yet, would be sad to miss
       one day of training". $330 at $2.24208 is 147.2 hours. The kit refuses any ceiling above it.
 
+13. **The 1B is relaunched (Nick, 2027-01-02 01:45: "the 1B").** After the December 31 box ended at its $20 stop
+    with the gradient check crashed, and after an outside evidence audit of the copy failure (Nick's folder, 1
+    January), Cowork asked whether to relaunch the 1B first or apply the paper corrections first. Nick: "the 1B".
+    - **As ruled on December 31 at 17:12, unchanged:** the g6e loop, the $330 ceiling taken first, then
+      `trunk_step` with the gradient check run whole on the GPU; the trunk starts only if the check meets the bar
+      in `trunk_0144.json`, `stray_shards` and the corpus hashes pass, and the copy gate is on as frozen.
+    - **Added from the audit:** a passed copy gate is read once, so the run's other stops are shown to be on
+      before the trunk's line (a loss or gradient not finite, a validation that fails, a slot not uploaded).
+    - **Quotas:** us-east-2 and us-west-2 were granted 8 vCPUs each for G instances on 2026-12-31.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
