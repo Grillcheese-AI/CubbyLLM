@@ -299,6 +299,11 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
       before the trunk's line (a loss or gradient not finite, a validation that fails, a slot not uploaded).
     - **Quotas:** us-east-2 and us-west-2 were granted 8 vCPUs each for G instances on 2026-12-31.
 
+14. **No automatic stop, as Nick said to Code A** (recorded by Cowork, 2027-01-02 02:29, as Code A reports it):
+    "never stop a box until I say so", then "continue" to one g6e with no automatic stop and a $330 work ceiling.
+    It replaces ruling 10's stop at the ceiling. A box tagged `stop=never` is ended only by `down`, on his word.
+    The ceiling still bounds the work the kit runs; an idle box bills at the box's rate until he ends it.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
