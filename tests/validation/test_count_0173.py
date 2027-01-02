@@ -7,6 +7,16 @@ import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "validation"))
 C = pytest.importorskip("count_0173")
+from cubbyllm.reasoning import fact_route  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _props(monkeypatch):
+    """The property table is data, not code: the labels the made cases ask (as in test_fact_route_0170.py)."""
+    monkeypatch.setattr(fact_route, "_PROPS", {"place of birth", "date of birth", "lieu de naissance"})
+    C.place.cache_clear()
+    yield
+    C.place.cache_clear()
 
 
 @pytest.mark.parametrize("text, cls, about", [

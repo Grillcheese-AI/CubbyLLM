@@ -97,3 +97,10 @@ def test_the_talk_guard_drops_the_echo_and_says_the_refusal_under_the_flag(monke
     offered, _rejected = c.candidates(TO_ASK[0])
     assert offered == [idn.T(c.facts, "dont_know_line", "en")]
     assert c.last_rejection == R.ECHO
+
+
+def test_a_leading_article_is_taken_off_whole_and_a_word_keeps_its_start():
+    assert [R._norm(w) for w in ("language", "author", "area", "label", "unemployment rate", "lethal dose")] == \
+        ["language", "author", "area", "label", "unemployment rate", "lethal dose"]
+    assert [R._norm(w) for w in ("the author", "an author", "a child", "la date de naissance", "l'auteur", "l’auteur")] == \
+        ["author", "author", "child", "date de naissance", "auteur", "auteur"]

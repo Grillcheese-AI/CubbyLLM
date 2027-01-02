@@ -49,7 +49,7 @@ OPENING = re.compile(r"^\W*(?:please\s+)?(?:(?:can|could|would|will) you\s+(?:pl
                      re.I)
 SELF = {"cubby", "you", "your", "yours", "i", "me", "my", "mine", "tu", "toi", "ton", "ta", "tes", "vous", "votre",
         "vos", "je", "moi", "mon", "ma", "mes"}
-_ARTICLE = re.compile(r"^(?:the|a|an|le|la|les|l'|un|une|des)\s*")
+_ARTICLE = re.compile(r"^(?:(?:the|an|a|le|la|les|un|une|des)\s+|l')")   # a whole article: "language" keeps its "la"
 _FORM_NOUN = re.compile(r"\{S\}'s ([a-z][a-z ]*?)[?.]|the ([a-z][a-z ]*?) of \{S\}")
 WORD = re.compile(r"[^\W_]+(?:['-][^\W_]+)*", re.U)
 _PROPS: set | None = None
