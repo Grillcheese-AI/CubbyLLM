@@ -80,6 +80,8 @@ cubby instead".
 - **Files:**
 - **Tests:**
 - **Measured:** <against each acceptance line>
+  - Item 0 (2027-01-02, nothing built): `validation/logs/item0_0190_2027-01-02.md`: the ops today and what would be
+    new, the mask on grilly2 and its cost, the 450M's numbers with their logs, and the text we may keep by kind.
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
