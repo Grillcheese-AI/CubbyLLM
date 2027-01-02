@@ -74,6 +74,7 @@ class Provenance:
     snapshot_before: str          # sha256 over the store's fact set before this write
     status: str                   # accepted | duplicate | contradiction | unparseable
     clash: str | None = None      # the stored fact a contradiction hit
+    item: str | None = None       # the item the source resolved for the name it was asked (0186: rec["fetched_for"])
 
 
 @dataclass
@@ -659,6 +660,7 @@ def learn_and_answer(question: str, retrieve, run_fn, *, store, known, source: S
             latent_f = latent or normalize(fact) in (getattr(src, "held", None) or ())
             attributed_f = not latent_f and normalize(fact) in (getattr(src, "attributed", None) or ())
             p = gate(fact, store, name_f, ent)
+            p.item = last.get("qid")                     # 0186: a record on every fetch, flag or no flag
             out.learned.append(p)
             if p.status in ("accepted", "duplicate"):    # 0147 (CB_FACT_ITEMS): the items this fetch came with
                 learned_items.note(store, item, src, last)
