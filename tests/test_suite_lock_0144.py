@@ -65,6 +65,25 @@ def test_a_lock_finish_cannot_release_is_said(monkeypatch, capsys):
     assert "not released" in capsys.readouterr().err and card_lock.held_by(p)["holder"] == "a read of Code B's"
 
 
+def test_a_tests_own_undo_keeps_the_card_lock_of_its_own(monkeypatch):
+    """The leak traced on 2027-01-02: a test's `monkeypatch.undo()` undid the conftest's CUBBY_CARD_LOCK too, and its
+    module's `_env` fixture then put back an environment saved with that test's lock path, which stayed for the rest
+    of the session, so `finish` released the wrong file. The conftest's path is its own, whatever a test undoes."""
+    mine = os.environ["CUBBY_CARD_LOCK"]
+    monkeypatch.undo()
+    assert os.environ.get("CUBBY_CARD_LOCK") == mine
+
+
+def test_a_test_that_starts_and_finishes_leaves_the_sessions_taken_lock_alone(monkeypatch, tmp_path):
+    """These tests call `start` and `finish` on the module the conftest uses: the session's taken file stays."""
+    session = tmp_path / "session" / "card.lock"
+    monkeypatch.setattr(suite_lock, "_TAKEN", [session])       # as the session's own start left it
+    monkeypatch.delenv("CB_SUITE_LOCK", raising=False)
+    assert suite_lock.start(["tests"], TESTS, ROOT) is None
+    suite_lock.finish()
+    assert suite_lock._TAKEN == [session]
+
+
 def test_the_tools_folder_is_never_on_the_path_so_queue_stays_the_standard_librarys():
     """``tools/queue.py`` (now ``order_queue.py``) shadowed the standard library's ``queue`` in every spawned worker (a
     process pool inherits the path): the 8 fact-store tests broke on it at 18e296b6. The conftest loads the lock's module

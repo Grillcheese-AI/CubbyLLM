@@ -68,9 +68,9 @@ def test_only_the_two_sealed_sets_are_read_without_dev(tmp_path, monkeypatch):
     got = X.pinned(str(s), dev=True, like=None)
     assert len(got) == 64
     for name in ("COUNT_SHA", "SET_SHA_PINNED"):                # either sealed hash is read without --dev
-        monkeypatch.setattr(X, name, got)
-        assert X.pinned(str(s), dev=False, like=None) == got
-        monkeypatch.undo()
+        with monkeypatch.context() as m:                          # this patch only: an undo() of all took the
+            m.setattr(X, name, got)                               # conftest's card lock path too (2027-01-02)
+            assert X.pinned(str(s), dev=False, like=None) == got
 
 
 def test_the_card_lock_names_code_c_and_this_order():

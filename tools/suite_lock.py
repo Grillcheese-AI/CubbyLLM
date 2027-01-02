@@ -39,7 +39,7 @@ def start(args, tests_root, invocation_dir) -> str | None:
     from cubbyllm import card_lock
     p = card_lock.path()
     if card_lock.take(HOLDER, where=p):
-        _TAKEN[:] = [p]
+        _TAKEN.append(p)                                # a stack: a test's own start and finish leave the session's
         return None
     return f"not starting the full suite: the card is held by {card_lock.held_by()} ({card_lock.path()})"
 
