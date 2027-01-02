@@ -717,6 +717,20 @@ any trunk line, with the old one and the new one both in this order.
 - **Status:** the first line for it was refused by the box, whose kit (`bff5fe2b`) does not know the phase. Two
   lines fix it: `--until build` at the new commit, then `--until flex_fp32`. From now on the launcher refuses a
   phase the box's running kit does not take (`launch_0161_next.phases_of`).
+- **The reading, 2027-01-02 10:55Z** (commit `8e4984a2`, S 2,048, the same seed and inputs;
+  [flex_grad0144_g6e_fp32_2027-01-02.json](../../validation/logs/flex_grad0144_g6e_fp32_2027-01-02.json)):
+  - **Against the 5% bar: holds in fp32.** The worst layer is `mix.29` at 0.0057 of its largest gradient (0.0643 in
+    bf16). The gradient norms differ by 1.8e-5. The losses are equal to every printed digit (11.759637832641602).
+    Flex calls are 7 in the flex pass and 0 in the reference's.
+  - **Against step 3's 1e-4 relative L2: fails.** 119 of 121 layer groups are over 1e-4. The worst tensor is
+    `mix.16.proj.bias` at 4.48e-3 (reference norm 6.2e-4); the worst group is `n1.6` at 3.83e-3. The largest groups
+    are over too: `ffn.0` 1.48e-3, `mix.0` 2.02e-3, the embedding 1.37e-3.
+  - **The control** (the reference under bf16 against the fp32 reference): its worst layer is `n2.11` at 0.0736 of
+    its largest gradient, over the 5% bar with no flex in it. Its worst relative L2 is 5.5e-2 (`n2.12.w`). At
+    `mix.29` it reads 0.032.
+  - **Not explained:** equal losses with gradients about 1e-3 apart in fp32 is far above fp32's rounding. What
+    differs between the two backward passes is not read yet. Step 3's independent mask, boundary positions, local
+    Q/K/V gradients and fp64 oracle locate it.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
