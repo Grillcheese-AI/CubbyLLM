@@ -1,5 +1,5 @@
 # 0186 — A cut name is never certified
-status: approved (Cowork, 2026-12-30 18:14, found reading 0181's count read); taker: Code C, after 0184, in the same week of 0025's polling; next: item 0, the count from the logs only
+status: in progress (Code C, 2026-12-31 12:22: items 0, 1 and 3 built, on Cowork's 11:13, 11:29 and 12:18 goes; the flags off; the scorer frozen in `64bbc3a2`; no read until Cowork writes its sets and lines); approved (Cowork, 2026-12-30 18:14, found reading 0181's count read); taker: Code C; next: Cowork's sets, then the read Cowork sets
 written: 2026-12-30 by Cowork · follows: 0181 (its count read), 0160 and 0162 (the possessive seed) · hypothesis: none
 
 ## Why
@@ -92,10 +92,40 @@ written: 2026-12-30 by Cowork · follows: 0181 (its count read), 0160 and 0162 (
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+- **Commits (`agent-c`):** `8ca00707` (in progress), `91980867` (item 0's count), `83847d2d` (item 1: the three pieces), `cc092be9` (the suite lock, found on the way; Cowork 12:18: with the branch), `64bbc3a2` (item 3: the scorer, frozen).
 - **Files:**
+  - Item 0: `validation/count_0186.py`, `tests/validation/test_count_0186.py`,
+    `validation/logs/count0186_item0_2026-12-31.{md,json}`.
+  - Item 1:
+    - `cubbyllm/reasoning/whole_seed.py`: the whole name, `CB_WHOLE_SEED` and `CB_CUT_SEED_REFUSES`;
+    - `cubbyllm/reasoning/fetched_for.py`: the record;
+    - one-line hooks in `slots.py`, `ask.py`, `learn.py` (`Provenance.item`) and `sleep.py` (the route for
+      `seed_cut_from_name`);
+    - `tests/reasoning/test_whole_seed_0186.py`;
+    - `validation/count_0186_roads.py` and `validation/logs/count0186_roads_2026-12-31.{md,json}`.
+  - Item 3: `validation/score_0186.py` and `tests/validation/test_score_0186.py` (15 tests, made cases), frozen in `64bbc3a2`.
 - **Tests:**
-- **Measured:** <against each acceptance line>
+  - `tests/reasoning/test_whole_seed_0186.py`: 44 tests, every name in them made up. Against the files without the
+    hooks, 13 fail: each hook's own tests.
+  - The full suite on `agent-c` with the build: 5,387 passed, 99 skipped, 4 failed (`tests`, 11:53 to 12:05). The 4 are `test_count_0173`'s, failing before this order too.
+- **Measured** (counts on old logs, no read; the read is Cowork's to set):
+  - Item 0 (`count0186_item0_2026-12-31.md`):
+    - 152 logs, 18,437 asks;
+    - 184 cut seeds, 4 of them certified, none the store's value; their records named no item;
+    - 95 certified values that weren't the store's: 69 traced to the row's item, 26 couldn't be traced.
+  - Item 1's two roads on the served arm's 88 cuts (`count0186_roads_2026-12-31.md`):
+    - the placement alone, offline and without the store: 46 placed whole, 34 stopped, 8 still cut;
+    - the stage arm, the same rows: 27 certified on a whole seed, 2 of them "changed" (0160's dev rows);
+    - the cut rule refuses 86 of the 88, and `CB_WHOLE_SEED`'s runs hold the whole name on 86.
+    - The 2 it misses are one question, read twice: its name's second word is lowercase. Neither road sees that
+      name whole.
+    - The 4 certified cuts: the placement alone stops all 4, stage refused all 4, and the cut rule refuses all 4.
 - **Not verified here:**
+  - every acceptance line, which needs Cowork's sets and read;
+  - which right answers today the cut rule would refuse (e.g. "President X" asked with seed "x");
 - **Found on the way:**
-- **Questions:**
+  - The card lock still named Code C's 10:23 suite after it ended: a stale lock, set aside as designed when the
+    next suite took it. The release at the end found nothing to release: `tools/suite_lock.finish` resolves the lock's path again at the end, and Code A's 10:18 suite on master did release. The cause is not traced to a test. The next commit releases the path the suite took, and says so on the terminal when even that fails.
+  - `slots.py` (380 lines), `ask.py` (310), `learn.py` (771) and `sleep.py` (606) were already over 300 lines.
+    Each hook is one line, with the logic in the two new modules; the commit says so.
+- **Questions:** in the inbox note of this commit.

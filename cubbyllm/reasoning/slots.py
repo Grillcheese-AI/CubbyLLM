@@ -235,11 +235,11 @@ class NameIndex(SpanIndex):
 
     def spans(self, question: str) -> list:
         out = list(super().spans(question))
-        from . import first_ask, place_subject            # order 0153 (CB_PLACE_SUBJECT=1): the whole name, placed
+        from . import first_ask, place_subject, whole_seed   # order 0153 (CB_PLACE_SUBJECT=1): the whole name, placed
         if place_subject.on() and not getattr(self, "raw", False):
             return place_subject.place(question, out, self.labels)
         taken = [(s, e) for _, s, e in out]
-        for m in _CAP_RX.finditer(question):
+        for m in (_CAP_RX if getattr(self, "raw", False) else whole_seed.rx(_CAP_RX)).finditer(question):   # 0186: CB_WHOLE_SEED
             s, e = m.start(), m.end()
             words = m.group(0).split()
             # trim frame words off both ends (a run may start with "Who" or end with "Of")
@@ -255,7 +255,7 @@ class NameIndex(SpanIndex):
             if s == 0 and len(words) == 1:
                 continue                                     # a sentence-initial capital alone is the sentence's
             if any(a < e and s < b for a, b in taken):
-                kept = first_ask.run_over(out, s, e)     # order 0162 (CB_FIRST_ASK=1): a run holding a shorter name wins
+                kept = whole_seed.run_over(out, s, e, first_ask.run_over(out, s, e))   # 0162 (CB_FIRST_ASK=1), 0186 (CB_WHOLE_SEED=1): a run holding a shorter name wins
                 if kept is None:
                     continue
                 out, taken = kept, [(a, b) for _, a, b in kept]

@@ -200,7 +200,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                      "learned": [], "entities": [], "aliased": [], "snapped": None, "trace": [], "wall_s": 0.0}
         with self._lock:
             self.calls["asked"] += 1
-            from . import ask_self, event_wordings, fact_items, hop_values, id_read, restate_place, web_report_answer   # 0079; 0160; 0093; 0017; 0147; 0157; 0155
+            from . import ask_self, event_wordings, fact_items, fetched_for, hop_values, id_read, restate_place, web_report_answer, whole_seed   # 0079; 0160; 0093; 0186; 0017; 0147; 0157; 0155; 0186
             got = ask_self.answer(self, question, t0) if ask_self.on() and ask_self.about(question) else \
                 web_report_answer.before(self, question, t0)
             if got is not None:
@@ -255,6 +255,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                 ep = mem["rels"], mem["seed"]
             if ep and ep[1] and not (sa or ed or mem) and id_read.stopped(asked):   # 0157: rule 7 stopped the seat's seed
                 ep, rec["reason"] = None, "placement_stopped"
+            ep = ep if sa else whole_seed.refuse(asked, ep, rec)   # 0186 (CB_CUT_SEED_REFUSES=1): a cut seed certifies nothing
             if not ep or not ep[0] or not ep[1]:
                 rec["reason"] = rec["reason"] or "no_plan"
                 qid = ev.emit("question", text=question, source=getattr(self.source, "name", None))
@@ -277,7 +278,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                     from .loci_reader import through_loci
                     if through_loci(self, rec, rels, seed, learn) is not None:
                         rec["wall_s"] = round(time.perf_counter() - t0, 3)
-                        self._keep(rec)
+                        rec.update(fetched_for.record(None, rec, self.world)); self._keep(rec)   # 0186: the item, a record
                         return rec
                 with one_item:
                     lr = learn()
@@ -300,6 +301,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
         also(rec)                                        # then the other namesakes, after the reply is what it will be
         if self.books is not None:                        # the record's evidence: internal, the audit view's (0016)
             rec["evidence"] = {f: self.books.citations[normalize(f)] for f in rec["trace"] if normalize(f) in self.books.citations}
+        rec.update(fetched_for.record(lr, rec, self.world))   # 0186: which item a certified value was read for (a record)
         self._keep(rec)
         return rec
 

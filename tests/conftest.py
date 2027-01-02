@@ -48,7 +48,12 @@ def pytest_sessionfinish(session, exitstatus):
 
 
 @pytest.fixture(autouse=True)
-def _card_lock_of_its_own(tmp_path_factory, monkeypatch):
+def _card_lock_of_its_own(tmp_path_factory):
     """Order 0132: no test reads or takes the live card's lock (``cubbyllm.card_lock``), so the suites pass whichever
-    session holds the card. A test that sets ``CUBBY_CARD_LOCK`` itself keeps its own."""
-    monkeypatch.setenv("CUBBY_CARD_LOCK", str(tmp_path_factory.mktemp("card") / "card.lock"))
+    session holds the card. A test that sets ``CUBBY_CARD_LOCK`` itself keeps its own. The path is set by a
+    ``MonkeyPatch`` of the fixture's own (2027-01-02): a test's ``monkeypatch.undo()`` can't take it away, and a
+    module that restores a saved environment can't carry it past the test (the suite's lock was left behind so)."""
+    mp = pytest.MonkeyPatch()
+    mp.setenv("CUBBY_CARD_LOCK", str(tmp_path_factory.mktemp("card") / "card.lock"))
+    yield
+    mp.undo()
