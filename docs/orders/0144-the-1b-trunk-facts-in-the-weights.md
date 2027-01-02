@@ -634,6 +634,90 @@ is written here before the port's bench gives the real figure.
     and the log's `base_v2.total`; 1,035,133,016 also counted the frozen router and a difference in the bench's
     random-init config).
 
+## Copying and the flex check, 2027-01-02 (Cowork 03:33, 03:50 and 04:53; Nick's go in Code A's session)
+
+Written by Code A from Cowork's notes before step 1 runs. Steps 1 to 3 are approved, on the kept g6e of session
+`0144-g6e-s2` (0161's ruling 14: no automatic stop), one after another, each read before the next starts. Steps 4
+and 5 are not approved: Cowork reads 1 to 3, then rules. **The copy gate and the flex bar stay as they are until
+steps 2 and 3 read. No trunk line meanwhile.** A replacement gate, if any, is written from step 2's numbers before
+any trunk line, with the old one and the new one both in this order.
+
+### What is read so far
+
+- **`trunk_step`'s gradient check failed the bar, in bf16, and stays a failed reading.** At S 2,048, one batch:
+  worst layer `n2.6` at 0.0643 of its largest gradient (bar 0.05); gradient norms 0.504076 against 0.504419, a
+  difference of 0.068% (bar 1%); 7 flex calls in the flex pass and 0 in the reference's; loss difference 8.6e-6
+  ([flex_grad0144_g6e_bf16_2027-01-02.json](../../validation/logs/flex_grad0144_g6e_bf16_2027-01-02.json)). The
+  check's log says flex ran without `torch.compile`, in its unfused form. The trainer compiles its loss
+  (`CB_COMPILE` 1), with graph breaks in the block mask's cache; which flex kernel the steps ran is not yet shown.
+- **`trunk_step`'s 40 steps:** 14,645 tok/s after the first window, MFU 0.2545; copy 11.788 at step 20 and 11.843 at
+  step 40, with the mix at 10.342 and 8.746
+  ([trunk_step0144_g6e_metrics_2027-01-02.jsonl](../../validation/logs/trunk_step0144_g6e_metrics_2027-01-02.jsonl)).
+- **The pair's two d768 arms (S 2,048) never copied.** Copy at steps 250 / 500 / 750 / 1,000: tied 12.471 / 12.486 /
+  12.794 / 12.600, and 14.047 at its end (1,526); separate tables 12.279 / 13.316 / 13.567 / 13.960
+  ([tied](../../validation/logs/pair0144_tied_metrics_2026-12-31.jsonl),
+  [separate](../../validation/logs/pair0144_separate_metrics_2026-12-31.jsonl)). At the tied arm's end the probe
+  reads the same at S 512, 1,024 and 2,048 (13.94 to 14.05) as on the first half, where nothing can be copied
+  ([diag_copy_reach_0144_tied_2026-12-31.json](../../validation/logs/diag_copy_reach_0144_tied_2026-12-31.json)).
+- **The 450M base (S 1,024):** copy 12.613 / 12.285 / 9.913 / 6.840 at 250 / 500 / 750 / 1,000, 4.126 at 2,350 and
+  1.085 at its lowest (step 20,050) ([base450m_metrics.jsonl](../../validation/logs/base450m_metrics.jsonl)).
+- **Why the base is not yet a proved positive control.** At S 1,024 the probe's first half holds 512 ids drawn from
+  29,000, about 507 distinct. A model that only predicts "one of the ids already seen", order ignored, reads about
+  ln 507 = 6.23. The base first reads under 6.23 at step 1,070 (140M tokens) and reaches 1.085 later, which an
+  order-blind model cannot. So by then it copies in order. At step 1,000, the point the arms were compared at, it
+  stood at 6.840, just above that floor. Step 2 reads the order-dependent gap on its checkpoint directly.
+
+### Step 1: which path ran
+
+- **What:** a profiler trace of one warmed training step from `train_base`'s own entry point, and of the check:
+  graph breaks and recompiles logged, and which flex kernels launched, forward and backward.
+- **Kill:** the same kernels in both means the path mismatch is not the story. If the fused kernel cannot be shown
+  to run, the steps are labelled as what ran, not as fused.
+- **Cost:** about 0.1 GPU-hour.
+
+### Step 2: the paired copy probe
+
+- **The probe's generator:** as `train_base.evaluate`'s, ids uniform in [1000, 30000), a fixed seed per string.
+- **G, defined now:** for a string A of S/2 ids and an independent string B from the same generator,
+  G = L(B then A) - L(A then A), the mean loss over the same second-half positions, in nats.
+- **The shuffled control:** A' is a permutation of A, with the same ids, each as often. The order-dependent gap is
+  L(A' then A) - L(A then A). A model that uses only which ids were seen has G > 0 and this gap at 0.
+- **Intervals:** 2,000 bootstrap resamples over strings; the 95% interval of each gap. 64 strings to start, more if
+  the interval is wide.
+- **Where:** repeat distances 64, 255, 511 and 1,023 (S = 2(d + 1)).
+- **Checkpoints:** the 450M base's final, and its step-1,000 slot if kept; the tied arm's end; the separate arm's
+  step-1,000 slot; the 1B at step 40.
+- **Also read:** top-1 accuracy and the target's rank on the second half, and the head's loss against an exact
+  full-vocabulary log-softmax on a subset.
+- **Kill, the one that decides the most:** if the 450M's order-dependent gap has an interval holding zero at
+  d 255, it is withdrawn as the positive control before anything is compared with it.
+- **Cost:** about 0.2 GPU-hour.
+
+### Step 3: the kernel against a calibrated reference
+
+- **What:** the compiled bf16 production callable, the reference in fp32, and a small fp64 oracle, with the mask
+  built apart from the production callback. It covers positions 511 / 512 / 513 and 2,047, and the 24:6 grouping.
+- **The criterion, fixed now** (Cowork 03:33), at every layer and tensor:
+  - flex's relative L2 against the fp32 reference is at most twice the known-correct bf16 path's own against fp32;
+  - in fp32, flex against the reference is under 1e-4 relative L2;
+  - a masked position's influence is exactly zero.
+  Any miss is a fail.
+- **Cost:** about 0.3 GPU-hour.
+
+### The fp32 reading, first (written late and counted: late readings 1)
+
+- **What:** Cowork 03:02: the same gradient check on the same box and inputs, in fp32 with TF32 off, flex against
+  the reference. Its control is the reference under bf16 against the fp32 reference, each layer's floor reported
+  beside the reading.
+- **Read against:** the 5% `flex_bar`, and step 3's 1e-4 relative L2 at every tensor (`trunk_0144.json`'s
+  `flex_fp32`, `flex_fp32_l2`; `kit_0144_flex.flex_fp32`; commits `8529b193`, `8e4984a2`).
+- **If flex passes in fp32:** condition 1 is met in fp32 and the bf16 miss is shown as precision. Both readings go
+  here, the failed one first.
+- **If it fails:** no trunk on flex; the box holds and Cowork takes it to Nick.
+- **Status:** the first line for it was refused by the box, whose kit (`bff5fe2b`) does not know the phase. Two
+  lines fix it: `--until build` at the new commit, then `--until flex_fp32`. From now on the launcher refuses a
+  phase the box's running kit does not take (`launch_0161_next.phases_of`).
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
