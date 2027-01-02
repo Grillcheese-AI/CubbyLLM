@@ -44,8 +44,16 @@ def start(args, tests_root, invocation_dir) -> str | None:
     return f"not starting the full suite: the card is held by {card_lock.held_by()} ({card_lock.path()})"
 
 
-def finish() -> None:
+def last_taken():
+    """The lock file the last `start` took, or None: the session keeps it and hands it back to `finish`."""
+    return _TAKEN[-1] if _TAKEN else None
+
+
+def finish(path=None) -> None:
+    """Release `path`, the file the caller's own `start` took (the session's); with none, the last one taken."""
     from cubbyllm import card_lock
-    p = _TAKEN.pop() if _TAKEN else card_lock.path()
+    if path is not None and path in _TAKEN:
+        _TAKEN.remove(path)
+    p = path if path is not None else _TAKEN.pop() if _TAKEN else card_lock.path()
     if not card_lock.release(HOLDER, where=p):
         print(f"suite_lock: the card's lock at {p} was not released (held by {card_lock.held_by(p)})", file=sys.stderr)

@@ -38,13 +38,13 @@ def pytest_sessionstart(session):
     why = suite_lock.start(session.config.args, ROOT / "tests", pathlib.Path(session.config.invocation_params.dir))
     if why:
         pytest.exit(why, returncode=3)
-    session.config._suite_lock = suite_lock.wants(session.config.args, ROOT / "tests",
-                                                  pathlib.Path(session.config.invocation_params.dir))
+    if suite_lock.wants(session.config.args, ROOT / "tests", pathlib.Path(session.config.invocation_params.dir)):
+        session.config._suite_lock = suite_lock.last_taken()          # the file this session took: its own to release
 
 
 def pytest_sessionfinish(session, exitstatus):
     if getattr(session.config, "_suite_lock", False):
-        suite_lock.finish()
+        suite_lock.finish(session.config._suite_lock)
 
 
 @pytest.fixture(autouse=True)

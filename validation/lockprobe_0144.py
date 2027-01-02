@@ -3,8 +3,7 @@
 After each test (all its fixtures torn down) it compares with the session's start:
 - card_lock.path();
 - os.environ's CUBBY_* keys;
-- local_paths' module object, its _cache and FILE;
-- the real lock file's content.
+- local_paths' module object, its _cache and FILE.
 The first test after which any of them differs is written to LOCKPROBE_OUT, with every later change. It takes no lock.
 It traced the suite's lock left behind (2027-01-02): ``test_bench_0181``'s mid-test ``monkeypatch.undo()`` with that
 module's ``_env`` restore left ``CUBBY_CARD_LOCK`` pointing at a test's lock path for the rest of the session.

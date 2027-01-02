@@ -84,6 +84,20 @@ def test_a_test_that_starts_and_finishes_leaves_the_sessions_taken_lock_alone(mo
     assert suite_lock._TAKEN == [session]
 
 
+def test_a_test_that_starts_and_never_finishes_does_not_cost_the_session_its_release(monkeypatch, tmp_path):
+    """A failing assert between a test's `start` and `finish` left its entry on the stack, and the session's `finish`
+    then released that test's file, silently (found by review, 2027-01-02). The session releases the file it took."""
+    monkeypatch.setattr(suite_lock, "_TAKEN", [])
+    monkeypatch.delenv("CB_SUITE_LOCK", raising=False)
+    session = tmp_path / "session" / "card.lock"
+    monkeypatch.setenv("CUBBY_CARD_LOCK", str(session))
+    assert suite_lock.start(["tests"], TESTS, ROOT) is None and suite_lock.last_taken() == session
+    monkeypatch.setenv("CUBBY_CARD_LOCK", str(tmp_path / "a_test" / "card.lock"))
+    assert suite_lock.start(["tests"], TESTS, ROOT) is None          # a test's own start, with no finish after it
+    suite_lock.finish(session)
+    assert card_lock.held_by(session) is None and session.with_name("card.lock.released").is_file()
+
+
 def test_the_tools_folder_is_never_on_the_path_so_queue_stays_the_standard_librarys():
     """``tools/queue.py`` (now ``order_queue.py``) shadowed the standard library's ``queue`` in every spawned worker (a
     process pool inherits the path): the 8 fact-store tests broke on it at 18e296b6. The conftest loads the lock's module
