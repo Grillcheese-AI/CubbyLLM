@@ -304,6 +304,12 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
     It replaces ruling 10's stop at the ceiling. A box tagged `stop=never` is ended only by `down`, on his word.
     The ceiling still bounds the work the kit runs; an idle box bills at the box's rate until he ends it.
 
+15. **The trunk starts on its own once its conditions hold, as Nick said to Code A** (recorded by Cowork, 2027-01-02
+    07:19, as Code A reports it): "keep working autonomously until the full 1B run can start then start it". The
+    conditions are 0144's section of 2027-01-02 and Cowork's rulings of the same day: the flex gate `locate`, the
+    fused scan after 0192's acceptance and an fp64 check of the scan, the stops named in `trunk.stops`, the copy
+    gate as frozen with the order gap reported beside it.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
