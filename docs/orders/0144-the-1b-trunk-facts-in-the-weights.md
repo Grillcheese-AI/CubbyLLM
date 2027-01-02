@@ -731,6 +731,14 @@ any trunk line, with the old one and the new one both in this order.
   - **Not explained:** equal losses with gradients about 1e-3 apart in fp32 is far above fp32's rounding. What
     differs between the two backward passes is not read yet. Step 3's independent mask, boundary positions, local
     Q/K/V gradients and fp64 oracle locate it.
+- **Cowork's ruling, 2027-01-02 06:14:**
+  - **The 5% `flex_bar` is retired as a criterion.** The bf16 reference against the fp32 reference misses it by
+    itself (0.0736), so it never tested flex. It stays in the record as what was read.
+  - **The L2 criterion governs and fails:** 119 of 121 groups over 1e-4 in fp32, with equal losses. That is a real
+    difference between the two backward passes, not rounding.
+  - **No trunk on flex** until step 3 finds why.
+  - **Steps 1 and 3 go,** step 3 first: its fp64 oracle and boundary positions say which of the two passes is
+    wrong, or whether both are.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
