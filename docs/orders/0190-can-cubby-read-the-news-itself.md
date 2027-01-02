@@ -1,5 +1,5 @@
 # 0190 — Can Cubby read the news itself? Facts from a snippet and a precursor checked, at 450M and at 1B
-status: approved (Cowork, 2026-12-30 22:32, on Nick's direction that day); taker: Code C, with 0189's item 0, for the harness and the 450M's read; the 1B's read when the trunk exists (0182); next: item 0, with nothing built
+status: in progress (Code C, 2027-01-02 06:38: item 0 only, nothing built, on Nick's "yes" that day to start it ahead of 0025's step B); approved (Cowork, 2026-12-30 22:32, on Nick's direction that day); taker: Code C, with 0189's item 0, for the harness and the 450M's read; the 1B's read when the trunk exists (0182); next: item 0, with nothing built
 written: 2026-12-30 by Cowork · follows: 0189 (the signal and its ledger), 0182 (the 1B's probes) · hypothesis: none yet (item 0 proposes one)
 
 ## Why
