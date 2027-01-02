@@ -1,5 +1,5 @@
 # 0161 — Test boxes that start and stop themselves: the AWS side of the run kit, set up and tested
-status: in progress (Code A, 2026-12-30: the offline parts, 5a, while 0180 waits for the card; Cowork 22:53); taker: Code A, after 0180, on Code M's recovered files (ruling 4: Code M did start); one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
+status: review (the Report drafted 2027-01-02 from the 12-30 and 12-31 commits, on Nick's word; gates 2 and 3 and the bill in its Questions); was in progress (Code A, 2026-12-30: the offline parts, 5a, while 0180 waits for the card; Cowork 22:53); taker: Code A, after 0180, on Code M's recovered files (ruling 4: Code M did start); one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
 written: 2026-12-25 by Cowork, on Nick's word ("lets give it instruction to setup the server and tests") · follows: 0144 (the run kit), 0045 (the pod runner)
 
 ## Why
@@ -291,10 +291,82 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+Drafted on 2027-01-02 from master's commits of 2026-12-30 and 2026-12-31 (Code A's, Code M's recovered files, and
+Cowork's rulings), for Code A or Cowork to correct before the status moves. The GPU session itself (the held g6e, the
+trunk's first leg) is 0144's and is reported there.
 - **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+  - Code M's files and 5a on master: `740ca7a` (Code M's launcher from `d78d339773d4`, unchanged), `6434bd3` (the
+    no-ceiling refusal on a made plan).
+  - 5b and the paired policy: `1e0ecbb`, `ccff070`, `e15a2d6` (58/58 on the account as it was), `bc4a14d`, `88cabf6`,
+    `021f140` (each template paired with its own type), `7af7a0e` (58/58 with v2), `8488e65`, `ba9ab1e`.
+  - The dry run as the launcher: `acaa902`, `46b6551`, `a8746c5`, `f645b6c`.
+  - The boot log and the tunnel: `68ea8d1`.
+  - Ruling 6's launches: `bed4b2c` (with 0144 and 0182: the $10 ceiling, the 2-minute wait, RUNKIT's commands),
+    `f2c0fb5` (`up --commit`), `0dcb4dc` (`up --zone`, EC2's refusal in one line).
+  - Ruling 7, the g6e as plan B: `4c2892d`, `247286f`, `4a13ca0`, `f4e3a28`, `e95232c` (identity v3: 5b 61/61, the
+    dry run 16/16).
+  - Ruling 8's loop: `fb07919` (`retry_0161.py`).
+  - Ruling 10, the held box: `0649fdf` (tokenizers pinned), `2a8aeb8` (the plan's `hold`, every `gpu_pip` line pinned).
+  - Ruling 11, the next line: `3593622` (`kit_0144_next.py`, `launch_0161_next.py`, the IAM written, not applied),
+    `7583539` (a line to a done phase refused).
+  - Cowork's rulings: `ec94d5e`, `196face`, `c7392a5`, `dfe8322`, `024e3b5`, `24fee86`, `6a19a09`, `71e4e8d`,
+    `3b3a84e`, `f9d46c5`.
+- **Files:** `validation/pod/launch_0161.py` (300 lines), `launch_0161_aws.py`, `launch_0161_setup.py`,
+  `launch_0161_next.py`, `launch_0161/` (blocks, plans, policies, trust files, `sim_cases.json`, `user_data.sh`),
+  `sim_0161.py`, `dry_0161.py`, `retry_0161.py`, `kit_0144_next.py`, `kit_0144_plan_g6e.json`; `docs/notes_code_m.md`;
+  `docs/RUNKIT_0144.md`; tests `tests/validation/test_launch_0161.py`, `test_launch_0161_ceiling.py`,
+  `test_launch_0161_setup.py`, `test_ceiling_0161.py`, `test_sim_0161.py`, `test_dry_0161.py`, `test_retry_0161.py`,
+  `test_g6e_0161.py`, `test_next_0161.py`.
+  Logs: `validation/logs/launch_0161_policy_sim_2026-12-30.json`, `launch_0161_policy_sim_file_2026-12-30.json`,
+  `launch_0161_policy_sim_paired_2026-12-30.json`, `launch_0161_policy_sim_g6e_file_2026-12-31.json`,
+  `launch_0161_policy_sim_paired_g6e_2026-12-31.json`, `launch_0161_dry_run_2026-12-31{,_b,_c,_d,_e}.json`,
+  `stage_g6e_0161_2026-12-31.json`, `box_list_0161_home_2026-12-31.log`.
+- **Tests:** 5a on master, 63 passed (`6434bd3`, the venv). The last counts in the commits: `test_next_0161` 28 with
+  the kit, launcher and sim suites, 107 passed (`7583539`); 247 passed across kit, pod, dash, launcher and the path
+  guard (`2a8aeb8`). Re-run on 2027-01-02 in a container without torch: the 0161 and 0182 files, 160 passed, 1
+  skipped, 3 failed, all three on `import torch` (one in `test_g6e_0161`), none on the launcher.
+- **Measured:**
+  - **The refusals (5a):** hold, 63 of 63.
+  - **The permissions (5b):** hold on every case. 58 of 58 on the account as it was (`e15a2d6`), which showed the
+    crossed type and template allowed; 58 of 58 after the paired policy, the crossing denied (`7af7a0e`); 61 of 61
+    with the g6e's pair (`e95232c`). Beside the simulator, EC2's own dry run as `cubby-launcher`: 16 of 16 as wanted
+    (`_e`). One case differs from the simulator by design: a request without `project=cubby` is allowed, because EC2
+    merges the template's tags into it, so the box is tagged anyway (`46b6551`, `a8746c5`).
+  - **The self-check (5c):** passed on the real GPU image on the first g6e box (04:16, us-east-1b: self, build with
+    the L40S lines, fetch and kernels all passed, `0649fdf`). That box then died in rate on an unpinned
+    `tokenizers` and Code A ended it at 04:20:52; `sweep` found nothing at 04:27. On CPU, Code M's t3.large of
+    2026-12-25 passed and ended itself (ruling 4). Code A's first t3.large of 2026-12-31 ran an older archive and
+    was ended by `down` about a minute in (`f2c0fb5`). **The gate-2 and gate-3 results that came after it are not
+    in the repo** (see Questions).
+  - **The kill (5c):** by Code M on 2026-12-25, `sweep` ended the waiting t3.large (CloudTrail, ruling 4). Code A's
+    gate 3 is as above.
+  - **Under $3 for the self-check and the kill:** not read yet; the bill hasn't been checked in any commit.
+  - **No key, account id, bucket or address in the repo:** held. The test file checks the committed files for a
+    12-digit number and a key, and each log was scrubbed to placeholders (the commits say so).
+  - **Kill lines:** no tagged box was left running after a test (each end the commits record is followed by `sweep` at 0); no
+    launch came before Nick's go (each launch has his word in a ruling).
 - **Not verified here:**
+  - The g7e was never started: EC2 refused it for capacity on every try (rulings 7 and 8).
+  - Whether the image runs the Session Manager agent: the boot log line exists (`68ea8d1`), but no commit reads it.
+  - The next line's IAM (`WriteTheNextLine`, `NoLineNoCode`) is in the files only, not in the account (`3593622`).
+  - Item 6 is done as far as RUNKIT now carries the launcher's commands, plan B and the held box; no commit calls it
+    the rewrite the order asks for.
+  - Whether the held g6e (ruling 12, $330, 147.2 h) has ended, and `sweep` after it.
 - **Found on the way:**
+  - `up` took the prefix's archive that sorts last, not the newest: a commit's name says nothing of its age. Now
+    `--commit` is required when a prefix holds more than one (`f2c0fb5`).
+  - The g7e was refused for capacity in every zone through the night; the g6e was found after 15 refusals (ruling
+    11). Nothing on AWS reserves a g7e.2xlarge ahead (ruling 8).
+  - An unpinned `tokenizers` (1.0.1 has no `token_to_id`) killed the first g6e's rate; every `gpu_pip` line is now
+    pinned and tested (`0649fdf`, `2a8aeb8`). boto3 is still unpinned, from the start-up script.
+  - A kit started with `--until` a phase already done runs past it into the next phase; the next line now refuses
+    that (`7583539`). A kit started by `up` with such an `--until` looks to skip the same way (read in the
+    code, not tested).
+  - The launcher's error text lost EC2's code behind the encoded authorization message; it is now left out (`46b6551`).
+  - IAM keeps five versions of a policy; `managed()` now deletes an old one only at that cap (`f4e3a28`, `e95232c`).
 - **Questions:**
+  - Gates 2 and 3 of ruling 6 (the CPU self-check and kill by Code A, after the wrong-archive box): Cowork gave the
+    word for the g7e at 01:52, which ruling 6 puts after them, but their lines are in the inbox only. Should they be
+    written here, or in a log?
+  - Does the acceptance's "the box terminates itself" count from Code M's t3.large, or does it want a GPU box that
+    ends itself? Every GPU box so far was ended by hand or is held.

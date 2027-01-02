@@ -1,5 +1,5 @@
 # 0182 — The AWS job queue: approved jobs run one after another on the g7e, inside the credits, with a dashboard on the box
-status: in progress (Code A, 2026-12-30 23:31: the offline parts in the gaps, the dashboard's page first, on a made sample (Cowork 23:29); 0180's reads and 0161 keep the first claim); approved (Cowork, 2026-12-30 15:29, on Nick's word)
+status: review (the Report drafted 2027-01-02 on Nick's word; items 1 to 3 (the queue, the ledger, run) not built, in its Questions); was in progress (Code A, 2026-12-30 23:31: the offline parts in the gaps, the dashboard's page first, on a made sample (Cowork 23:29); 0180's reads and 0161 keep the first claim); approved (Cowork, 2026-12-30 15:29, on Nick's word)
 written: 2026-12-30 by Cowork · follows: 0161 (the launcher), 0144 (the run kit) · hypothesis: none
 
 ## Why
@@ -150,10 +150,59 @@ us-east-1, read by Cowork the same day: the hours are the dollars over the price
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+Drafted on 2027-01-02 from master's commits of 2026-12-30 and 2026-12-31, for Code A or Cowork to correct before the
+status moves. **Items 1 to 3 are not built:** `jobs.json` holds the five envelopes and no job, and there is no
+ledger and no `launch_0161.py run`. The sessions so far ran on 0161's `up` and its next line, one at a time, by hand.
+What is built is item 5, the dashboard, with its probes.
 - **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+  - The order and its amendments (Cowork): `7f70f90`, `089cb30`, `40a0e2d`, `73ab4e3`, `900672b`; in progress `5669ab0`.
+  - The page on a made sample: `50da3d0` (the state, its check, the chart, the page, `dash_view.py` on 127.0.0.1,
+    live with no reload), `76bd3d8` (the logo, a table view), `53f801a` (the program's meter against the envelopes'
+    sum, read from the state).
+  - The writer and the mirror: `b036edd` (`dash_box.py`: the state each minute, to S3 every 5 minutes and at the end;
+    `jobs.json` with the envelopes), `8877495` (`dash_view --s3`, the page at home from the mirror).
+  - The probes: `c97d81f`, `420056c` (the maths items fresh, in GSM8K's form, none its own), `52ed934` (Cowork's
+    set in unchanged, 69 probes, 16 small; the trainer's `CB_GEN_SET`; the 3% rule), `f546691` (the set's bytes kept
+    on Windows), `8e20096` (the sample shows the small set).
+  - The first session: `7760389` (the plan shows the page and logs the probes), `bed4b2c` (with 0144 and 0161: the
+    probes timed in the rate phase, the 3% planned over every probe).
+  - From Nick's reading of the g6e's page: `3714d1d` (no "of 0"), `33cd607` (the run named, the step line, the last
+    validation by domain), `8464c35` (a fixed-step run logs its total), `ac80a58` (the page says when the box has moved on).
+  - The tunnel's boot-log line is 0161's `68ea8d1`.
+- **Files:** `validation/pod/dash_state.py`, `dash_sample.py`, `dash_chart.py`, `dash_page.py`, `dash_detail.py`,
+  `dash_view.py`, `dash_box.py`, `dash/dash.css`, `dash/dash.js`, `jobs.json`, `probes_0182.json`, `kit_0182_probe.py`;
+  `validation/gen_probe_0182.py`, `validation/time_probe_0182.py`; hooks in `validation/train_base.py` (over 300
+  lines before; each commit gives the reason) and `validation/pod/kit_0144.py`; `docs/RUNKIT_0144.md` (the page's two
+  commands). Tests `tests/validation/test_dash_0182.py`, `test_dash_box_0182.py`, `test_dash_detail_0182.py`,
+  `test_gen_probe_0182.py`, `test_time_probe_0182.py`.
+- **Tests:** the last counts in the commits: the page 15 (`53f801a`), the writer and mirror 10 (`ac80a58`), the
+  detail 5 (`33cd607`), the probes 6 with a 10-step CPU run of the trainer (`52ed934`), the probe timing 5 (`bed4b2c`).
+  Re-run on 2027-01-02 in a container without torch, with 0161's files: 160 passed, 1 skipped, 3 failed, all on
+  `import torch` (two of them 0182's: the trainer run and the timed run).
+- **Measured:**
+  - **Offline, AWS stubbed:** none of the five lines can be read: the queue and the ledger they test are not built.
+  - **On the first session:** the session was the held g6e, not 0161's 5c on a g7e.
+    - The page was read by Nick during rate and pair (his words are in `3714d1d` and `33cd607`). Which way he opened
+      it, the tunnel or the mirror, no commit says.
+    - The box's group has no inbound rule: Code M's `cubby-box-0161` was made without one (0161's ruling 4); not
+      read again on the box.
+    - The mirror's age, and `dash_view.py` after the box ends: not read yet (the box is held).
+  - **The probe's cost:** the rate phase times the small and full sets on the resume checkpoint and writes
+    `tok_s_without` and `tok_s_with` to `rate.json` (`bed4b2c`). The figure from the g6e is not in a commit.
+  - **Kill lines:** no box was started without a go and a ceiling (each has its ruling in 0161); no inbound rule was
+    made; no key on disk, in the repo or on a box, as far as the commits show. "A job's spend past its ceiling" has
+    no job to read yet.
+- **Not verified here:** the page through Session Manager; the S3 mirror on a real box; the probes' share of wall
+  time at 500 steps on a card; the generations on the trunk (the trunk's first leg is 0144's).
 - **Found on the way:**
+  - A bench has no sized total, and the page printed "step 10 of 0" (`3714d1d`). A fixed-step run wrote no record of
+    its total either (`8464c35`).
+  - The newest run with a step record is not always the one the box is on: the page showed rate's run while pair
+    benchmarked (`33cd607`), and the tied arm's line after the box had moved to the separate arm (`ac80a58`).
+  - The probe set's checksum changes on a Windows checkout unless end-of-line conversion is off (`f546691`).
+  - The 3% plan looped forever when nothing fit; caught by its test, it now says `fits: false` (`bed4b2c`).
 - **Questions:**
+  - Items 1 to 3 (the queue, the ledger, `run`) and 4 (the inbox notes) are not built. Should they stay in this
+    order, with the status left at `in progress`, or go to an order of their own, so this one reviews the dashboard?
+  - The first job Nick named outside the queue is the trunk's leg on the held g6e at $330 (0161's ruling 12). Should
+    the ledger count it against the trunk's $800 envelope once it is built?
